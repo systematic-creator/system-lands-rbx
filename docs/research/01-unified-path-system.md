@@ -54,7 +54,7 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 | Maximum shared slots | **6** |
 | Shared slot unlocks (tunable default) | +1 when the character's **Basic Class Path** is completed; +1 when the character completes **any Advanced-grade Path**. |
 | Profession Paths | Start by sharing the pool with General/Solo/Party Paths. |
-| Dedicated Profession Path slot | **Unlocked later** (signed off). The unlock condition, and whether Profession Paths may still use shared slots afterward, are **tunable defaults** not yet settled. |
+| Dedicated Profession Path slot | **Unlocked by reaching Tier 3 on (or completing) a Profession Path in a shared slot** (signed off 2026-12-28). Whether Profession Paths may still also occupy shared slots afterward remains a **tunable default**. |
 
 **Why a dedicated Class slot:** it keeps the character's class identity from competing with day-to-day Paths, and it makes the Class Path chain readable as its own track on the Paths screen. *Gifted* never showed whether its Class Paths occupy one of its 10 slots, so this is our own choice.
 
@@ -74,7 +74,7 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 
 ### 4.2 Grades and Tier counts
 
-**Signed off:** Basic and Advanced Paths have **5 Tiers**; Elite Paths have **3 Tiers**. The cumulative step and Insight thresholds below are **tunable defaults**.
+**Signed off:** Basic, Advanced, and rare **Elite Class Paths** have **5 Tiers**; standard Elite Paths have **3 Tiers**. The cumulative step and Insight thresholds below are **tunable defaults**.
 
 
 | Grade | Tiers | Cumulative steps to reach each Tier | Total steps to complete |
@@ -89,7 +89,7 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 
 *Gifted* uses 10 Basic Tiers running to 10,000 steps. v1 compresses Basic to 5 Tiers so early progress reads clearly in a game session. Elite stays short with big rewards, as in *Gifted*.
 
-**Open reconciliation:** the earlier draft listed 5 Tiers for the rare Elite Class Path, which conflicts with the signed-off 3-Tier rule for Elite Paths. This row is **not settled**: confirm with the owner before Elite Class Path content is built.
+**Signed off (2026-12-28):** Rare **Elite Class Paths** keep **5 Tiers** for longer progression, while standard Elite Paths stay at **3 Tiers**.
 
 ### 4.3 Class Path progress is Insight, not a second XP bar
 
@@ -402,8 +402,8 @@ Unlock: assist an ally 5 times (block a hit aimed at an ally, revive, heal, or f
 | 3 | Essence vs. Insight | **Essence** is folded into **Race Level**. **Insight** stays separate for Class Path progress and is earned from Path Tier completions. |
 | 4 | Gareth Ashwood (C03) | Joins as a **temporary teammate in the tutorial**; does **not** permanently join until his **personal quest** is fulfilled. |
 | 5 | Legacy Wildwood workbook | Traits, aptitudes, items, and the profession roster may be used as **proposal seeds only**. Drop its silver prices/currency, level-gated classes, and level 20 cap. |
-| 6 | Path slots | **4 shared + 1 dedicated Class slot**, growing to **6 shared**, plus a **dedicated Profession Path slot** unlocked later. |
-| 7 | Tiers and Dormant | **5 Tiers** for Basic/Advanced, **3 Tiers** for Elite. Going Dormant resets only unfinished current-Tier steps. **10-minute swap cooldown** per slot. |
+| 6 | Path slots | **4 shared + 1 dedicated Class slot**, growing to **6 shared**, plus a **dedicated Profession Path slot** unlocked upon reaching Tier 3 on (or completing) a Profession Path in a shared slot. |
+| 7 | Tiers and Dormant | **5 Tiers** for Basic, Advanced, and rare Elite Class Paths; **3 Tiers** for standard Elite Paths. Going Dormant resets only unfinished current-Tier steps. **10-minute swap cooldown** per slot. |
 | 8 | Balance and skills | **+5 per stat** cap from Paths; **+50%** additive perk cap; **×1.25** multiplier cap. Start with **4 skill slots** (Minor/Lesser/Greater cost **1/1/2**). Skill merges are **permanent** in v1. |
 | 9 | Rank names and starters | Presentation-only ranks **Novice → Apprentice → Journeyman → Expert** (not the legacy Apprentice I–IV → Adept). All **8 starter Valewood Paths** approved; **Warden** is new RBX content. |
 | 10 | Public documentation | Approved: publish the sanitized [05 — Original System Lands audit](05-original-system-lands-audit.md) and fold these decisions into this document and [02 — Portability architecture](02-portability-architecture.md). |
