@@ -15,6 +15,7 @@ This repository currently holds **research and design proposals only**. Game cod
 | [docs/research/01-unified-path-system.md](docs/research/01-unified-path-system.md) | Unified Path + Class + Profession System spec (v1 proposal): slots, Dormant Paths, Tier rewards, stats and proficiencies, skill evolutions and merges, balance rules, and 8 starter Valewood Paths. |
 | [docs/research/02-portability-architecture.md](docs/research/02-portability-architecture.md) | Engine-agnostic repository and module boundaries, folder structure, data/JSON mirror, and porting checklist. |
 | [docs/research/03-external-agent-briefs.md](docs/research/03-external-agent-briefs.md) | Three research briefs: camera/UX benchmarks, progression pacing and economy, and Valewood 3D art direction. |
+| [docs/research/04-roblox-camera-controls-streaming.md](docs/research/04-roblox-camera-controls-streaming.md) | Roblox technical architecture for 3D overhead-to-3rd/1st-person camera, Android touch and Xbox gamepad controls, 3x3 cell streaming, and 6-character AI party performance. |
 
 ## Background
 
