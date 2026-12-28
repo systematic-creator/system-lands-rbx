@@ -1,0 +1,129 @@
+# 05 — Original System Lands Audit (Summary)
+
+**Date:** 2026-12-28
+
+**Scope:** System Lands (RBX) only.
+
+This is a condensed summary of an audit of the original System Lands repository and its design documents. The game was formerly called **Wildwood**. The original audit ran no engine or device tests, so reported test results were not independently re-verified. Where the original material and the owner's decisions of 2026-12-28 differ, the owner's decisions win. See [01 — Unified Path System](01-unified-path-system.md) and [02 — Portability architecture](02-portability-architecture.md).
+
+## 1. Canon snapshot
+
+### Game and world
+- Three perspectives: **Direct Control**, **Party Command**, and **Settlement Management**. Progression adds options rather than replacing earlier play styles.
+- The world is structured as World → Region → Local Cell → Tile. Cells are square, **32×32 tiles**. Valewood is the starter forest region.
+- The interface and rules are known in-world as **the Great System**. The lost civilization is the **Lost Concord**; **Threshold Trials** gate higher progression.
+- The player starts as the **Lost Wanderer**, an amnesiac at the Awakening Clearing. The opening leads through rescuing **Gareth Ashwood** and the ruined village to tracks heading east toward **Asterisk**, a Guild Outpost under construction. Gareth's personal arc is **Home Again**. Founding a settlement is optional.
+- **Combat (signed off 2026-12-28):** real-time with tactical pause, matching 3D overhead command that zooms into first- or third-person direct control. World positions carry into combat; there is no free repositioning at the start of a fight.
+
+### Character and progression
+- **11 stats**, in canonical order: STR, DEX, CON, WIS, INT, END, CHA, VITALITY, AGILITY, REFLEX, WILLPOWER. The source IDs for the last four are the full names. DEX, AGILITY, and REFLEX are separate and must not be merged.
+- **Lost Wanderer creation:** all stats start at 5, plus 10 free points, 3 innate-trait rerolls, and exactly one guaranteed innate Magical Aptitude.
+- **No generic character level.** **Essence is folded into Race Level** (signed off 2026-12-28). Race Levels stay tied to proficiency development. **Insight** is separate and advances only Class Paths, earned from Path Tier completions. The exact Race Level growth formula is still open.
+- **Proficiencies** remain the underlying action-growth tracks.
+  - Weapon: Swords, Daggers, Axes, Spears, Hammers, Bows, Staves/Wands, Shields/Block.
+  - Utility and production: Tracking, Beast Dismantle, Loot, Leadership, Observation, Bushcraft, Carpentry, Construction, Leatherworking, Stoneworking, Herbalism, Cooking, Tailoring, Smithing.
+  - Crossbows remain an open question.
+- **Professions are folded into Profession Paths** (signed off 2026-12-28). Viable activities, most often combining several proficiencies, grant access to Profession Paths.
+- **Proficiency ranks**, presentation only: **Novice → Apprentice → Journeyman → Expert**.
+- Hidden aptitudes gate special classes, professions, and magical affinities. How Paths interact with aptitudes is still open.
+- Health and Fatigue are separate; some skills also consume Mana. Hunger is in scope; thirst is not.
+
+### Settlement and logistics
+- Expeditions unlock after a temporary campsite becomes a permanent Outpost. Expedition setup selects the leader, participants, stay-behind roster, supplies, and destination.
+- Carry capacity limits items; Leadership limits party size. Characters retain individual inventories.
+- Materials are physical and must be hauled between inventories, storage, stations, construction sites, and world objects. The full technical invariants are in [02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants).
+
+## 2. Conflicts
+
+### Resolved by the owner (2026-12-28)
+| ID | Original conflict | Resolution |
+| --- | --- | --- |
+| C03 | **Gareth Ashwood:** the Design Bible made him the first permanent companion; the Source of Truth said he does not permanently join at the second village. | Gareth joins as a **temporary teammate in the tutorial** and does **not** permanently join until his **personal quest** is fulfilled. His Home Again arc remains, and settlement stays optional. |
+| C07 | **Combat:** real-time direct control with tactical pause versus the Design Bible's tactical turn-based combat. | **Real-time with tactical pause.** |
+
+### Remaining conflicts
+These were not individually signed off. The suggested handling below is guidance, not a new owner decision.
+
+| ID | Conflict | Suggested handling |
+| --- | --- | --- |
+| C01 | Cell size: legacy workbook 20×20, older files 25×25, current 32×32. One Codex phrase can be misread as one cell per movement step. | Use 32×32 with tile-by-tile local movement, as System Lands (RBX) already does. |
+| C02 | Some documents list 10 core stats and omit Agility; the Design Bible and implementation have 11. | Keep all 11 stats. |
+| C04 | One document calls the roadblock open; later decisions and code implement a clearable fallen tree. | Treat the fallen tree as the clearable roadblock and update stale descriptions. |
+| C05 | Camera rotation: older directional rotation versus a stationary overhead camera. | Decide separately for the 3D camera; any rotation must actually reproject the view. |
+| C06 | Time speeds above 5× are locked until Village tier; the prototype included a 10× test speed. | Do not treat 10× as release canon. |
+| C08 | An older summary says cross-cell roads are unsupported, while a later authored road network crosses cells. | Keep roads continuous across cells and verify routes and visuals. |
+| C09 | Split-party movement across cells: older documents limit it; later prototypes support per-character crossing and multi-hop routes. | Settle the release rules for split parties. |
+| C10 | Ford topology: 24-tile slab default versus the recommended "Natural Gravel Run" candidate. | Keep the 24-tile default until a change is approved; any topology change needs save relocation. |
+| C11 | Art palette: fully neutral recolorable tiles versus restrained color modulation. | Prefer the later continuous-ground approach. |
+| C12 | Newer road and transition art experiments were never integrated into gameplay. | Do not merge art-only experiments directly into gameplay. |
+| C13 | Older statements say Leadership is the only proficiency or that stats, hunger, and proficiencies have no gameplay effect. | Use the later behavior: Bushcraft and Construction practice, hunger, and Leadership party caps exist. |
+| C14 | Automated or static tests versus real-device proof. | Passing headless tests does not prove the live scene works; verify on devices. |
+| C15 | Older onboarding documents disagree with later documents about source precedence. | Follow explicit owner decisions first, then current canonical design documents. |
+
+## 3. Runtime registry prototype baselines
+
+**All values in this section are prototype balance from the original implementation, not final canon.** Treat them as tunable defaults.
+
+### Proficiencies and Leadership
+- Only three proficiencies were registered: **Leadership** (grant-only; appointment grants access, not progression), **Bushcraft**, and **Construction** (both learned by use). Maximum level was **10**.
+- Each successful authoritative work event gives **+1** practice, regardless of output count. Cancelled or failed work gives none. Hauling gives no construction practice.
+- Primitive harvesting awards no Axe or Pickaxe proficiency until real tool use exists. Award practice from declared actions, not from output item names.
+- **Leadership party cap:** no Leadership means leader only; levels 1–2 allow 3; 3–4 allow 4; 5–7 allow 5; 8+ allow 6. Leadership awards: +1 on launch, +1 per first new cell, +2 on a completed trip.
+
+### Items, recipes, nodes, and construction
+| Item | Weight | Notes |
+| --- | --- | --- |
+| Berries | 0.05 | Food Value 10 |
+| Fiber | 0.10 | |
+| Wood | 1.00 | |
+| Stone | 1.50 | |
+| Sharpened stone | 1.00 | |
+| Lashings | 0.20 | |
+| Stone knife | 0.50 | |
+| Wooden stake | 0.80 | |
+
+- **Recipes:** sharpened stone (1 stone, on the ground); lashings (2 fiber, on the ground); stone knife (sharpened stone + lashings + wood, on the ground); wooden stake (2 wood + 1 fiber, workstation only).
+- **Nodes:** Berry Bush and Fiber Plant hold 8 each; Tree and Stone Deposit hold 6 each; Fallen Tree holds 4 wood and blocks 3 road tiles. All practice Bushcraft.
+- **Construction:** Primitive Shelter (4 wood, 2 fiber); Permanent Outpost (6 wood, 4 stone, 4 fiber).
+- **Work priorities:** tiers 1–4, with a fixed default category order and no hidden dynamic bonuses.
+
+### Hunger, time, and movement
+- **Hunger:** satiety 0–100; 100 Food Value per day; 1,200 simulation seconds per day. Hungry below 50, starving below 15, auto-eat below 60. No thirst.
+- **Time:** the prototype offered Pause, 1×, 2×, 5×, and 10×. Canon locks speeds above 5× until Village tier.
+- **Terrain:** OPEN_GROUND, BLOCKED_OBSTACLE, ROAD_OPEN, WATER_BLOCKED, FORD_OPEN. Road cost 1.0; off-road and ford cost 1.35. A* allows diagonals but no corner cutting.
+
+## 4. Streaming and camera lessons
+
+- Prebuild and reuse the 9 cell views of the 3×3 neighborhood. Do not create or free them during an ordinary crossing.
+- The camera must **not move or recenter** when the active cell changes.
+- Split static terrain from dynamic overlay layers.
+- A cell holding party characters stays drawn.
+- The active cell follows the expedition leader.
+- Preview cells show **terrain only**: visible does not mean simulated.
+- A tap resolves against the **cell under the finger**, not the active cell.
+- Camera panning is bounded to the active neighborhood and must not reveal undiscovered cells.
+- The original withdrew camera rotation because swapping sprite variants without turning the world misled players. In 3D, rotation is real, so this is a caution rather than a ban: if rotation is offered, it must actually reproject the view.
+- **Scale reference:** the original phone view showed about 14–18 tiles across by default, 8–10 zoomed in, and 24–28 zoomed out. An actor occupies 1 tile, with a touch region of about 1.3–1.6 tiles. The original audit gives no Roblox stud size.
+- **Other pitfalls:** tasks must approach a reachable tile beside a blocked object, not the blocked object's own tile. Character-versus-object occlusion needs attention. Headless tests once passed while the live scene showed no sprites. Device checks on a test Android phone caught visual problems that automated tests missed.
+
+## 5. Valewood art readability rules
+
+- **Readability priority order:** characters > interaction affordances > resource nodes, structures, and roadblocks > traversability and routes > terrain boundaries > decoration.
+- **Interaction-first dressing:** no decorative look-alikes of harvestable or blocking objects. A fallen tree always means a clearable roadblock. Presentation-only vegetation does not block movement or change path cost.
+- **Four distinct traversability reads:** road (with verge), bridge, ford (wet), and blocked water. A ford gets no road movement bonus.
+- **Palette and value limits:** luminance 5th percentile ≥ 0.09, 95th percentile ≤ 0.78, median saturation 0.45–0.58.
+- **Ground:** a continuous material field, not illustrated diamonds or visible tile patterns. Broad transition bands were rejected on device because they caused double outlines, and independent per-tile random variation caused checkerboarding.
+- **Fords:** the 24-tile slab is the default. The "Natural Gravel Run" candidate is recommended but not approved.
+- **Environmental continuity:** placement follows the terrain at the contact point. Canopies may overhang; anchors may not. Appearance follows world state (stump, root scar, excavation).
+- **Known debt:** some art was authored for 3× zoom while maximum zoom needed 4×, and procedural objects such as fords and fallen trees were invisible to missing-asset audits.
+- These measurements come from 2D art. Translate them into 3D guidance rather than copying pixel values.
+
+## 6. Legacy Wildwood workbook policy
+
+The legacy Wildwood workbook is historical and **is not canon**. The owner approved using its **traits, aptitudes, items, and profession roster as proposal seeds only** (2026-12-28). Anything derived from it needs its own approval before becoming canon.
+
+**Warning: do not adopt the legacy workbook's silver prices or silver currency, its level-gated classes, or its level 20 cap.** Do not invent currencies or base prices from this obsolete workbook. Classes and professions are not unlocked by a generic character level, and System Lands has no generic character level.
+
+- Candidate seeds: 24 traits, 8 aptitudes, 55 items, and 12 professions (Forager, Woodcutter, Miner, Hunter, Fisher, Cook, Carpenter, Smith, Tanner, Healer, Scholar, Trader). Any adopted profession would be implemented as a **Profession Path**.
+- The workbook also lists 10 classes, including Hunter. **Warden** is new RBX content and was not in the original material.
+- Other superseded workbook content includes 20×20 cells, a 5×5 Valewood, 4 starting companions, a shared inventory, thirst/water, 3× speed, and the legacy rank ladder (Apprentice I–IV → Adept).

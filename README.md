@@ -6,16 +6,17 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 
 ## Status: pre-build research
 
-This repository currently holds **research and design proposals only**. Game code starts after research sign-off. Everything marked "v1 proposal" needs owner sign-off before it becomes canon.
+**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository still holds design and research only; no game code exists yet. Anything marked as a proposal needs owner sign-off before it becomes canon.
 
 ## Pre-build research
 
 | Document | Contents |
 | --- | --- |
-| [docs/research/01-unified-path-system.md](docs/research/01-unified-path-system.md) | Unified Path + Class + Profession System spec (v1 proposal): slots, Dormant Paths, Tier rewards, stats and proficiencies, skill evolutions and merges, balance rules, and 8 starter Valewood Paths. |
-| [docs/research/02-portability-architecture.md](docs/research/02-portability-architecture.md) | Engine-agnostic repository and module boundaries, folder structure, data/JSON mirror, and porting checklist. |
+| [docs/research/01-unified-path-system.md](docs/research/01-unified-path-system.md) | Unified Path + Class + Profession System spec (**v1 Canon, owner signed off 2026-12-28**): slots, Dormant Paths, Tier rewards, stats and proficiencies, skill evolutions and merges, balance rules, and 8 starter Valewood Paths. |
+| [docs/research/02-portability-architecture.md](docs/research/02-portability-architecture.md) | Engine-agnostic repository and module boundaries, inherited System Lands invariants, folder structure, data/JSON mirror, and porting checklist. |
 | [docs/research/03-external-agent-briefs.md](docs/research/03-external-agent-briefs.md) | Three research briefs: camera/UX benchmarks, progression pacing and economy, and Valewood 3D art direction. |
 | [docs/research/04-roblox-camera-controls-streaming.md](docs/research/04-roblox-camera-controls-streaming.md) | Roblox technical architecture for 3D overhead-to-3rd/1st-person camera, Android touch and Xbox gamepad controls, 3x3 cell streaming, and 6-character AI party performance. |
+| [docs/research/05-original-system-lands-audit.md](docs/research/05-original-system-lands-audit.md) | Summary of the original System Lands audit: canon snapshot, resolved and remaining conflicts, prototype balance baselines, streaming and camera lessons, Valewood art readability, and legacy workbook policy. |
 
 ## Background
 

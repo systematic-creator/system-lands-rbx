@@ -18,6 +18,19 @@
 
 ---
 
+### 1.1 Inherited System Lands Invariants
+
+Carried over from the original System Lands (see [05 — Original System Lands audit](05-original-system-lands-audit.md)). These apply in the engine-agnostic core on every engine.
+
+- **Physical material accounting.** Every material consumed, produced, moved, dropped, or saved has a real **source** and **destination**. Reservations and claims stop two workers or jobs from taking the same unit. Cancelling a job releases its claims and keeps items already moved; committed cycles do not refund consumed inputs. Characters keep individual inventories: the UI may show an aggregate view, but there is **no shared or teleporting inventory**. An ordinary ground pile holds at most **4 distinct stacks**; overflow goes to nearby tiles through a deterministic search.
+- **Stable string IDs.** Persistent content and entities use stable string IDs, never array indices or engine instance identity.
+- **Seed-plus-delta saves.** Save the world seed and persistent deltas; regenerate terrain instead of storing every tile or any art. Keep content/schema version separate from save version. Terrain or topology changes must explicitly relocate or migrate all affected state (characters, structures, storage, dropped items, workstations, tasks, and queues). Refuse an incompatible save gracefully with a clear reason, leave the original save untouched, and never partially load it. Rebuild runtime reservations and caches on load.
+- **`is_walkable` vs. `is_traversable`.** `is_walkable` is the terrain question (could a character ever stand here?), used by world generation and its invariants. `is_traversable` is the runtime question (can a character stand here now, given dynamic obstructions?), used by movement, reservations, path destinations, and item placement. A blocking world object does not change the underlying terrain.
+- **Per-cell orthogonal walkable connectivity.** Every walkable tile in a cell connects to that cell's main walkable component through orthogonal neighbors. A detour through a neighboring cell, or a diagonal-only link, does not satisfy this.
+- **Deterministic seeded RNG.** Simulation randomness uses only seeded RNG streams whose state is saved. Never use unseeded randomness in the simulation.
+
+**Signed-off canon affecting the core (2026-12-28):** combat is **real-time with tactical pause**. Proficiencies remain the underlying tracks, and Professions are folded into **Profession Paths**, unlocked by viable activities that often combine several proficiencies. **Essence** is folded into **Race Level**; **Insight** remains separate Class Path progress. See [01 — Unified Path System](01-unified-path-system.md).
+
 ## 2. Proposed repository structure
 
 ```
@@ -38,14 +51,14 @@ system-lands-rbx/
 │  │  ├─ skills/                # skill defs, levels, grades, slots, evolutions, merges
 │  │  ├─ paths/                 # Path defs, slots, steps, Tiers, Dormant, Insight, rewards
 │  │  ├─ classes/               # class records, Class Path offers and weighting
-│  │  ├─ professions/           # profession records, Profession Paths
+│  │  ├─ professions/           # Profession Paths and their activity unlocks
 │  │  └─ rewards/               # reward granting, choices, banking, caps
 │  ├─ sim/                      # simulation logic
 │  │  ├─ party/                 # roster, orders, formations, follower behaviour rules
 │  │  ├─ world/                 # World → Region → Cell → Tile model, streaming decisions
 │  │  ├─ work/                  # gathering, hauling, storage, crafting, construction
 │  │  ├─ survival/              # hunger, food value, Fatigue rules
-│  │  ├─ combat/                # combat rules (model decided later)
+│  │  ├─ combat/                # combat rules (real-time with tactical pause)
 │  │  └─ time/                  # simulation clock as plain numbers
 │  ├─ data/                     # content tables (Luau) — source of truth
 │  │  ├─ stats.luau

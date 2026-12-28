@@ -1,13 +1,15 @@
-# 01 — Unified Path + Class + Profession System (v1 proposal)
+# 01 — Unified Path + Class + Profession System (v1 Canon)
 
-**Status:** Pre-build research proposal. **Every number and rule in this document is a v1 proposal for owner sign-off.** Nothing here is canon until the owner approves it. No game code exists yet; the build starts only after research sign-off.
+**Status:** **v1 Canon (Owner Signed Off 2026-12-28).** The owner signed off the decisions recorded in section 13, which are locked canon for System Lands (RBX). Values marked **tunable default** remain open for balancing, especially proficiency caps and milestone levels, step thresholds, Insight amounts, and individual reward magnitudes. No game code exists yet.
+
+**Related signed-off canon (2026-12-28):** Combat is **real-time with tactical pause**, matching 3D overhead command that zooms into first- or third-person direct control. Gareth Ashwood joins as a **temporary teammate in the tutorial** and does **not** permanently join until his **personal quest** is fulfilled. See [05 — Original System Lands audit](05-original-system-lands-audit.md).
 
 **Inputs read:**
 - LitRPG Path research (`system-research.md`): *Gifted* (153 public chapters), *Path of the Weaponmaster*, *Randidly Ghosthound*, *Infinite Realm*, *The New World*, *Path to Transcendence*, *Unlimited Power: The Arcane Path*.
 - *System Lands: New Frontier* `docs/DESIGN_BIBLE.md` (sections 3–6, 9, 13–15), `docs/SYSTEM_CODEX.md`, `DO_NOT_INVENT.md`, `vertical_slice/core/stat_database.gd`, `vertical_slice/core/proficiency_database.gd`, `vertical_slice/autoload/progression_service.gd`, `vertical_slice/characters/stat_profile.gd`.
 
 **Owner direction already given (treated as fixed):**
-1. Classes and professions stay. **Paths are the encompassing umbrella layer**, and **Class Paths are their own category of Paths**.
+1. Classes and professions stay. **Paths are the encompassing umbrella layer**, and **Class Paths are their own category of Paths**. Underlying **Proficiencies** remain, and **Professions are folded into Profession Paths**.
 2. Single-player, 2D-isometric-style party command that zooms into 3D first- or third-person direct control.
 3. Mobile and Xbox first, PC later. Built on Roblox as a proving ground, with engine-agnostic System data so it can be ported later.
 
@@ -34,14 +36,14 @@ The System keeps **three layers**, matching the earlier research blueprint, with
    - **General / Skill Paths** — combat, movement, survival, exploration.
    - **Solo Paths** and **Party Paths** — General Paths tagged by playstyle (not separate systems).
    - **Class Paths** — identity Paths that grant and grow a **Class**.
-   - **Profession Paths** — identity Paths that grant and grow a **Profession** (Leadership, Bushcraft, Construction, Smithing/Crafting, Alchemy, ...).
-3. **Race Levels (System Lands canon, unchanged).** There is no generic character level. Race Levels stay tied to proficiency development as the Design Bible says. v1 does not add a breakthrough layer on top.
+   - **Profession Paths** — identity Paths that *are* the character's professions (for example Forager, Builder, Carpenter). They are built on underlying proficiencies such as Bushcraft, Construction, Carpentry, Leadership, and Smithing.
+3. **Race Levels (System Lands canon).** There is no generic character level. Race Levels stay tied to proficiency development as the Design Bible says. **Essence is folded into Race Level**: it is not a separate progression track. The exact Race Level growth formula remains a **tunable default** to be settled later. v1 does not add a breakthrough layer on top.
 
-**Classes and professions are records, Paths are how they grow.** A Class or Profession is a data record (skills it can teach, milestone passives, tags). You *gain* a Class or Profession by completing the Tier I requirement of its Basic Class/Profession Path (or by a grant, see Leadership). You *advance* it through its Class/Profession Path chain. Multiclassing stays supported: a character can hold several Classes and Professions, but only one Class Path can be active at a time (section 3).
+**Proficiencies and Profession Paths (signed off 2026-12-28).** Proficiencies (Bushcraft, Construction, Leadership, and the rest) remain the underlying action-growth tracks. Professions are folded into Paths: performing **viable activities**, most often activities that combine several proficiencies, grants access to **Profession Paths**. There is no separate profession layer, and completing a Profession Path Tier does not grant a duplicate profession record.
 
----
+**Classes are records that grow through Class Paths; professions exist as Profession Paths.** A Class is a data record (skills it can teach, milestone passives, tags). You *gain* a Class by completing the Tier I requirement of its Basic Class Path, and you *advance* it through its Class Path chain. A Profession Path itself holds the skills, recipes, techniques, and passives of that profession; completing its Tier I establishes the character in that Profession Path, with no separate profession grant. Multiclassing stays supported: a character can hold several Classes and Profession Paths, but only one Class Path can be active at a time (section 3).
 
-## 3. Active slots (v1 proposal)
+## 3. Active slots (signed off)
 
 | Rule | v1 value |
 | --- | --- |
@@ -50,8 +52,9 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 | Can a Class Path sit in a shared slot? | **No.** Class Paths use only the Class slot. |
 | Can a Profession, General, Solo, or Party Path sit in the Class slot? | **No.** |
 | Maximum shared slots | **6** |
-| Shared slot unlocks | +1 when the character's **Basic Class Path** is completed; +1 when the character completes **any Advanced-grade Path**. |
-| Profession Paths | Share the pool with General/Solo/Party Paths. No dedicated Profession slot in v1 (owner option: add one later if profession play feels squeezed). |
+| Shared slot unlocks (tunable default) | +1 when the character's **Basic Class Path** is completed; +1 when the character completes **any Advanced-grade Path**. |
+| Profession Paths | Start by sharing the pool with General/Solo/Party Paths. |
+| Dedicated Profession Path slot | **Unlocked later** (signed off). The unlock condition, and whether Profession Paths may still use shared slots afterward, are **tunable defaults** not yet settled. |
 
 **Why a dedicated Class slot:** it keeps the character's class identity from competing with day-to-day Paths, and it makes the Class Path chain readable as its own track on the Paths screen. *Gifted* never showed whether its Class Paths occupy one of its 10 slots, so this is our own choice.
 
@@ -71,6 +74,9 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 
 ### 4.2 Grades and Tier counts
 
+**Signed off:** Basic and Advanced Paths have **5 Tiers**; Elite Paths have **3 Tiers**. The cumulative step and Insight thresholds below are **tunable defaults**.
+
+
 | Grade | Tiers | Cumulative steps to reach each Tier | Total steps to complete |
 | --- | --- | --- | --- |
 | **Basic** | 5 | 10 / 30 / 60 / 100 / 150 | 150 |
@@ -83,9 +89,14 @@ The System keeps **three layers**, matching the earlier research blueprint, with
 
 *Gifted* uses 10 Basic Tiers running to 10,000 steps. v1 compresses Basic to 5 Tiers so early progress reads clearly in a game session. Elite stays short with big rewards, as in *Gifted*.
 
+**Open reconciliation:** the earlier draft listed 5 Tiers for the rare Elite Class Path, which conflicts with the signed-off 3-Tier rule for Elite Paths. This row is **not settled**: confirm with the owner before Elite Class Path content is built.
+
 ### 4.3 Class Path progress is Insight, not a second XP bar
 
-Class Paths do **not** earn steps from actions. They earn **Insight**, which is converted from Tier completions on the character's other Paths:
+**Essence and Insight (signed off 2026-12-28).** **Essence** is folded into **Race Level**. **Insight** is a separate progress value used only by **Class Paths**, earned from Path Tier completions. Insight does not advance Race Levels, and Race Level progression does not replace Insight.
+
+
+Class Paths do **not** earn steps from actions. They earn **Insight**, which is converted from Tier completions on the character's other Paths (amounts are **tunable defaults**):
 
 | Event on another Path | Insight to the active Class Path |
 | --- | --- |
@@ -101,11 +112,13 @@ Class Paths do **not** earn steps from actions. They earn **Insight**, which is 
 - Insight earned while a Class Path is active goes to that Class Path. Overflow past completion carries to the next Class Path in the chain.
 - **Weighting of offers (*Gifted* style):** when a Class Path is offered, each candidate Class gets a score = Σ over the character's Paths of (1 if unlocked + 2 if completed) × affinity(Path, Class). The top 3 candidates are offered. Completed Paths count double, as in *Gifted*.
 
-Profession Paths **do** earn steps from actions (doing the profession's work), because professions are practiced directly.
+Profession Paths **do** earn steps from actions (performing the viable activities of that profession, using the underlying proficiencies), because professions are practiced directly.
 
 ---
 
 ## 5. Dormant Paths
+
+**Signed off:** going Dormant resets only unfinished current-Tier steps. Each slot has a **10-minute swap cooldown** (section 9).
 
 1. Unequipping an active Path moves it to **Dormant Paths**.
 2. On unequip, **only the steps earned inside the current unfinished Tier are lost**. Completed Tiers and every reward already granted stay. (This follows *Gifted*'s rule; *Gifted* ch. 68 has one inconsistent line, and the status tables support "keeps highest reached Tier".)
@@ -133,7 +146,7 @@ Profession Paths **do** earn steps from actions (doing the profession's work), b
 | **Unlock** | Offers a follow-on Path (for example, a Basic Path completion offers its Advanced Path). |
 | **Technique / recipe** | Profession reward: a new recipe, station use, or work technique. |
 
-### 6.2 Reward curve by grade (v1 proposal)
+### 6.2 Reward curve by grade (tunable default)
 
 | Tier | Basic Path | Advanced Path | Elite Path |
 | --- | --- | --- | --- |
@@ -145,7 +158,7 @@ Profession Paths **do** earn steps from actions (doing the profession's work), b
 
 Shape borrowed from the verified *Gifted* curve: small stats early, Unallocated Stats and choices in the middle, unlocks and bigger payoffs at completion. Value shifts from raw stats toward perks, slots, and unlocks as grades rise.
 
-### 6.3 Class Path rewards (v1 proposal)
+### 6.3 Class Path rewards (tunable default)
 
 | Tier | Basic Class Path | Adept Class Path | Advanced Class Path |
 | --- | --- | --- | --- |
@@ -192,10 +205,11 @@ Each character's stat has three recorded parts, all additive:
 ### 7.3 Proficiencies
 
 - Proficiencies keep their System Lands behavior: levels start at 1, learned by use or granted (Leadership is grant-only), progress per successful work event.
+- **Tunable defaults:** proficiency caps and milestone levels are not settled. The original prototype capped proficiencies at 10 and deliberately left ranks and milestones as empty extension points. All proficiency levels cited in this section and in section 11 are tunable defaults.
 - **Paths never grant proficiency levels directly.** They grant perks that improve proficiency outcomes (yield, quality, speed) or unlock techniques.
-- **Proficiency milestones feed Paths:** reaching proficiency level 3 / 6 / 10 can unlock related Paths (for example Bushcraft 3 offers Path of the Bushcraft).
-- Profession Path Tier requirements may check a proficiency level (for example "Bushcraft 4") so Profession Paths reflect real practice.
-- Proposed proficiency rank names for presentation only (derived from level, no save change): 1–2 Novice, 3–5 Apprentice, 6–8 Journeyman, 9–10 Expert. System Lands left ranks empty on purpose, so this needs owner sign-off.
+- **Proficiency milestones feed Paths (tunable default):** reaching proficiency level 3 / 6 / 10 can unlock related Paths (for example Bushcraft 3 offers Path of the Bushcraft). Profession Paths are unlocked by viable activities, often combining several proficiencies; a proficiency level alone does not create a profession.
+- Profession Path Tier requirements may check a proficiency level (for example "Bushcraft 4", a **tunable default**) so Profession Paths reflect real practice.
+- **Signed-off proficiency rank names, presentation only:** **Novice → Apprentice → Journeyman → Expert**. These replace the legacy workbook ladder (Apprentice I–IV → Adept). Ranks are derived from level and need no save change. The mapping to levels (1–2 Novice, 3–5 Apprentice, 6–8 Journeyman, 9–10 Expert) is a **tunable default** that depends on the proficiency cap.
 
 ---
 
@@ -221,7 +235,7 @@ The evolution's **form is shaped by how the skill was used**: the game tracks us
 - A merge recipe is a data row: `{inputs: [skill or tag, skill or tag], requires: both at level ≥ 5 and used together ≥ 10 times, output: skill}`.
 - Merging replaces the inputs with the output, which **frees skill slots** (good for phone/Xbox).
 - Merged skills keep the highest input grade and can still evolve.
-- Unmerging is not allowed in v1 (keeps the rules simple); the merge prompt shows the result before confirming.
+- **Skill merges are permanent in v1** (signed off). Unmerging is not allowed (keeps the rules simple); the merge prompt shows the result before confirming.
 
 ---
 
@@ -244,7 +258,7 @@ The evolution's **form is shaped by how the skill was used**: the game tracks us
 
 ## 10. Phone and Xbox UI rules
 
-- One **Paths** screen with three tabs: **Active** (Class slot + shared slots), **Dormant**, **Completed**. Banked and pending rewards appear as a badge.
+- One **Paths** screen with three tabs: **Active** (Class slot + shared slots, plus the dedicated Profession Path slot once unlocked), **Dormant**, **Completed**. Banked and pending rewards appear as a badge.
 - Each Path card shows: name, category, grade, Tier (roman numeral), step bar, next reward.
 - Controller: D-pad/stick moves between cards, A confirms, B backs out, bumpers switch tabs. Touch: tap card, tap action.
 - Reward pop-ups never pause direct-control combat; they queue and show at the next safe moment (out of combat or in command view).
@@ -252,9 +266,9 @@ The evolution's **form is shaped by how the skill was used**: the game tracks us
 
 ---
 
-## 11. Starter Valewood Paths (8 examples, v1 proposal)
+## 11. Starter Valewood Paths (8 approved Paths)
 
-Tags used below are proposals. "Steps" are cumulative.
+All **8 starter Valewood Paths** below were approved by the owner on 2026-12-28. **Warden** (11.4) is **new RBX content**; it did not exist in the original System Lands. Tags, unlock counts, step thresholds, and proficiency gates below remain **tunable defaults**. "Steps" are cumulative.
 
 ### 11.1 General — Path of the Bow (Basic, combat)
 
@@ -292,7 +306,9 @@ Offered: Class Path offer after the character has unlocked 2 Paths; Hunter score
 | IV | 80 | Class skill **Snare Trap** (Minor, tags `trap`, `control`) + 1 USP |
 | V | 100 | 2 USP + high-tier reward choice (1 of 3: +1 Skill Slot / evolve Hunter's Mark / unlock Rare Path **Path of the Beaststalker**) + offer Adept Class Path (1 of up to 3, for example Adept Hunter, Warden, Stalker) |
 
-### 11.4 Class — Basic Class Path: Warden
+### 11.4 Class — Basic Class Path: Warden (new RBX content)
+
+**Warden is new content created for System Lands (RBX).**
 
 Offered the same way; Warden scores from guard, protection, party, and construction tags. Progress: Insight 20 / 40 / 60 / 80 / 100.
 
@@ -306,29 +322,33 @@ Offered the same way; Warden scores from guard, protection, party, and construct
 
 ### 11.5 Profession — Path of the Bushcraft (Basic Profession Path)
 
-Unlock: Bushcraft proficiency learned (first primitive harvest). Steps from successful gathering, foraging, and campcraft actions: 10 / 30 / 60 / 100 / 150.
+This Profession Path is built on the underlying **Bushcraft** proficiency. Bushcraft itself remains a proficiency.
+
+Unlock: a viable gathering activity that uses Bushcraft (first primitive harvest, which also learns the Bushcraft proficiency). Combined activities, such as identifying resources with Observation and gathering them with Bushcraft, are the typical way to open Profession Paths; any additional combined unlock for this Path is a **tunable default**. Steps from successful gathering, foraging, and campcraft actions: 10 / 30 / 60 / 100 / 150.
 
 | Tier | Steps | Reward |
 | --- | --- | --- |
-| I | 10 | Gain **Profession: Bushcraft** (if not held) + minor perk: +5% fiber/berry yield |
+| I | 10 | Establishes this **Profession Path** (no separate profession grant) + minor perk: +5% fiber/berry yield |
 | II | 30 | Technique: **Bark Cordage** recipe (primitive rope without a station) |
 | III | 60 | +1 WIS |
-| IV | 100 | Requires Bushcraft 4. Choice (1 of 2): **Herbal Pocket** (+1 herb find chance) or **Dry Store** (gathered food spoils slower) |
+| IV | 100 | Requires Bushcraft 4 (tunable default). Choice (1 of 2): **Herbal Pocket** (+1 herb find chance) or **Dry Store** (gathered food spoils slower) |
 | V | 150 | 2 USP + completion perk **Woodwise** (+10% wood from primitive harvest) + unlock offer: **Path of the Wildcrafter** (Advanced Profession Path) |
 
 ### 11.6 Profession — Path of the Builder (Basic Profession Path, Construction)
 
-Unlock: complete construction work on any structure. Steps from successful construction labour (hauling does not count, matching System Lands' rule): 10 / 30 / 60 / 100 / 150.
+This Profession Path is built on the underlying **Construction** proficiency. Construction itself remains a proficiency.
+
+Unlock: a viable building activity, namely completing construction work on any structure. Combined activities, such as gathering materials with Bushcraft and then building with Construction, are the typical way to open Profession Paths; any additional combined unlock for this Path is a **tunable default**. Steps from successful construction labour (hauling does not count, matching System Lands' rule): 10 / 30 / 60 / 100 / 150. Cancelled or failed work gives no practice.
 
 | Tier | Steps | Reward |
 | --- | --- | --- |
-| I | 10 | Gain **Profession: Builder** + minor perk: +5% construction labour speed |
+| I | 10 | Establishes this **Profession Path** (no separate profession grant) + minor perk: +5% construction labour speed |
 | II | 30 | +1 STR |
 | III | 60 | Technique: **Braced Frame** (walls built by this character gain durability) |
-| IV | 100 | Requires Construction 4. Choice (1 of 2): **Material Sense** (5% less material on repairs) or **Site Planner** (see missing materials on a site from command view) |
+| IV | 100 | Requires Construction 4 (tunable default). Choice (1 of 2): **Material Sense** (5% less material on repairs) or **Site Planner** (see missing materials on a site from command view) |
 | V | 150 | 2 USP + completion perk **Master Joiner** (+10% construction speed) + unlock offer: **Path of the Architect** (Advanced Profession Path) |
 
-Leadership note: Leadership stays grant-only (Outpost appointment) as in System Lands. A **Path of Leadership** (Profession) would unlock only after that grant, and is not starter content.
+Leadership note: Leadership stays a grant-only **proficiency** (Outpost appointment) as in System Lands. A Profession Path built on Leadership would unlock only after that grant, through viable activities using it, and is not starter content.
 
 ### 11.7 Solo — Path of the Lone Hunt (Basic, Solo-tagged General Path)
 
@@ -368,20 +388,22 @@ Unlock: assist an ally 5 times (block a hit aimed at an ally, revive, heal, or f
 | `StatDatabase` (11 stats, canonical order) | Same 11 stat ids and order; add Base/Allocated/Path-bonus parts. |
 | `ProficiencyDatabase` (acquisition policy, max level, ranks/milestones extension points) | Proficiency milestones unlock Paths; ranks stay presentation-only. |
 | `ProgressionService.record_proficiency_use` | Same event style: gameplay reports successful actions; a Path service decides steps. |
-| Great System recognition | Recognition grants the 4 + 1 slots. |
-| Race Levels | Unchanged. |
+| Great System recognition | Recognition grants the 4 + 1 slots; a dedicated Profession Path slot unlocks later. |
+| Race Levels and Essence | Essence is folded into Race Level. Insight is separate and advances only Class Paths. |
 
 ---
 
-## 13. Decisions for owner sign-off
+## 13. Decisions — Signed Off (2026-12-28)
 
-1. Slots: 4 shared + 1 dedicated Class slot, growing to 6 shared. Agree?
-2. Should Profession Paths get their own dedicated slot later?
-3. Basic Paths at 5 Tiers (instead of *Gifted*'s 10)?
-4. Class Path progress from Insight (Tier completions) rather than action steps?
-5. Dormant rule: lose only current-Tier steps; 10-minute swap cooldown per slot.
-6. Path bonus cap +5 per stat; additive perk cap +50%; multiplier cap ×1.25.
-7. Skill slots start at 4; grades Minor/Lesser/Greater cost 1/1/2.
-8. Proficiency rank names (Novice → Expert) as presentation only.
-9. The 8 starter Paths and their reward tables.
-10. Merges cannot be undone in v1.
+| # | Topic | Locked decision |
+| --- | --- | --- |
+| 1 | Combat model (C07) | **Real-time with tactical pause**, matching 3D overhead command and first-/third-person direct control. |
+| 2 | Professions vs. Proficiencies | Keep underlying **Proficiencies** (Bushcraft, Construction, Leadership, etc.). Fold **Professions into Paths**: viable activities, most often a combination of proficiencies, grant access to **Profession Paths**. |
+| 3 | Essence vs. Insight | **Essence** is folded into **Race Level**. **Insight** stays separate for Class Path progress and is earned from Path Tier completions. |
+| 4 | Gareth Ashwood (C03) | Joins as a **temporary teammate in the tutorial**; does **not** permanently join until his **personal quest** is fulfilled. |
+| 5 | Legacy Wildwood workbook | Traits, aptitudes, items, and the profession roster may be used as **proposal seeds only**. Drop its silver prices/currency, level-gated classes, and level 20 cap. |
+| 6 | Path slots | **4 shared + 1 dedicated Class slot**, growing to **6 shared**, plus a **dedicated Profession Path slot** unlocked later. |
+| 7 | Tiers and Dormant | **5 Tiers** for Basic/Advanced, **3 Tiers** for Elite. Going Dormant resets only unfinished current-Tier steps. **10-minute swap cooldown** per slot. |
+| 8 | Balance and skills | **+5 per stat** cap from Paths; **+50%** additive perk cap; **×1.25** multiplier cap. Start with **4 skill slots** (Minor/Lesser/Greater cost **1/1/2**). Skill merges are **permanent** in v1. |
+| 9 | Rank names and starters | Presentation-only ranks **Novice → Apprentice → Journeyman → Expert** (not the legacy Apprentice I–IV → Adept). All **8 starter Valewood Paths** approved; **Warden** is new RBX content. |
+| 10 | Public documentation | Approved: publish the sanitized [05 — Original System Lands audit](05-original-system-lands-audit.md) and fold these decisions into this document and [02 — Portability architecture](02-portability-architecture.md). |
