@@ -2,6 +2,16 @@
 
 **Status:** Owner vision and decisions recorded 2026-12-28. This document describes the long-term direction for System Lands (RBX) only. It extends the signed-off [v1 Path System canon](research/01-unified-path-system.md) without changing it. Items marked as proposals, risks, or open questions are not new canon and need owner sign-off before they become canon. **Spec signed off by owner 2026-12-29** ([first-loop design spec](design/first-loop-spec.md)).
 
+## Current priority (updated 2026-12-29)
+
+This section says what comes first right now. If an older plan elsewhere in the docs disagrees with it, this section wins.
+
+- **Now:** finish the first vertical slice (S7).
+- **Next:** the S6, M1 and M2 builder listings OT-391 to OT-397, then OT-409 to OT-413.
+- **In progress:** the custom mesh pipeline on the R15 rig (decisions 69 and 70, recorded in [the asset pipeline](design/asset-pipeline.md)).
+- **Deferred:** lethal takedowns.
+- **Platforms:** phone and Xbox come first.
+
 ## 1. Overview
 
 **System Lands (RBX)** is a region-based, open-world, 3D LitRPG fantasy game built on a freedom-first design. Players can choose how they want to live in the world: as adventurers, bandits, craftspeople, merchants, or leaders who grow a settlement into a kingdom. These are examples; the player's freedom is not limited to them.
