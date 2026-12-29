@@ -137,7 +137,7 @@ If a split save stops before its root commit, load the previous committed manife
 
 ## 7. Births, aging, and families (Q6) — proposal
 
-- Births and aging exist from the start under decision 22. Doc 37 proposes one life-year every **7 simulation days**; save this family-clock rule as a versioned world setting so a later change does not silently alter ages.
+- Births and aging exist from the start under decision 22. Owner decision 35 sets one life-year every **7 simulation days** for NPCs; save this family-clock rule as a versioned world rule so a later change does not silently alter ages. Under decision 41, the player character ages at half that rate, one life-year every **14 simulation days**, unless the world's player-aging setting is off; save that setting and the player's heir succession with the world.
 - Save each person's **initial age** and the simulation day at which it was recorded, or their birth day. Calculate current age from saved simulation time at weekly family-clock ticks. Do not store a new record for every birthday.
 - Group initial generated people into birth cohorts where their detailed records have not been generated. A settlement manifest stores cohort counts by approximate age and the household blueprints needed to reconstruct individuals.
 - Process births as settlement-level checks. For a successful birth, allocate one stable person ID, save parent links and household membership, and record one birth event. Apply the event once even if two household members are simulated at different levels of detail.
@@ -151,5 +151,5 @@ If a split save stops before its root commit, load the previous committed manife
 1. ~~Should all three slots be visible from the start?~~ Resolved by decision 13: yes.
 2. Should the save system support split writes during the first loop or only read both formats until splitting is needed?
 3. Should every deceased ancestor's compact lineage record be retained indefinitely?
-4. Is the proposed family clock from doc 37 approved for saved worlds?
+4. ~~Is the proposed family clock from doc 37 approved for saved worlds?~~ Resolved by decision 35: yes, one life-year every 7 simulation days for NPCs.
 5. How long should a deleted world remain recoverable, if at all?

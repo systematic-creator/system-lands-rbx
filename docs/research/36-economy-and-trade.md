@@ -20,13 +20,13 @@ Sources read on 2026-12-28.
 
 ## 2. Currency (Q1) — proposal
 
-Propose one common currency, the **tally**, plural **tallies**: a small stamped clay token used by merchants across the frontier continent. In the fiction, several trading towns agreed to accept the same tokens; individual houses still keep their own trade seals. This is a new proposal and does not adopt the legacy workbook's silver currency or prices ([05 §6](05-original-system-lands-audit.md)).
+Owner decision 34 approves tallies as the currency, alongside barter. Propose one common currency, the **tally**, plural **tallies**: a small stamped clay token used by merchants across the frontier continent. In the fiction, several trading towns agreed to accept the same tokens; individual houses still keep their own trade seals. This is a new proposal and does not adopt the legacy workbook's silver currency or prices ([05 §6](05-original-system-lands-audit.md)).
 
 - Store currency as a **nonnegative whole number** in each character's purse, merchant's cash box, caravan's cash box, or faction treasury. Use no decimal denominations.
 - Tallies have **no carrying weight** for simplicity, but each amount still has a specific physical holder. Transfer them by handover or by an adjacent trade. A combined party display never creates a shared purse.
 - **Barter** is available from the start, as in [14](14-craft-houses-merchant-guilds.md). Value the player's goods at the merchant's buying price and the merchant's goods at its selling price. Pay any difference in tallies or change the offered goods.
 - The Lost Wanderer starts with **10 tallies**. Give the same amount regardless of starting stats.
-- Create an initial recorded supply when a world is generated. Later, outside trade at regional border markets may introduce a limited amount: propose up to **20 tallies per settlement per simulation day**, recorded as incoming trade. This is an explicit source, not an invisible refill.
+- Create an initial recorded supply when a world is generated. Later, outside trade at regional border markets introduces a limited, steady amount: up to **20 tallies per settlement per simulation day**, recorded as incoming trade. Owner decision 34 approves this capped inflow and pairs it with tally sinks such as upkeep, fees, and repairs to limit inflation. This is an explicit source, not an invisible refill.
 - Most spending transfers tallies to another holder. To limit accumulation, propose that **10%** of faction fines, rounded down, is retired as a recorded currency removal; the rest goes to the faction. Other services simply pay existing NPCs.
 - Map each relative fine unit in [25 §3](25-law-justice-guards-trials.md#3-offenses-and-consequences-q3--proposal) to **5 tallies**. A caravan raid fine of 8 units is therefore **40 tallies**, plus return of goods. Keep the no-money alternatives.
 - No currency can be bought with Robux, and no currency moves between world save slots.
@@ -192,8 +192,8 @@ On a phone, show both sides as a list, with **Buy**, **Sell**, and quantity butt
 
 ## 9. Open questions for the owner
 
-1. Should the game use tallies as a single currency, and should currency have no carrying weight?
+1. ~~Should the game use tallies as a single currency, and should currency have no carrying weight?~~ Resolved by decision 34: tallies plus barter.
 2. Should the Lost Wanderer start with 10 tallies or start with nothing and rely on barter?
-3. Is the proposed external currency inflow acceptable, or should the world use only its initial supply?
+3. ~~Is the proposed external currency inflow acceptable, or should the world use only its initial supply?~~ Resolved by decision 34: a steady capped inflow, paired with tally sinks.
 4. Are the suggested price margins and modest regional trade profits suitable?
-5. Should one relative fine unit equal 5 tallies?
+5. ~~Should one relative fine unit equal 5 tallies?~~ Resolved by decision 39: yes, and non-money penalties stay.

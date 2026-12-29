@@ -19,7 +19,7 @@ Sources read on 2026-12-28.
 
 ## 2. Opening quest chain (Q1) — proposal
 
-Propose that a splinter band of Red Gulch Barkcutters razed Gareth's village, named **Fenrahollow**, after its residents refused a toll. A fire spread through the houses. Most residents fled east; Gareth stayed behind to draw off pursuers and was captured. This recent attack is separate from the ancient Breaking in doc [32](32-lore-bible-history-timeline.md). Show no graphic remains.
+Owner decision 36 settles that a splinter band of Red Gulch Barkcutters burned Gareth's village, named **Fenrahollow**, after its residents refused a toll. A fire spread through the houses. Most residents fled east; Gareth stayed behind to draw off pursuers and was captured. This recent attack is separate from the ancient Breaking in doc [32](32-lore-bible-history-timeline.md). Show no graphic remains.
 
 | ID and quest | Trigger and objectives | Choices, lessons, and result |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Place the survivors at **Mossel Rest**, a nearby Hearth Council settlement on a 
 ### First permanent companion
 Place **Tavi Orrel** at the safe junction of the main track and side path after the first camp, between Fenrahollow and Asterisk. If the player passes without stopping, Tavi remains there, and Asterisk residents can mention the meeting place. Tavi's notebook quest is free and needs no combat. The Asterisk apprentice, named **Sava Assel**, is a second Open candidate with a free persuasion route. Label both as **permanent companions** and label Gareth **temporary**. Recruitment always requires the player's invitation.
 
-Propose granting the player **Leadership 1** when Gareth first joins temporarily, or at the first permanent recruitment if the player reaches one without Gareth. This allows the prototype party of 3 and addresses the gap recorded in docs 05 and 34. The owner must approve this grant.
+Under owner decision 32, the player gets **Leadership 1** once, when Gareth first joins temporarily, or at the first permanent recruitment, whichever comes first. An Outpost appointment remains another source, and the grant does not make Gareth permanent. This allows the prototype party of 3 and addresses the gap recorded in docs 05 and 34.
 
 ### Authored side quests
 
@@ -185,8 +185,8 @@ IDs are permanent string IDs under [02](02-portability-architecture.md). Scope e
 All paths, quests, and rewards preserve the Path rules in doc 01. No quest changes Path slots or grants a generic character level. Build all scenes with Roblox primitives; travel remains on foot.
 
 ### Open questions for the owner
-1. Should a splinter band of Red Gulch Barkcutters have razed Fenrahollow, or should another cause be used?
+1. ~~Should a splinter band of Red Gulch Barkcutters have razed Fenrahollow, or should another cause be used?~~ Resolved by decision 36: yes, after residents refused a toll.
 2. Are the two Home Again endings, rebuilding Fenrahollow or settling at Mossel Rest, suitable, and is Lessa Ashwood a suitable surviving relative?
-3. When should the Lost Wanderer receive Leadership 1: at Gareth's rescue, as proposed here, or at the first permanent recruitment?
+3. ~~When should the Lost Wanderer receive Leadership 1: at Gareth's rescue, as proposed here, or at the first permanent recruitment?~~ Resolved by decision 32: once, at whichever comes first.
 4. ~~Must the tutorial require a fight at the village?~~ Proposed resolution: avoidance is allowed, with a later practice lesson.
 5. ~~Should additional generated templates wait?~~ Proposed resolution: yes, until The Missing Cart works.

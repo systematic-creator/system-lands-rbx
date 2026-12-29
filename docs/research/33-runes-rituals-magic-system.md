@@ -102,7 +102,7 @@ A **Ritual** coordinates known Runes over time to affect a place or several peop
 
 All participants gain **3 Fatigue**. Helpers share the Mana cost equally with the lead; round each helper's share down and give the remainder to the lead, so the total paid never changes. A helper with too little Mana cannot be assigned unless the player assigns that helper's contribution to another participant before starting. Two or more helpers reduce time by **25%**, never below that.
 
-- Prepare Rituals outside combat only. Reserve all materials from specific nearby inventories; companions physically hand them over. Consume materials and Mana when the Ritual **starts**. Cancelling or being interrupted before completion loses the paid Mana and Fatigue but preserves half of each material, rounded down, as items in the lead's inventory. Because the Ritual committed its inputs at the start, this partial return is an explicit rule and must be shown before starting.
+- Prepare Rituals outside combat only. Reserve all materials from specific nearby inventories; companions physically hand them over. Consume materials and Mana when the Ritual **starts**. Under owner decision 30, materials are consumed once the Ritual starts, with no refund if it is interrupted or cancelled after starting; the paid Mana and Fatigue are also lost. Cancelling before the Ritual starts releases the reservations and keeps the materials. Show this rule before starting.
 - Damage to the lead, the lead leaving the area, or a participant being downed interrupts the Ritual if the number of remaining participants falls below the minimum. If a helper leaves and the remaining group still meets the minimum, the Ritual continues without a time reduction.
 - Breaking a visible anchor ends an active area Ritual. The lead may end their own Ritual safely after completion.
 - **Threshold Trials:** a Ritual may prepare a local test site, reveal its existing entrance, or mark the site as ready. Existing progression rules alone decide whether a Trial is available and what it unlocks. Do not add a Trial requirement to any Path. The Bellroot Cistern remains an ordinary vault, not a Threshold Trial ([17 §7](17-exploration-ruins-dungeons-discoveries.md#7-example-the-bellroot-cistern--proposal)).
@@ -113,7 +113,7 @@ All participants gain **3 Fatigue**. Helpers share the Mana cost equally with th
 | Path or activity | Proposed relationship | Grade and progress |
 | --- | --- | --- |
 | **Path of the Waymarker** (new General Path) | Unlocks after studying 2 Runes and completing 1 inscription. Offers modifier Runes as technique rewards | Basic, **5 Tiers**; action steps in a shared slot |
-| **Path of the Runewright** (new Profession Path) | Unlocks through the combined activity of gathering stone and inscribing a Rune. Uses new **Inscription** and existing Construction proficiencies. Teaches inscriptions for items and structures | Basic Profession Path in a shared slot; action steps |
+| **Path of the Runewright** (new Profession Path) | Unlocks through the combined activity of gathering stone and inscribing a Rune. Uses **Inscription**, a new proficiency approved by owner decision 38, and existing Construction proficiencies. Teaches inscriptions for items and structures | Basic Profession Path in a shared slot; action steps |
 | **Path of the Circle Tender** (new Profession Path) | Unlocks after preparing and completing Rituals with physical materials. Teaches additional Rituals | Deferred; Basic Profession Path |
 | **Runecaster** (new Basic Class Path) | Offered to a revealed Magical Aptitude after the existing Class Path offer condition is met. Uses the character's own affinity | Class Path, **5 Tiers**; **Insight only** |
 | **Merewake Mender** (example Advanced Class Path) | Requires Merewake and completion of Runecaster | Advanced Class Path, **5 Tiers**; Insight only |
@@ -183,6 +183,6 @@ Introduce the aptitude optionally at the Awakening Clearing, the first cast arou
 
 1. Are four affinities suitable, and should the player be able to choose an affinity during creation or always receive a hidden one?
 2. Should later progression allow one learned additional affinity?
-3. Should starting a Ritual consume Mana and materials immediately, with the partial material return described above, or should all payment occur at completion?
+3. ~~Should starting a Ritual consume Mana and materials immediately, with the partial material return described above, or should all payment occur at completion?~~ Resolved by decision 30: materials are consumed at the start, with no refund if the Ritual is interrupted; cancelling before the start keeps them.
 4. Should every character have the basic 15-Mana pool for universal Runes?
 5. Are the proposed new magical Paths suitable additions to the eight approved starter Paths?

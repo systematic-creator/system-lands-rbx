@@ -14,7 +14,7 @@
 
 ## 1. One-page proposed first adventuring loop (PROPOSAL)
 
-**Starting party (proposal):** the Lost Wanderer plus **1 companion** at the start (2 characters), growing to **3** during the Valewood opening, within the inherited Leadership caps (prototype baseline: leader only without Leadership; 3 at Leadership 1–2). See section 4.
+**Starting party (proposal):** the Lost Wanderer plus **1 companion** at the start (2 characters), growing to **3** during the Valewood opening, within the inherited Leadership caps (prototype baseline: leader only without Leadership; 3 at Leadership 1–2). Owner decision 32 grants the player Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first; an Outpost appointment remains another source ([vision §5](../vision.md#5-decisions--owner-2026-12-28)). See section 4.
 
 | Step | What the player does | What the party does | What pulls the player onward |
 | --- | --- | --- | --- |

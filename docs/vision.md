@@ -81,6 +81,20 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 25 | Time | **A day lasts 20 real minutes and a year is 56 days**, with four seasons of 14 days each. This supersedes the earlier proposed 28-day year with four 7-day seasons. |
 | 26 | Remote colony defense | **From a raid warning, the player can remotely pick a colony defense preset.** |
 | 27 | Families, clans and houses | **Family lines, clans and houses are part of the game from the start.** NPCs and the player can form families and households, and lineage is tracked across generations. Clans and houses, from common households up to noble houses, act as social and political groups with names, heads, standing and ties to factions. The player can join or found a clan or house. This overrides the original New Frontier audit, which deferred romance, marriage, children and bloodlines. Design note: keep any romance or marriage content non-explicit and suitable for a 13+ audience. Store lineage compactly and simulate off-screen families in coarse ticks, in line with decision 22. |
+| 28 | Asterisk guilds | **The Asterisk Survey Guild is a separate partner guild** that shares the Adventurers' Guild outpost at Asterisk, and it has its own faction standing. |
+| 29 | Concord descendants | **Some native communities partly descend from Concord survivors, and others never had Concord ties.** No culture is defined only by that descent. |
+| 30 | Interrupted Rituals | **Ritual materials are consumed once a Ritual starts**, with no refund if it is interrupted. Cancelling before the Ritual starts keeps the materials. |
+| 31 | Healing lasting injuries | **Lasting injuries can be fully healed by medicine. Repeated healer visits also reduce them, and braces lessen their penalty.** Lasting injuries still always exist (decision 12). |
+| 32 | Leadership grant | **The player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first.** An Outpost appointment remains another source of Leadership. |
+| 33 | Asterisk workbench | **The player can use the Asterisk workbench for free basic personal crafting in the first loop.** The rental business (storage, hiring, automation) comes later. |
+| 34 | Currency | **The currency is tallies, alongside barter, with a steady capped inflow of new tallies** (the cap in [36 — Economy and trade](research/36-economy-and-trade.md) of up to 20 tallies per settlement per day). Pair the inflow with tally sinks such as upkeep, fees and repairs to limit inflation. |
+| 35 | NPC aging rate | **NPCs age 1 life-year every 7 in-game days**, on a separate life clock. The 56-day calendar year (decision 25) stays. |
+| 36 | Gareth's village | **A splinter band of Red Gulch Barkcutters burned Gareth's village, Fenrahollow, after its residents refused a toll.** |
+| 37 | Creature and mount slot | **One shared slot covers any travelling tamed creature or bought mount.** Only fighting creatures add to encounter difficulty. |
+| 38 | New proficiencies | **Add three new proficiencies: Inscription** (rune carving), **Mining** (split from Stoneworking) and **Fishing** (split from Bushcraft). |
+| 39 | Fines | **One fine unit equals 5 tallies**, and non-money penalties stay. |
+| 40 | Build order after the first loop | **The build order after the first loop stays open** until the first-loop plan is done. It remains listed in §8. |
+| 41 | Player character aging | **The player character ages at half the NPC rate: 1 life-year every 14 in-game days**, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off. |
 
 ## 6. Relationship to existing canon
 
@@ -109,4 +123,4 @@ These have not been decided by the owner:
 - Which specific build includes mounted combat. Decision 16 settles the order: it is included from the start and built after on-foot party combat is solid, so it need not block the first playable.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
 - The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
-- The order in which banditry, non-combat businesses, and colony management are added after the first loop.
+- The order in which banditry, non-combat businesses, and colony management are added after the first loop. Decision 40 keeps this open until the first-loop plan is done.

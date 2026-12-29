@@ -2,7 +2,7 @@
 
 **Status:** Resolutions that apply owner decisions follow [vision §5](../vision.md#5-decisions--owner-2026-12-28). All other resolutions applied here remain **proposals** pending owner sign-off.
 
-This log tracks the 62 entries in the [cross-document consistency audit](44-cross-document-consistency-audit.md) (44). 48 entries are resolved. 14 entries, covering 13 distinct questions, await the owner and were left unchanged.
+This log tracks the 62 entries in the [cross-document consistency audit](44-cross-document-consistency-audit.md) (44). All 62 entries are resolved. The last 14 entries, covering 13 distinct questions, were awaiting the owner and are now resolved by owner decisions 28–40 in [vision §5](../vision.md#5-decisions--owner-2026-12-28). Decision 41, on player character aging, answers a separate question from doc 44 §8 and has no audit entry.
 
 ## Entries
 
@@ -10,32 +10,32 @@ This log tracks the 62 entries in the [cross-document consistency audit](44-cros
 | --- | --- | --- | --- | --- |
 | A01 | Lore summary | Resolved | [05-original-system-lands-audit.md](05-original-system-lands-audit.md) | |
 | A02 | Threshold Trials | Resolved | [05-original-system-lands-audit.md](05-original-system-lands-audit.md), [docs/outline.md](../outline.md) | |
-| A03 | Asterisk guilds | Awaiting owner | None | |
+| A03 | Asterisk guilds | Resolved by decision 28 | [22-factions-diplomacy-territory.md](22-factions-diplomacy-territory.md), [32-lore-bible-history-timeline.md](32-lore-bible-history-timeline.md), [docs/outline.md](../outline.md) | The Asterisk Survey Guild is a separate partner guild sharing the Adventurers' Guild outpost, with its own standing. |
 | A04 | Rediscovered continent | Resolved | [docs/outline.md](../outline.md) | |
 | A05 | Families and generations | Resolved | [27-npc-lives-status-recruitment.md](27-npc-lives-status-recruitment.md) | |
 | A06 | Secret harm and recruitment | Resolved | [27-npc-lives-status-recruitment.md](27-npc-lives-status-recruitment.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md) | |
 | A07 | Anomaly behavior | Resolved | [17-exploration-ruins-dungeons-discoveries.md](17-exploration-ruins-dungeons-discoveries.md), [docs/outline.md](../outline.md) | |
-| A08 | Concord descendants | Awaiting owner | None | |
-| A09 | Interrupted Rituals | Awaiting owner | None | |
+| A08 | Concord descendants | Resolved by decision 29 | [31-frontier-continent-region-atlas.md](31-frontier-continent-region-atlas.md), [32-lore-bible-history-timeline.md](32-lore-bible-history-timeline.md), [37-cultures-clans-houses-naming.md](37-cultures-clans-houses-naming.md), [docs/outline.md](../outline.md) | Some native communities partly descend from Concord survivors and others never had Concord ties; no culture is defined only by that. |
+| A09 | Interrupted Rituals | Resolved by decision 30 | [33-runes-rituals-magic-system.md](33-runes-rituals-magic-system.md), [docs/outline.md](../outline.md) | Materials are consumed once a Ritual starts, with no refund if interrupted. Cancelling before the start keeps them. |
 | A10 | Titles | Resolved | [16-great-system-ui-titles-quests.md](16-great-system-ui-titles-quests.md) | |
 | A11 | Existence of lasting injuries | Resolved | [18-light-survival-camping-wounds.md](18-light-survival-camping-wounds.md), [15-companions-recruitment-relationships.md](15-companions-recruitment-relationships.md), [34-stats-combat-formulas-balance.md](34-stats-combat-formulas-balance.md) | Only whether lasting injuries exist. Treatment is A12. |
-| A12 | Treatment of lasting injuries | Awaiting owner | None | |
-| A13 | Starting party and Leadership | Awaiting owner | None | |
-| A14 | Tamed creatures and mounts | Awaiting owner | None | |
+| A12 | Treatment of lasting injuries | Resolved by decision 31 | [18-light-survival-camping-wounds.md](18-light-survival-camping-wounds.md), [15-companions-recruitment-relationships.md](15-companions-recruitment-relationships.md), [34-stats-combat-formulas-balance.md](34-stats-combat-formulas-balance.md), [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md), [docs/outline.md](../outline.md) | Medicine fully heals lasting injuries; repeated healer visits also reduce them; braces lessen their penalty. They still always exist (decision 12). |
+| A13 | Starting party and Leadership | Resolved by decision 32 | [09-party-adventuring-core-loop.md](09-party-adventuring-core-loop.md), [34-stats-combat-formulas-balance.md](34-stats-combat-formulas-balance.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md), [01-unified-path-system.md](01-unified-path-system.md), [05-original-system-lands-audit.md](05-original-system-lands-audit.md), [docs/outline.md](../outline.md) | Leadership 1 is granted once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source. Docs 01 and 05 carry an addendum note only. |
+| A14 | Tamed creatures and mounts | Resolved by decision 37 | [26-mounts-caravans-travel-logistics.md](26-mounts-caravans-travel-logistics.md), [28-creatures-ecosystems-taming.md](28-creatures-ecosystems-taming.md), [34-stats-combat-formulas-balance.md](34-stats-combat-formulas-balance.md), [docs/outline.md](../outline.md) | One shared slot covers any travelling tamed creature or bought mount. Only fighting creatures add to encounter difficulty. |
 | A15 | Region bands and material tiers | Resolved | [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md), [31-frontier-continent-region-atlas.md](31-frontier-continent-region-atlas.md) | |
-| A16 | Inscription proficiency | Awaiting owner | None | |
+| A16 | Inscription proficiency | Resolved by decision 38 | [33-runes-rituals-magic-system.md](33-runes-rituals-magic-system.md), [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md), [01-unified-path-system.md](01-unified-path-system.md), [05-original-system-lands-audit.md](05-original-system-lands-audit.md), [docs/outline.md](../outline.md) | The owner chose more than the audit proposed: Inscription is added, and Mining and Fishing become separate proficiencies, split from Stoneworking and Bushcraft. Docs 01 and 05 carry an addendum note only. |
 | A17 | Crafting weights | Resolved | [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md), [05-original-system-lands-audit.md](05-original-system-lands-audit.md) | |
 | A18 | Outpost storage crate | Resolved | [19-colony-campsite-to-kingdom.md](19-colony-campsite-to-kingdom.md), [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md) | |
 | A19 | Carry capacity | Resolved | [26-mounts-caravans-travel-logistics.md](26-mounts-caravans-travel-logistics.md), [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md) | |
 | A20 | Combined armor | Resolved | [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md) | |
-| A21 | Asterisk workbench | Awaiting owner | None | |
-| A22 | Currency | Awaiting owner | None | |
-| A23 | Fines | Awaiting owner | None | |
-| A24 | NPC aging | Awaiting owner | None | |
-| A25 | Timing of Leadership grant | Awaiting owner | None | Same question as A13. |
+| A21 | Asterisk workbench | Resolved by decision 33 | [14-craft-houses-merchant-guilds.md](14-craft-houses-merchant-guilds.md), [35-items-crafting-recipe-catalog.md](35-items-crafting-recipe-catalog.md), [docs/outline.md](../outline.md) | Free basic personal crafting at the Asterisk workbench in the first loop. The rental business comes later. |
+| A22 | Currency | Resolved by decision 34 | [36-economy-and-trade.md](36-economy-and-trade.md), [14-craft-houses-merchant-guilds.md](14-craft-houses-merchant-guilds.md), [05-original-system-lands-audit.md](05-original-system-lands-audit.md), [docs/outline.md](../outline.md) | Tallies plus barter, with a steady capped inflow of up to 20 tallies per settlement per day, paired with tally sinks such as upkeep, fees and repairs. |
+| A23 | Fines | Resolved by decision 39 | [25-law-justice-guards-trials.md](25-law-justice-guards-trials.md), [36-economy-and-trade.md](36-economy-and-trade.md), [docs/outline.md](../outline.md) | One fine unit equals 5 tallies, and non-money penalties stay. |
+| A24 | NPC aging | Resolved by decision 35 | [27-npc-lives-status-recruitment.md](27-npc-lives-status-recruitment.md), [37-cultures-clans-houses-naming.md](37-cultures-clans-houses-naming.md), [41-data-schemas-save-format.md](41-data-schemas-save-format.md), [docs/outline.md](../outline.md) | NPCs age 1 life-year every 7 in-game days on a separate life clock. The 56-day calendar year stays. |
+| A25 | Timing of Leadership grant | Resolved by decision 32 | [09-party-adventuring-core-loop.md](09-party-adventuring-core-loop.md), [34-stats-combat-formulas-balance.md](34-stats-combat-formulas-balance.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md), [01-unified-path-system.md](01-unified-path-system.md), [05-original-system-lands-audit.md](05-original-system-lands-audit.md), [docs/outline.md](../outline.md) | Same question as A13. |
 | A26 | First fight and rescue | Resolved | [24-onboarding-phone-xbox.md](24-onboarding-phone-xbox.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md) | |
 | A27 | Generated quest templates | Resolved | [16-great-system-ui-titles-quests.md](16-great-system-ui-titles-quests.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md) | |
-| A28 | Destruction of Gareth's village | Awaiting owner | None | |
+| A28 | Destruction of Gareth's village | Resolved by decision 36 | [22-factions-diplomacy-territory.md](22-factions-diplomacy-territory.md), [32-lore-bible-history-timeline.md](32-lore-bible-history-timeline.md), [38-valewood-first-loop-quest-content-catalog.md](38-valewood-first-loop-quest-content-catalog.md), [docs/outline.md](../outline.md) | A splinter band of Red Gulch Barkcutters burned Fenrahollow after its residents refused a toll. |
 | A29 | Pause on entering top-down | Resolved | [06-camera-controls-ux.md](06-camera-controls-ux.md), [10-topdown-pause-planning-ux.md](10-topdown-pause-planning-ux.md) | |
 | A30 | Creature status cards | Resolved | [28-creatures-ecosystems-taming.md](28-creatures-ecosystems-taming.md) | |
 | A31 | Controller tabs | Resolved | [16-great-system-ui-titles-quests.md](16-great-system-ui-titles-quests.md), [06-camera-controls-ux.md](06-camera-controls-ux.md), [10-topdown-pause-planning-ux.md](10-topdown-pause-planning-ux.md), [39-ui-ux-wireframes-spec.md](39-ui-ux-wireframes-spec.md) | Doc 01, the signed-off Path canon, is unchanged. |
@@ -50,7 +50,7 @@ This log tracks the 62 entries in the [cross-document consistency audit](44-cros
 | A40 | Offline business progress | Resolved | [14-craft-houses-merchant-guilds.md](14-craft-houses-merchant-guilds.md) | |
 | A41 | Conditional raid warning | Resolved | [19-colony-campsite-to-kingdom.md](19-colony-campsite-to-kingdom.md), [30-colony-defense-walls-garrisons-sieges.md](30-colony-defense-walls-garrisons-sieges.md) | |
 | A42 | Automatic pause defaults | Resolved | [10-topdown-pause-planning-ux.md](10-topdown-pause-planning-ux.md), [06-camera-controls-ux.md](06-camera-controls-ux.md), [43-accessibility-and-controls.md](43-accessibility-and-controls.md), [docs/outline.md](../outline.md) | |
-| A43 | Build order after the first loop | Awaiting owner | None | |
+| A43 | Build order after the first loop | Resolved by decision 40 | [31-frontier-continent-region-atlas.md](31-frontier-continent-region-atlas.md), [docs/outline.md](../outline.md), [docs/vision.md](../vision.md) | The owner left the build order after the first loop open until the first-loop plan is done. It stays listed as open in vision §8, and the outline's order is marked provisional. |
 | A44 | Settled questions still listed as open | Resolved | [27-npc-lives-status-recruitment.md](27-npc-lives-status-recruitment.md), [14-craft-houses-merchant-guilds.md](14-craft-houses-merchant-guilds.md), [12-npc-party-ai-offscreen-simulation.md](12-npc-party-ai-offscreen-simulation.md), [44-cross-document-consistency-audit.md](44-cross-document-consistency-audit.md) | |
 | C01 | Cell size | Resolved | [05-original-system-lands-audit.md](05-original-system-lands-audit.md) | |
 | C02 | Stat count | Resolved | [05-original-system-lands-audit.md](05-original-system-lands-audit.md) | |

@@ -76,7 +76,7 @@ All era names and dates in this section are **proposals**. Use **years After the
 | **Age of Rediscovery** | 520–600 AB | Outside expeditions arrive and describe the continent as a rediscovered frontier, despite the people already living there. New settlements and Guild expeditions expand | Frontier outposts, new maps, disputes over land, renewed study of Concord ruins |
 | **Present** | 600 AB | The Lost Wanderer awakens at the Awakening Clearing | The current world |
 
-**Native peoples and newcomers:** propose that native peoples remained on the continent throughout the centuries after the Breaking. They include communities descended partly from Concord survivors and communities that lived beyond the Concord's centers. Do not state that all native peoples share one origin.
+**Native peoples and newcomers:** owner decision 29 approves the limited version below: some native communities partly descend from Concord survivors and others never had Concord ties, and no culture is defined only by that descent. Native peoples remained on the continent throughout the centuries after the Breaking. They include communities descended partly from Concord survivors and communities that lived beyond the Concord's centers. Do not state that all native peoples share one origin.
 
 **Rediscovery:** leave the exact origin of the outside expeditions open. They may have arrived from beyond the continent, which can support later expansions. Avoid establishing ocean travel mechanics now. Native peoples may object to the word "rediscovered"; include that disagreement as dialogue without forcing the player to take a side.
 
@@ -194,7 +194,7 @@ The Lost Wanderer may form a family or join or found a clan or house under decis
 | --- | --- |
 | The current [05](05-original-system-lands-audit.md) contains only a brief lore summary. Most detailed original-lore statements used here come from [outline §1](../outline.md#1-premise-and-lore) | Treat the outline as the fuller current summary, while the vision remains authoritative. Consider adding a link from 05 to the outline |
 | [05](05-original-system-lands-audit.md) says Threshold Trials gate higher progression; [outline §1](../outline.md#1-premise-and-lore) says they test readiness for what lies beyond the current stage, including possible settlement-tier gates. The historical Trial was also for teleportation | Distinguish the unique historical continent-scale Trial from other Threshold Trials. Do not add new progression gates |
-| Asterisk is called an **Adventurers' Guild Outpost** in the outline and a **Guild Outpost** elsewhere; the **Asterisk Survey Guild** is based there ([22](22-factions-diplomacy-territory.md)) | Clarify whether the Survey Guild is a branch of the Adventurers' Guild or a separate organization sharing the outpost |
+| Asterisk is called an **Adventurers' Guild Outpost** in the outline and a **Guild Outpost** elsewhere; the **Asterisk Survey Guild** is based there ([22](22-factions-diplomacy-territory.md)) | Resolved by decision 28: the Asterisk Survey Guild is a separate partner guild sharing the Adventurers' Guild outpost, with its own standing |
 | The outline calls the continent **rediscovered**, while also saying native peoples live there | Keep both by making "rediscovered" the newcomers' perspective, as proposed above |
 | Some older research refers to generated NPC histories or family rules without later decisions 22 and 27 | Apply owner decisions 22 and 27: births, aging, families, clans, and houses exist from the start |
 | [27](27-npc-lives-status-recruitment.md) originally proposed that player-caused harm never improves recruitment; decision 21 now allows secretly caused harm to do so | Decision 21 wins. This is a recruitment issue rather than a historical one, but later lore should not repeat the superseded rule |
@@ -202,9 +202,9 @@ The Lost Wanderer may form a family or join or found a clan or house under decis
 
 **Open questions for the owner:**
 1. Should roughly 600 years pass between the Breaking and the present?
-2. Do any present-day native peoples descend from Concord survivors?
+2. ~~Do any present-day native peoples descend from Concord survivors?~~ Resolved by decision 29: some native communities partly do, and others never had Concord ties.
 3. Should any other Concord-era people besides the Lost Wanderer have been displaced forward in time?
 4. Should the cause of the failed Trial remain unknown throughout the initial game?
 5. Did Concord records mention the Great System before the Breaking?
-6. Who destroyed Gareth's village: should this be fixed now or left to the later Valewood quest catalog?
+6. ~~Who destroyed Gareth's village: should this be fixed now or left to the later Valewood quest catalog?~~ Resolved by decision 36: a splinter band of Red Gulch Barkcutters burned Fenrahollow after its residents refused a toll.
 7. What should the continent and the outside lands of the rediscovering expeditions be called, if anything?

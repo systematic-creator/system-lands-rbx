@@ -47,7 +47,7 @@ Both loops should let a player play entirely without combat or alternate between
 
 Link the two businesses through physical deliveries: a merchant can buy from the player's craft house or collect goods the craft house sets aside for sale. Unusual orders from customers can become craft-house bills.
 
-Currency should be whatever currency System Lands (RBX) approves. Barter is available from the start. Do not use the legacy workbook's currency or prices.
+The currency is tallies, alongside barter, under owner decision 34 ([36](36-economy-and-trade.md)). Barter is available from the start. Do not use the legacy workbook's currency or prices.
 
 ## 3. NPC town versus player settlement — proposal
 
@@ -177,7 +177,7 @@ These controls match the controller conventions in [01 §10](01-unified-path-sys
 
 ## 10. Smallest addition and cut list — proposal
 
-**Smallest deferred addition after the first Valewood loop:** rent a small workbench at **Asterisk**, the Guild Outpost, or another suitable Valewood location. The player can work there alone or hire one worker. Include one workstation, input and output storage, the prototype lashings, stone knife, and wooden stake recipes, **Make a number** and **Keep stock** bills, and role templates. A neighboring merchant buys finished goods through barter or the approved currency, which is the first step toward trade. This does not require founding a settlement.
+In the first loop, the player can use the existing Asterisk workbench for free basic personal crafting (owner decision 33; [35 §5](35-items-crafting-recipe-catalog.md)). **Smallest deferred addition after the first Valewood loop:** the rental business, starting with renting a small workbench at **Asterisk**, the Guild Outpost, or another suitable Valewood location, with storage, hiring, and automation. The player can work there alone or hire one worker. Include one workstation, input and output storage, the prototype lashings, stone knife, and wooden stake recipes, **Make a number** and **Keep stock** bills, and role templates. A neighboring merchant buys finished goods through barter or the approved currency, which is the first step toward trade. This does not require founding a settlement.
 
 | Deferred beyond the smallest addition |
 | --- |

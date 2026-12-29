@@ -88,7 +88,7 @@ Drop quantities are tuning proposals. Drops remain physical items where the crea
 ## 5. Party, colony, and camera views (Q4) — proposal
 
 **Recommendation: both, with different limits.**
-- A travelling tamed creature uses **one additional creature slot**. Offer **1 creature slot** initially, separate from the Leadership limit for human companions, so the first creature does not force the player to dismiss a companion. A riding mount bought under [26](26-mounts-caravans-travel-logistics.md) should follow one consistent transport rule; review overlap before adding both. If a tamed creature can later be ridden, it follows mounted combat under decision 16: mounted combat is included from the start and is built after on-foot party combat is solid ([vision §5](../vision.md#5-decisions--owner-2026-12-28)).
+- A travelling tamed creature uses **one additional creature slot**. Offer **1 creature slot** initially, separate from the Leadership limit for human companions, so the first creature does not force the player to dismiss a companion. Under owner decision 37, this is **one shared slot** for any travelling tamed creature or bought riding mount ([26](26-mounts-caravans-travel-logistics.md)), so buying a mount does not bypass the limit. Only fighting creatures add to encounter difficulty ([34 §7](34-stats-combat-formulas-balance.md)). If a tamed creature can later be ridden, it follows mounted combat under decision 16: mounted combat is included from the start and is built after on-foot party combat is solid ([vision §5](../vision.md#5-decisions--owner-2026-12-28)).
 - Extra tamed creatures can live at a colony or, before founding one, at a friendly stable or camp that agrees to house them. The player need not found a colony to tame a creature.
 - Colony creatures perform simple assigned work under existing schedules and physical material rules.
 
@@ -122,7 +122,7 @@ Use the existing Path System unchanged ([01](01-unified-path-system.md)). Rare E
 | Stage | Include |
 | --- | --- |
 | **First Valewood loop** | Fernback deer, Greyroot hounds, and one Mossbell or similar territorial creature; simple hunting and physical drops; habitat population limits; compact status cards for every creature |
-| **First taming addition** | Tame Fernback deer or Burrtail through feeding; one travelling creature slot; fuller cards for tamed creatures; Follow, Hold, and Retreat |
+| **First taming addition** | Tame Fernback deer or Burrtail through feeding; one shared travelling slot for a tamed creature or bought mount; fuller cards for tamed creatures; Follow, Hold, and Retreat |
 | **Later** | Rescue and tracking taming methods, more commands, additional Valewood creatures, and domestic animals |
 | **Colonies** | Creature housing, colony work, and storing several tamed creatures |
 | **Further deferred** | Breeding and complex food chains across regions |

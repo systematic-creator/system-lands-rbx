@@ -54,6 +54,7 @@ Capacity and speed are relative proposals. Animal and wagon inventories are sepa
 
 - A mounted character traveling with walking companions still follows the group-speed rule. Riding mounts improve whole-party speed only for a solo rider or when the rest of the group is also mounted. A rider may split off to scout.
 - Each animal consumes food from food assigned to it, following the survival rules in [18](18-light-survival-camping-wounds.md). Set animal amounts during balancing.
+- **Shared creature slot:** one shared slot covers any travelling tamed creature or bought riding mount, so buying a mount does not add a second travelling animal (owner decision 37; [28 §5](28-creatures-ecosystems-taming.md)). Only fighting creatures add to encounter difficulty ([34 §7](34-stats-combat-formulas-balance.md)).
 - Buying or building transfers existing currency, animals, and materials. No purchase creates duplicate cargo.
 - Repair wagons and carts with physical materials. Animals recover through rest and treatment.
 - Parked transport remains where it was left. The map marks its last known location.
