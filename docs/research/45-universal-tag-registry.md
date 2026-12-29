@@ -649,7 +649,7 @@ Follow [41 §5](41-data-schemas-save-format.md#5-datastore-budget-q4--estimates-
 - Seed-generated instance tags cost **0 bytes** until changed. A felled tree that regrows as the same type needs no tag data beyond its existing regrowth delta.
 - Acquired or changed instance tags go in one optional field on the existing record, `tg`, holding sorted stable string IDs: `"tg":["trait.mana_dense"]`. Leave the field out when empty. At most **2** are stored per record, and never a type tag. In the first loop the only stored tag is `trait.mana_dense` on wood. Removing an acquired trait later deletes it from `tg`. A later `tg_off` field, for removing a seed-generated trait, would share the limit of 2 and need a schema migration.
 - Stored IDs remain strings, as 02 requires. Integer codes are a fallback only if measurement demands it, and would need a fixed, append-only table.
-- By 49 §4, the `trait.mana_dense` entry costs **26 bytes**. One and two maximum-length IDs cost 42 and 77 bytes. In the first loop each such tree yields one unit per growth cycle. 200 separate stacks at 26 bytes add 5.2 KB. The planning allowance of 200 tagged records × 60 bytes is **12 KB** and raises the spec's 159 KB estimate to **171 KB**, inside its 200 KB target. The rest of a split stack belongs to the inventory budget. Mana-dense wood grows only while fewer than 200 units exist in the world, so hoarding cannot exceed that allowance. Across the three slots this is 36 KB of tags, 72 KB with backups and 108 KB with migration backups too.
+- By 49 §4, the `trait.mana_dense` entry costs **26 bytes**. One and two maximum-length IDs cost 42 and 77 bytes. In the first loop each such tree yields one unit per growth cycle. 200 separate stacks at 26 bytes add 5.2 KB. The planning allowance of 200 tagged records × 60 bytes is **12 KB** and raises the spec's 159 KB estimate to **171 KB** (175 KB with 4 KB of stealth records), inside its 200 KB target. The rest of a split stack belongs to the inventory budget. Mana-dense wood grows only while fewer than 200 units exist in the world, so hoarding cannot exceed that allowance. Across the three slots this is 36 KB of tags, 72 KB with backups and 108 KB with migration backups too.
 - With the same 12 KB allowance, R41's stages become **100.1 KB** for its first loop, **401.5 KB** for the middle stage and **1,570 KB** for the later kingdom. The middle stage now exceeds 400 KB, so it uses R41's split layout (core, lineage and population, regional sections) and its spec must build split writes. In 49's stress cases, one two-tag record per changed cell gives 428 KB for the middle stage and 1,712 KB for the kingdom. Later traits that could sit on thousands of records must be generated or derived. Later character elements are stored in their own optional fields, outside `tg`.
 - Do not add region, cell or cohort-wide tags one object at a time; record them once at that level.
 - Retired instance tags in a save are mapped through the registry's alias table during load. An unknown tag fails validation and the save is left untouched, as R41 requires for incompatible data.
@@ -1005,6 +1005,7 @@ A cargo loss caused by theft also matches `errand.threat`. The tag is derived fr
 | `event.vw.trader` | `errand: encounter`; `role: social` |
 | `event.vw.hounds` | `errand: threat`; `role: combat` |
 | `event.vw.toll` | `errand: threat, parley`; `role: social, combat` |
+| `event.vw.road_ambush` | `errand: threat, parley` |
 
 ### 8.12 Status effects
 `status.shielded` marks active Earth protection such as Root Shield; while active, it reduces Fire damage (D52).
@@ -1036,6 +1037,15 @@ The three `status.surface_*` rows are temporary surface effects on one tile. The
 | `wound.serious` | `cond: wound, hinder` |
 | `injury.lasting_arm` | `cond: lasting` |
 | `injury.lasting_leg` | `cond: lasting` |
+
+### 8.13 Basic stealth actions
+Stealth adds no tags (51 §6). `use.light` restores sight range, `place.roadside` marks eligible ambush sites, and `cond.steam` blocks sight for both sides. Sneaking, notice states, knockouts and cover are typed state. These basic actions may carry their listed tags.
+| ID | Basic action | Tags |
+| --- | --- | --- |
+| `action.sneak` | Sneak | `role: stealth, noncombat`; `form: track` |
+| `action.distract` | Distract | `role: stealth, noncombat` |
+| `action.ambush` | Ambush | `disc: martial`; `role: combat, stealth` |
+| `action.knock_out` | Knock out | `disc: martial`; `role: stealth`; `form: control` |
 
 ## 9. Open points
 - Whether later content should add Paths devoted wholly to `disc.spiritual`. None is designed yet.

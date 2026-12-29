@@ -109,6 +109,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 53 | Healer visits and lasting injuries | **Four healer visits fully clear a lasting injury.** Medicine still clears it faster. This settles the question left by decision 31. |
 | 54 | Mana-dense wood | **Rare mana-dense wood stays in the first loop.** It is worth 1.5× the base value of ordinary wood and extends Camp Ward from 5 to 8 minutes. |
 | 55 | Undiscovered tags | **Where tags can still be learned, show one "Unknown" marker hinting that there is more to learn.** It reveals no hidden tag name or count. |
+| 56 | Stealth | **Stealth is in the game: sightlines/vision cones, ambushing and being ambushed, a notice meter where NPCs investigate as it rises, and non-lethal takedowns** (owner, 2026-12-28). Core stealth is in the first loop per [doc 51](research/51-stealth-ambush-detection.md); the rest is phased later. |
 
 ### Defaults to check in testing
 
@@ -118,6 +119,7 @@ These first-loop defaults were taken for the design; they are not separate owner
 - **Race Level:** shown, with no rewards.
 - **Devices and frame rate:** Android phone at 30 FPS and Xbox at 60 FPS.
 - **Tree ages:** trees keep their seeded age, including after regrowth.
+- **Stealth:** an 8-tile, 120° sight cone (6 tiles at night or in fog), notice thresholds of 20/60/100, a +20% ambush opener and a bloodless 60-second knockout.
 
 ## 6. Relationship to existing canon
 
@@ -144,5 +146,6 @@ These have not been decided by the owner:
 - How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
 - Who controls the pause if a private server has more than one human player.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
+- Whether later phases add lethal takedowns, knockouts of peaceful NPCs, or carrying knocked-out people ([doc 51](research/51-stealth-ambush-detection.md)).
 - The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
 - The order in which banditry, non-combat businesses, and colony management are added after the first loop. Decision 40 keeps this open until the first-loop plan is done.
