@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–68 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–70 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -10,6 +10,7 @@ This outline puts the whole design in one place. Follow the links for the detail
 - **Genre.** Freedom-first, region-based, open-world 3D LitRPG fantasy.
 - **Platform.** Roblox, mobile and Xbox first, PC later. System data and rules stay engine-agnostic for a possible later port ([02 — Portability architecture](research/02-portability-architecture.md)).
 - **Audience.** 13+, alcohol-free.
+- **Look.** Low-poly stylized art. Characters share the standard R15 rig, animated in code until uploaded animations exist (decision 69). Our own Blender meshes, uploaded to the owner's account, replace primitives over time, and primitives remain the fallback (decision 70). See the [asset pipeline](design/asset-pipeline.md).
 - **Freedom.** The player chooses how to live: adventurer, bandit, craftsperson, merchant, or leader of a settlement that grows into a kingdom. These are examples, not limits.
 - **World.** The original *System Lands: New Frontier* lore, set on the frontier continent (outsiders call it "rediscovered").
 
@@ -123,6 +124,7 @@ This order after the first loop is **provisional**. Decision 40 keeps the build 
 - Decision 25 replaces the earlier proposed 28-day year with the 56-day year.
 - Decision 44 replaces the hit roll for connected strikes under direct control.
 - Decision 62 adds Perception (PERCEPTION) as the 12th core stat, extending the 11 stats of the original design and the signed-off Path canon.
+- Decision 70 replaces the "Roblox primitives only" guidance in several research reports. Those reports are kept as written; primitives are now the fallback.
 - The original audit flags a story conflict over whether Gareth becomes a permanent companion. The vision settles it: he is temporary in the tutorial and joins permanently only after **Home Again**.
 
 The applied cross-document corrections, including those from owner decisions 28–41, are listed in the [audit resolution log](research/44a-audit-resolutions.md).
@@ -193,5 +195,7 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 60 | Carrying knocked-out adults in the first loop | §3 |
 | 61 | Observer sight range scales with Perception | §3 |
 | 62 | Perception is the 12th core stat (PERCEPTION) | §1, §3, §7 |
+| 69 | R15 rig, low-poly stylized look, code-driven animation first | At a glance |
+| 70 | Our own uploaded meshes, with primitive fallbacks | At a glance, §7 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).

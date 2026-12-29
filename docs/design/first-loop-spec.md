@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–68 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–70 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -41,7 +41,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 - Round to the nearest whole number with halves upward unless a rule says otherwise.
 - Anything a source doc leaves for later, or that this spec does not include, is out of scope. Section 1.5 lists the exclusions.
 
-**Content rules.** 13+ and alcohol-free. Injuries, harm and hunting are non-graphic. Romance is non-explicit. Use original names. Build the world from Roblox primitives and built-in UI. Leave audio and other asset IDs blank until a reviewed asset is chosen. Nothing in this loop is sold for Robux.
+**Content rules.** 13+ and alcohol-free. Injuries, harm and hunting are non-graphic. Romance is non-explicit. Use original names. Characters use the R15 rig (D69). Build the world from our own uploaded meshes, with Roblox primitives as the fallback, and built-in UI (D70, §3.20). Leave audio and other asset IDs blank until a reviewed asset is chosen. Nothing in this loop is sold for Robux.
 
 ## 1. Goals and scope
 
@@ -219,7 +219,7 @@ Obstacle definitions carry `blocks_sight` and brush patches `soft_cover` (§3.22
 
 **Creation.** Simple appearance choices; all 12 stats start at 5, plus 10 free points, with at most 5 in one stat (new cap); one innate trait with 3 rerolls; one innate Magical Aptitude (§3.11). Three one-tap spreads are offered: Fighter (+3 STR, +3 DEX, +2 VIT, +2 CON), Caster (+5 INT, +5 WIS), Scout (+3 AGI, +3 DEX, +2 REF, +2 PER). Unspent free points stay as free points.
 
-**Creation screen (D68).** Creation is built in two steps. Name, appearance and stats come now; the innate trait and Magical Aptitude are added after M1. The screen follows world setup and comes before the opening. It is meant to be finished in under a minute on touch and Xbox. The player picks a name, then a few looks for the block figure: skin tone, hair or headwear shape, hair colour, top and bottom outfit colours, and a build preset. Looks never affect play. Randomize rolls new looks and stats, and Use defaults starts at once with the default character, whose 10 points stay unspent. Until the full setup screen (B107) arrives, world setup is a choice of the three presets.
+**Creation screen (D68).** Creation is built in two steps. Name, appearance and stats come now; the innate trait and Magical Aptitude are added after M1. The screen follows world setup and comes before the opening. It is meant to be finished in under a minute on touch and Xbox. The player picks a name, then a few looks for the character figure (the R15 rig, D69): skin tone, hair or headwear shape, hair colour, top and bottom outfit colours, and a build preset. Looks never affect play. Randomize rolls new looks and stats, and Use defaults starts at once with the default character, whose 10 points stay unspent. Until the full setup screen (B107) arrives, world setup is a choice of the three presets.
 
 **Point budget (D62).** The free points stay at 10 and the per-stat cap at 5, so adding PERCEPTION adds no points to spend. A new character's starting total rises from 65 to 70 only because the new stat starts at 5 like the others (12 × 5 + 10). Named people likewise start at 5 in PERCEPTION and keep their 6 allocated points (§4.3). No innate trait, Magical Aptitude or Race Level changes a stat, and this loop has no race choice or stat growth from use, so none of them touches PERCEPTION. USP and Path stat rewards may go to PERCEPTION like any other stat, within the +5 Path-bonus cap per stat.
 
@@ -625,9 +625,15 @@ Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change charac
 **Depends on:** UI, storage.
 
 ### 3.20 Presentation and audio
-*Sources: R05 §5, R08, R40; C11.*
+*Sources: D69, D70; R05 §5, R08, R40; C11.*
 
 Priority: characters, interactions, nodes and structures, routes, terrain, decoration. Decorations never imitate usable objects. Road, bridge, ford and deep water look distinct. Audio cues are named by stable keys from R40, such as `aud.magic.fire`, with blank asset IDs; a missing sound is silent and its caption still shows. Limits: 16 sounds on phone, 32 on Xbox. Separate music, effects and ambience volume. Suspicion, investigation, alarm, knockout and ambush have their own keys, `aud.stealth.*` (new). Brush used as soft cover and ambush signs look distinct from decoration.
+
+**Rig and look (D69).** The player, companions, NPCs and humanoid foes share the standard R15 layout: 15 body parts joined by 15 Motor6D joints under a root part. Beasts keep their own shapes. The look is low-poly and stylized, using flat colours, Roblox PBR materials or SurfaceAppearance, Future lighting, and outlines and post effects tuned for phones. Character creation looks (§3.4) recolour and scale this rig.
+
+**Animation (D69).** Full attack and skill animations come eventually. Until uploaded animations exist, clips (idle, walk, attack, skill, dodge, knockout, carry) are keyframe tables in shared data that drive the Motor6D joints on the client. Gameplay asks for a clip by name. If the manifest holds an uploaded Animation for that name, it plays instead, with no gameplay change. Timing, hits and positions stay in the core, and clips freeze on pause.
+
+**Meshes (D70).** Meshes are ours, made in Blender and uploaded to the owner's Roblox account through Open Cloud. Only IDs returned by an upload go into the single manifest `shared/data/assets.luau`. Each mesh use has a primitive fallback, used when the ID is blank or the mesh fails to load. The owner reviews a preview sheet before a batch is uploaded. Style, budgets, naming and moderation are in [asset-pipeline.md](asset-pipeline.md).
 
 ### 3.21 Tags
 *Sources: D19, D29, D43, D48–D52, D54, D55; R01 §8.3 and §11, R07, R41, R45, R46–R50.*
@@ -1199,7 +1205,7 @@ tools/           check-boundaries, check-tags, export-json, sim-runner
 - The server owns one session. Fixed step 10 Hz for combat and movement; slower work goes through one event scheduler. The client sends commands and predicts only its own movement.
 - One Roblox place. Keep engine streaming on. A server-side cell host builds and recycles cell content. An anchored focus part under the camera is the `ReplicationFocus`.
 - Custom scriptable camera; default movement controls off; never swap `Player.Character` to possess another member.
-- Positions are authoritative in the core, pathed by A* on the tile grid. Rigs follow them. On pause, anchor rigs and stop animations.
+- Positions are authoritative in the core, pathed by A* on the tile grid. Rigs follow them. On pause, anchor rigs and stop animations. Client rigs use the R15 layout and are pooled (D69).
 - Simulation tiers: **Full** in the 3×3 cells around each party anchor (10 Hz for party and combat, 5 Hz others); **Reduced** in the 5×5 ring (1–2 Hz); **Abstract** outside, on scheduled events. Caps: 24 full and 24 reduced rigs including the party. Priority: party, engaged enemies, interacting NPCs, civilians, ambient. Actors in combat or conversation are pinned.
 - Generate at most 2 NPCs per frame. Never more than 10 distant life checks per second. Send only what the player may know.
 - Remote commands are type-checked, range-checked and rate-limited to 20 per second.
@@ -1253,7 +1259,7 @@ The default targets are a low-end Android phone (2–3 GB) at 30 FPS and Xbox at
 | Scene | < 1,000 draw calls, < 1M triangles | measured |
 | Sounds | 16 | 32 |
 
-Server: p95 frame ≤ 16.67 ms; AI and pathing 3 ms (hard 4) including 0.25 ms life events; 1 ms rig recycling; 2 ms cell building; 1 ms other simulation; memory under 50%. Camera switch ≤ 0.5 s, menu open ≤ 0.3 s, 95% of paths start within 0.5 s. Measure 3 runs of at least 3 minutes each. Tag lookups come out of the budget of the system that calls them (R49 §5): tag memory ≤ 1 MB server and ≤ 0.5 MB phone client (1 MB Xbox); index build ≤ 30 ms; one object's effective tags < 0.05 ms; per frame ≤ 0.3 ms of the AI budget, ≤ 0.2 ms of cell building and ≤ 0.2 ms of other simulation; client filtering ≤ 1 ms on phone and ≤ 0.5 ms on Xbox. Confirm at S7. Detection takes ≤ 0.5 ms of the AI budget and vision cones ≤ 0.3 ms on the client (§3.22). Per-observer Perception (D61) adds no measurable cost: each factor is cached and recomputed only when its inputs change.
+Server: p95 frame ≤ 16.67 ms; AI and pathing 3 ms (hard 4) including 0.25 ms life events; 1 ms rig recycling; 2 ms cell building; 1 ms other simulation; memory under 50%. Camera switch ≤ 0.5 s, menu open ≤ 0.3 s, 95% of paths start within 0.5 s. Measure 3 runs of at least 3 minutes each. Tag lookups come out of the budget of the system that calls them (R49 §5): tag memory ≤ 1 MB server and ≤ 0.5 MB phone client (1 MB Xbox); index build ≤ 30 ms; one object's effective tags < 0.05 ms; per frame ≤ 0.3 ms of the AI budget, ≤ 0.2 ms of cell building and ≤ 0.2 ms of other simulation; client filtering ≤ 1 ms on phone and ≤ 0.5 ms on Xbox. Meshes and textures also follow the per-asset budgets in [asset-pipeline.md](asset-pipeline.md) (D70). Confirm at S7. Detection takes ≤ 0.5 ms of the AI budget and vision cones ≤ 0.3 ms on the client (§3.22). Per-observer Perception (D61) adds no measurable cost: each factor is cached and recomputed only when its inputs change.
 
 ## 6. Milestones and build backlog
 
@@ -1421,7 +1427,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B109 | M8 | Text, color, motion options | `ui/a11y_text`, `ui/a11y_color`, `cli/camera/comfort` |
 | B110 | M8 | Assists and captions | `sim/assists`, `ui/captions` |
 | B111 | M8 | Audio keys | `data/audio`, `cli/audio/player` |
-| B112 | M8 | Art pass for rigs and props | `cli/render/shapes`, `data/visuals`, `srv/wiring_polish` |
+| B112 | M8 | Art pass for rigs and props (D69, D70) | `cli/render/shapes`, `data/visuals`, `srv/wiring_polish` |
 | B113 | M9 | Full-loop and balance runs | `t/loop_spec`, `tools/sim-runner/balance` |
 | B114 | M9 | Cross-check suite | `t/decisions_spec`, `tools/sim-runner/main` |
 | B138 | M3 | Field behavior presets and priority rules (D65) | `data/autonomy`, `sim/ai/autonomy`, `t/autonomy_spec` |
@@ -1429,8 +1435,12 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B140 | M3 | Settlement work ranks and day schedule: data model and interface (D65) | `sim/work/routine`, `t/routine_spec` |
 | B141 | S7 | Run settlement work through the S6 schedules and M2 jobs (D65) | `sim/work/autojobs`, `srv/wiring_autonomy`, `t/autojobs_spec` |
 | B142 | M3 | Innate trait and Magical Aptitude in character creation, after M1 (D68) | `sys/creation`, `ui/creation`, `t/creation_traits_spec` |
+| B143 | M3 | R15 rig with creation looks (D69) | `core/rigdef`, `cli/render/r15`, `cli/render/rigs` |
+| B144 | M3 | Code-driven joint animation (D69) | `data/clips`, `core/anim`, `cli/render/telegraph` |
+| B145 | M3 | Asset manifest, Blender generators and upload workflow (D70) | `data/assets`, `tools/assets`, `.github/workflows/upload-assets` |
+| B146 | S7 | Load approved meshes with primitive fallbacks, after owner review (D70) | `srv/assets`, `srv/props`, `cli/render/r15` |
 
-Total: 142 items, 7 of them for tags, 21 for stealth or Perception and 4 for companion autonomy. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
+Total: 146 items, 7 of them for tags, 21 for stealth or Perception, 4 for companion autonomy and 4 for rigs and meshes. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ### 6.3 Integration contracts
 M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md), together with the stand-ins used by the authored opening.
@@ -1440,7 +1450,7 @@ M3 systems built ahead of M1 and M2 connect to them through `shared/api/contract
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 142 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 146 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1453,6 +1463,8 @@ M3 systems built ahead of M1 and M2 connect to them through `shared/api/contract
 | Player-entered house names | Platform text filtering, with generated names as fallback. |
 | No testers or no Xbox at hand | Automated checks continue, but a device gate stays open. Plan access before S1. |
 | Missing audio | Blank keys are silent; captions and visuals carry the information. |
+| Mesh missing, rejected or slow to load (D70) | Primitive fallback for every use; owner preview before upload. |
+| R15 rigs and meshes cost too much on phones (D69, D70) | Pooled rigs, slower animation for distant rigs, per-asset budgets; measure on a device. |
 | Tag sprawl or surprise substitutions | Registry governance in R45 §6, CI checks, a preview of chosen inputs. |
 | A hidden tag leaks through a filter or an engine tag | Gameplay tags stay in server data; only known tags are sent. Tested with B087. |
 | Element reactions clutter a phone screen | Only four interactions and at most 12 temporary surfaces; check readability and frame rate at M6. |
@@ -1527,6 +1539,7 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 63 | §3.18 | 64 | §3.2, §3.10 |
 | 65 | §3.8, §3.18, §3.23, §5.3, §6 | 66 | §3.3, §3.22 |
 | 67 | §3.7 | 68 | §2.4, §3.4, §5.3, §6 |
+| 69 | §0, §3.4, §3.20, §5.2, §6.2, §7.1 | 70 | §0, §3.20, §5.4, §6.2, §7.1 |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1574,3 +1587,10 @@ Rechecked against D1–D65 after adding decision 65. No remaining conflict was f
 - **Creation before M1.** D68 splits B077 so name, appearance and stats ship before M1. The innate trait moves to B142 after M1. The Magical Aptitude (D51) is not part of the first step and is grouped with the trait in B142. The point budget and the order of the start flow are unchanged.
 
 Rechecked against D1–D68 after adding decisions 66–68. No remaining conflict was found.
+
+- **Primitives only.** §0 required Roblox primitives, and several research reports (such as R15, R17, R19, R20 and R23) assume them. D70 replaces that rule for System Lands. Primitives stay as the fallback. The research reports are left as written, and this spec wins over them. The rule against invented asset IDs and the ban on Robux are unchanged.
+- **Rig versus core authority.** §5.2 keeps positions in the core and freezes rigs on pause. D69's R15 rig is presentation only: it has no gameplay physics, never becomes `Player.Character`, and its clips stop on pause. Swapping in an uploaded animation cannot change hit timing.
+- **Art pass timing.** B112 placed art at M8. D69 and D70 bring the rig, code animation and pipeline forward (B143–B145). Meshes enter the game only after the owner reviews them (B146), and B112 remains the later polish pass.
+- **Phone budget.** An R15 rig has more parts than the old block figure. Rigs are pooled, distant rigs animate less often, and per-asset budgets sit inside the §5.4 limits. D68's creation choices and saved look IDs are unchanged.
+
+Rechecked against D1–D70 after adding decisions 69–70. No remaining conflict was found.
