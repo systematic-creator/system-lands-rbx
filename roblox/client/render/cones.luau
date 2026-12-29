@@ -62,6 +62,7 @@ function cones.new(console: boolean): any
 		folder = folder,
 		pool = {},
 		people = {},
+		signs = {},
 		console = console,
 		mode = "Automatic",
 		selected = nil,
@@ -149,6 +150,25 @@ function cones.apply(v: any, snap: any, view: string, who: string)
 		if not seen[id] then
 			r.body:Destroy()
 			v.people[id] = nil
+		end
+	end
+	local shown = {}
+	for _, g in if sv and sv.signs then sv.signs else {} do
+		shown[g.id] = true
+		if not v.signs[g.id] then
+			local pile = part(v.folder, Color3.fromRGB(150, 105, 60))
+			pile.Material = Enum.Material.SmoothPlastic
+			pile.Size = Vector3.new(2.4, 0.8, 1.8)
+			pile.Transparency = 0
+			pile.Position = Vector3.new(g.x * S, 0.4, g.z * S)
+			tag(pile, g.name, 3)
+			v.signs[g.id] = pile
+		end
+	end
+	for id, pile in v.signs do
+		if not shown[id] then
+			pile:Destroy()
+			v.signs[id] = nil
 		end
 	end
 	local list = {}

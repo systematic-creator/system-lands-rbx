@@ -156,6 +156,15 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	)
 	goal.TextSize = 14
 	goal.Visible = false
+	local tip = text(
+		root,
+		UDim2.new(0.5, 0, 1, if big then -108 else -56),
+		UDim2.fromOffset(300, 56),
+		Vector2.new(0.5, 1)
+	)
+	tip.TextSize = 14
+	tip.TextWrapped = true
+	tip.Visible = false
 
 	local status = text(
 		root,
@@ -372,6 +381,11 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		goal.Visible = aim ~= nil and not fight
 		if aim then
 			goal.Text = if story.dir then string.format("%s (%s, %d)", aim, story.dir, story.dist) else aim
+		end
+		local lesson = story and story.tip
+		tip.Visible = lesson ~= nil
+		if lesson then
+			tip.Text = (if usingPad then story.pad else story.touch) or lesson
 		end
 		hint.Visible = usingPad
 		hint.Text = if fight and not top

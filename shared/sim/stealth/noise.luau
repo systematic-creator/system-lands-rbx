@@ -73,6 +73,7 @@ local function listeners(arena: any, x: number, z: number, radius: number, excep
 			e ~= except
 			and e.side == "foe"
 			and e.hostile
+			and not e.lurk
 			and e.state == "up"
 			and not notice.alert(e.meter)
 			and noise.hears(arena, e, x, z, radius)

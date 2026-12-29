@@ -852,6 +852,9 @@ function bind.install(st: any): any
 		elseif k == "parley" then
 			b.openParley(out)
 			return
+		elseif k == "temp" then
+			pt.run(out)
+			return
 		elseif k == "later" then
 			say(pt.label .. ": this site opens in a later version")
 			return

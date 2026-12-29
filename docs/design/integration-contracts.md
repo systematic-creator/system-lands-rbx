@@ -79,6 +79,15 @@ The campfire at the first camp calls these with the acting member's ID. Return `
 
 M2 should emit `survival.ate`, `survival.treated`, `survival.rested` and `craft.made` (with `target`), so camp objectives done early count.
 
+## Road ambushes (B128)
+
+`st.extra.rescue` (from `shared/api/rescue.luau`) runs one ambush at a time. `shared/sim/stealth/road_ambush.luau` holds the rules.
+
+- `start(site, opts)` starts `event.vw.road_ambush` at cell `3_6`, `9_6`, `15_6` or `16_8`, or returns false and a reason. Pass `threat`, `busy`, `finale` and `lastMajor` from the storyteller.
+- Replace `free()` to report how many generated outlaws are free. Set `fog` when weather adds fog.
+- `event()` is the live record, saved as `events.road_ambush`. The cooldown is `storyteller.road_ready`.
+- Talking uses `prof.persuasion` through `profLevel`.
+
 ## Other hooks
 
 - `st.extra.story` (from `shared/sim/quests_bind.luau`) exposes `fact`, `has`, `give`, `take`, `pay`, `earn`, `stand`, `join`, `leave` and `marks.events`, the time events may begin.
@@ -100,3 +109,8 @@ M2 should emit `survival.ate`, `survival.treated`, `survival.rested` and `craft.
 - Knock out and Pick up reach is 1.5 tiles between centres, so the action is usable on touch and stick.
 - A target being knocked out stops walking during the 1.2 s hold.
 - An ambush member who cannot reach position within 30 s ends the plan with "Target moved".
+
+- Road ambush distances are measured from the road at the middle of the site. Lying in wait, Barkcutters ignore noise and do not raise suspicion; attacking one starts the fight.
+- An ambush spotted early stays until the party settles it, warns Esi, or one day passes. An unspotted one ends when the party is 32 tiles away.
+- The captor is paid off at a sign south of the camp. A surrendered captor flees.
+- Tamed hound warnings wait for taming.

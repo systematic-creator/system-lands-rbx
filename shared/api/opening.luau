@@ -9,6 +9,7 @@ local combat = require("./combat")
 local sheets = require("./sheets")
 local stealth = require("./stealth")
 local autonomy = require("./autonomy")
+local rescue = require("./rescue")
 
 local opening = {}
 opening.FLAG = "valewood"
@@ -60,6 +61,7 @@ function opening.setup(st: any): any
 	local s = stealth.install(st)
 	bind.install(st)
 	autonomy.install(st)
+	rescue.install(st)
 	return s
 end
 

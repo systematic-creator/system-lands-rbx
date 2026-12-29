@@ -7,6 +7,7 @@ local contracts = {}
 contracts.PROFS = {
 	stealth = "prof.stealth",
 	observation = "prof.observation",
+	persuasion = "prof.persuasion",
 }
 
 -- Action events sent to listeners. `kind` is one of these.

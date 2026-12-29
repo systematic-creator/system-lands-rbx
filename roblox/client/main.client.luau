@@ -413,6 +413,10 @@ on("behavior", function()
 end)
 on("tests", function()
 	local list: { any } = {}
+	if snap and snap.story then
+		table.insert(list, { label = "Road ambush (Observation 1)", action = "test", arg = "road1" })
+		table.insert(list, { label = "Road ambush (Observation 6)", action = "test", arg = "road6" })
+	end
 	for _, e in
 		{
 			{ "Lone hound", "lone" },
