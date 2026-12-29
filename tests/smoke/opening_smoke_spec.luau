@@ -1,0 +1,61 @@
+-- The authored opening through the real client and server scripts.
+local t = require("../shared/harness")
+local engine = require("./engine")
+
+local function go(E, x, z)
+	for _, m in E.st.party.members do
+		m.mover.x, m.mover.z = x, z
+	end
+	E.step(1)
+end
+
+t.test("start the opening, talk, recruit and reload", function()
+	local E = engine.new({ opening = true })
+	E.start()
+	E.click("Slot 1: New world")
+	E.step(1)
+	t.ok(E.find("Awakening Clearing"), "start: " .. E.dump())
+	t.ok(E.find("Take the bundle"), "goal shown")
+	go(E, 80, 206.5)
+	E.click("Interact")
+	E.step(0.5)
+	t.ok(E.find("Walk east"), "next goal: " .. E.dump())
+	E.click("System")
+	E.click("Journal")
+	E.click("A Strange Morning")
+	E.click("Pin")
+	t.ok(E.find("Unpin"), "pinned")
+	E.click("Back")
+	E.click("Map")
+	E.click("Close")
+
+	local g = E.st.extra.story.recs["npc.gareth_ashwood"]
+	go(E, g.x, g.z)
+	E.click("Interact")
+	E.click("Untie him")
+	E.step(1)
+	t.eq(#E.st.party.members, 2)
+	E.click("System")
+	E.click("Journal")
+	E.click("Show people")
+	E.click("Talk to Gareth")
+	E.click("Goodbye")
+
+	go(E, 16 * 32 + 13.5, 6 * 32 + 14.5)
+	E.click("Interact")
+	t.ok(E.find("Notices"), "notices: " .. E.dump())
+	E.click("Goodbye")
+	go(E, 8 * 32 + 15.5, 6 * 32 + 10.5)
+	E.click("Interact")
+	E.click("Rest")
+	E.send({ type = "SaveQuit" })
+	E.step(1)
+	E.click("Continue")
+	E.step(1)
+	t.eq(#E.st.party.members, 2)
+	t.ok(E.find("First camp"), "reloaded: " .. E.dump())
+	t.eq(table.concat(E.errors, "\n"), "")
+	t.eq(table.concat(E.warnings, "\n"), "")
+end)
+
+t.finish("opening_smoke_spec")

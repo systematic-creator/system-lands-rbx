@@ -8,6 +8,8 @@ local stream = require(Shared.sim.stream)
 local overworld = require(Shared.api.overworld)
 local terrain = require(script.Parent.terrain)
 local props = require(script.Parent.props)
+local scenery = require(script.Parent.scenery)
+local valewood = require(Shared.sim.valewood)
 
 local cellhost = {}
 
@@ -30,7 +32,10 @@ function cellhost.new(log: ((string, any) -> ())?): any
 		local cell = world.cell(st.extra.overworld.world, cx, cz) :: any
 		assert(cell, "no cell " .. key)
 		terrain.build(cell, folder)
-		local list = {}
+		local list: { [string]: any } = {}
+		if cell.props and st.extra.story then
+			scenery.build(cell, valewood.pointList, st.extra.story.live, folder, list)
+		end
 		for _, o in cell.objects do
 			list[o.id] = props.build(key, o, overworld.isDepleted(st, key, o), folder)
 		end
@@ -111,7 +116,12 @@ function cellhost.new(log: ((string, any) -> ())?): any
 			local b = built[ch.key]
 			local cx, cz = world.parseKey(ch.key)
 			local cell = world.cell(ow.world, cx, cz)
-			if b and b.props[ch.id] and cell and cell.byId[ch.id] then
+			if ch.gone then
+				if b and b.props[ch.id] then
+					b.props[ch.id]:Destroy()
+					b.props[ch.id] = nil
+				end
+			elseif b and b.props[ch.id] and cell and cell.byId[ch.id] then
 				b.props[ch.id]:Destroy()
 				local o = cell.byId[ch.id]
 				b.props[ch.id] = props.build(ch.key, o, overworld.isDepleted(st, ch.key, o), b.folder)

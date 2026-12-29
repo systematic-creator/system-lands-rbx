@@ -148,6 +148,14 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		Vector2.new(0.5, 0)
 	)
 	where.Visible = false
+	local goal = text(
+		root,
+		UDim2.new(0.5, 0, 1, if big then -60 else -8),
+		UDim2.fromOffset(300, 44),
+		Vector2.new(0.5, 1)
+	)
+	goal.TextSize = 14
+	goal.Visible = false
 
 	local status = text(
 		root,
@@ -259,12 +267,15 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 			router.fire(r, item.action, item.arg)
 		end
 	end
-	function api.notify(msg: string)
+	function api.notify(msg: string, long: boolean?)
 		noticeId += 1
 		local mine = noticeId
 		notice.Text = msg
 		notice.Visible = true
-		task.delay(3, function()
+		local _, breaks = string.gsub(msg, "\n", "")
+		local rows = math.max(2, breaks + math.ceil(#msg / 44))
+		notice.Size = UDim2.fromOffset(340, if long then math.min(rows, 6) * 20 else 40)
+		task.delay(if long then 5 else 3, function()
 			if noticeId == mine then
 				notice.Visible = false
 			end
@@ -355,6 +366,12 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 				line ..= "\n" .. (if usingPad and not top then "A: " else "") .. prompt
 			end
 			where.Text = line
+		end
+		local story = snap.story
+		local aim = story and story.goal
+		goal.Visible = aim ~= nil and not fight
+		if aim then
+			goal.Text = if story.dir then string.format("%s (%s, %d)", aim, story.dir, story.dist) else aim
 		end
 		hint.Visible = usingPad
 		hint.Text = if fight and not top

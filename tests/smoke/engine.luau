@@ -568,6 +568,15 @@ function engine.new(opts)
 				assert(type(m) == "table" and m._p._path, "bad require in " .. node._p._path)
 				if loaded[m] == nil then
 					loaded[m] = run(m)
+					-- Older smoke tests use the test world; pass { opening = true } for the authored one.
+					if string.find(m._p._path, "wiring_opening", 1, true) then
+						loaded[m].sandbox = not opts.opening
+						local setup = loaded[m].setup
+						loaded[m].setup = function(st, isNew)
+							setup(st, isNew)
+							E.st = st
+						end
+					end
 				end
 				return loaded[m]
 			end,

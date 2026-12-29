@@ -84,6 +84,35 @@ function paths.rows(rows: { nav.Row }, ctx: any)
 	end
 end
 
+local function questPage(ctx: any, id: string): nav.Screen
+	local rows: { nav.Row } = {}
+	for _, q in ctx.sheets.journal.quests do
+		if q.id == id then
+			nav.text(rows, q.state, "head")
+			for _, s in q.steps do
+				nav.text(rows, (if s.done then "[x] " else "[ ] ") .. s.text, if s.done then "muted" else nil)
+			end
+			local function op(label: string, o: string)
+				nav.button(rows, label, function()
+					ctx.send({ type = "Quest", op = o, id = id })
+				end)
+			end
+			if q.state == "Active" then
+				if not q.tracked then
+					op("Track this quest", "track")
+				end
+				op(if q.pinned then "Unpin" else "Pin", "pin")
+				if q.canDrop then
+					op("Abandon (can be taken again)", "drop")
+				end
+			end
+			chips.add(rows, ctx, q.tags)
+			return { title = q.name, rows = rows }
+		end
+	end
+	return { title = "Quest", rows = rows }
+end
+
 function paths.journal(rows: { nav.Row }, ctx: any, e: nav.Entry)
 	local s = ctx.sheets.journal
 	if not s then
@@ -96,6 +125,11 @@ function paths.journal(rows: { nav.Row }, ctx: any, e: nav.Entry)
 		ctx.nav.changed()
 	end)
 	if people then
+		for _, c in s.crew or {} do
+			nav.button(rows, "Talk to " .. c.name .. " (party)", function()
+				ctx.send({ type = "Talk", id = c.id, choice = 0 })
+			end)
+		end
 		if #s.people == 0 then
 			nav.text(rows, "You haven't met anyone yet.", "muted")
 			return
@@ -110,7 +144,20 @@ function paths.journal(rows: { nav.Row }, ctx: any, e: nav.Entry)
 	if s.sample then
 		nav.text(rows, "Sample quests", "muted")
 	end
+	if s.relics and #s.relics > 0 then
+		nav.text(rows, "Quest items: " .. table.concat(s.relics, ", "), "muted")
+	end
 	for _, q in filter.apply(rows, ctx, "journal", s.quests, { "errand", "role" }) do
+		if s.live then
+			local mark = (if q.tracked then "* " else "") .. (if q.pinned then "+ " else "")
+			nav.button(rows, string.format("%s%s (%s)", mark, q.name, q.state), function()
+				nav.push(ctx.nav, "quest", function()
+					return questPage(ctx, q.id)
+				end)
+			end)
+			nav.text(rows, q.goal .. "  " .. chips.compact(q.tags))
+			continue
+		end
 		nav.text(rows, string.format("%s%s (%s)", if q.tracked then "* " else "", q.name, q.state), "head")
 		nav.text(rows, q.goal .. "  " .. chips.compact(q.tags))
 	end

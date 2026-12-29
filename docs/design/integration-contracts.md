@@ -38,6 +38,50 @@ Listeners receive `{ kind, who, target, group, solo, assisted, amount, at }`. M1
 
 Paid stealth events are remembered in `stealth.paid` (last 32).
 
+## `survival` (M2)
+
+The campfire at the first camp calls these with the acting member's ID. Return `true` when done, a string to refuse with that reason, or nil to use the stand-in.
+
+| Function | Stand-in |
+| --- | --- |
+| `eat(who)` | Uses 1 berry or fish |
+| `treat(who)` | Uses a bandage to heal, or turns 2 fiber into a bandage |
+| `rest(who)` | Restores Health and clears Fatigue |
+
+## `society` (M4)
+
+| Function | Default |
+| --- | --- |
+| `standing(faction, amount, reason)` | Added to `factions[id].standing` in the save. Return any value to take it over |
+
+## Quest and world events
+
+| Kind | When |
+| --- | --- |
+| `quest.completed` | `target` is the quest ID. `title` is set for `quest.vw.home_again` and `quest.vw.shelves` |
+| `party.joined` | `target` joined. `temp` is true for Gareth's first stretch |
+| `party.leadership` | Once per world. `player.leadership_granted` is saved |
+| `world.visited` | First entry to a named location (`target`) |
+| `world.gathered` | `amount` of item `target` gathered in cell `group`. M2 gathering must emit this so the Old Grove quest counts |
+
+M2 should emit `survival.ate`, `survival.treated`, `survival.rested` and `craft.made` (with `target`), so camp objectives done early count.
+
+## Other hooks
+
+- `st.extra.story` (from `shared/sim/quests_bind.luau`) exposes `fact`, `has`, `give`, `take`, `pay`, `earn`, `stand`, `join`, `leave` and `marks.events`, the time events may begin.
+- Add quests to `bind.defs` and dialogue to `bind.talk` before `bind.install`.
+- Yara's poultice reward appears once `item.herbal_poultice` exists in `data/items`.
+- Authored worlds set `player.flags.valewood`. Older saves keep the test layout.
+
+## Stand-ins in the authored opening
+
+- Quest items are kept in the Journal (`quests.r`) instead of the pack, so they cannot be sold or lost.
+- Tally rewards come from the ledger rather than a reservation on the payer. Item rewards that do not fit are owed until there is room.
+- Reaching Asterisk closes the earlier travel objectives, except the rescue.
+- Brenna keeps the S5 sample stock and prices. Staffs, stakes and hammers use a stone knife until those items exist.
+- `quest.vw.cistern`, `template.vw.missing_cart` and the ruin interiors are not built yet. The Repeated Leaves ends on observing. Toren stays at the woodshed when the arc is left alone.
+- A companion who leaves keeps their own kit and returns everything else.
+
 ## Notes on the build
 
 - Knock out and Pick up reach is 1.5 tiles between centres, so the action is usable on touch and stick.

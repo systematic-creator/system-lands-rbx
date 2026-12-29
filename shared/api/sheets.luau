@@ -126,7 +126,7 @@ function sheets.install(st: any, startX: number, startZ: number)
 	local ui: any = { people = {}, order = {}, own = {}, cones = {}, exposure = "Hidden", providers = {} }
 	st.extra.sheets = ui
 
-	if sample then
+	if sample and not st.extra.authored then
 		for _, def in proto.people do
 			local x, z = startX + def.dx, startZ + def.dz
 			if not movement.walkable(p.terrain, x, z) then
@@ -548,6 +548,9 @@ function sheets.install(st: any, startX: number, startZ: number)
 	local function startTalk(rec: any, out: { any }): (boolean, string?)
 		if a and a.active then
 			return false, "Not during combat"
+		end
+		if ui.talk then
+			return ui.talk(rec, out)
 		end
 		rec.met, rec.node = true, "start"
 		say(out, rec)

@@ -17,7 +17,7 @@ local budget = require(Shared.core.budget)
 local remotes = require(RobloxShared.remotes)
 local buildLabel = require(script.Parent.build_label)
 local play = require(Shared.api.play)
-local scenario = require(script.Parent.wiring_combat)
+local scenario = require(script.Parent.wiring_opening)
 local authority = require(script.Parent.authority)
 local replicate = require(script.Parent.replicate)
 local rigsync = require(script.Parent.rigsync)
@@ -91,6 +91,9 @@ local function runCommand(command: any)
 	guard.call(g, "goods", saves.afterCommand, command.type)
 	guard.call(g, "cells", cells.update)
 	if command.type ~= "Steer" and command.type ~= "SetOnScreen" then
+		if st.extra.story and st.extra.goodsDirty then
+			guard.call(g, "goods", saves.afterCommand, "")
+		end
 		table.insert(out, snapshot())
 	end
 	send(out)
@@ -185,7 +188,7 @@ local function tick(dt: number)
 		guard.frame(g, "rigs", rigsync.update, sync, st)
 		guard.frame(g, "cells", cells.update)
 		for _, e in out do
-			if e.type == "CombatEnd" then
+			if e.type == "CombatEnd" or e.type == "Checkpoint" then
 				saves.requestSave()
 				guard.call(g, "goods", saves.afterCommand, "")
 			end

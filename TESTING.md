@@ -257,3 +257,24 @@ Use **Orders → Test fights → Lone guard** or **Guard pair**. The guards star
 1. Repeat the steps above. A runs Knock out, Pick up and Set down. B cancels a knockout.
 2. RT (X in top-down) opens Orders for Distract, Ambush and Start ambush. In top-down, aim a distraction with the stick and press A.
 3. In the ambush planner, D-pad moves, A chooses and B goes back.
+
+# M3 world, quests and people (B070–B073, B075, B076)
+
+Start a **new world**. Older saves keep the test world. The tracked goal and its direction show at the bottom of the screen.
+
+## Android phone (touch)
+
+1. You wake alone in the Awakening Clearing. Walk to the bundle and tap **Interact**.
+2. Follow the road east and examine the tracks at the waymark. Go north into the captors' camp, talk to Gareth and untie him. "Leadership 1" shows.
+3. Open **System → Pack** and give Gareth one item.
+4. Take the trail cache on the road, turn north to the overlook, use it, then examine the tracks in Fenrahollow. A lone hound waits to the south.
+5. At the first camp use the fire to eat, treat and rest.
+6. At the junction take Tavi's quest, fetch the notebook to the south and invite Tavi.
+7. Clear the fallen tree or walk around it. At Asterisk talk to a resident, then open **Journal → Show people**, talk to Gareth and part ways.
+8. Read the notices and follow the Home Again quests. Trade with Brenna.
+9. Open a quest in the Journal to track or pin it. **Save and quit** and continue: quests and party remain.
+
+## Xbox (controller)
+
+1. Repeat the steps above. A interacts and chooses, B goes back.
+2. Tap D-pad up for the System menu and use LB/RB to reach the Journal.

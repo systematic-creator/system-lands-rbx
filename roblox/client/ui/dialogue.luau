@@ -14,10 +14,12 @@ function dialogue.screen(ctx: any): nav.Screen
 			ctx.send({ type = "Talk", id = d.id, choice = i })
 		end)
 	end
-	nav.button(rows, "Inspect " .. d.name, function()
-		ctx.request("inspect", d.id)
-	end)
-	return { title = d.name .. " (" .. d.level .. ")", rows = rows }
+	if not d.plain then
+		nav.button(rows, "Inspect " .. d.name, function()
+			ctx.request("inspect", d.id)
+		end)
+	end
+	return { title = if d.level then d.name .. " (" .. d.level .. ")" else d.name, rows = rows }
 end
 
 return dialogue

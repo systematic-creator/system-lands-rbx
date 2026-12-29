@@ -168,7 +168,7 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 	local saved = w.base.party.combat or {}
 	local stances = w.base.party.stances or {}
 
-	for _, m in p.members do
+	local function enlist(m: any)
 		local c = w.base.characters[m.id] or {}
 		local block = stats.effective(c.stats or stats.base())
 		local f = actions.fighter(m.id, "party", m.mover, block, creatures.weapons.unarmed)
@@ -188,6 +188,18 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 			f.stance = stances[m.id]
 		end
 		encounter.add(a, f)
+		return f
+	end
+	for _, m in p.members do
+		enlist(m)
+	end
+	-- Later systems add members through this (B075).
+	a.enlist = function(m: any): any
+		local f = enlist(m)
+		serialize.applyLoad(st)
+		refresh(st)
+		combat.assignTiers(st)
+		return f
 	end
 	serialize.applyLoad(st)
 	refresh(st)

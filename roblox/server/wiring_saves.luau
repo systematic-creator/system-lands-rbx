@@ -239,7 +239,7 @@ function wiring.new(
 			return
 		end
 		local ok, st = pcall(function()
-			local s = scenario.empty(payload.header.seed)
+			local s = scenario.empty(payload.header.seed, payload)
 			serialize.read(s, h.worldId, payload)
 			assert(#s.party.members > 0, "save has no party")
 			setup(s, false)

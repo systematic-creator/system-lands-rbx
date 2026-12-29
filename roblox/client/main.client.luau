@@ -708,7 +708,7 @@ local function handle(e: any)
 		elseif e.type == "Hit" or e.type == "Miss" then
 			telegraph.event(fightView, e, views)
 		elseif e.type == "Notice" then
-			hud.notify(tostring(e.text))
+			hud.notify(tostring(e.text), e.long)
 			menus.log(tostring(e.text))
 		elseif e.type == "DevLog" then
 			devLog.setServer(e.lines or {}, e.total or 0)
