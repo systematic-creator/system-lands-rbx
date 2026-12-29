@@ -62,6 +62,11 @@ bindings.keyboard = {
 	K = "blockDown",
 } :: { [string]: string }
 
+-- Buttons that do one thing on a tap and another on a hold (D63). Values are the tap and hold actions.
+bindings.hold = {
+	DPadUp = { tap = "pack", hold = "gameMenu", seconds = 0.5 },
+} :: { [string]: { tap: string, hold: string, seconds: number } }
+
 -- Actions fired when a held key is let go.
 bindings.release =
 	{ attackDown = "attackUp", blockDown = "blockUp", orders = "blockUp" } :: { [string]: string }

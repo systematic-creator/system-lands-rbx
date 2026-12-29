@@ -399,6 +399,10 @@ end)
 on("pack", function()
 	panel.openGoods()
 end)
+-- Holding D-pad up opens the game menu (D63).
+on("gameMenu", function()
+	panel.openGameMenu()
+end)
 router.on(r, "menuUp", function()
 	if panel.isOpen() then
 		panel.move(-1)

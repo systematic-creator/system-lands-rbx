@@ -108,7 +108,7 @@ The game now opens on a Worlds menu with three slots. Saves use Roblox DataStore
 ## Xbox (controller)
 
 1. Use D-pad up/down, A to choose and B to go back in the Worlds menu.
-2. In a world, press D-pad up to open Pack / Save.
+2. In a world, tap D-pad up (under half a second) to open Pack / Save.
 3. Repeat steps 1–7 above with the controller. Check that the delete confirmation starts on **Cancel**.
 
 # S3 streaming (B023–B029)
@@ -150,3 +150,23 @@ Open **Orders → Test fights** to start a fight. The first fight hands out test
 1. Repeat the steps above. X attacks (hold for heavy), B dodges, holding RT blocks during combat and A revives. Open **Orders** with RT outside combat.
 2. In top-down, put the cursor on an enemy or a downed ally and press A.
 3. Check that telegraphs, health bars and the off-screen "!" markers are readable from the couch.
+
+# Decisions 63 and 64: Xbox game menu and combat speed
+
+Decision 63: on Xbox, holding D-pad up for about 0.5 seconds opens the game menu, because Roblox reserves the Menu button. A tap on D-pad up still opens the pack. Decision 64: when combat starts, time drops to 1x, and the player may raise the speed again during the fight.
+
+## Xbox (controller)
+
+1. In a world, in third person, tap D-pad up and let go quickly. Pack / Save should open. Close it with B.
+2. Hold D-pad up for about a second. The game menu should open once, while the button is still held, and Pack / Save should not open when you let go. Try **Pack / Save** and **Save and quit** from it, then reopen the world.
+3. Repeat steps 1 and 2 in top-down view.
+4. Open **Orders**, then press D-pad up. The selection should move up, and holding D-pad up should not open the game menu. Close Orders. Do the same inside Pack / Save.
+5. Hold D-pad up for about a quarter of a second and release. Only Pack / Save should open.
+6. Set the speed to 5x with D-pad right (or **Orders → Change speed** in top-down). Start **Orders → Test fights → Hound pack** and start the fight. The banner should drop to 1x when "Combat!" appears.
+7. During the fight, change speed to 2x and then 5x. The speed should change and the fight should run faster. Pause with D-pad down and resume; play continues at the speed you chose.
+8. Pause before a fight starts, then start one. The game should stay paused, and resuming should return to 1x.
+
+## Android phone (touch)
+
+1. Set the speed to 5x, start a test fight, and check that the banner drops to 1x when combat starts.
+2. During the fight, tap **Speed** to raise it to 2x and 5x. The fight should speed up.

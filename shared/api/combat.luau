@@ -510,13 +510,6 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 		end
 		return setControl(cmd, out)
 	end
-	local setSpeed = st.commands.SetSpeed
-	st.commands.SetSpeed = function(cmd: any, out: { any }): (boolean, string?)
-		if a.active and cmd.speed > 1 then
-			return false, "Time stays at 1x in combat"
-		end
-		return setSpeed(cmd, out)
-	end
 
 	local function packNear(f: any): string?
 		for id, pos in a.packs do

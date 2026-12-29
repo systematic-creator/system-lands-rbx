@@ -109,7 +109,30 @@ t.test("direct attack and ordered attack", function()
 		end
 	end
 	t.eq(a.byId.m2.act.direct, false)
-	t.ok(not (cmd(st, { type = "SetSpeed", speed = 2 })))
+	-- D64: combat drops time to 1x on start but does not lock it.
+	t.ok((cmd(st, { type = "SetSpeed", speed = 2 })))
+	t.eq(st.clock.speed, 2)
+end)
+
+t.test("combat start drops to 1x and speed can be raised during the fight (D64)", function()
+	local st, _, a = world3()
+	t.ok((cmd(st, { type = "SetSpeed", speed = 5 })))
+	t.ok((cmd(st, { type = "TestFight", kind = "hounds" })))
+	cmd(st, { type = "IssueOrder", member = "all", kind = "Attack" })
+	for _ = 1, 1200 do
+		run(st, 0.1)
+		if a.active then
+			break
+		end
+	end
+	t.ok(a.active)
+	t.eq(st.clock.speed, 1)
+	t.ok((cmd(st, { type = "SetSpeed", speed = 2 })))
+	t.eq(st.clock.speed, 2)
+	t.ok((cmd(st, { type = "SetSpeed", speed = 5 })))
+	t.eq(st.clock.speed, 5)
+	run(st, 0.5)
+	t.eq(st.clock.speed, 5)
 end)
 t.test("wipe drops a recoverable pack", function()
 	local st, w, a = world3()
