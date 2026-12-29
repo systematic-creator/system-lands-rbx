@@ -30,6 +30,8 @@ jobs:
         run: lune run tools/check-boundaries/main
       - name: Tag check
         run: lune run tools/check-tags/main
+      - name: Asset uploader tests
+        run: python3 tools/assets/test_upload.py
       - name: Lune tests
         run: |
           set -euo pipefail

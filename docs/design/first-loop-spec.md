@@ -633,7 +633,7 @@ Priority: characters, interactions, nodes and structures, routes, terrain, decor
 
 **Animation (D69).** Full attack and skill animations come eventually. Until uploaded animations exist, clips (idle, walk, attack, skill, dodge, knockout, carry) are keyframe tables in shared data that drive the Motor6D joints on the client. Gameplay asks for a clip by name. If the manifest holds an uploaded Animation for that name, it plays instead, with no gameplay change. Timing, hits and positions stay in the core, and clips freeze on pause.
 
-**Meshes (D70).** Meshes are ours, made in Blender and uploaded to the owner's Roblox account through Open Cloud. Only IDs returned by an upload go into the single manifest `shared/data/assets.luau`. Each mesh use has a primitive fallback, used when the ID is blank or the mesh fails to load. The owner reviews a preview sheet before a batch is uploaded. Style, budgets, naming and moderation are in [asset-pipeline.md](asset-pipeline.md).
+**Meshes (D70).** Meshes are made by us in Blender or taken from verified CC0 libraries, with source and license recorded for each, and uploaded to the owner's Roblox account through Open Cloud. Only IDs returned by an upload go into the single manifest `shared/data/assets.luau`. Each mesh use has a primitive fallback, used when the ID is blank or the mesh fails to load. The owner reviews a preview sheet before a batch is uploaded. Style, budgets, naming and moderation are in [asset-pipeline.md](asset-pipeline.md).
 
 ### 3.21 Tags
 *Sources: D19, D29, D43, D48–D52, D54, D55; R01 §8.3 and §11, R07, R41, R45, R46–R50.*

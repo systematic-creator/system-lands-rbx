@@ -1,0 +1,146 @@
+[
+ {
+  "key": "mdl_env_tree_oak",
+  "label": "Oak tree",
+  "class": "tree",
+  "tris": 328,
+  "budget": 800,
+  "parts": {
+   "mdl_env_tree_oak": 328
+  }
+ },
+ {
+  "key": "mdl_env_tree_pine",
+  "label": "Pine tree",
+  "class": "tree",
+  "tris": 76,
+  "budget": 800,
+  "parts": {
+   "mdl_env_tree_pine": 76
+  }
+ },
+ {
+  "key": "mdl_env_bush_berry",
+  "label": "Berry bush",
+  "class": "bush",
+  "tris": 300,
+  "budget": 400,
+  "parts": {
+   "mdl_env_bush_berry": 300
+  }
+ },
+ {
+  "key": "mdl_env_rock_large",
+  "label": "Large rock",
+  "class": "prop",
+  "tris": 100,
+  "budget": 300,
+  "parts": {
+   "mdl_env_rock_large": 100
+  }
+ },
+ {
+  "key": "mdl_env_rock_flat",
+  "label": "Flat rock",
+  "class": "prop",
+  "tris": 100,
+  "budget": 300,
+  "parts": {
+   "mdl_env_rock_flat": 100
+  }
+ },
+ {
+  "key": "mdl_env_rock_tall",
+  "label": "Standing rock",
+  "class": "prop",
+  "tris": 100,
+  "budget": 300,
+  "parts": {
+   "mdl_env_rock_tall": 100
+  }
+ },
+ {
+  "key": "mdl_prop_crate",
+  "label": "Crate",
+  "class": "prop",
+  "tris": 204,
+  "budget": 300,
+  "parts": {
+   "mdl_prop_crate": 204
+  }
+ },
+ {
+  "key": "mdl_prop_campfire",
+  "label": "Campfire",
+  "class": "prop",
+  "tris": 288,
+  "budget": 300,
+  "parts": {
+   "mdl_prop_campfire": 288
+  }
+ },
+ {
+  "key": "mdl_prop_house_timber",
+  "label": "Timber house",
+  "class": "building",
+  "tris": 336,
+  "budget": 1500,
+  "parts": {
+   "mdl_prop_house_timber": 336
+  }
+ },
+ {
+  "key": "mdl_prop_wall_timber",
+  "label": "Timber wall",
+  "class": "building",
+  "tris": 120,
+  "budget": 1500,
+  "parts": {
+   "mdl_prop_wall_timber": 120
+  }
+ },
+ {
+  "key": "mdl_wpn_stone_knife",
+  "label": "Stone knife",
+  "class": "weapon",
+  "tris": 108,
+  "budget": 300,
+  "parts": {
+   "mdl_wpn_stone_knife": 108
+  }
+ },
+ {
+  "key": "mdl_wpn_short_sword",
+  "label": "Short sword",
+  "class": "weapon",
+  "tris": 84,
+  "budget": 300,
+  "parts": {
+   "mdl_wpn_short_sword": 84
+  }
+ },
+ {
+  "key": "mdl_chr_body",
+  "label": "R15 body",
+  "class": "character",
+  "tris": 644,
+  "budget": 2500,
+  "parts": {
+   "LowerTorso": 44,
+   "UpperTorso": 60,
+   "Head": 76,
+   "LeftUpperArm": 44,
+   "LeftLowerArm": 28,
+   "LeftHand": 44,
+   "LeftUpperLeg": 28,
+   "LeftLowerLeg": 44,
+   "LeftFoot": 44,
+   "RightUpperArm": 44,
+   "RightLowerArm": 28,
+   "RightHand": 44,
+   "RightUpperLeg": 28,
+   "RightLowerLeg": 44,
+   "RightFoot": 44
+  }
+ }
+]
