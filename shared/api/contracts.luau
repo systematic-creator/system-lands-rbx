@@ -24,6 +24,11 @@ contracts.EVENTS = {
 	"quest.completed",
 	"world.gathered",
 	"world.visited",
+	-- Sent by M2 so quests can count them.
+	"survival.ate",
+	"survival.treated",
+	"survival.rested",
+	"craft.made",
 }
 
 function contracts.of(st: any): any

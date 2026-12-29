@@ -1391,7 +1391,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 Total: 137 items, 7 of them for tags and 21 for stealth or Perception. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ### 6.3 Integration contracts
-M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md).
+M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md), together with the stand-ins used by the authored opening.
 
 ## 7. Risks and open questions
 

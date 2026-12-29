@@ -24,8 +24,8 @@ local RANGE = tune.number(tuning, "interact_range")
 local SPLIT = tune.number(tuning, "party_split_cells")
 local AGE = { ["age.young"] = "Young", ["age.old"] = "Old", ["age.ancient"] = "Ancient" }
 
-function overworld.new(play: any, seed: number): any
-	local w = worldgen.newWorld(seed)
+function overworld.new(play: any, seed: number, custom: any?): any
+	local w = custom or worldgen.newWorld(seed)
 	local terrain = world.terrain(w)
 	local q = pathqueue.new(terrain)
 	local st = play.new(terrain, pathqueue.immediate(q))
@@ -106,6 +106,9 @@ local function interact(st: any, m: any, out: { any }): (boolean, string?)
 	if kind == "lookout" then
 		local n = discovery.lookout(ow.map, c.cx, c.cz, ow.world.width, ow.world.height)
 		say(string.format("From the lookout you see %d new areas", n))
+		if ow.onLookout then
+			ow.onLookout(o.id)
+		end
 		return true, nil
 	end
 	deltas.reveal(ow.deltas, c.key, o)
@@ -146,6 +149,9 @@ local function interact(st: any, m: any, out: { any }): (boolean, string?)
 	st.extra.goodsDirty = true
 	table.insert(ow.changed, { key = c.key, id = o.id })
 	say("Harvested. " .. overworld.describe(st, c.key, o))
+	if ow.onGather then
+		ow.onGather(m.id, def.item, have, c.key)
+	end
 	return true, nil
 end
 
@@ -162,6 +168,9 @@ function overworld.install(st: any)
 	end)
 	-- Saves from the S2 test area may hold positions outside walkable ground.
 	local sx, sz = overworld.start()
+	if ow.startX then
+		sx, sz = ow.startX, ow.startZ
+	end
 	for _, m in st.party.members do
 		if not movement.walkable(st.party.terrain, m.mover.x, m.mover.z) then
 			m.mover.x, m.mover.z = sx, sz

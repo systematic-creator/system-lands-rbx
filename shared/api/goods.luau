@@ -18,6 +18,9 @@ function goods.install(st: any)
 		local ok: boolean, why: any =
 			inventory.transfer(w.inventories[cmd.from], w.inventories[cmd.to], cmd.index, cmd.qty)
 		serialize.applyLoad(st)
+		if ok and st.extra.onGive then
+			st.extra.onGive(cmd.from, cmd.to)
+		end
 		return ok, why
 	end
 	-- Test builds only: one plain and one mana-dense wood, to check stacking and persistence.

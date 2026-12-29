@@ -78,6 +78,25 @@ function party.add(p: Party, id: string, name: string, x: number, z: number): Me
 	return m
 end
 
+-- Removes a companion. The leader (first member) never leaves.
+function party.remove(p: Party, id: string): boolean
+	local m = p.byId[id]
+	if not m or p.members[1] == m then
+		return false
+	end
+	if p.controlled == id then
+		party.control(p, p.members[1].id)
+	end
+	table.remove(p.members, table.find(p.members, m))
+	p.byId[id] = nil
+	for _, o in p.members do
+		if o.followTarget == id then
+			o.followTarget = nil
+		end
+	end
+	return true
+end
+
 -- Sets who is under direct control, or nil for top-down command. Positions never change here.
 function party.control(p: Party, id: string?): boolean
 	if id ~= nil and p.byId[id] == nil then

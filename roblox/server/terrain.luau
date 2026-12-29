@@ -53,6 +53,9 @@ function terrain.build(cell: any, parent: Instance)
 	end
 	local function kind(lx: number, lz: number): string
 		local i = lz * 32 + lx + 1
+		if cell.under and cell.under[i] then
+			return cell.under[i]
+		end
 		return if solid[i] then "OPEN_GROUND" else cell.tiles[i]
 	end
 	local g = biomes.defs[cell.biome].ground

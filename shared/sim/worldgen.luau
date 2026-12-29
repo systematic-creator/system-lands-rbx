@@ -43,7 +43,8 @@ local function addObj(
 	end
 end
 
-function worldgen.generate(seed: number, cx: number, cz: number): world.Cell
+-- layout(c, reserve, addObj) paints roads and authored sites in place of the test cell.
+function worldgen.build(seed: number, cx: number, cz: number, layout: any?): world.Cell
 	local biome = placement.cellBiome(cx, cz)
 	local c = world.newCell(cx, cz, biome)
 	local ox, oz = cx * 32, cz * 32
@@ -63,7 +64,11 @@ function worldgen.generate(seed: number, cx: number, cz: number): world.Cell
 		end
 	end
 
-	if cx == testCell.cell[1] and cz == testCell.cell[2] then
+	if layout then
+		layout(c, reserve, function(id: string, def: string, x: number, z: number)
+			addObj(c, seed, id, def, x, z, true)
+		end)
+	elseif cx == testCell.cell[1] and cz == testCell.cell[2] then
 		local h = testCell.hut
 		for lx = h.x0, h.x1 do
 			for lz = h.z0, h.z1 do
@@ -130,6 +135,10 @@ function worldgen.generate(seed: number, cx: number, cz: number): world.Cell
 		end
 	end
 	return c
+end
+
+function worldgen.generate(seed: number, cx: number, cz: number): world.Cell
+	return worldgen.build(seed, cx, cz, nil)
 end
 
 -- Number of separate walkable areas in a cell (orthogonal connectivity).

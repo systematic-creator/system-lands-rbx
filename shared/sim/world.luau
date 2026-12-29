@@ -23,6 +23,12 @@ export type Cell = {
 	byId: { [string]: Obj },
 	roofs: { { x0: number, z0: number, x1: number, z1: number } },
 	lookouts: { { id: string, x: number, z: number } },
+	-- Authored layout only (B070).
+	props: { any }?,
+	cover: { [number]: boolean }?,
+	brush: { any }?,
+	low: { [number]: boolean }?,
+	under: { [number]: string }?, -- ground drawn beneath props
 }
 
 export type World = {
