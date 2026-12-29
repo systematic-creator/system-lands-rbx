@@ -1,6 +1,9 @@
 --!strict
 -- Client rigs (B014): smooths between 10 Hz snapshots, freezes on pause, draws dashed order previews.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local creation = require(ReplicatedStorage:WaitForChild("Shared").system.creation)
+
 local STUDS = 4
 local COLORS = { Color3.fromRGB(60, 110, 200), Color3.fromRGB(220, 140, 50), Color3.fromRGB(150, 80, 170) }
 
@@ -29,6 +32,8 @@ type View = {
 	dfx: number?,
 	dfz: number?,
 	flags: number?,
+	lift: number,
+	dressed: boolean,
 }
 
 export type Rigs = {
@@ -101,19 +106,37 @@ function rigs.new(): Rigs
 	}
 end
 
-local function make(r: Rigs, m: any, index: number): View
+local function make(r: Rigs, m: any, index: number, look: any?): View
 	local model = Instance.new("Model")
 	model.Name = m.id
 	local color = COLORS[(index - 1) % #COLORS + 1]
-	local body = part(model, Vector3.new(2, 3.4, 1.2), color)
-	local head = part(model, Vector3.new(1.4, 1.4, 1.4), Color3.fromRGB(225, 190, 150))
-	head.CFrame = CFrame.new(0, 2.4, 0)
-	local face = part(model, Vector3.new(0.9, 0.3, 0.2), Color3.fromRGB(30, 30, 30))
-	face.CFrame = CFrame.new(0, 2.5, -0.75)
+	local parts: { BasePart } = {}
+	local lift, labelY = 1.7, 4.6
+	if look then
+		-- The chosen appearance (B077). The torso is the pivot.
+		local blocks = creation.figure(look)
+		lift = blocks[1].y
+		local top = 0
+		for _, b in blocks do
+			local p = part(model, Vector3.new(b.w, b.h, b.d), Color3.fromRGB(b.c[1], b.c[2], b.c[3]))
+			p.CFrame = CFrame.new(b.x, b.y - lift, b.z)
+			table.insert(parts, p)
+			top = math.max(top, b.y + b.h / 2)
+		end
+		labelY = math.max(6.3, top + 1.2) - lift
+	else
+		local torso = part(model, Vector3.new(2, 3.4, 1.2), color)
+		local head = part(model, Vector3.new(1.4, 1.4, 1.4), Color3.fromRGB(225, 190, 150))
+		head.CFrame = CFrame.new(0, 2.4, 0)
+		local face = part(model, Vector3.new(0.9, 0.3, 0.2), Color3.fromRGB(30, 30, 30))
+		face.CFrame = CFrame.new(0, 2.5, -0.75)
+		parts = { torso, head, face }
+	end
+	local body = parts[1]
 	model.PrimaryPart = body
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(160, 26)
-	bb.StudsOffsetWorldSpace = Vector3.new(0, 4.6, 0)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, labelY, 0)
 	bb.AlwaysOnTop = true
 	bb.Adornee = body
 	bb.Parent = body
@@ -129,7 +152,9 @@ local function make(r: Rigs, m: any, index: number): View
 	model.Parent = r.folder
 	return {
 		model = model,
-		parts = { body, head, face },
+		parts = parts,
+		lift = lift,
+		dressed = look ~= nil,
 		label = label,
 		bb = bb,
 		ring = disc(r.folder, 4.5, Color3.fromRGB(255, 240, 120)),
@@ -270,8 +295,14 @@ function rigs.apply(r: Rigs, snap: any, selected: string?)
 	for i, m in snap.members do
 		seen[m.id] = true
 		local v = r.views[m.id]
+		local look = snap.looks and snap.looks[m.id]
+		if v and look and not v.dressed then
+			v.model:Destroy()
+			v.ring:Destroy()
+			v = nil :: any
+		end
 		if not v then
-			v = make(r, m, i)
+			v = make(r, m, i, look)
 			r.views[m.id] = v
 		end
 		local jump = (m.x - v.x) ^ 2 + (m.z - v.z) ^ 2 > 64
@@ -307,7 +338,7 @@ function rigs.step(r: Rigs, dt: number, selected: string, hidden: string?)
 			continue -- nothing changed since the last frame
 		end
 		v.dx, v.dz, v.dfx, v.dfz, v.flags = x, z, v.fx, v.fz, flags
-		local pos = Vector3.new(x * STUDS, if v.down then 0.7 else 1.7, z * STUDS)
+		local pos = Vector3.new(x * STUDS, if v.down then 0.7 else v.lift, z * STUDS)
 		local cf = CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz))
 		v.model:PivotTo(if v.down then cf * LYING else cf)
 		local hide = if id == hidden then 1 else 0

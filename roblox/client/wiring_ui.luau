@@ -23,6 +23,12 @@ local ambush = require(ui.ambush)
 local behavior = require(ui.behavior)
 local guide = require(ui.guide)
 local autonomyData = require(Shared.data.autonomy)
+local creation = require(ui.creation)
+local creationLib = {
+	creation = require(Shared.system.creation),
+	stats = require(Shared.system.stats),
+	data = require(Shared.data.stats),
+}
 local cones = require(script.Parent.render.cones)
 
 local wiring = {}
@@ -45,7 +51,7 @@ local function tag(id: string): any
 	return (info :: any)[id]
 end
 
--- deps: send, snap(), focus(), guard(name, fn)
+-- deps: send, snap(), focus(), guard(name, fn), pad()
 function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	local api: any = {}
 	local view = cones.new(big)
@@ -66,6 +72,8 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	local wantInspect = false
 	local wantPick = false
 	local wantBehavior = false
+	local setup: any = nil -- the new-world flow while it is open
+	local rand = Random.new()
 
 	ctx.request = function(kind: string, id: string?)
 		if kind == "inspect" then
@@ -113,13 +121,46 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		return {}
 	end)
 	n.changed = function()
+		if setup and deps.pad then
+			w.pad = deps.pad()
+		end
 		if not deps.guard("menu", w.render) then
 			table.clear(n.stack)
 			deps.guard("menu", w.render)
 		end
+		if setup and not nav.isOpen(n) then
+			local leave = setup.leave
+			setup = nil
+			leave()
+		end
+	end
+
+	-- World settings, then character creation. leave() runs if the player backs out.
+	function api.create(slot: number, replace: string?, leave: () -> ())
+		table.clear(n.stack)
+		setup = {
+			nav = n,
+			send = deps.send,
+			flash = w.flash,
+			leave = leave,
+			roll = function(max: number)
+				return rand:NextInteger(1, max)
+			end,
+			pad = function()
+				return w.pad
+			end,
+		}
+		creation.open(setup, creationLib, slot, replace)
 	end
 
 	function api.pause()
+		if setup then
+			local e = nav.top(n)
+			if e and e.kind == "create" then
+				setup.start()
+			end
+			return
+		end
 		deps.send({ type = "TogglePause" })
 	end
 	function api.isOpen(): boolean
@@ -132,6 +173,22 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		nav.pop(n)
 	end
 	api.move, api.confirm, api.tab = w.move, w.confirm, w.tab
+	if deps.pad then
+		local move = w.move
+		api.move = function(d: number)
+			if setup and not w.pad and deps.pad() then
+				n.changed()
+				return
+			end
+			move(d)
+		end
+	end
+	-- D-pad left and right change a value during creation and switch tabs elsewhere.
+	function api.side(d: number)
+		if not (setup and w.step(d)) then
+			w.tab(d)
+		end
+	end
 	function api.member(d: number)
 		local e = nav.top(n)
 		if e and e.kind == "behavior" and ctx.sheets.behavior then
@@ -263,6 +320,9 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	end
 	function api.failed(reason: string)
 		wantInspect, wantPick, wantBehavior = false, false, false
+		if setup then
+			setup.retry()
+		end
 		if nav.isOpen(n) then
 			w.flash(reason)
 		end
@@ -369,6 +429,7 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		wasPaused = now
 	end
 	function api.reset()
+		setup = nil
 		table.clear(n.stack)
 		table.clear(ctx.sheets)
 		table.clear(ctx.filters)

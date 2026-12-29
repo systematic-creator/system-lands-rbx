@@ -11,6 +11,7 @@ local stealth = require("./stealth")
 local autonomy = require("./autonomy")
 local rescue = require("./rescue")
 local guidance = require("../sim/guidance")
+local creation = require("../system/creation")
 
 local opening = {}
 opening.FLAG = "valewood"
@@ -64,6 +65,7 @@ function opening.setup(st: any): any
 	autonomy.install(st)
 	rescue.install(st)
 	guidance.install(st)
+	creation.install(st)
 	return s
 end
 

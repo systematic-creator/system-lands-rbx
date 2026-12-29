@@ -91,6 +91,9 @@ local fightView = telegraph.new()
 local overhead = plates.new(gui)
 local lead = predict.new()
 
+local usingPad: () -> boolean = function()
+	return false
+end
 local menus = wiringUi.new(gui, GuiService:IsTenFootInterface(), {
 	send = send,
 	snap = function()
@@ -102,7 +105,11 @@ local menus = wiringUi.new(gui, GuiService:IsTenFootInterface(), {
 	guard = function(name, fn)
 		return guard.call(g, name, fn)
 	end,
+	pad = function()
+		return usingPad()
+	end,
 })
+panel.create = menus.create
 
 local r = router.new(function(): string
 	if devLog.isOpen() or panel.isOpen() or menus.isOpen() or (hud and hud.menuOpen()) then
@@ -152,6 +159,9 @@ panel.extra = function()
 	return list
 end
 local pad = gamepad.start(r)
+usingPad = function()
+	return pad.using
+end
 local chud = combatHud.new(hud.root, r)
 hud.root.Visible = false
 
@@ -600,6 +610,12 @@ for action, fn in
 		end,
 		tabNext = function()
 			menus.tab(1)
+		end,
+		sidePrev = function()
+			menus.side(-1)
+		end,
+		sideNext = function()
+			menus.side(1)
 		end,
 		memberPrev = function()
 			menus.member(-1)

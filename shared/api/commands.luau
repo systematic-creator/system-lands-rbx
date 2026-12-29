@@ -50,6 +50,11 @@ commands.SPECS = {
 	CreateWorld = {
 		slot = { kind = "number", integer = true, min = 1, max = 3 },
 		replace = { kind = "string", optional = true },
+		-- B077: world preset and character, encoded by system/creation.
+		preset = { kind = "string", optional = true },
+		name = { kind = "string", optional = true },
+		look = { kind = "string", optional = true },
+		stats = { kind = "string", optional = true },
 	},
 	OpenWorld = { slot = { kind = "number", integer = true, min = 1, max = 3 } },
 	DeleteWorld = {

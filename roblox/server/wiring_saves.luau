@@ -99,6 +99,7 @@ function wiring.new(
 				message = message or err,
 				restore = restore,
 				temporary = temporary,
+				create = if scenario.creates and scenario.creates() then true else nil,
 			},
 		})
 	end
@@ -199,6 +200,15 @@ function wiring.new(
 		if auto then
 			return
 		end
+		local apply: ((any) -> ())? = nil
+		if scenario.creates and scenario.creates() then
+			local fn, refused = scenario.prepare(cmd, user)
+			if not fn then
+				send({ { type = "CommandRejected", reason = refused or "Invalid character" } })
+				return
+			end
+			apply = fn
+		end
 		local seed = rand:NextInteger(1, 999999)
 		local id = slots.newWorldId(function()
 			return rand:NextInteger(1, 36)
@@ -207,6 +217,9 @@ function wiring.new(
 		scenario.populate(st)
 		local w = serialize.attach(st, id, seed)
 		serialize.giveStartingKit(w, st.party.members[1].id)
+		if apply then
+			apply(st)
+		end
 		setup(st, true)
 		goods.install(st)
 		local h, why =
