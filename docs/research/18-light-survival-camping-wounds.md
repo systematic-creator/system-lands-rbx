@@ -115,9 +115,9 @@ Keep Health as the immediate combat resource. Wounds are persistent conditions r
 | **Bruise** | End a fight at or below half Health, or receive a heavy but non-downing hit | None, or a small dialogue mention | None needed | One short rest or one sleep |
 | **Sprain or cut** | End a fight below one quarter Health, or be downed and revived during the fight | Slightly slower movement or attacks, depending on one of two labels: **Sore leg** or **Sore arm** | One bandage reduces the penalty immediately | Half a simulation day if treated; one day untreated |
 | **Serious wound** | Whole party defeated, or a character ends the fight downed | Cannot sprint; attacks and heavy work 20% slower | One bandage plus one herbal poultice; otherwise heals more slowly | Treated: two sleeps. Untreated: three sleeps, and the character moves more slowly while travelling |
-| **Lasting injury** (later) | Only in an optional harsher world setting, after a serious wound, with a warning before that setting is enabled | A non-graphic condition such as a stiff shoulder | Healer treatment over several days, or a wearable brace | Reduced after treatment; never removes the character from play |
+| **Lasting injury** | Possible in every setting after a serious wound, from the first loop on, except in the exempt first tutorial fight (decision 12) | A non-graphic condition such as a stiff shoulder | Healer treatment over several days, or a wearable brace | Reduced after treatment; never removes the character from play |
 
-- Keep **at most one wound** per character in the first loop. A new wound of higher severity replaces the lower one; the same or lower severity does not stack. Later, allow one lasting injury alongside the current wound.
+- From the first loop, keep **at most one ordinary wound** and, separately, **at most one lasting injury** per character in every setting. Lasting injuries always exist (decision 12 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)); chances are proposed in [34 §6](34-stats-combat-formulas-balance.md). A new ordinary wound of higher severity replaces the lower one; the same or lower severity does not stack.
 - The first loop uses recoverable defeat: a downed companion can be revived by an adjacent ally, and otherwise recovers wounded after the fight ([09](09-party-adventuring-core-loop.md)). Reviving gets the character back up with low Health; it does not erase the wound.
 - A companion can help a seriously wounded character travel. Helping slows both characters slightly. The wounded character keeps their own inventory.
 - If no medicine remains, a character can rest and recover naturally. Medicine shortens recovery; it is never required to continue.
@@ -139,9 +139,9 @@ Keep Health as the immediate combat resource. Wounds are persistent conditions r
 Foraging remains a player-directed activity. Companions do not take food belonging to NPCs or open another person's storage.
 
 **Settings:**
-- **Relaxed:** hunger falls at half speed; Fatigue builds at half speed; wounds are limited to bruises and disappear after one sleep.
+- **Relaxed:** hunger falls at half speed; Fatigue builds at half speed; ordinary wounds are limited to bruises and disappear after one sleep. Lasting injuries still exist: when the conditions for a serious wound are met, roll at half the usual chance, and the injury's penalties are halved.
 - **Standard (default):** the rules above.
-- **Demanding (later):** full freshness tracking and optional lasting injuries.
+- **Demanding (later):** full freshness tracking, with lasting injuries as in every setting.
 - **Accessibility:** disable hunger independently; show expanded text instead of relying on icons; reduce timing pressure by allowing camp menus to pause in solo play; allow all camp actions to be completed with a single confirmation.
 
 **Phone:** show a small icon on a portrait when a character is hungry, tired, or wounded. Tapping the party supply indicator opens Supplies. Use one **Camp** button that changes to the next likely action, while a long-press opens all camp actions.
@@ -172,7 +172,7 @@ Only active Paths earn steps. Dormant Paths gain nothing. Automatic actions by a
 | Simple three-state freshness, supporting Dry Store | Different spoilage rates for each food type and advanced storage |
 | Reusable travelling camp, fire, cook, short rest, and sleep | Weather effects on camp and multiple camp upgrades |
 | Four Fatigue bands and soft hunger effects | Additional food effects tied to weather |
-| Bruise, sprain or cut, and serious wound; bandage and herbal poultice | Lasting injuries and harsh world settings |
+| Bruise, sprain or cut, serious wound, and lasting injuries; bandage and herbal poultice | Harsh world settings |
 | Default automation, Relaxed setting, and phone and Xbox warnings | Settlement-wide food management |
 
 All camp objects can be built from Roblox primitive blocks, cylinders, and wedges. No survival benefit requires Robux.

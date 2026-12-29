@@ -44,7 +44,7 @@ Nothing moves while paused. Plans are shown as previews only.
 
 ### 2.2 Phone (touch) flow (proposal)
 
-1. **Enter pause:** tap the Pause button (top corner, inside safe insets), or switch to top-down if the setting "pause when entering top-down" is on.
+1. **Enter pause:** tap the Pause button (top corner, inside safe insets). Switching to top-down never pauses, and there is no setting for it (decision 5 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)).
 2. **Confirm paused state:** a "Paused — planning" banner appears; the world stops.
 3. **Select:** tap a party member, or tap portraits in the party bar; tap "All" to select the party.
 4. **Plan move:** tap a destination to set it; tap further points to add waypoints. Drag an existing waypoint to adjust it.
@@ -59,7 +59,7 @@ Gesture rule: one-finger drag on empty ground pans; taps place or select; waypoi
 ### 2.3 Xbox controller flow (proposal)
 
 1. **Enter pause:** press the Pause/plan button (for example Menu or a dedicated button; final mapping to be decided).
-2. **Select:** bumpers cycle members; both bumpers select all; hold both bumpers and aim the reticle to pick one member.
+2. **Select:** bumpers cycle members; both bumpers select all; hold both bumpers and aim the reticle to pick one member. This applies only while no System menu is open; controller prompts show the bumpers' current action.
 3. **Plan move:** move the ground reticle with the left stick; press A to set a destination; press A again on further points to add waypoints.
 4. **Queue action:** press X on a target or waypoint to open the action radial.
 5. **Edit:** press Y on an order marker to open edit options (reorder, delete); press B to undo the last change or cancel the current placement.
@@ -90,7 +90,7 @@ Gesture rule: one-finger drag on empty ground pans; taps place or select; waypoi
 3. **Plan runs out:** the member falls back to its role behaviour; it does not start new risky actions on its own.
 4. **Plan invalid** (target gone, path blocked): skip to the next queued order if still valid; otherwise fall back to role behaviour and show a small notice on the portrait.
 5. **Interrupted by danger:** if a member is attacked, it defends itself or follows its role; its remaining plan is kept but paused for that member.
-6. **Auto-pause option:** optional automatic pause when a party member is downed, a plan finishes, or a new enemy appears. Off by default for exploration, on by default for combat (proposal to test).
+6. **Auto-pause option:** optional automatic pause when a party member is downed, a plan finishes, or a new enemy appears. Off by default in both exploration and combat. The exception is the optional auto-pause in the opening's first fights (decision 17). See [43 §6](43-accessibility-and-controls.md).
 7. **Direct control:** switching to direct control of one character resumes real time; other members continue plans or roles.
 
 ---
@@ -156,10 +156,10 @@ Trade-off summary: for the first release the game is solo / private-server only,
 
 ## 8. Open questions
 
-- Does entering top-down always pause, or only when the player chooses?
+- ~~Does entering top-down always pause?~~ Resolved by decision 5: switching to top-down does not pause.
 - Should Resume have a countdown?
 - Which automatic behaviours are allowed when a plan runs out?
-- Should auto-pause triggers be on by default?
+- ~~Should auto-pause triggers be on by default?~~ Proposed resolution: off by default, except the optional auto-pause in the opening's first fights (§4).
 - How are plans shown for members outside the current view?
 - Multi-human pause rules, if private servers later allow more than one human player.
 

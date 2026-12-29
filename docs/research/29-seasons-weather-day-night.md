@@ -24,14 +24,14 @@ The Wartales sources checked describe terrain such as snow and swamp, but do not
 
 Use four seasons of **14 days**, for a **56-day year**, chosen by the owner ([vision §5, decision 25](../vision.md#5-decisions--owner-2026-12-28)). This is shorter than RimWorld's 60-day year. A player who sleeps through nights will see seasons change sooner.
 
-| Season | Days of year | Temperate Valewood character later |
+| Season | Days of year | Temperate Valewood character |
 | --- | --- | --- |
 | **Spring** (starting season) | 1–14 | New leaves, regular rain, normal crop growth |
 | **Summer** | 15–28 | More clear weather, occasional storms, normal crop growth |
 | **Autumn** | 29–42 | Colored leaves and more rain and fog, normal crop growth |
 | **Winter** | 43–56 | Snow possible; outdoor crops grow more slowly but do not die solely because of the season |
 
-At uninterrupted 1×, one season takes **280 minutes** (4 hours 40 minutes) and a year takes **1,120 minutes** (18 hours 40 minutes). At 5×, a season takes 56 minutes. The first Valewood version can remain in spring visually while the calendar still records days.
+At uninterrupted 1×, one season takes **280 minutes** (4 hours 40 minutes) and a year takes **1,120 minutes** (18 hours 40 minutes). At 5×, a season takes 56 minutes. The shared 56-day calendar and all four seasons exist from the start (decision 25). When the calendar passes spring, show simple seasonal changes. Elaborate festivals, crop effects, snow, storms, and most extra seasonal audio come later.
 
 | Phase | Game time | Real time at 1× |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The simulation publishes a read-only environmental state: day, season, phase, re
 | **Fog** | Shorten detection; combat silhouettes and warnings remain clear | No additional movement penalty; show nearby road markers | Normal | Prey are harder to spot | Shorten recognition distance | First |
 | **Storm** | As rain; lightning is visual only | Later: off-road travel **20% slower**; roads **5% slower** | No additional crop effect | Most animals and residents seek shelter | Later: reduce hearing range | Later |
 | **Snow** | Slightly reduced distant visibility | Later: off-road travel **10% slower**; roads unchanged | Winter crop growth later | Some animals change forage areas; residents spend more time indoors | Normal by day; snow can show tracks later | Later |
-| **Season change** | None by itself | Only through weather | Changes optional wild plants; modifies later crop growth | Seasonal routines and optional festivals | None | Later |
+| **Season change** | None by itself | Only through weather | Changes optional wild plants; modifies later crop growth | Seasonal routines and optional festivals | None | Simple visual changes first; other effects later |
 
 When several conditions reduce the same detection distance, apply only the strongest reduction. Proposed reduction for night or fog: **25%**. A witness near a lamp or fire uses normal recognition distance. Notoriety still grows **when, and only if, word of the crime spreads**. Travel penalties combine with the transport rules in [26](26-mounts-caravans-travel-logistics.md).
 
@@ -133,11 +133,11 @@ Food, camping, and Fatigue remain as described in [18](18-light-survival-camping
 
 | Stage | Include |
 | --- | --- |
-| **1. First Valewood loop** | Shared 20-minute day and saved calendar; four daily phases; Clear, Cloudy, Rain, and light Fog; next-period forecast; NPC day/night responses; night and fog recognition changes; sleeping and pausing; compact phone and Xbox indicator |
+| **1. First Valewood loop** | Shared 20-minute day and saved 56-day calendar with four 14-day seasons; simple seasonal visual changes once spring ends; four daily phases; Clear, Cloudy, Rain, and light Fog; next-period forecast; NPC day/night responses; night and fog recognition changes; sleeping and pausing; compact phone and Xbox indicator |
 | **2. First expansion** | Additional waiting choices; independent weather in more regions; modest rain effects on off-road travel; sheltered-camp presentation |
-| **3. Seasons and colonies** | Four 14-day seasons with changing foliage colors, optional plants, festivals, and crop growth; snow and storms |
+| **3. Seasonal detail and colonies** | Richer seasonal visuals, optional plants, elaborate festivals, and crop growth; snow and storms |
 | **4. Later or leave out** | Unusual weather events through the living-world system; detailed temperature survival remains out of scope |
 
-If the first version must be smaller, keep day and night with clear weather, then add rain and fog before adding any seasonal mechanics.
+If the first version must be smaller, keep day and night with clear weather, then add rain, fog, and simple seasonal changes. Keep the shared four-season calendar regardless.
 
 **Owner decisions needed:** approve exact forecasts and the private-server time-control rule. The 20-minute day and 56-day year are settled ([vision §5, decision 25](../vision.md#5-decisions--owner-2026-12-28)).

@@ -148,7 +148,7 @@ Keep planning edits as proposed orders until resume, or apply them to a plan que
 | Scenario | Contents |
 | --- | --- |
 | 0. Baseline | Valewood terrain with only the controlled character |
-| 1. First loop | Six-character party plus 0, 6, 12, then 24 active enemies or NPCs; repeat with and without combat |
+| 1. Party stress test | Six-character party plus 0, 6, 12, then 24 active enemies or NPCs; repeat with and without combat. The first-loop case is the three-character party in [42 §3](42-technical-prototypes-performance-budget.md). Party members count within the 24 full rigs (§2); loads above that cap only probe the limit |
 | 2. Local settlement | 10, 25, then 50 workers gathering, hauling, and crafting |
 | 3. Kingdom | 1, 3, then 6 settlements with 50 residents each, split between nearby and distant |
 | 4. Abstract load | 100, 500, then 1,000 abstract characters on roads and schedules |

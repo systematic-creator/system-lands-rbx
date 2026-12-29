@@ -106,7 +106,7 @@ These have not been decided by the owner:
 - How party size grows from the first companion toward larger parties and a guild.
 - How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
 - Who controls the pause if a private server has more than one human player.
-- Whether mounted combat ships in the first playable or right after it.
+- Which specific build includes mounted combat. Decision 16 settles the order: it is included from the start and built after on-foot party combat is solid, so it need not block the first playable.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
 - The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
 - The order in which banditry, non-combat businesses, and colony management are added after the first loop.

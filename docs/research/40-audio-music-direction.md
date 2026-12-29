@@ -48,9 +48,9 @@ Every Roblox asset ID below is intentionally **blank** for the lead to fill afte
 | `aud.amb.kestrow` | Northern forest, icy wind, rocky surf | Later | |
 | `aud.amb.merrowen` | Warm coast, seabirds, gentle surf | Later | |
 | `aud.amb.spring` | Bright morning birds and flowing streams | First | |
-| `aud.amb.summer` | Insects and fuller daytime bird calls | Later, with seasonal presentation | |
-| `aud.amb.autumn` | Dry leaves and occasional distant birds | Later, with seasonal presentation | |
-| `aud.amb.winter` | Muffled wind and very few birds | Later, with seasonal presentation | |
+| `aud.amb.summer` | Insects and fuller daytime bird calls | Later; reuse the existing Valewood ambience meanwhile | |
+| `aud.amb.autumn` | Dry leaves and occasional distant birds | Later; reuse the existing Valewood ambience meanwhile | |
+| `aud.amb.winter` | Muffled wind and very few birds | Later; reuse the existing Valewood ambience meanwhile | |
 | `aud.amb.dawn`, `aud.amb.night` | Dawn birdsong; night insects and distant owl-like calls | First | |
 | `aud.weather.rain` | Gentle rain loop; stop this layer in Clear and Cloudy weather | First | |
 | `aud.weather.storm` | Heavy rain and distant, moderate thunder | Later | |
@@ -146,6 +146,8 @@ Listen to every selected asset in full before recording its ID. Exclude lyrics o
 | First Valewood loop | Mount phase | Later |
 | --- | --- | --- |
 | Entries marked **First**, including Valewood day and night, rain, six creature types, on-foot combat, magic, UI, and Concord sites | Mounting, riding, mounted attacks, and mount defeat | Other regions, later weather and seasonal ambience, colony raid warnings, businesses, and festivals |
+
+The shared four-season calendar runs from the start. When simple seasonal changes appear after spring, keep using the first-loop ambience; most extra seasonal audio stays deferred.
 
 ### Open questions for the owner
 1. Should exploration music default to intermittent passages or play continuously?

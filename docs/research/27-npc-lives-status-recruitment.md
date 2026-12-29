@@ -87,8 +87,8 @@ Use separate deterministic seed streams for household, identity, Path history, i
 ### Generation order
 
 1. **Create the population outline at world creation or when defining a region.** Create stable IDs for initial residents and link each ID to a household and, where applicable, a job slot. This outline can itself be reconstructed from the settlement seed.
-2. **Generate on first meeting or inspection.** Walking up to an NPC, speaking, entering combat with that NPC, or inspecting them generates the record. Seeing only a distant crowd does not need to generate everyone.
-3. **Build the household blueprint first.** If the player inspects either spouse, the same household blueprint gives both spouses the same names, ages, home, and shared history.
+2. **Generate on first meeting or inspection.** Walking up to an NPC, speaking, entering combat with that NPC, or inspecting them generates the record. Seeing only a distant crowd does not need to generate everyone. Unseen people can be held as cohorts, and a birth, death, marriage, or inheritance affecting an ungenerated NPC saves only a minimal lineage record and pending delta, as in [41 §7](41-data-schemas-save-format.md).
+3. **Build the household blueprint first, applying saved lineage and life events before filling in details.** If the player inspects either spouse, the same household blueprint gives both spouses the same names, ages, home, and shared history.
 4. **Build the individual's history.** Choose an age-appropriate origin and sequence of short history chapters. Assign Paths and proficiencies that fit those chapters. Keep to [01](01-unified-path-system.md): 4 shared slots growing to 6, 1 Class slot, and the dedicated Profession slot only after reaching Tier 3 of or completing a Profession Path in a shared slot. Basic, Advanced, and rare Elite Class Paths have 5 Tiers; standard Elite Paths have 3. No generic character level.
 5. **Use workplace blueprints.** An employer and worker refer to the same workplace and assignment. If a workplace has three job slots, generation cannot assign six workers to it.
 6. **Apply earlier changes.** Apply any life events that affected the NPC before the player met them.
@@ -111,7 +111,7 @@ Use separate deterministic seed streams for household, identity, Path history, i
 - Store a settlement-wide event, such as a raid or the closing of a workshop, once in the settlement's event history.
 - If the event affects a specific ungenerated NPC, store a small **pending life delta** under that NPC's stable ID: for example, lost job, moved home, or spouse died.
 - If a spouse has been met and the other has not, an event affecting the unmet spouse still updates the shared household record.
-- On first generation, create the baseline and then apply pending deltas in simulation-time order. Remove the pending deltas only after their effects are included in the saved state.
+- On first generation, load saved lineage and the pending deltas in simulation-time order first, then fill in the remaining baseline details so they agree with those records. Remove the pending deltas only after their effects are included in the saved state.
 - A dead ungenerated NPC keeps a small death record so the same ID cannot reappear alive.
 
 ### Saves and content updates
@@ -125,7 +125,7 @@ Store the NPC generator version in the world save. Each player has three separat
 | Event | Can be caused by | Effect on life and Paths | Likely effect on recruitment |
 | --- | --- | --- | --- |
 | **Marriage or new partnership** | World; player may help two characters meet | Adds a mutual family link and possibly a shared home | Usually less willing to leave home |
-| **Birth or taking in family** (later) | World | Adds a family member with a new stable ID; time skips for aging remain an owner choice | Less willing to travel; may accept work near home |
+| **Birth or taking in family** (from the start) | World; adult households | Adds a family member with a new stable ID and compact lineage links; NPCs age in coarse ticks (decision 22) | Less willing to travel; may accept work near home |
 | **Death of a family member** | World event, combat, or player action; rare and non-graphic | Ends the living relationship but keeps the history; transfers property physically to an heir or recorded storage | May become Open, Eager, or withdraw from others, depending on personality and cause |
 | **Injury or illness** | Combat, world event | Recovery, including lasting injuries that medicine can heal ([vision §5](../vision.md#5-decisions--owner-2026-12-28)); records the helper | May feel grateful to a rescuer |
 | **Job loss or business closure** | Shortage, raid, employer leaving, player changes to a business | Ends employment; the NPC looks for other work | More willing to join or work elsewhere |
@@ -138,6 +138,8 @@ Store the NPC generator version in the world save. Each player has three separat
 | **Help or harm from the player** | Player | Records a memory and trust change | Helps or harms several recruitment routes |
 
 Use the world-event limits in [23](23-living-world-storyteller-events.md). Personal life events should usually be quiet. Avoid several severe losses for the same household in a short period. By default, party defeat remains recoverable; ordinary NPC deaths are rare, and the owner should decide how often they occur.
+
+Births, aging, families, clans, and houses exist from the start under decisions 22 and 27 in [vision §5](../vision.md#5-decisions--owner-2026-12-28). Use the coarse ticks and compact lineage records proposed in [37 §8](37-cultures-clans-houses-naming.md) and [41 §7](41-data-schemas-save-format.md), including for distant NPCs. The aging rate is still an owner question.
 
 **Player learns through:** the NPC's dialogue, visible changes at home or work, the status menu, companions' comments, or news carried by travelers under [13](13-banditry-crime-notoriety.md) and [23](23-living-world-storyteller-events.md). Show notifications only for people the player knows or has marked as important. Do not announce distant events instantly.
 
@@ -166,10 +168,10 @@ An Unwilling NPC may still offer a **local alternative**: trade, give informatio
 ### Preventing exploitation
 
 - Save the **true cause** of every life event, including whether the player or a party member caused it directly or by order.
-- If the player caused the harm, that harm **does not increase** the NPC's willingness to join. This applies even if the NPC has not identified the player.
-- If the NPC saw the act or later learns who caused it, they refuse recruitment and may become hostile. Ordinary appreciation does not erase this; only an exceptional authored reconciliation could change it, if the owner approves one.
-- Notoriety still follows [13](13-banditry-crime-notoriety.md): it grows **only if word of the crime spreads**, and only applicable factions respond. The recruitment safeguard above is separate and does not create omniscient notoriety.
-- Do not reward repeated sabotage, such as stealing a merchant's stock, paying their resulting debt, and then recruiting them. Manufactured problems do not unlock a positive recruitment response.
+- Harm the player secretly causes **can** make an NPC easier to recruit while the NPC does not know who caused it (decision 21 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)). There is always a nonzero chance of discovery, including after the NPC has joined. Keep all such harm non-graphic and suitable for 13+. It never bypasses Gareth's Home Again requirement.
+- If the NPC saw the act or later learns who caused it, the consequences last: they refuse further recruitment or break an existing relationship, may become hostile, and notoriety can follow. Ordinary appreciation does not erase this; only an exceptional authored reconciliation could change it, if the owner approves one.
+- Notoriety still follows [13](13-banditry-crime-notoriety.md): it grows **only if word of the crime spreads**, and only applicable factions respond. Discovery does not create omniscient notoriety.
+- The same rule covers a manufactured problem, such as secretly taking a merchant's stock and then paying the resulting debt: it can ease recruitment only while undiscovered, with a chance of discovery.
 - Paying a debt transfers existing money to the actual creditor. Repeatedly lending and collecting cannot generate rewards.
 - Recruitment outcomes are saved. Reloading the same saved state gives the same result; do not reroll willingness when opening the menu.
 
@@ -195,7 +197,7 @@ All routes use the party-size and Leadership checks in [15](15-companions-recrui
 | **Event-driven** | Raid, migration, shortage, or another real world event changes circumstances | Meet the NPC and respond to their request | The offer can expire when circumstances change. The NPC remains in the world and can be approached through another route |
 | **Help fulfill a goal** | NPC wants a task completed, such as finding a lost relative or restoring a workplace | Complete the agreed task | Failure does not permanently block other routes unless the player deliberately betrayed the NPC |
 | **Faction or business introduction** | Player has suitable standing or agrees to employ the NPC | Accept an introduction from a faction, employer, or existing companion | Low standing explains what would improve it. Standing changes remain slow |
-| **Turn away from wrongdoing** | An outlaw or hostile NPC surrenders or regrets their situation | Offer a lawful alternative; resolve any crimes under the applicable rules | Refusal leaves the NPC under normal surrender or capture rules. No forced recruitment |
+| **Turn away from wrongdoing** | An outlaw or hostile NPC surrenders or regrets their situation; reformed bandits can be recruited (decision 20) | Offer a lawful alternative; resolve any crimes under the applicable rules | Refusal leaves the NPC under normal surrender or capture rules. No forced recruitment |
 | **Personal quest** | Authored or generated personal goal | Complete the quest and invite the NPC | Follows the quest's own retry rules |
 
 **Party, business, and colony destinations:** show separate choices when the player has those options.
@@ -269,12 +271,12 @@ All character names in these examples are original proposals.
 
 ### A. The farmer
 
-**Initial life:** Tomas Orrel and his wife Edda run a farm west of Asterisk. Tomas's generated history shows an apprenticeship, completion of the available early Tiers of a Profession Path, and current farm work. His Paths must be drawn from the approved Path catalog; if no suitable farming Profession Path exists, use existing approved Paths and proficiencies until the owner approves more. He has a home, a steady job, and family responsibilities: **Unwilling**.
+**Initial life:** Tomas Orrel and his wife Edda run a farm west of Asterisk. Tomas's generated history shows an apprenticeship, completion of the available early Tiers of a Profession Path, and current farm work. His Paths must be drawn from the approved Path catalog and can include an everyday farming Profession Path (decision 23). He has a home, a steady job, and family responsibilities: **Unwilling**.
 
 - **Player asks him to join:** Tomas says he cannot leave Edda and the farm. The status menu lists **Family depends on him**, **Home and farm**, and **Steady work**. It offers alternatives: buy supplies from him, help repair the farm, or ask whether he can guide the party on a short local trip.
 - **A peaceful change:** Edda and Tomas jointly decide that Edda's brother can manage the farm, and Tomas has long wanted to see Asterisk. If Edda agrees, Tomas becomes **Open** to a limited journey. He may leave for a short expedition rather than permanently.
 - **A world raid:** bandits attack the area and, under the world's allowed death rules, Edda is killed. The shared event updates both household records and transfers property once. Tomas becomes **Open** or **Eager**, depending on his personality; he may instead grieve and remain at the farm for a short period. The player learns of the raid from Tomas or from travelers.
-- **Player-caused harm:** the player or an ordered companion kills Edda. The event records the player as the cause. This does not make Tomas more willing to join. If Tomas or a witness identifies the player, Tomas refuses permanently in normal play. If nobody spreads word, no notoriety is added, but the recruitment safeguard still applies.
+- **Secretly caused harm:** the player or an ordered companion secretly arranges for the farm's stored harvest to be lost, shown only through its aftermath. The event records the player as the true cause. While Tomas does not know, the loss can make him **Open** to joining. There is always a chance he finds out. If Tomas learns the truth, the relationship breaks for good: he leaves the party or refuses to join, and may turn hostile. Notoriety grows only if word spreads.
 - **Later business or colony:** even while Unwilling to adventure, Tomas could supply a player's business from his own farm. Moving to a player's colony would require both spouses to agree.
 
 ### B. The apprentice at Asterisk
@@ -283,7 +285,7 @@ A young adult apprentice helps build the Guild Outpost. They are **Open** becaus
 
 ### C. The indebted merchant
 
-A traveling merchant in Valewood owes an established supplier after losing cargo. The player sees the merchant's concern after talking with them. Paying the supplier transfers the player's existing currency to that supplier and closes the debt once. The merchant becomes **Eager** and offers to join the party. Later, the same merchant could manage a player's business instead. If the player originally stole that cargo, the debt resolution does not grant this recruitment benefit.
+A traveling merchant in Valewood owes an established supplier after losing cargo. The player sees the merchant's concern after talking with them. Paying the supplier transfers the player's existing currency to that supplier and closes the debt once. The merchant becomes **Eager** and offers to join the party. Later, the same merchant could manage a player's business instead. If the player originally stole that cargo in secret, resolving the debt can still grant this benefit until the merchant discovers the theft. There is always a chance of discovery, and discovery ends the relationship.
 
 ### D. The guard and the spouse never met
 
@@ -295,16 +297,16 @@ Before the player ever meets this guard, the guard's spouse meets the player on 
 
 | Stage | Include |
 | --- | --- |
-| **First Valewood loop** | Inspect every NPC; four information levels, with a simplified status menu; generated Path histories from approved Paths; household and workplace consistency; authored Gareth; Unwilling, Open, and Eager states with clear reasons; at least two early recruitment opportunities; hire, persuade, rescue, and help routes; a small set of life events such as job loss, injury, loss of home, and taking a Path; saved deltas |
-| **Next addition** | Debt, migration, event-driven recruitment, distant occasional life events, and more detailed family histories |
+| **First Valewood loop** | Inspect every NPC; four information levels, with a simplified status menu; generated Path histories from approved Paths; household and workplace consistency; authored Gareth; Unwilling, Open, and Eager states with clear reasons; at least two early recruitment opportunities; hire, persuade, rescue, and help routes; a small set of life events such as job loss, injury, loss of home, and taking a Path; saved deltas; coarse births and aging; families, clans, houses, marriage, and basic inheritance with compact lineage records; reformed-bandit recruitment |
+| **Next addition** | Debt, migration, event-driven recruitment, more kinds of distant life events, and more detailed family histories |
 | **Businesses and colonies** | Recruiting directly into businesses and settlements; whole households moving; employment changes |
-| **Later optional systems** | Births and aging, inheritance across many generations, advanced inspection abilities, and larger kingdoms |
+| **Later optional systems** | Large succession disputes, ceremonies spanning many generations, advanced inspection abilities, and larger kingdoms |
 
 ## 9. Open questions for the owner
 
-1. Should every NPC's basic Paths be visible on first inspection, or only after meeting or talking, as proposed here?
+1. ~~How much is visible on first inspection?~~ Resolved by decision 19: basic status first, more as the player gets to know the NPC.
 2. How often may ordinary NPCs die from world events when companion defeat is recoverable by default?
-3. Should recruitment include hostile bandits who reform, and should any other NPC groups be excluded besides children and essential role holders?
-4. Should births, aging, and generations be part of the game, and on what time scale?
-5. Should the approved Path catalog be expanded with everyday professions, such as farming and trading, for NPC histories?
-6. Is the proposed anti-exploit rule acceptable: player-caused harm never improves recruitment, even when nobody knows the player caused it?
+3. Reformed bandits can be recruited (decision 20). Still open: should any other NPC groups be excluded besides children and essential role holders?
+4. Births, aging, and family lines exist from the start (decisions 22 and 27). Still open: on what time scale do NPCs age?
+5. ~~Should everyday professions exist?~~ Resolved by decision 23: everyday Profession Paths such as farming and trading exist.
+6. ~~Should player-caused harm never improve recruitment?~~ Resolved by decision 21: undiscovered harm can ease recruitment, with a chance of discovery.

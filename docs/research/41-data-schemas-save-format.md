@@ -37,7 +37,7 @@ Collections are explicit lists or maps under doc 21, so the loader can distingui
 | **Property** | Property ID, current owner ID, permitted users, and location. Inheritance records link to the event that transferred it |
 | **Inventory** | Inventory ID, holder or location ID, item entries, tally amount if this holder carries currency |
 | **Item entry** | Entry ID, item definition ID, quantity, owner ID, stolen-origin reference if any, quality, durability, freshness, and inscribed Rune. Durable gear and quest objects have unique instance IDs under [items](35-items-crafting-recipe-catalog.md) |
-| **Reservation** | Reservation ID, item or resource reference, quantity, job or quest ID, and state. Save only committed claims needed to restore a job; rebuild derived runtime reservations under doc 02 |
+| **Reservation** | Reservation ID, item or resource reference, quantity, job or quest ID, and state. Save only committed claims needed to restore a job; rebuild derived runtime reservations under doc 02. Clarification: committed job and quest claims are authoritative; derived runtime reservations are rebuilt from them and uncommitted claims are released |
 | **Path state** | One Class slot; **4 to 6** shared slots; dedicated Profession slot and its unlock state; Dormant Paths; Completed Paths; Insight reserve; awarded one-time rewards; pending and banked rewards; slot-change times |
 | **Active Path entry** | Path definition ID, completed Tier, and progress in the current Tier. Class progress is **Insight**; other Paths use **steps**. Dormant entries retain completed Tiers only, as in doc 01 |
 | **Proficiencies and skills** | Map of proficiency ID to level and practice progress; known skill IDs, grades, levels, and evolutions; equipped skill slots; unspent stat points; Race Level and Essence |
@@ -69,7 +69,7 @@ World payload
 2. Reconstruct the original content using the saved world seed and generator versions.
 3. Create each generated NPC, household, and region baseline with the independent seed streams in [27 §3](27-npc-lives-status-recruitment.md#3-seeded-lazy-generation-q2--proposal).
 4. Apply saved current-state deltas and changes to cells.
-5. Restore committed jobs and reservations, then rebuild scenes and caches.
+5. Restore committed jobs and claims, rebuild derived runtime reservations from them, release uncommitted claims, and then rebuild scenes and caches.
 
 A delta replaces the saved field rather than replaying every past action. Use a tombstone for a removed generated object or a deceased person so regeneration cannot restore it. Once a site creates loot, save that it was initialized and save the remaining contents; entering again must not create the loot again.
 
@@ -148,7 +148,7 @@ If a split save stops before its root commit, load the previous committed manife
 - Pause and offline time do not advance births or aging. Family, house, and marriage records exist in the first loop; later business and colony records remain empty until those features are built.
 
 ### Open questions for the owner
-1. Should all three world slots be visible from the start?
+1. ~~Should all three slots be visible from the start?~~ Resolved by decision 13: yes.
 2. Should the save system support split writes during the first loop or only read both formats until splitting is needed?
 3. Should every deceased ancestor's compact lineage record be retained indefinitely?
 4. Is the proposed family clock from doc 37 approved for saved worlds?

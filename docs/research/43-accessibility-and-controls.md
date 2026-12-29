@@ -112,7 +112,7 @@ Offer **Off**, **Red-green** with subtype choices for protanopia and deuteranopi
 | Notifications | Standard or fewer nonessential notices | Standard |
 | Hunger | Keep the independent option proposed in doc 18, subject to owner approval | Use existing world rules |
 
-- Decision 17 allows optional auto-pause in the first fights. Auto-pause is separate from changing camera views. Doc 10 also proposes default auto-pause for certain events during combat; unify these into the settings above.
+- Decision 17 allows optional auto-pause in the first fights. Auto-pause is separate from changing camera views. Doc 10 now uses the same defaults.
 - Auto-pause applies in solo play. In a private server with several human players, do not let one player's setting pause everyone until the owner decides who controls pause.
 - Extending timing may lengthen the existing warning before an enemy attack, if the owner approves combat timing assistance. Keep warning shapes and damage unchanged. Do not require quick reactions for dialogue.
 - Assists do not reduce rewards, change Path rules, or alter Gareth Ashwood's recruitment requirement. Keep storyteller setting—Calm, Standard, or Eventful—separate from accessibility settings.

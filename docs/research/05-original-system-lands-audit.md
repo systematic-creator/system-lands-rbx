@@ -8,10 +8,12 @@ This is a condensed summary of an audit of the original System Lands repository 
 
 ## 1. Canon snapshot
 
+This is a brief summary. The fuller lore summary is in [outline §1](../outline.md#1-premise-and-lore), with history proposals in [32](32-lore-bible-history-timeline.md). Where they differ, owner decisions in [vision §5](../vision.md#5-decisions--owner-2026-12-28) come first.
+
 ### Game and world
 - Three perspectives: **Direct Control**, **Party Command**, and **Settlement Management**. Progression adds options rather than replacing earlier play styles.
 - The world is structured as World → Region → Local Cell → Tile. Cells are square, **32×32 tiles**. Valewood is the starter forest region.
-- The interface and rules are known in-world as **the Great System**. The lost civilization is the **Lost Concord**; **Threshold Trials** gate higher progression.
+- The interface and rules are known in-world as **the Great System**. The lost civilization is the **Lost Concord**; **Threshold Trials** test readiness and act as gates only where the current design already names a gate; they add no new Path or character locks. The failed historical event is the continent-scale Threshold Trial.
 - The player starts as the **Lost Wanderer**, an amnesiac at the Awakening Clearing. The opening leads through rescuing **Gareth Ashwood** and the ruined village to tracks heading east toward **Asterisk**, a Guild Outpost under construction. Gareth's personal arc is **Home Again**. Founding a settlement is optional.
 - **Combat (signed off 2026-12-28):** real-time with tactical pause, matching 3D overhead command that zooms into first- or third-person direct control. World positions carry into combat; there is no free repositioning at the start of a fight.
 
@@ -38,27 +40,27 @@ This is a condensed summary of an audit of the original System Lands repository 
 ### Resolved by the owner (2026-12-28)
 | ID | Original conflict | Resolution |
 | --- | --- | --- |
-| C03 | **Gareth Ashwood:** the Design Bible made him the first permanent companion; the Source of Truth said he does not permanently join at the second village. | Gareth joins as a **temporary teammate in the tutorial** and does **not** permanently join until his **personal quest** is fulfilled. His Home Again arc remains, and settlement stays optional. |
-| C07 | **Combat:** real-time direct control with tactical pause versus the Design Bible's tactical turn-based combat. | **Real-time with tactical pause.** |
+| C03 | **Gareth Ashwood:** the Design Bible made him the first permanent companion; the Source of Truth said he does not permanently join at the second village. | Gareth joins as a **temporary teammate in the tutorial** and does **not** permanently join until his **personal quest** is fulfilled. His Home Again arc remains, and settlement stays optional. See [vision §6](../vision.md#6-relationship-to-existing-canon). |
+| C07 | **Combat:** real-time direct control with tactical pause versus the Design Bible's tactical turn-based combat. | **Real-time with tactical pause.** Positions carry into combat without free repositioning (see §3 and decision 5 in [vision](../vision.md)). |
 
 ### Remaining conflicts
-These were not individually signed off. The suggested handling below is guidance, not a new owner decision.
 
-| ID | Conflict | Suggested handling |
+The cross-document consistency audit ([44](44-cross-document-consistency-audit.md)) proposes the resolutions below. They remain **proposals**, not new owner decisions; see the [resolution log](44a-audit-resolutions.md).
+| ID | Conflict | Proposed resolution |
 | --- | --- | --- |
-| C01 | Cell size: legacy workbook 20×20, older files 25×25, current 32×32. One Codex phrase can be misread as one cell per movement step. | Use 32×32 with tile-by-tile local movement, as System Lands (RBX) already does. |
-| C02 | Some documents list 10 core stats and omit Agility; the Design Bible and implementation have 11. | Keep all 11 stats. |
-| C04 | One document calls the roadblock open; later decisions and code implement a clearable fallen tree. | Treat the fallen tree as the clearable roadblock and update stale descriptions. |
-| C05 | Camera rotation: older directional rotation versus a stationary overhead camera. | Decide separately for the 3D camera; any rotation must actually reproject the view. |
-| C06 | Time speeds above 5× are locked until Village tier; the prototype included a 10× test speed. | Do not treat 10× as release canon. |
-| C08 | An older summary says cross-cell roads are unsupported, while a later authored road network crosses cells. | Keep roads continuous across cells and verify routes and visuals. |
-| C09 | Split-party movement across cells: older documents limit it; later prototypes support per-character crossing and multi-hop routes. | Settle the release rules for split parties. |
-| C10 | Ford topology: 24-tile slab default versus the recommended "Natural Gravel Run" candidate. | Keep the 24-tile default until a change is approved; any topology change needs save relocation. |
-| C11 | Art palette: fully neutral recolorable tiles versus restrained color modulation. | Prefer the later continuous-ground approach. |
-| C12 | Newer road and transition art experiments were never integrated into gameplay. | Do not merge art-only experiments directly into gameplay. |
-| C13 | Older statements say Leadership is the only proficiency or that stats, hunger, and proficiencies have no gameplay effect. | Use the later behavior: Bushcraft and Construction practice, hunger, and Leadership party caps exist. |
-| C14 | Automated or static tests versus real-device proof. | Passing headless tests does not prove the live scene works; verify on devices. |
-| C15 | Older onboarding documents disagree with later documents about source precedence. | Follow explicit owner decisions first, then current canonical design documents. |
+| C01 | Cell size: legacy workbook 20×20, older files 25×25, current 32×32. One Codex phrase can be misread as one cell per movement step. | Use 32×32-tile Local Cells with tile-by-tile movement ([11](11-region-world-streaming.md)). |
+| C02 | Some documents list 10 core stats and omit Agility; the Design Bible and implementation have 11. | Keep all 11 stats, with DEX, AGILITY, and REFLEX separate ([01](01-unified-path-system.md)). |
+| C04 | One document calls the roadblock open; later decisions and code implement a clearable fallen tree. | Every Fallen Tree is a clearable roadblock, with a way around consistent with soft gates ([38](38-valewood-first-loop-quest-content-catalog.md)). |
+| C05 | Camera rotation: older directional rotation versus a stationary overhead camera. | Use stepped quarter turns that reproject the real 3D view, plus reset rotation ([06](06-camera-controls-ux.md)). |
+| C06 | Time speeds above 5× are locked until Village tier; the prototype included a 10× test speed. | Offer Pause, 1×, 2×, and 5× in the first loop. Keep 10× for testing only. |
+| C08 | An older summary says cross-cell roads are unsupported, while a later authored road network crosses cells. | Keep roads continuous across cells and regions, and check routes and visuals during implementation ([11](11-region-world-streaming.md)). |
+| C09 | Split-party movement across cells: older documents limit it; later prototypes support per-character crossing and multi-hop routes. | Allow individual party members to cross cells and follow multi-hop routes in the first loop. Inventories stay separate and discovery is shared ([17 §4](17-exploration-ruins-dungeons-discoveries.md)). Defer larger independent expeditions. |
+| C10 | Ford topology: 24-tile slab default versus the recommended "Natural Gravel Run" candidate. | Keep the 24-tile slab default. Change it only after approval, with save relocation if any saved world uses it. |
+| C11 | Art palette: fully neutral recolorable tiles versus restrained color modulation. | Use continuous ground with restrained color variation (§5 and [08 §3](08-valewood-art-direction.md)), keeping the readability values and the accessibility cues in [43](43-accessibility-and-controls.md). |
+| C12 | Newer road and transition art experiments were never integrated into gameplay. | Integrate an experiment only after a separate review against traversal, readability, and phone and Xbox performance. |
+| C13 | Older statements say Leadership is the only proficiency or that stats, hunger, and proficiencies have no gameplay effect. | Stats, hunger, and proficiencies affect gameplay; Leadership limits party size ([01](01-unified-path-system.md), [18](18-light-survival-camping-wounds.md)). Hunger is in scope and thirst is not. |
+| C14 | Automated or static tests versus real-device proof. | Use automated checks for preliminary verification and require real phone and Xbox tests before accepting the first loop ([42 §4](42-technical-prototypes-performance-budget.md)). |
+| C15 | Older onboarding documents disagree with later documents about source precedence. | Owner decisions first, then signed-off canon and current design documents, following the order in [44 §1](44-cross-document-consistency-audit.md). |
 
 ## 3. Runtime registry prototype baselines
 
@@ -82,7 +84,7 @@ These were not individually signed off. The suggested handling below is guidance
 | Stone knife | 0.50 | |
 | Wooden stake | 0.80 | |
 
-- **Recipes:** sharpened stone (1 stone, on the ground); lashings (2 fiber, on the ground); stone knife (sharpened stone + lashings + wood, on the ground); wooden stake (2 wood + 1 fiber, workstation only).
+- **Recipes:** sharpened stone (1 stone, on the ground); lashings (2 fiber, on the ground); stone knife (sharpened stone + lashings + wood, on the ground); wooden stake (2 wood + 1 fiber, workstation only). Where an output weighs less than its inputs, the difference is proposed to count as consumed-material waste ([35 §7](35-items-crafting-recipe-catalog.md)); weights stay unchanged.
 - **Nodes:** Berry Bush and Fiber Plant hold 8 each; Tree and Stone Deposit hold 6 each; Fallen Tree holds 4 wood and blocks 3 road tiles. All practice Bushcraft.
 - **Construction:** Primitive Shelter (4 wood, 2 fiber); Permanent Outpost (6 wood, 4 stone, 4 fiber).
 - **Work priorities:** tiers 1–4, with a fixed default category order and no hidden dynamic bonuses.

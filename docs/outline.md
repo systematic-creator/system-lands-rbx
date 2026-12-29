@@ -11,13 +11,13 @@ This outline puts the whole design in one place. Follow the links for the detail
 - **Platform.** Roblox, mobile and Xbox first, PC later. System data and rules stay engine-agnostic for a possible later port ([02 — Portability architecture](research/02-portability-architecture.md)).
 - **Audience.** 13+, alcohol-free.
 - **Freedom.** The player chooses how to live: adventurer, bandit, craftsperson, merchant, or leader of a settlement that grows into a kingdom. These are examples, not limits.
-- **World.** The original *System Lands: New Frontier* lore, set on the rediscovered frontier continent.
+- **World.** The original *System Lands: New Frontier* lore, set on the frontier continent (outsiders call it "rediscovered").
 
 ## 1. Premise and lore
 
-- **Setting.** A rediscovered frontier continent, populated by small settlements, Guild expeditions, refugees, factions and native peoples. Other continents and ocean travel come later as expansions (see §2).
+- **Setting.** A rediscovered frontier continent, populated by small settlements, Guild expeditions, refugees, factions and native peoples. Other continents and ocean travel come later as expansions (see §2). Proposed: "rediscovered" is the outsiders' term for the continent, since native peoples already live there, and native dialogue can challenge it ([32](research/32-lore-bible-history-timeline.md)).
 - **The Lost Concord.** A lost civilization that mastered the complementary arts of Runes and Rituals, helped by widespread education and unusually broad magical aptitude. It was specialized rather than advanced in everything.
-- **The Threshold Trial.** The Concord attempted a continent-scale Threshold Trial that used the land itself as a runic ritual structure for large-scale teleportation. It failed catastrophically and left corruption, glitches and anomalies across the continent. Threshold Trials test readiness for what lies beyond the current stage, including possible settlement-tier gates.
+- **The Threshold Trial.** The Concord attempted a continent-scale Threshold Trial that used the land itself as a runic ritual structure for large-scale teleportation. It failed catastrophically and left corruption, glitches and anomalies across the continent. Threshold Trials test readiness for what lies beyond the current stage, including possible settlement-tier gates. They act as gates only where the current design already names one and add no new Path or character locks (proposed wording).
 - **The Great System.** Inhabitants know that status screens, stats, proficiencies, skills, classes and professions exist. It measures capability, not morality or legitimacy. Its nature and purpose stay a mystery: no creator or purpose is canon unless the owner approves one.
 - **The player: the Lost Wanderer.** A Concord-era person displaced forward in time by the failed Trial, who wakes with amnesia at the **Awakening Clearing** in Valewood. Character creation: free visual customization, all 11 stats start at 5 with 10 free points, 3 innate-trait rerolls, and exactly one guaranteed innate Magical Aptitude.
 - **Opening.**
@@ -34,7 +34,7 @@ This outline puts the whole design in one place. Follow the links for the detail
 
 **Soft danger gates.** Regions use soft gates based on danger and terrain, not hard locks (decision 9). Territory ownership does not lock regions either.
 
-**Time and climate.** All regions share one clock and calendar (decision 25). Each region maps the shared date to its own climate profile: temperate, cold, marsh or dry. See [29 — Seasons, weather and day/night](research/29-seasons-weather-day-night.md).
+**Time and climate.** All regions share one clock and calendar (decision 25). Each region maps the shared date to its own climate profile: temperate, cold, marsh or dry. See [29 — Seasons, weather and day/night](research/29-seasons-weather-day-night.md). The 56-day year and its four 14-day seasons run from the first loop.
 
 **Known places and factions.**
 
@@ -53,7 +53,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - dry badlands
 - rare volcanic land
 
-**Anomaly zones and Concord ruins.** Anomalies vary in size. Some are temporary and clear on their own; others persist or expand if neglected. Even after an anomaly closes, changed plants, creatures or resources can keep a place interesting. Concord ruins and dungeons are where Lost Concord history is pieced together. See [17 — Exploration, ruins and dungeons](research/17-exploration-ruins-dungeons-discoveries.md).
+**Anomaly zones and Concord ruins.** Anomalies vary in size. Some are temporary and clear on their own; others persist or expand if neglected. Even after an anomaly closes, changed plants, creatures or resources can keep a place interesting. Concord ruins and dungeons are where Lost Concord history is pieced together. See [17 — Exploration, ruins and dungeons](research/17-exploration-ruins-dungeons-discoveries.md). Proposed definitions of corruption, glitches and anomalies are in [32](research/32-lore-bible-history-timeline.md).
 
 **Later expansions.** Other continents, ocean travel, and the longer arc toward worlds and dimensions are deferred.
 
@@ -63,7 +63,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Everyday Profession Paths** such as farming and trading exist alongside adventuring Paths (decision 23).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
-- **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md).
+- **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
 - **Sessions.** Solo / private-server only at first (decision 1). Three world save slots per player; characters and items never move between worlds (decision 13).
 
 ## 4. The living world
@@ -109,6 +109,8 @@ The exact order of banditry, businesses and colonies is still listed as an open 
 - **Decision 22** (NPCs are born and age from the start) and **decision 27** (family lines, clans and houses from the start) override the original audit, which deferred full generational life simulation, romance, marriage, children and bloodlines. The owner's decisions are canon.
 - Decision 25 replaces the earlier proposed 28-day year with the 56-day year.
 - The original audit flags a story conflict over whether Gareth becomes a permanent companion. The vision settles it: he is temporary in the tutorial and joins permanently only after **Home Again**.
+
+The applied cross-document corrections and the questions still awaiting the owner are listed in the [audit resolution log](research/44a-audit-resolutions.md).
 
 ## 8. Where each owner decision appears
 

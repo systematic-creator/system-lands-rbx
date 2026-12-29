@@ -24,8 +24,8 @@ Propose that a splinter band of Red Gulch Barkcutters razed Gareth's village, na
 | ID and quest | Trigger and objectives | Choices, lessons, and result |
 | --- | --- | --- |
 | `quest.vw.wake` — **A Strange Morning** | Starts at the Awakening Clearing. Pick up an unowned item and follow the landmark east | Optionally gather wood, stone, or fiber, craft one primitive item, and examine the practice stone in doc [33](33-runes-rituals-magic-system.md). The Great System gives one short message pointing east |
-| `quest.vw.rescue` — **The Hunter's Trail** | Find tracks east of the clearing. Follow them to a small captors' camp and free Gareth Ashwood | Slip in while one captor watches the outer path, persuade the captor to leave by offering **5 tallies**, or drive the captor away by fighting. The village remains the normal place for the guided combat lesson. Untie Gareth in every case. Hand him an item to learn that inventories are separate. He joins only as a temporary teammate. The reused Concord stone from doc [32](32-lore-bible-history-timeline.md) serves as a post at this camp |
-| `quest.vw.village` — **Through Fenrahollow** | Reach the ruined village. Survey it from the safe overlook and find the tracks leading east | Give Gareth a movement order from top-down view, then separately pause and plan under doc 24. Meet one weak Greyroot hound. Fight or retreat around it. Defeats remain recoverable |
+| `quest.vw.rescue` — **The Hunter's Trail** | Find tracks east of the clearing. Follow them to a small captors' camp and free Gareth Ashwood | Slip in while one captor watches the outer path, persuade the captor to leave by offering **5 tallies**, or drive the captor away by fighting. The guided combat lesson starts at the first actual fight, normally the village. Untie Gareth in every case. Hand him an item to learn that inventories are separate. He joins only as a temporary teammate. The reused Concord stone from doc [32](32-lore-bible-history-timeline.md) serves as a post at this camp |
+| `quest.vw.village` — **Through Fenrahollow** | Reach the ruined village. Survey it from the safe overlook and find the tracks leading east | Give Gareth a movement order from top-down view, then separately pause and plan under doc 24. Meet one weak Greyroot hound. Fight or retreat around it. If the player avoids combat, keep offering an optional practice lesson later. Defeats remain recoverable |
 | `quest.vw.camp` — **The First Camp** | Leave Fenrahollow or finish the village encounter. Rest at the protected camp | Eat or hand over food, treat a wound, and optionally make a bandage. Save and explain that nothing progresses offline |
 | `quest.vw.tracks` — **Tracks to the East** | Examine the carriage-wheel tracks and footprints. Follow them east | Choose the main track or a side path; Tavi Orrel waits at their junction. Gather an optional resource. A later clearable Fallen Tree blocks the main track; the side path goes around it |
 | `quest.vw.asterisk` — **Asterisk under Construction** | Speak with a resident at the Guild Outpost | Choose among optional offers. Gareth's temporary service ends here, and he remains at Asterisk asking for news of survivors. Any item the player handed him remains his unless physically returned; offer the player a chance to take it back |
@@ -73,7 +73,7 @@ Propose granting the player **Leadership 1** when Gareth first joins temporarily
 | `quest.vw.leaves` — **The Repeated Leaves** | Visit or hear about the coastal anomaly | Observe the leaves and examine the surrounding stones | Leave the anomaly to fade or close it with Settling Circle. Reward: a journal observation; no physical reward |
 
 ### Generated templates
-[16 §7](16-great-system-ui-titles-quests.md#7-first-loop-cut-list--proposal) proposes one simple procedural template for the first loop. Use **The Missing Cart** first. The other templates are proposed small extensions; build them only after the first template works. Every template binds to a real event, reserves its reward on acceptance, and follows doc 16's repetition limits. If no payer can cover the reward, offer no quest.
+[16 §7](16-great-system-ui-titles-quests.md#7-first-loop-cut-list--proposal) proposes one simple procedural template for the first loop. Use **The Missing Cart** first. The other templates are proposed small extensions; build them only after the first template works. Every template binds to a real event, reserves its reward on acceptance, and follows doc 16's repetition limits. If no payer can cover the reward, offer no quest. Decision 8 requires this link to real world events.
 
 | Template ID | Real trigger | Objectives and choices | Reward |
 | --- | --- | --- | --- |
@@ -129,7 +129,7 @@ Every NPC has a simulated life and a status menu. First inspection shows basic s
 | `npc.generated_hire` | Optional generated traveller seeking work at Asterisk | Generate from doc 37 names and doc 27 life records | Hire; show wage before accepting |
 
 The Fenrahollow refugees include adult and child residents generated as households. Children are never recruited.
-If the player secretly harms someone, owner decision 21 applies and overrides the conflicting safeguard proposed in doc 27. No authored quest requires this, and it never bypasses Gareth's rule.
+If the player secretly harms someone, owner decision 21 applies, as described in doc 27. No authored quest requires this, and it never bypasses Gareth's rule.
 
 ## 7. Dungeons, ruins, and anomalies (Q7) — proposal
 
@@ -188,5 +188,5 @@ All paths, quests, and rewards preserve the Path rules in doc 01. No quest chang
 1. Should a splinter band of Red Gulch Barkcutters have razed Fenrahollow, or should another cause be used?
 2. Are the two Home Again endings, rebuilding Fenrahollow or settling at Mossel Rest, suitable, and is Lessa Ashwood a suitable surviving relative?
 3. When should the Lost Wanderer receive Leadership 1: at Gareth's rescue, as proposed here, or at the first permanent recruitment?
-4. Should the tutorial require a direct fight at the village, or allow avoidance as proposed here?
-5. Should additional generated templates remain deferred until The Missing Cart works?
+4. ~~Must the tutorial require a fight at the village?~~ Proposed resolution: avoidance is allowed, with a later practice lesson.
+5. ~~Should additional generated templates wait?~~ Proposed resolution: yes, until The Missing Cart works.

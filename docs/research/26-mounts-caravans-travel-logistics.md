@@ -21,7 +21,7 @@ Sources: [Wartales Attributes](https://wartales.fandom.com/wiki/Attributes), [Wa
 
 ## 2. Encumbrance (Q1) — proposal
 
-Keep individual inventories ([02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants)). The Party sheet may show a combined total, but items do not become a shared inventory. Define one normal character's capacity as **C**; set its numeric value during balancing using the prototype item weights in [05 §3](05-original-system-lands-audit.md#3-runtime-registry-prototype-baselines).
+Keep individual inventories ([02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants)). The Party sheet may show a combined total, but items do not become a shared inventory. Define **C** as a fixed **base transport capacity** unit; [35 §7](35-items-crafting-recipe-catalog.md) proposes 30 weight units, using the prototype item weights in [05 §3](05-original-system-lands-audit.md#3-runtime-registry-prototype-baselines). Each character's personal capacity varies with STR. "Capacity" in the table below means that character's own capacity.
 
 | Load state | Current load | Movement | Other effects |
 | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Keep individual inventories ([02 §1.1](02-portability-architecture.md#11-inheri
 | **Too heavy** | Above 125% | Cannot take the additional item | The item stays where it is |
 
 - Use **Load into…** on a loot screen: choose a character and see their resulting load before confirming. If space is insufficient, offer a partial pickup.
-- **Hand over** requires adjacent characters, as in [09](09-party-adventuring-core-loop.md). If they are apart, the characters walk together before transferring.
+- **Hand over** requires adjacent characters, as in [09](09-party-adventuring-core-loop.md). If they are apart, the player can choose **Walk over** so the giver walks to the recipient, and then confirm the transfer ([39 §6](39-ui-ux-wireframes-spec.md)).
 - **Redistribute heavy goods** is an optional action for adjacent party members. Show a preview and confirm once. Do not move equipped items, marked favorites, or items reserved for a job.
 - Carrying an injured companion adds load to that carrier. Propose a load equal to **50% of C**. If the carrier would exceed 125%, they must first hand over or drop goods.
 - A group travelling together moves at the speed of its **slowest member** unless the player splits it. Show one party-speed label and the character or wagon causing any slowdown.
@@ -46,10 +46,10 @@ Capacity and speed are relative proposals. Animal and wagon inventories are sepa
 
 | Type | Capacity | Speed | Terrain | Acquiring | Damage and combat |
 | --- | --- | --- | --- | --- | --- |
-| **On foot** | 1 C per character | 1× | All walkable tiles and fords | Starting state | Normal combat |
+| **On foot** | Personal capacity (about 1 C, varies with STR) | 1× | All walkable tiles and fords | Starting state | Normal combat |
 | **Handcart** | 2 C | 0.8× with one puller | Roads and open ground; narrow paths, ruins, and fords may require stopping or going around | Build from physical wood and lashings, or buy | Cart can be damaged. In combat, park it; cargo remains inside |
 | **Pack animal** | 3 C | 1× | Roads, open ground, trails, and fords; not narrow ruins | Buy an existing animal from a stable or receive one through a quest | Needs food. In combat, stays behind or follows a retreat order. If downed, cargo stays with the animal and can be recovered |
-| **Riding mount** | 0.5 C of small cargo beyond its rider, who keeps personal equipment | 1.5× on roads; 1.25× on open ground | Roads, open ground, and trails; dismount for narrow interiors | Buy from a stable; not available solely through Robux | Default: rider dismounts when combat starts, at the current position. Mounted combat is deferred |
+| **Riding mount** | 0.5 C of small cargo beyond its rider, who keeps personal equipment | 1.5× on roads; 1.25× on open ground | Roads, open ground, and trails; dismount for narrow interiors | Buy from a stable; not available solely through Robux | Mounted combat is included from the start (decision 16), built in a mounted phase after on-foot combat. Only in builds made before that phase, the rider dismounts at the current position when combat starts |
 | **Wagon** | 6 C | 0.85× on roads; 0.6× on open ground | Roads and wide bridges primarily; cannot cross narrow trails, ruins, or deep water | Build with materials and a draft animal, or buy | Requires a driver and draft animal. Damage reduces speed; a broken wagon stops and retains its cargo |
 
 - A mounted character traveling with walking companions still follows the group-speed rule. Riding mounts improve whole-party speed only for a solo rider or when the rest of the group is also mounted. A rider may split off to scout.
@@ -127,11 +127,12 @@ Use three related forms built on the same transport records:
 | Stage | Include |
 | --- | --- |
 | **First Valewood loop** | Individual carry limits and the four load states; reuse existing item weights. Keep physical handovers. Heavy and overloaded states are enough to teach carrying choices |
+| **Mounted phase** (directly after on-foot party combat is solid) | Riding mounts and mounted combat, included from the start under decision 16 |
 | **First addition after the loop** | One handcart that can be built or rented at Asterisk, with simple loading and unloading |
-| **Later adventuring** | Purchased pack animals and riding mounts; carriage service between discovered stops |
+| **Later adventuring** | Purchased pack animals; carriage service between discovered stops |
 | **Colonies and merchants** | Wagons, player delivery convoys, and repeated supply routes |
-| **Further deferred** | Mounted combat, animal breeding, boats, and Lost Concord gates |
+| **Further deferred** | Animal breeding, boats, and Lost Concord gates |
 
-The player starts solo, so the first loop's carrying rules must work for one character before any companion is recruited ([vision §5](../vision.md#5-decisions--owner-2026-12-28)). The first loop needs only the carrying rules; transport is optional afterward.
+The player starts solo, so the first loop's carrying rules must work for one character before any companion is recruited ([vision §5](../vision.md#5-decisions--owner-2026-12-28)). The first loop needs only the carrying rules. Riding mounts and mounted combat follow in the mounted phase, which need not block the first playable; other transport comes later.
 
 Travel, convoys, and animal food use advance only during simulation time. They freeze when the player presses pause (switching to top-down view does not pause the game) and do not advance while the player is offline ([vision §5](../vision.md#5-decisions--owner-2026-12-28)). Transport makes some terrain easier, but regions remain open through soft gates of danger and terrain; a mount or wagon is never a hard requirement to enter a region.

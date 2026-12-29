@@ -4,7 +4,7 @@
 **Scope:** System Lands (RBX) only.
 **Status:** Research and proposals. Not canon; requires lead review and owner approval.
 
-This report adds a lightweight ecosystem and optional taming. Under [vision §5](../vision.md#5-decisions--owner-2026-12-28), every NPC and character has its own status menu and simulated life. I propose a compact status card for each tamed creature; the owner would decide whether ordinary wild animals also need full Path histories. This report reuses combat roles from [20](20-party-tactical-combat.md), simulation tiers from [12](12-npc-party-ai-offscreen-simulation.md), world events from [23](23-living-world-storyteller-events.md), and transport rules from [26](26-mounts-caravans-travel-logistics.md).
+This report adds a lightweight ecosystem and optional taming. Under [vision §5](../vision.md#5-decisions--owner-2026-12-28), every NPC and character has its own status menu and simulated life. Under decision 24, every creature has a compact status card and tamed creatures get a fuller card (layouts in [39](39-ui-ux-wireframes-spec.md)). Wild animals do not need full Path histories. This report reuses combat roles from [20](20-party-tactical-combat.md), simulation tiers from [12](12-npc-party-ai-offscreen-simulation.md), world events from [23](23-living-world-storyteller-events.md), and transport rules from [26](26-mounts-caravans-travel-logistics.md).
 
 **Verified facts** carry source links and were read on 2026-12-28. Everything proposed for System Lands is a **proposal**, including creature names and values. Reference games are inspiration only.
 
@@ -121,8 +121,8 @@ Use the existing Path System unchanged ([01](01-unified-path-system.md)). Rare E
 
 | Stage | Include |
 | --- | --- |
-| **First Valewood loop** | Fernback deer, Greyroot hounds, and one Mossbell or similar territorial creature; simple hunting and physical drops; habitat population limits |
-| **First taming addition** | Tame Fernback deer or Burrtail through feeding; one travelling creature slot; Follow, Hold, and Retreat |
+| **First Valewood loop** | Fernback deer, Greyroot hounds, and one Mossbell or similar territorial creature; simple hunting and physical drops; habitat population limits; compact status cards for every creature |
+| **First taming addition** | Tame Fernback deer or Burrtail through feeding; one travelling creature slot; fuller cards for tamed creatures; Follow, Hold, and Retreat |
 | **Later** | Rescue and tracking taming methods, more commands, additional Valewood creatures, and domestic animals |
 | **Colonies** | Creature housing, colony work, and storing several tamed creatures |
 | **Further deferred** | Breeding and complex food chains across regions |

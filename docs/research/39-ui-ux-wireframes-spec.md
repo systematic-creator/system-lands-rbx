@@ -274,7 +274,7 @@ A Select   X Switch side   Y Review transfer   B Cancel
 
 - Use the four equipment slots from doc 35: **main hand, off hand, body, and outer clothing**. Show a bow or staff as occupying both hands.
 - Each character and container has separate goods and tallies. A party-wide search lists the holder beside every result and does not create a shared inventory.
-- Transfers require adjacency. If the recipient is too far away, disable confirmation and show **Move closer**. Show reserved items separately; reserved inputs cannot be transferred until released.
+- Transfers require adjacency. If the recipient is too far away, disable confirmation and show **Move closer** with an optional **Walk over** action. Walk over moves the giver to the recipient, following doc 26, and then asks for confirmation; confirmation stays disabled while they are apart. Show reserved items separately; reserved inputs cannot be transferred until released.
 - Show the resulting weight before confirming. Include equipped items in the load under doc 35. Show the resulting load state from [26](26-mounts-caravans-travel-logistics.md). Warn if the recipient would be Overloaded; if the recipient would be Too heavy, above **125%** of capacity, disable the transfer and explain why.
 - Storage owned by someone else shows **Owned by** and marks unauthorized taking as theft under [13](13-banditry-crime-notoriety.md). Confirming drops asks for confirmation; cancelling changes nothing.
 - Selecting items and using buttons never requires dragging.
@@ -388,7 +388,7 @@ A Select/Review   B Cancel   X Switch Buy/Sell   Y Change carrier
 | Scrolling | Vertical scrolling; every scrollable area also has a selectable end control | Focus movement scrolls the selected item into view |
 
 - **Focus order:** start on the first relevant content row or the previously selected row. Move top to bottom and left to right. Keep focus inside an open confirmation until it closes. Restore the previous row afterward.
-- **Tab consistency:** doc 16 and doc 01 both assign bumpers to tabs. Inner tabs take priority so that Paths retains the behavior in [01 §10](01-unified-path-system.md#10-phone-and-xbox-ui-rules). The separate way to reach the main tab bar avoids changing both levels with one press.
+- **Tab consistency:** doc 16 and doc 01 both assign bumpers to tabs. Inner tabs take priority so that Paths retains the behavior in [01 §10](01-unified-path-system.md#10-phone-and-xbox-ui-rules). The separate way to reach the main tab bar avoids changing both levels with one press. Outside menus, in command view, bumpers select party members (docs 06 and 10). Controller prompts always show what the bumpers currently do.
 - **Sizes:** use at least **48dp** for phone touch targets, as in doc 06, with at least **8dp** between adjacent buttons. Keep destructive actions separated from frequently used actions.
 - **Scaling:** use relative panel sizes with minimum and maximum constraints. If text does not fit, wrap it or scroll; do not shrink it below the chosen text size. Keep interactive elements inside safe areas.
 - **Text:** propose body text of **16** logical pixels on phone and a larger equivalent on Xbox, adjusted in testing. Write short labels and full sentences for consequences. Never communicate state by color alone.
@@ -398,7 +398,7 @@ A Select/Review   B Cancel   X Switch Buy/Sell   Y Change carrier
 - Show a persistent time-state label whenever a menu is open during pause.
 
 ### First-loop cut list
-The first loop includes all player, NPC, creature, Path, party, inventory, map, dialogue, recruitment, and trade screens described above. Defer colony raid controls until colonies exist, business and settlement management, paid carriage controls, mounted-combat controls, and an optional custom shortcut wheel.
+The first loop includes all player, NPC, creature, Path, party, inventory, map, dialogue, recruitment, and trade screens described above. Defer colony raid controls until colonies exist, business and settlement management, paid carriage controls, and an optional custom shortcut wheel. Mounted-combat controls are included from the start (decision 16) and are built in a separate mounted phase after on-foot party combat is solid; they need not block the first playable.
 
 ## 10. Open questions for the owner
 1. Should Inventory remain under Status → Carrying, or become a separate System tab?

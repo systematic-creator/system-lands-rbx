@@ -54,7 +54,7 @@ Sources: [RimWorld Save file](https://rimworldwiki.com/wiki/Save_file), [Kenshi 
 - A **world** has its own stable ID and belongs to the user who created it. Store that owner's numeric UserId, not a display name.
 - Use two standard data stores: `SL_PlayerIndex` and `SL_Worlds`. Use separate stores for testing.
 - Player index key: `User_<UserId>`. It lists that user's world IDs and small summaries: world name, last saved time, region, and party size.
-- Offer **3 world slots** initially. A slot is a separate world, not a manual snapshot.
+- Show **3 world slots** from the start (decision 13). A slot is a separate world, not a manual snapshot.
 - World root key: `w_<worldId>`. Use a 20-character world ID. A split section key is `w_<worldId>_<section>_<attempt>`, for example `w_0123456789abcdefghij_r01_3f9a21`. Check every generated key against the 50-character limit.
 - Create a world by first recording a pending world ID in the player index, then writing the world root, then marking the index entry ready. If interrupted, the next session checks that same ID and finishes creation only if a confirmed read shows the root is missing. Never replace an existing world.
 
@@ -180,7 +180,7 @@ Unchanged sections remain referenced by the new manifest. Include the whole worl
 
 For a refused load, avoid changing even the lock if possible: inspect the root first with an uncached read. If compatibility can only be determined after acquiring the lock, release the lock and restore the previous lock state without altering payload or version fields.
 
-After a successful load, rebuild runtime reservations and caches from saved committed work. Uncommitted reservations are released or recreated according to the saved job state; completed cycles are never repeated.
+After a successful load, rebuild runtime reservations and caches from saved committed work. Uncommitted reservations are released or recreated according to the saved job state; completed cycles are never repeated. Clarification, following [41](41-data-schemas-save-format.md): committed job and quest claims are saved as authoritative data, derived runtime reservations are rebuilt from them on load, and uncommitted claims are released.
 
 ## 9. Adapter boundary (Q8) — proposal
 
@@ -194,7 +194,7 @@ After a successful load, rebuild runtime reservations and caches from saved comm
 
 | First loop | Deferred |
 | --- | --- |
-| One solo world, inside a three-slot design that can start with one visible slot | Copying worlds and transferring ownership |
+| All three world slots visible from the start, with no transfer of characters or items between worlds (decision 13) | Copying worlds and transferring ownership |
 | Player index and one inline world root with the same envelope used by split saves | Enabling split writes, unless size testing requires them |
 | Save characters, Paths, NPC life seeds and changes, inventories, discovery, cell deltas, quests, Gareth's tutorial state, and RNG | Business and colony records, added later as empty sections |
 | Session lock, autosave, leave and shutdown saves, safe failure handling | Visitor participation |

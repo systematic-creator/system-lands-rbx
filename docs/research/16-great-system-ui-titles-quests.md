@@ -62,9 +62,9 @@ Rules:
 ## 4. Titles and achievements (Q3) — proposal
 
 - **Achievements** are permanent records of a completed deed. Each unlocks once and records the date in simulation time.
-- **Titles** are a smaller set of achievements that a character can display. Allow one displayed title per character, or none.
-- In the first version, titles give **recognition and cosmetic display only**: a line under the name, some NPC greetings, and a journal entry. They grant no stats, perk, Insight, or Path steps, so they cannot bypass Path limits.
-- If mechanical titles are considered later, they need owner approval and must count toward existing Path bonus caps.
+- **Titles** are Great System recognitions that a character can display, distinct from ordinary recognition-only achievements. Allow one displayed title per character, or none.
+- From the first loop, **every title grants a small situational bonus** (decision 6 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)), for example against one creature type. Titles also show a line under the name, some NPC greetings, and a journal entry.
+- Title bonuses count toward existing perk caps ([33 §8](33-runes-rituals-magic-system.md), [34 §3](34-stats-combat-formulas-balance.md)). They grant no Insight or Path steps and cannot bypass Path limits. Ordinary achievements give recognition only.
 - Do not add a generic level or an achievement score that gates content.
 - Reward different play styles with separate categories: exploration, craft and trade, cooperation, solo travel, and, later, crime.
 - Examples: **Road Finder** (discover a set of Valewood locations), **Mender of Asterisk** (deliver materials for the Guild Outpost), **Walked Alone** (complete an authored outing solo), and, later, **Shadow on the East Road** (complete a known criminal deed).
@@ -74,7 +74,7 @@ Rules:
 
 ## 5. Quest delivery (Q4, Q5) — proposal
 
-**Recommended mix: hybrid.** Use authored quests for the opening, Gareth Ashwood's **Home Again**, other companion stories, and major Lost Concord discoveries. Later, add authored templates filled with real world data for shorter local tasks. Do not generate fully random storylines.
+**Recommended mix: hybrid.** Use authored quests for the opening, Gareth Ashwood's **Home Again**, other companion stories, and major Lost Concord discoveries. Add authored templates filled with real world data from real world events (decision 8) for shorter local tasks: one template in the first loop and more afterward. Do not generate fully random storylines.
 
 A procedural template must define:
 - **Need:** a real shortage, missing person, blocked path, or threat recorded in the world. If no valid need exists, offer nothing.
@@ -110,6 +110,7 @@ Lifecycle: **Lead → Offered → Active → Completed**, or **Declined**, **Aba
 - **Reward:** the builder hands over a physical tool from their own storage, shown when the quest is offered.
 
 ### Example B — procedural later: "The Missing Cart"
+This is the one generated template built in the first loop.
 - **Trigger:** a real caravan loses cargo during travel, and news reaches a settlement.
 - **Notice:** the settlement board names the driver, the road where the cart was last seen, and the known cargo.
 - **Objective:** find the cart using the reported area and return surviving cargo to its owner.
@@ -127,7 +128,7 @@ Lifecycle: **Lead → Offered → Active → Completed**, or **Declined**, **Aba
 
 **Xbox controller**
 - Open the System menu with a dedicated button that does not conflict with the command toggle in 06. Show the current prompt on screen.
-- D-pad or left stick moves focus; **A** confirms; **B** goes back; bumpers switch tabs, consistent with 01 §10. Use triggers to switch characters inside Status.
+- D-pad or left stick moves focus; **A** confirms; **B** goes back; bumpers switch tabs, consistent with 01 §10. Use triggers to switch characters inside Status. In menus, bumpers change the innermost tab set first, following [39 §9](39-ui-ux-wireframes-spec.md).
 - Restore focus to the same row when returning from details.
 - **First-person and third-person:** keep notices within the safe area for televisions, at the upper edges.
 - **Top-down:** the same notices appear without moving controller focus away from the tactical view. A prompt can open Messages if the player chooses.
@@ -137,11 +138,11 @@ Lifecycle: **Lead → Offered → Active → Completed**, or **Declined**, **Aba
 
 | First loop | Deferred |
 | --- | --- |
-| Status window with all 11 stats, condition, Paths summary, and proficiencies | Mechanical titles |
-| Four notification priorities, grouping, and Messages log | Procedural quests beyond one simple template |
+| Status window with all 11 stats, condition, Paths summary, and proficiencies | Broader sets of titles for later regions and play styles |
+| Four notification priorities, grouping, and Messages log | Procedural quests beyond the one simple template built first, The Missing Cart ([38 §4](38-valewood-first-loop-quest-content-catalog.md)) |
 | Opening authored quests, Gareth's personal quest, and a few NPC offers | Guild notice boards across regions |
 | Leads from one or two rumors | Criminal titles, until crime is added |
-| A small set of recognition-only achievements and titles | Multiple tracked objectives and custom journal notes |
+| A small set of titles with small situational bonuses, plus recognition-only achievements | Multiple tracked objectives and custom journal notes |
 | Phone and Xbox navigation | Private-server message sharing |
 
 ## Sources
