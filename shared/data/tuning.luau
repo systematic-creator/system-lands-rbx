@@ -83,6 +83,27 @@ local tuning: { [string]: number | string | boolean } = {
 	lock_renew_seconds = 180,
 	save_target_bytes = 200000,
 	save_inline_limit = 400000,
+
+	-- World generation and trees (spec 3.13).
+	tree_old_chance = 0.2,
+	tree_old_chance_grove = 0.8,
+	tree_ancient_chance = 0.5,
+	tree_dense_chance = 0.02,
+	tree_dense_chance_ancient = 0.15,
+	tree_old_charges = 8,
+	tree_regrow_days = 7,
+	plant_regrow_per_day = 2,
+
+	-- Discovery, streaming and pathing (spec 3.3, 5.2).
+	lookout_radius = 2,
+	party_split_cells = 3,
+	stream_full_radius = 1,
+	stream_reduced_radius = 2,
+	-- Build defaults not given by the spec.
+	stream_unload_margin = 1,
+	path_max_nodes = 6000,
+	path_nodes_per_step = 1500,
+	interact_range = 2.5,
 }
 
 return table.freeze(tuning)

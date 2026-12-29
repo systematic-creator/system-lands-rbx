@@ -69,6 +69,8 @@ commands.SPECS = {
 		qty = { kind = "number", integer = true, min = 1, max = 50 },
 	},
 	TestGrant = {},
+	-- S3: world interaction (B029).
+	Interact = {},
 } :: { [string]: { [string]: FieldSpec } }
 
 local function isPlain(value: any, depth: number): boolean

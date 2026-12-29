@@ -110,3 +110,21 @@ The game now opens on a Worlds menu with three slots. Saves use Roblox DataStore
 1. Use D-pad up/down, A to choose and B to go back in the Worlds menu.
 2. In a world, press D-pad up to open Pack / Save.
 3. Repeat steps 1–7 above with the controller. Check that the delete confirmation starts on **Cancel**.
+
+# S3 streaming (B023–B029)
+
+Worlds now open in a streamed 20 x 12 cell Valewood with coarse geography (the detailed layout comes in M3). Create a new world for this test. You start on the road in cell [2_6]. A roofed hut stands to the north-east, two oaks to the north-west and a lookout post with a yellow flag to the south-west. The S1 test area and its 4-stud block are no longer used. Interacting harvests a whole node at once; this is a stand-in until gathering arrives in M2. Trees on the opening route are always young, so walk one cell north into [2_5] to see varied tree ages.
+
+## Android phone (touch)
+
+1. Walk east along the road until the cell changes to [3_6], then back. Cross 10 times in each view (third person, first person, and top-down with move orders). Ground should always be there ahead of you.
+2. Walk through the hut door. The roof should hide and the label should read "Indoors". In top-down, order a member inside from outside to check pathfinding.
+3. In top-down, pan as far as you can. The explored count must not change.
+4. Use the lookout. The seen count should rise.
+5. Go north into [2_5] and harvest a tree. Note its age. Save and quit, continue, and check the stump is still there with the same age.
+6. Walk east for about a minute and record FPS, frames over 100 ms and memory.
+
+## Xbox (controller)
+
+1. Repeat the steps above. A interacts in direct control. In top-down, use **X → Leader: interact**.
+2. Check that canopies between the camera and your character fade.

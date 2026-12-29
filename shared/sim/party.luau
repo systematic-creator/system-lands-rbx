@@ -33,6 +33,7 @@ export type Party = {
 	terrain: movement.Terrain,
 	pather: movement.Pather,
 	handlers: { [string]: Handler },
+	checkMove: ((x: number, z: number) -> string?)?,
 }
 
 local party = {}
@@ -124,6 +125,8 @@ local function validate(p: Party, m: Member, kind: string, x: number?, z: number
 			return "Choose a place to move to"
 		elseif not movement.walkable(p.terrain, x, z) then
 			return "Can't walk there"
+		elseif p.checkMove then
+			return p.checkMove(x, z)
 		end
 	elseif kind == "Follow" and target ~= nil then
 		if p.byId[target] == nil or target == m.id then

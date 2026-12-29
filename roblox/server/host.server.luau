@@ -17,7 +17,7 @@ local tune = require(Shared.core.tune)
 local remotes = require(RobloxShared.remotes)
 local buildLabel = require(script.Parent.build_label)
 local play = require(Shared.api.play)
-local testS1 = require(script.Parent.test_s1)
+local scenario = require(script.Parent.wiring_world)
 local rigsync = require(script.Parent.rigsync)
 local wiringSaves = require(script.Parent.wiring_saves)
 
@@ -28,7 +28,7 @@ local current = session.new({ registry = registry, tuning = tuning }, {
 	buildLabel = buildLabel.stage,
 })
 
-testS1.area()
+local cells = scenario.newHost()
 local st: any = nil
 local sync = rigsync.new()
 
@@ -59,15 +59,17 @@ local function allow(player: Player): boolean
 	return true
 end
 
-local saves = wiringSaves.new(current.tagIndex, testS1, send, function(nextPlay: any?)
+local saves = wiringSaves.new(current.tagIndex, scenario, send, function(nextPlay: any?)
 	st = nextPlay
 	current.play = nextPlay
 	if st then
+		cells.open(st)
 		sync.frozen = false
 		rigsync.update(sync, st)
 		send({ play.snapshot(st) })
 	else
 		rigsync.clear(sync)
+		cells.clear()
 	end
 end)
 
@@ -96,6 +98,7 @@ commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
 		-- Stepping is driven by the server only.
 		local out = session.apply(current, { command })
 		saves.afterCommand(command.type)
+		cells.update()
 		if command.type ~= "Steer" and command.type ~= "SetOnScreen" then
 			table.insert(out, play.snapshot(st))
 		end
@@ -128,10 +131,12 @@ RunService.Heartbeat:Connect(function(dt: number)
 	if not owner then
 		return -- nothing advances without a player
 	end
+	cells.step()
 	local before = current.steps
 	local out = session.advance(current, dt)
 	if current.steps ~= before then
 		rigsync.update(sync, st)
+		cells.update()
 		table.insert(out, play.snapshot(st))
 	end
 	send(out)
