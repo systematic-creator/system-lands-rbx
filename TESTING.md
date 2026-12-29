@@ -372,3 +372,20 @@ New worlds now open **World settings** and then **Your character** before the op
 1. A chooses a preset. D-pad up and down move, left and right change a value, LB and RB switch tabs, B goes back.
 2. A on **Type a name** opens the on-screen keyboard.
 3. Y starts from anywhere on the character screen. A on **Use defaults** starts at once.
+
+# R15 rigs and animation (B143, B144)
+
+The player, companions, villagers and humanoid foes now have jointed bodies. Beasts keep their old shapes. The build label reads "M3 R15 rigs".
+
+## Android phone (touch)
+
+1. In **Your character**, try each build and headwear. The preview shows arms and legs, and the figure in the world matches.
+2. Walk. Legs and arms swing, and stop into a gentle idle when you stop.
+3. In a test fight, attacks wind up and swing, and a dodge is a quick crouch.
+4. Knock out and carry a guard. The body falls and lies down, then rests across your arms.
+5. Pause mid-walk. Every pose freezes until you resume.
+6. In first person your own body is hidden. Check the frame rate near a group of people.
+
+## Xbox (controller)
+
+1. Repeat the walk, fight, dodge and pause checks with the controller.

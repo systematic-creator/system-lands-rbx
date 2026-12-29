@@ -118,7 +118,9 @@ function plates.step(p: any, fightView: any, views: any, hidden: string?, dt: nu
 			if v.bb and v.bb.Enabled then
 				v.bb.Enabled = false
 			end
-			local at = if adornee then adornee.Position + Vector3.new(0, 4.6, 0) else nil
+			local at = if adornee
+				then adornee.Position + Vector3.new(0, if v.down then 3.6 - v.lift else v.plateY, 0)
+				else nil
 			if at then
 				table.insert(items, {
 					id = "m:" .. id,
@@ -165,8 +167,13 @@ function plates.step(p: any, fightView: any, views: any, hidden: string?, dt: nu
 		if body then
 			table.insert(items, {
 				id = "f:" .. id,
-				at = body.Position
-					+ Vector3.new(0, (b.gui.StudsOffsetWorldSpace.Y - body.Size.Y / 2) + 1.2, 0),
+				at = body.Position + Vector3.new(
+					0,
+					if r.rig
+						then (if defeated and not f.carried then 3 - r.y else r.plateY)
+						else (b.gui.StudsOffsetWorldSpace.Y - body.Size.Y / 2) + 1.2,
+					0
+				),
 				name = b.name.Text,
 				top = b.top.Text,
 				bar = if b.back.Visible then f.hp / math.max(f.max, 1) else nil,

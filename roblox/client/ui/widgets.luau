@@ -193,11 +193,11 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		return cell * g.width + 8
 	end
 
-	-- Front view of a block figure, drawn back to front.
+	-- Front view of the R15 figure, drawn back to front.
 	local function drawFigure(blocks: { any }, top: number): number
 		local h = math.min(viewH, 320)
 		local w = math.min(math.floor(width * 0.26), math.floor(h * 0.7))
-		local k = math.min((h - 16) / 6.2, (w - 8) / 2.8)
+		local k = math.min((h - 16) / 6.8, (w - 8) / 3.6)
 		mapBox.Position = UDim2.fromOffset(8, top)
 		mapBox.Size = UDim2.fromOffset(w, h)
 		mapBox.Visible = true

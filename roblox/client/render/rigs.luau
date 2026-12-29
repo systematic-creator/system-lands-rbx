@@ -2,14 +2,20 @@
 -- Client rigs (B014): smooths between 10 Hz snapshots, freezes on pause, draws dashed order previews.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local creation = require(ReplicatedStorage:WaitForChild("Shared").system.creation)
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local creation = require(Shared.system.creation)
+local rigdef = require(Shared.core.rigdef)
+local r15 = require(script.Parent.r15)
 
 local STUDS = 4
-local COLORS = { Color3.fromRGB(60, 110, 200), Color3.fromRGB(220, 140, 50), Color3.fromRGB(150, 80, 170) }
+local TOPS = { { 60, 110, 200 }, { 220, 140, 50 }, { 150, 80, 170 } }
 
 type View = {
 	model: Model,
-	parts: { BasePart },
+	rig: any,
+	row: any?,
+	carrying: boolean?,
+	plateY: number,
 	label: TextLabel,
 	bb: BillboardGui,
 	ring: BasePart,
@@ -34,6 +40,8 @@ type View = {
 	flags: number?,
 	lift: number,
 	dressed: boolean,
+	lastX: number?,
+	lastZ: number?,
 }
 
 export type Rigs = {
@@ -48,6 +56,8 @@ export type Rigs = {
 	nums: { TextLabel },
 	goalBb: { BillboardGui },
 	selected: string?,
+	bodies: any,
+	speed: number,
 }
 
 local rigs = {}
@@ -76,7 +86,6 @@ local function disc(parent: Instance, diameter: number, color: Color3): Part
 end
 
 local FLAT = CFrame.Angles(0, 0, math.pi / 2)
-local LYING = CFrame.Angles(math.pi / 2, 0, 0)
 
 local function placeDisc(p: BasePart, x: number, z: number, y: number)
 	p.CFrame = CFrame.new(x * STUDS, y, z * STUDS) * FLAT
@@ -103,37 +112,18 @@ function rigs.new(): Rigs
 		goals = {},
 		nums = {},
 		goalBb = {},
+		bodies = r15.pool(6),
+		speed = 1,
 	}
 end
 
 local function make(r: Rigs, m: any, index: number, look: any?): View
-	local model = Instance.new("Model")
+	local top = TOPS[(index - 1) % #TOPS + 1]
+	local color = Color3.fromRGB(top[1], top[2], top[3])
+	local rig = r15.take(r.bodies, if look then creation.layout(look) else rigdef.forPerson(m.id, top))
+	local model, body, lift = rig.model, rig.root, rig.lift
 	model.Name = m.id
-	local color = COLORS[(index - 1) % #COLORS + 1]
-	local parts: { BasePart } = {}
-	local lift, labelY = 1.7, 4.6
-	if look then
-		-- The chosen appearance (B077). The torso is the pivot.
-		local blocks = creation.figure(look)
-		lift = blocks[1].y
-		local top = 0
-		for _, b in blocks do
-			local p = part(model, Vector3.new(b.w, b.h, b.d), Color3.fromRGB(b.c[1], b.c[2], b.c[3]))
-			p.CFrame = CFrame.new(b.x, b.y - lift, b.z)
-			table.insert(parts, p)
-			top = math.max(top, b.y + b.h / 2)
-		end
-		labelY = math.max(6.3, top + 1.2) - lift
-	else
-		local torso = part(model, Vector3.new(2, 3.4, 1.2), color)
-		local head = part(model, Vector3.new(1.4, 1.4, 1.4), Color3.fromRGB(225, 190, 150))
-		head.CFrame = CFrame.new(0, 2.4, 0)
-		local face = part(model, Vector3.new(0.9, 0.3, 0.2), Color3.fromRGB(30, 30, 30))
-		face.CFrame = CFrame.new(0, 2.5, -0.75)
-		parts = { torso, head, face }
-	end
-	local body = parts[1]
-	model.PrimaryPart = body
+	local labelY = math.max(6.3, rig.height + 0.8) - lift
 	local bb = Instance.new("BillboardGui")
 	bb.Size = UDim2.fromOffset(160, 26)
 	bb.StudsOffsetWorldSpace = Vector3.new(0, labelY, 0)
@@ -152,7 +142,8 @@ local function make(r: Rigs, m: any, index: number, look: any?): View
 	model.Parent = r.folder
 	return {
 		model = model,
-		parts = parts,
+		rig = rig,
+		plateY = labelY,
 		lift = lift,
 		dressed = look ~= nil,
 		label = label,
@@ -288,17 +279,23 @@ local function drawMarks(r: Rigs, snap: any, selected: string?)
 	end
 end
 
+local function release(r: Rigs, v: View)
+	v.bb:Destroy()
+	v.ring:Destroy()
+	r15.give(r.bodies, v.rig)
+end
+
 function rigs.apply(r: Rigs, snap: any, selected: string?)
 	r.selected = selected or r.selected
 	r.frozen = snap.speed == 0
+	r.speed = snap.speed or 1
 	local seen: { [string]: boolean } = {}
 	for i, m in snap.members do
 		seen[m.id] = true
 		local v = r.views[m.id]
 		local look = snap.looks and snap.looks[m.id]
 		if v and look and not v.dressed then
-			v.model:Destroy()
-			v.ring:Destroy()
+			release(r, v)
 			v = nil :: any
 		end
 		if not v then
@@ -315,8 +312,7 @@ function rigs.apply(r: Rigs, snap: any, selected: string?)
 	end
 	for id, v in r.views do
 		if not seen[id] then
-			v.model:Destroy()
-			v.ring:Destroy()
+			release(r, v)
 			r.views[id] = nil
 		end
 	end
@@ -334,17 +330,18 @@ function rigs.step(r: Rigs, dt: number, selected: string, hidden: string?)
 		local flags = (if v.down then 1 else 0)
 			+ (if id == hidden then 2 else 0)
 			+ (if id == selected or selected == "all" then 4 else 0)
+		local moved = v.lastX ~= nil
+			and math.abs(x - (v.lastX :: number)) + math.abs(z - (v.lastZ :: number)) > 1e-4
+		v.lastX, v.lastZ = x, z
+		r15.animate(v.rig, dt, moved, v.row, v.carrying, r.frozen, r.speed)
 		if v.dx == x and v.dz == z and v.dfx == v.fx and v.dfz == v.fz and v.flags == flags then
 			continue -- nothing changed since the last frame
 		end
 		v.dx, v.dz, v.dfx, v.dfz, v.flags = x, z, v.fx, v.fz, flags
-		local pos = Vector3.new(x * STUDS, if v.down then 0.7 else v.lift, z * STUDS)
-		local cf = CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz))
-		v.model:PivotTo(if v.down then cf * LYING else cf)
+		local pos = Vector3.new(x * STUDS, v.lift, z * STUDS)
+		v.model:PivotTo(CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz)))
 		local hide = if id == hidden then 1 else 0
-		for _, p in v.parts do
-			p.LocalTransparencyModifier = hide
-		end
+		r15.fade(v.rig, hide)
 		v.label.Visible = hide == 0
 		placeDisc(v.ring, x, z, 0.2)
 		v.ring.Transparency = if (id == selected or selected == "all") and hide == 0 then 0.3 else 1
