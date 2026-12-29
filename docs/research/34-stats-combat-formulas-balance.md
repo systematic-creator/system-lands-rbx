@@ -115,7 +115,7 @@ Apply a listed status only on a successful hit that was not blocked. The chance 
 
 ## 6. Injuries, falls, and recovery (Q5) — proposal
 
-Owner decision 12 says **lasting injuries always exist**, but medicine can heal them. This overrides the proposal in [18 §5](18-light-survival-camping-wounds.md#5-wounds-and-treatment-q4--proposal) that lasting injuries occur only in an optional harsher setting. Keep doc 18's bruise, sprain or cut, and serious wound triggers and treatments.
+Owner decision 12 says **lasting injuries always exist**, but medicine can heal them. [18 §5](18-light-survival-camping-wounds.md#5-wounds-and-treatment-q4--proposal) now follows this decision. Keep doc 18's bruise, sprain or cut, and serious wound triggers and treatments.
 
 | Condition | Proposed precise effect |
 | --- | --- |
@@ -131,7 +131,7 @@ Owner decision 12 says **lasting injuries always exist**, but medicine can heal 
 - **Falls:** measure height relative to the character's own height until tile size is settled. A fall of up to **2** character-heights does no damage. Above that, damage = maximum Health × **8% × (height − 2)**, capped at **80%** of maximum Health. Reduce this by **2% relative per K(AGI)**, limited to a reduction between 0% and 20%. Armor does not reduce falls.
 - A fall causing at least **20%** of maximum Health gives a sore leg; at least **40%** gives a serious wound and rolls for a lasting leg injury. Warn players with visible ledges. Normal walking never causes hidden fall damage.
 - **Treatment:** use doc 18's physical medicine. One bandage and one herbal poultice begin treatment of a lasting injury and halve its effective stat penalty immediately. After **2 sleeps** with that treatment, the injury is fully healed. Without medicine, the lasting injury remains, but the character can still travel and take support or crafting roles. A brace still removes its combat penalty while worn, as in doc 18.
-- Propose that Relaxed also retains lasting injuries, but halves their starting chance and their penalties. Ask the owner to confirm this change to doc 18's Relaxed setting.
+- Relaxed also retains lasting injuries, but halves their starting chance and their penalties.
 - **Downed:** at 0 Health, a character is downed. An adjacent ally revives them; propose a **2-second** revive to **25%** of maximum Health. If a whole party is defeated, everyone wakes at the last camp or shelter at **30%** Health with the recoverable dropped pack described in [09](09-party-adventuring-core-loop.md). No permanent loss by default.
 - **Natural recovery:** no automatic Health recovery during combat. Outside combat, a short rest restores **10%** of maximum Health, and sleep restores **50% + 2% × K(VIT)**, limited to **40–70%**. Starvation prevents this natural recovery under doc 18. Restoring Health does not remove wounds.
 
@@ -165,7 +165,7 @@ Count an ordinary Greyroot hound as **1** budget unit and a Mossbell as **2**. A
 
 These are encounter bands, not character levels or Path Tiers. Do not scale enemies to the player's equipment or stats. Storyteller settings change how often events occur, not these formulas.
 
-**Mounted combat, deferred:** when combat starts, riders currently dismount at their current position ([26](26-mounts-caravans-travel-logistics.md)). Later, a mounted charge after moving at least **3 tiles** may add **+20%** to one heavy attack, within the same additive damage cap. Mounts have their own Health; damage goes to the intended target only. A downed mount leaves the rider standing beside it without added fall damage, and the mount recovers under existing creature rules.
+**Mounted combat, included from the start (decision 16):** built as a separate mounted phase after on-foot party combat is solid, so it need not block the first playable. Until that phase, riders dismount at their current position when combat starts ([26](26-mounts-caravans-travel-logistics.md)). In the mounted phase, a mounted charge after moving at least **3 tiles** may add **+20%** to one heavy attack, within the same additive damage cap. Mounts have their own Health; damage goes to the intended target only. A downed mount leaves the rider standing beside it without added fall damage, and the mount recovers under existing creature rules.
 
 ## 8. Worked examples (Q7) — all values are tunable proposals
 
@@ -205,11 +205,12 @@ A different allocation for a caster puts **+5 INT** and **+5 WIS** into those st
 | Fixed hit, block, dodge, and critical rules | Parry rewards and complex resistances |
 | Cut, Slowed, Stunned, and later-opening Burning | Poisoned and Shaken |
 | Wounds, lasting injuries, medicine, falls, recoverable defeat | Optional permanent death |
-| Encounters for 1–3 human party members | Larger parties and guild battles; mounted combat |
+| Encounters for 1–3 human party members | Larger parties and guild battles |
+| On-foot combat | Mounted combat, included from the start but built as a separate phase after on-foot party combat (decision 16) |
 
 ## 10. Open questions for the owner
 
-1. Should lasting injuries exist on Relaxed as well, given decision 12, and should they heal only through medicine?
+1. Should lasting injuries heal only through medicine? (They exist on Relaxed as well, under decision 12.)
 2. Is a base hit chance of 85% suitable for direct control, or should a direct physical strike that connects always hit?
 3. Which Leadership caps should be final, and when does the Lost Wanderer receive Leadership?
 4. Should a fighting tamed creature increase the enemy budget?

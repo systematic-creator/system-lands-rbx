@@ -38,6 +38,8 @@ Place content by **travel time**, because tile size and movement speed are not y
 
 Never require two characters to stand on separate switches at once. If a party can open a side passage together, give a solo player another slower or less direct way to reach the same room.
 
+**Anomalies:** follow the definitions in [32 §5](32-lore-bible-history-timeline.md), within the limits of [outline §2](../outline.md#2-the-continent). Corruption is a lasting alteration, a glitch is a short interruption or repetition, and an anomaly is an area where such effects concentrate. Anomalies can be temporary, persistent, or expanding. An anomaly may sit at or near a ruin or vault; it does not change the vault layout in §3.
+
 ## 3. Ruins and dungeon construction (Q2) — proposal
 
 - **Hand-build** the opening sites, major landmarks, the entrance and final room of each important dungeon, and anything tied to the main story.

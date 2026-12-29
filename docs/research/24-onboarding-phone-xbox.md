@@ -33,13 +33,15 @@ Aim for about **15–20 minutes**, with no penalty for taking longer or stopping
 | 1. Wake | Awakening Clearing. Start in third-person view. Pick up an unowned item and follow a visible landmark. | Move, look, and interact. The Great System gives one short message explaining the eastern direction. |
 | 2. Find Gareth | Examine signs along the way, then rescue Gareth Ashwood. | Interacting with tracks and objects; reading footprints without relying only on arrows. |
 | 3. Travel together | Gareth joins temporarily. Hand him an item, then let him follow. | Each character has a separate inventory. Gareth is a temporary teammate; his permanent recruitment requires his personal quest later. |
-| 4. First fight | At the ruined village, meet one weak enemy that can be seen beforehand. Fight in direct control. | Attack, defend or avoid, and read a telegraphed attack. |
+| 4. Village encounter | At the ruined village, meet one weak enemy that can be seen beforehand. Fight in direct control, or avoid it. | Attack, defend or avoid, and read a telegraphed attack. |
 | 5. Command view | Before a second small encounter, offer the top-down view while the game continues running. Give one simple order. Then separately pause, plan a move, and resume. | Top-down command and pause are different controls. |
-| 6. Recover | After combat, eat or hand over food, treat a wound, and rest at the first camp. | Food, wounds, and resting. A defeated companion can recover. |
+| 6. Recover | After the village encounter, eat or hand over food, treat a wound, and rest at the first camp. | Food, wounds, and resting. A defeated companion can recover. |
 | 7. Follow the tracks east | Gather an optional resource and choose between the main track and a nearby side path. | Paths grow through actions. Show the first Path notice after it occurs. |
 | 8. Reach Asterisk | Speak to a resident at the Guild Outpost and choose among a few optional offers. | The core adventure loop, different ways to play, and Save and quit. |
 
 Save at the first camp and show how to quit and continue. Explain that the world and businesses stop while the player is offline ([vision §5](../vision.md#5-decisions--owner-2026-12-28)). A permanent first companion appears early through the recruitment rules in [15](15-companions-recruitment-relationships.md), preferably by Asterisk; the player may also continue alone.
+
+Start the guided combat lesson at the first actual fight. This is usually the village encounter, but it can be an optional fight with Gareth's captor ([38 §2](38-valewood-first-loop-quest-content-catalog.md)). The opening order stays the same. If the player avoids combat, keep offering an optional practice lesson later.
 
 **Teaching views:**
 1. **Direct control:** begin in third person. Introduce first person as an optional choice after the player reaches Gareth, or when the player switches to it themselves.

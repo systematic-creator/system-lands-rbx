@@ -31,6 +31,8 @@ Carried over from the original System Lands (see [05 — Original System Lands a
 
 **Signed-off canon affecting the core (2026-12-28):** combat is **real-time with tactical pause**. Proficiencies remain the underlying tracks, and Professions are folded into **Profession Paths**, unlocked by viable activities that often combine several proficiencies. **Essence** is folded into **Race Level**; **Insight** remains separate Class Path progress. See [01 — Unified Path System](01-unified-path-system.md).
 
+**Note on reservations (proposed clarification).** Clarification, following [41](41-data-schemas-save-format.md): committed job and quest claims are saved as authoritative data, derived runtime reservations are rebuilt from them on load, and uncommitted claims are released.
+
 ## 2. Proposed repository structure
 
 ```

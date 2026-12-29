@@ -171,9 +171,9 @@ These controls match the controller conventions in [01 §10](01-unified-path-sys
 | --- | --- |
 | Player away adventuring | Businesses continue during active play using off-screen simulation. Same materials, recipes, and work rules apply. Show a short return summary of completed work and problems. |
 | Tactical pause | All businesses, workers, hunger, and caravans stop. The player may edit bills and priorities; changes apply on resume. |
-| Logged off | **Default: stop.** Save the current state and resume from it on the next session. |
+| Logged off | **Always stop.** Save the current state and resume from it on the next session. |
 
-**Optional offline progression, for owner decision only:** if enabled later, allow a capped period, proposed as one in-game day per absence, and restrict it to safe crafting from already stored inputs. No offline combat, caravan risk, or new purchases. The player chooses whether to enable it. Proposed offline work would give no progression, or reduced progression only if the owner approves a rule that stays consistent with v1. Do not include offline progression in the first business release.
+**No offline progression:** businesses stop while the player is offline (decision 7 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)).
 
 ## 10. Smallest addition and cut list — proposal
 
@@ -186,8 +186,7 @@ These controls match the controller conventions in [01 §10](01-unified-path-sys
 | Managers with spending authority |
 | Automated trade routes and caravans |
 | Multiple craft-house chains and station upgrades beyond one |
-| New Profession Paths, such as Trader |
-| Offline progression |
+| Additional business-focused Profession Paths (everyday Paths such as trading already exist under decision 23) |
 
 ## Sources
 

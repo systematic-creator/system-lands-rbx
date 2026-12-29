@@ -82,7 +82,7 @@ Defenders gain progress only through existing Path rules. Keep [01](01-unified-p
 
 Every attack comes from an existing group and cause selected by [23](23-living-world-storyteller-events.md). Storyteller pacing follows the owner's Calm, Standard, and Eventful settings.
 
-1. **Warning:** give at least **1 simulation day** of warning, following [19](19-colony-campsite-to-kingdom.md). At the prototype 1,200-second day, this is 20 minutes at 1× ([05](05-original-system-lands-audit.md)). Show the attacker, known cause, approximate size, likely approach, any demand, and estimated arrival. Always warn before a colony raid. Do not interrupt direct-control combat with a blocking dialog.
+1. **Warning:** normally give at least **1 simulation day** of warning, with a shorter one if the threat is detected late, following [19](19-colony-campsite-to-kingdom.md). At the prototype 1,200-second day, this is 20 minutes at 1× ([05](05-original-system-lands-audit.md)). Show the attacker, known cause, approximate size, likely approach, any demand, and estimated arrival. Always warn before a colony raid. Do not interrupt direct-control combat with a blocking dialog.
 2. **Preparation:** show a short checklist: number of defenders, missing weapons, damaged walls, refuge access, and repair stock. The player can negotiate, pay an existing demand, intercept the approaching group on the road, or evacuate. Interception reduces the same attacking group; it does not create a second group later.
 3. **Approach:** attackers enter from a known outer route. A watchtower reveals their approach earlier. Ring the alarm and send defenders and civilians to their positions.
 4. **Battle:** fight in real time with optional tactical pause. Show breach warnings and direction markers when another group flanks.
@@ -128,7 +128,7 @@ To avoid one dominant layout, do not remove the value of a well-built chokepoint
 | **Always resolve absent raids abstractly** | Predictable and cheap | Player may miss a fight they want to join |
 | **Warn, allow physical return, otherwise resolve abstractly** | Gives the player a real choice and follows decision 11 | Requires the warning to leave enough travel time |
 
-**Recommend the third option.** Show the estimated journey time beside the warning. If the party cannot arrive in time, say so clearly. Do not add free teleportation: there is no fast travel at first, and paid carriages come later ([vision §5, decision 15](../vision.md#5-decisions--owner-2026-12-28)). The warning can offer **Show route**, **Change defense preset**, or **Leave to governor**. Recommend allowing the player to choose among the settlement's existing absence presets from that warning screen, representing instructions already left with the governor. Creating entirely new orders would still require a messenger.
+**Recommend the third option.** Show the estimated journey time beside the warning. If the party cannot arrive in time, say so clearly. Do not add free teleportation: there is no fast travel at first, and paid carriages come later ([vision §5, decision 15](../vision.md#5-decisions--owner-2026-12-28)). The warning can offer **Show route**, **Change defense preset**, or **Leave to governor**. Under decision 26, every warning lets the player choose among the settlement's existing absence presets from that warning screen, representing instructions already left with the governor. Creating entirely new orders would still require a messenger.
 
 - **Absence presets:** retain **Hold inside**, **Negotiate**, and **Evacuate** from [19](19-colony-campsite-to-kingdom.md). Negotiate may hand over a preapproved maximum amount of stored goods. Evacuate moves residents and the goods they can carry to a refuge.
 - **Abstract resolution:** compare available defenders and their equipment, intact gates and walls, staffed towers, attacker strength, and the chosen preset. Use saved seeded RNG for only a small variation. Output **Repelled**, **Held with losses**, or **Overrun**, and list the main reasons.
@@ -159,4 +159,4 @@ To avoid one dominant layout, do not remove the value of a well-built chokepoint
 
 Founding a settlement remains optional. No defense, repair, or reinforcement requires Robux.
 
-**Owner decisions needed:** approve the defense unlocks, the balanced garrison default, the limits on ordinary raid losses, and whether the player can change an absent settlement's defense preset immediately from a warning.
+**Owner decisions needed:** approve the defense unlocks, the balanced garrison default, and the limits on ordinary raid losses. Remote choice of a defense preset from a warning is settled by decision 26.

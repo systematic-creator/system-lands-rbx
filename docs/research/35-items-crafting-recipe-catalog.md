@@ -20,7 +20,7 @@ Sources read on 2026-12-28.
 
 ## 2. Materials by regional supply tier (Q1) — proposal
 
-The atlas (31) defines **danger bands**, not material tiers. Propose four **supply tiers** that follow its suggested visiting order. These are content groupings only. Regions remain reachable through soft gates, and common wood, stone, and fiber exist in several regions or can be traded. No supply tier is a character level.
+The atlas (31) defines **danger bands**, not material tiers. Propose four **supply tiers** that follow its suggested visiting order. These are content groupings only. Regions remain reachable through soft gates, and common wood, stone, and fiber exist in several regions or can be traded. No supply tier is a character level. Danger bands and supply tiers are separate scales. Neither is a Path Tier or a hard gate (decision 9). Call these categories supply tiers, never region tiers.
 
 All animal materials come from the once-only drops in [28](28-creatures-ecosystems-taming.md). Taking an owned animal or farm product without permission remains stealing ([13](13-banditry-crime-notoriety.md)).
 
@@ -92,6 +92,7 @@ Use the gear bands and damage types proposed in doc 34. Each character has **mai
 | 4 | 17–19 | 24–30 | +10 Armor | Resonant plate, leather | Smithing, with optional Runewright knowledge |
 
 - STR governs axes, hammers, spears, wooden stakes, and swords. DEX governs daggers, bows, and accuracy. Staves use the caster's INT and do not grant a new affinity; any staff gives no damage bonus in the first loop.
+- The body armor values are base values. Total Armor = body + shield + quality bonuses (§7), then capped at **40**.
 - Outer clothing gives **0 Armor** and a small travel benefit. A fiber rain cape or wool cloak reduces extra off-road travel Fatigue caused by weather by **half**. It is optional; doc 29 does not require seasonal clothing.
 - Do not set character-level or stat requirements on gear. A character may use any gear they can carry.
 - Crossbows remain an open question in doc 05; defer them.
@@ -146,7 +147,7 @@ Quantities are one unit unless shown. All listed recipes are available at profic
 | **Teaching tablet** | 1 wood + knowledge of the Rune | Hands | Inscription if learned; otherwise none | 1 physical tablet recording one known Rune, per doc 33 |
 | **Storage crate** | 4 wood + 2 lashings | Workbench | Construction | Separate physical storage |
 | **Primitive Shelter** (P) | 4 wood + 2 fiber | Built in place | Construction | Existing shelter; does not found a settlement |
-| **Permanent Outpost** (P) | 6 wood + 4 stone + 4 fiber | Built in place | Construction | Existing optional construction; doc 19 also mentions a storage crate |
+| **Permanent Outpost** (P) | 6 wood + 4 stone + 4 fiber | Built in place | Construction | Existing optional construction; the storage crate is built separately |
 
 - For the trail meal, propose Food Value **30** for raw meat, **25** for raw fish, and retain **10** per berry from doc 05. Thus meat with 2 berries gives **50**, fish with 2 berries gives **45**, and 6 berries give **60**. Cooking stale ingredients preserves their current usable Food Value and does not make spoiled food edible.
 - The player need not hunt: fiber wrap, the wooden stake, and berries provide armor, a weapon, and food without animal drops.
@@ -181,9 +182,9 @@ Repair outside combat with **1 wood** for wooden items, **1 stone** for stone to
 | Stone knife | 0.50 |
 | Wooden stake | 0.80 |
 
-The prototype outputs weigh less than some inputs because shaping removes waste; record the difference as discarded waste, without creating extra items. Propose new weights: field herb **0.05**, bandage **0.20**, herbal poultice **0.25**, hide **0.80**, leather **1.20**, raw meat **0.40**, raw fish **0.40**, metal ore **1.50**, metal ingot **2.00**, arrow **0.05**, bow **1.20**, shield **2.50**, body armor **2.00–6.00** by tier, bedroll **2.00**, camp workbench **3.00**.
+The prototype outputs weigh less than some inputs because shaping removes waste; record the difference as a consumed-material loss (discarded waste), without creating extra items. Keep the prototype item weights unchanged. Propose new weights: field herb **0.05**, bandage **0.20**, herbal poultice **0.25**, hide **0.80**, leather **1.20**, raw meat **0.40**, raw fish **0.40**, metal ore **1.50**, metal ingot **2.00**, arrow **0.05**, bow **1.20**, shield **2.50**, body armor **2.00–6.00** by tier, bedroll **2.00**, camp workbench **3.00**.
 
-- Set doc 26's transport unit **C = 30 weight units**. Personal capacity = **30 + 2 × K(STR)**, minimum **20**, using K from doc 34. Keep carts and animals at their doc 26 multiples of the base C.
+- Set doc 26's fixed base transport capacity **C = 30 weight units**. Personal capacity = **30 + 2 × K(STR)**, minimum **20**, using K from doc 34. Keep carts and animals at their doc 26 multiples of the base C.
 - Use the load bands in [26](26-mounts-caravans-travel-logistics.md). Equipped items still count toward weight.
 - Stack up to **20** identical raw or consumable items, or **50** arrows. Durable gear does not stack. Separate stacks by ownership, quality, durability, Rune, and freshness.
 - Each character, animal, cart, and container has its own inventory. Transfers between characters require adjacency and physical handover, following [02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants).
@@ -230,5 +231,5 @@ On phone, show recipes as a searchable or filtered list with **Can make** first.
 1. Are four supply tiers suitable, given that the atlas defines danger bands rather than material tiers?
 2. Should hand gathering remain available for every basic resource, as proposed here?
 3. Should quality be deterministic, and should only standard quality appear in the first loop?
-4. Is C = 30 weight units a suitable carrying capacity?
+4. Is a base transport capacity of C = 30 weight units suitable?
 5. Should Mining and Fishing become separate proficiencies, or remain under Stoneworking and Bushcraft?

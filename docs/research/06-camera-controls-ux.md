@@ -175,7 +175,7 @@ See the table in section 2. In short:
 
 **Opinion / proposal**
 - **Overhead cursor model:** a ground reticle moved by the left stick, with snap to nearby party members, enemies, and interactables. Right stick pans; triggers or D-pad zoom.
-- **Selection:** bumpers cycle party members; both bumpers select all.
+- **Selection:** bumpers cycle party members; both bumpers select all. They do so only while no System menu is open; an open menu uses them for tabs. Controller prompts show the current action.
 - **Radial menu:** one radial for orders (move, gather, haul, build, attack, hold, follow), opened with a held button; pause while it is open if the game is paused or in planning.
 - **Button economy:** keep the same physical buttons for analogous actions across modes where possible: A confirms/interacts, B cancels/back, bumpers cycle party members, the view/menu button or a dedicated button toggles command vs direct. In direct control, the left stick moves the character and the right stick looks.
 - **Prompts:** swap on-screen prompts when input type changes, since a gamepad can connect to a phone.
@@ -191,10 +191,10 @@ See the table in section 2. In short:
 - The prototype offered Pause, 1×, 2×, 5×, 10×; canon locks speeds above 5× until Village tier ([05 §3](https://github.com/systematic-creator/system-lands-rbx/blob/main/docs/research/05-original-system-lands-audit.md)).
 
 **Opinion / proposal**
-- **Pause belongs to command view.** Entering top-down for planning pauses by default; the player can unpause to watch automatic behaviour.
+- **Pause is its own control.** Switching views never pauses, and there is no pause-on-entry option (decision 5 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)). The player pauses with a separate control; while unpaused in top-down, troops without a plan act automatically.
 - **Direct control runs in real time.** Switching to direct control unpauses, because first/third-person play is about acting, not planning.
 - **Hold-to-advance:** while paused in command view, holding a button (touch: hold a "play" button) runs time briefly, echoing Inquisition's hold-to-advance.
-- **Auto-pause options:** optional pause when a party member is attacked or finishes a queued plan, so unpaused automatic play does not run away from the player.
+- **Auto-pause options:** optional pause when a party member is attacked or finishes a queued plan, so unpaused automatic play does not run away from the player. Off by default, except the optional auto-pause in the opening's first fights ([43 §6](43-accessibility-and-controls.md)).
 - Keep the pause state clearly visible (a paused banner or desaturated tint) so players never mistake paused planning for a frozen game.
 
 ### Q7. Common complaints
@@ -235,7 +235,7 @@ All items below are **proposals** for lead review and owner sign-off.
 2. **One continuous camera move.** Blend distance, pitch, and field of view along one path from overhead to third person to first person, with frame-rate-independent smoothing (as proposed in 04). No cuts unless the player chooses "instant switch" in settings.
 3. **Keep orientation.** Preserve yaw across the switch and keep rotation direction identical in every mode.
 4. **Keep the subject.** Direct control starts on the currently selected party member; returning to overhead centres on the character just controlled.
-5. **Pause rules tied to view.** Command view opens paused for planning; direct control runs in real time; hold-to-advance while paused.
+5. **Pause on its own control.** Switching views never pauses; the player uses a separate pause control (decision 5). Hold-to-advance remains available while paused.
 6. **Party bar everywhere.** Up to 6 portraits on one edge; tap or bumper-cycle to select; selecting a portrait in direct control switches the controlled character without changing camera mode.
 7. **Reticle with snap on Xbox in command view.** Left stick moves the reticle, snap to valid targets, A confirms, B cancels; bumpers cycle members; both bumpers select all.
 8. **Touch gesture split.** Tap selects/orders, drag pans, long-press opens context/queue, pinch zooms; a pan never resolves as a tap.
@@ -264,9 +264,9 @@ All items below are **proposals** for lead review and owner sign-off.
 
 ## 6. Open questions for the owner
 
-- Does entering top-down always pause, or only when the player chooses to plan?
+- ~~Does entering top-down always pause?~~ Resolved by decision 5: switching to top-down does not pause.
 - Is pinch-to-switch wanted on touch, or only the explicit button?
-- Should overhead rotation be free, stepped, or fixed?
+- ~~Should overhead rotation be free, stepped, or fixed?~~ Proposed resolution: stepped quarter turns of the real 3D view, plus reset rotation (see §3, Q2).
 - What happens to a planned order queue when the player takes direct control mid-plan?
 
 ---

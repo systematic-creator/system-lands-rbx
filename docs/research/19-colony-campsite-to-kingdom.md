@@ -22,7 +22,7 @@ Sources: [Kenshi Guide to Building an Outpost](https://kenshi.wiki/guide-to-buil
 
 ## 2. Settlement stages and building tiers (Q1, Q2) — proposal
 
-**Inherited starting sequence:** temporary campsite, Primitive Shelter, Permanent Outpost, and Village tier. Prototype construction baselines are Primitive Shelter (4 wood, 2 fiber) and Permanent Outpost (6 wood, 4 stone, 4 fiber). Expeditions unlock when a temporary campsite becomes a permanent Outpost ([05](05-original-system-lands-audit.md)). Speeds above 5× remain locked until Village tier; the prototype's 10× speed is not release canon.
+**Inherited starting sequence:** temporary campsite, Primitive Shelter, Permanent Outpost, and Village tier. Prototype construction baselines are Primitive Shelter (4 wood, 2 fiber) and Permanent Outpost (6 wood, 4 stone, 4 fiber). Expeditions unlock when a temporary campsite becomes a permanent Outpost ([05](05-original-system-lands-audit.md)). Speeds above 5× remain locked until Village tier. The first loop offers Pause, 1×, 2×, and 5×; the prototype's 10× speed is for testing only.
 
 The conditions and later stages below are proposals. Population ranges are planning limits, not a requirement to reach the maximum.
 
@@ -30,7 +30,7 @@ The conditions and later stages below are proposals. Population ranges are plann
 | --- | --- | --- | --- | --- |
 | **Temporary campsite** (existing) | Tier 0: travelling camp and fire | Carried supplies | Travelling party only | Where to rest; whether to stay |
 | **Primitive Shelter** (existing) | Tier 1: Primitive Shelter, 4 wood + 2 fiber | Basic wood and fiber | 1–2 sleeping places | Whether to improve shelter; where to leave supplies |
-| **Permanent Outpost** (existing) | Tier 1: Permanent Outpost, 6 wood + 4 stone + 4 fiber; add a storage crate | Enough food for the arriving residents' first 2 days | 2–5 | Who lives here; gather or build first; launch expeditions |
+| **Permanent Outpost** (existing) | Tier 1: Permanent Outpost, 6 wood + 4 stone + 4 fiber; build a storage crate separately with its own materials | Enough food for the arriving residents' first 2 days | 2–5 | Who lives here; gather or build first; launch expeditions |
 | **Village** (existing tier) | Tier 2 timber: 3 houses, food store, one food-producing garden or gathering store, one workshop | 3 days of food; a small stock of wood and stone for repairs | At least 6; comfortable limit about 12 | Housing versus workshops; which goods to make; appoint a steward |
 | **Town** (new) | Tier 2 and 3: meeting hall, larger storehouse, 2 different workshops, improved wall or watchtower | 5 days of food; established supply of stone and timber | At least 15; comfortable limit about 30 | District layout; trade agreements; whether to found a second settlement |
 | **Stronghold or regional seat** (new) | Tier 3 stone and timber: fortified hall, barracks or guard post, quarter for visitors, road depot | 5 days of local food and one working supply route | At least 25; comfortable limit about 40 | Appoint governors; set supply priorities; organize regional defense |
@@ -85,10 +85,10 @@ Do not make residents leave without warning. A former resident travels to a know
 
 - No raids on a temporary campsite merely because the player rests there. Give a new Permanent Outpost a safe period of several simulation days.
 - Later threats come from actual groups: hungry wildlife, bandits, or a faction whose territory contains the settlement. Show the cause when the settlement knows it.
-- Warn the player at least one simulation day ahead when scouts or messengers can detect the threat. Show approximate direction, size, and demand, if any.
+- Every colony raid warns the player first (decision 11 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)). Give at least one simulation day when scouts or messengers detect the threat in time; if they detect it late, still give a shorter warning. Show approximate direction, size, and demand, if any. Every warning lets the player pick a defense preset remotely (decision 26).
 - **Responses:** negotiate or pay, improve defenses, assign guards, call residents indoors, escort a relief group, or evacuate residents with portable supplies.
 - **Defenses:** fences, gates, watch platforms, and a shelter. Build them from Roblox primitives. Guards use the same real-time combat and tactical pause as other fights.
-- **Player absent:** the governor follows a preset: **Hold inside**, **Negotiate**, or **Evacuate**. Do not resolve an important character's fate through an unapproved abstract battle. Prefer a bounded outcome: raiders take a limited amount of stored goods and damage some buildings, while residents shelter or escape. Alternatively, notify the player and offer to pause and travel into the defense, if the owner approves that option.
+- **Player absent:** the governor follows a preset: **Hold inside**, **Negotiate**, or **Evacuate**. If the player does not return, the raid resolves off-screen (decision 11). Do not resolve an important character's fate through an unapproved abstract battle. Prefer a bounded outcome: raiders take a limited amount of stored goods and damage some buildings, while residents shelter or escape. The player may travel back to defend in person.
 - If the player is present, residents who are not guards move to shelter. Do not force every resident to fight.
 
 **Damage and loss:**
