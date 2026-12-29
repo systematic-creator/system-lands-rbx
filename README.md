@@ -29,6 +29,12 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/09-party-adventuring-core-loop.md](docs/research/09-party-adventuring-core-loop.md) | Small-party adventuring loop, companion recruitment and management, party sizes, and defeat rules for phone and Xbox (**proposal**). |
 | [docs/research/10-topdown-pause-planning-ux.md](docs/research/10-topdown-pause-planning-ux.md) | Paused top-down troop planning on phone and Xbox, route previews, automatic behaviour after resuming, and Roblox pause constraints (**proposal**). |
 | [docs/research/11-region-world-streaming.md](docs/research/11-region-world-streaming.md) | Continuous region structure, streaming across region boundaries, discovery and saves, tile-size options, and device test checklist (**proposal**). |
+| [docs/research/12-npc-party-ai-offscreen-simulation.md](docs/research/12-npc-party-ai-offscreen-simulation.md) | Tiered NPC and party AI simulation, shared performance budgets, off-screen material accounting, and device benchmarks (**proposal**). |
+| [docs/research/13-banditry-crime-notoriety.md](docs/research/13-banditry-crime-notoriety.md) | Banditry and faction-specific crimes, witnesses, spreading rumors and notoriety, raids, and consequences (**proposal**). |
+| [docs/research/14-craft-houses-merchant-guilds.md](docs/research/14-craft-houses-merchant-guilds.md) | Craft houses and merchant guilds, worker scheduling and automation, material flow, and trade routes (**proposal**). |
+| [docs/research/15-companions-recruitment-relationships.md](docs/research/15-companions-recruitment-relationships.md) | Companion recruitment, personalities and traits, relationships, departure, injuries, and defeat options (**proposal**). |
+| [docs/research/16-great-system-ui-titles-quests.md](docs/research/16-great-system-ui-titles-quests.md) | Great System status windows, prioritized notifications, titles and achievements, and authored and template-based quests (**proposal**). |
+| [docs/research/17-exploration-ruins-dungeons-discoveries.md](docs/research/17-exploration-ruins-dungeons-discoveries.md) | Exploration of ruins and dungeons, fog of war, hidden discoveries, persistent cleared sites, and map controls (**proposal**). |
 
 ## Background
 
