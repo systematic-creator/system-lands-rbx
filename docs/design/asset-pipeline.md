@@ -58,6 +58,7 @@ Files use the key as their name (`mdl_prop_crate.fbx`). The Roblox display name 
 - Each asset is exported as FBX for upload and OBJ for inspection. The run also writes triangle counts and a PNG preview sheet.
 - Git keeps the scripts and the small upload files, each under 1 MB. OBJ previews and full-size preview sheets stay out of git.
 - **Review gate.** The owner looks at the preview sheet before anything in a batch is uploaded or used in the game.
+- **batch1:** the owner approved the batch1 preview sheet as the current art direction on 2026-12-29. Uploading remains a separate step.
 - Commands are in `tools/assets/README.md`.
 
 ### Sources and licenses
