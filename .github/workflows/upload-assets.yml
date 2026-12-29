@@ -82,7 +82,7 @@ jobs:
           git add shared/data/assets.luau
           git commit -m "Record uploaded asset ids for $BATCH"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$branch"
-          { echo "Asset ids returned by Open Cloud for $BATCH."; echo; echo '```json'; cat "$RUNNER_TEMP/upload-report.json"; echo '```'; } > "$RUNNER_TEMP/body.md"
+          { echo "## What changed"; echo; echo "Asset ids returned by Open Cloud for $BATCH."; echo; echo "## Checks"; echo; echo "- **Checks actually run:** Open Cloud upload and moderation status."; echo "- **Checks skipped:** In-game check of the uploaded meshes on phone and Xbox."; echo; echo '```json'; cat "$RUNNER_TEMP/upload-report.json"; echo '```'; } > "$RUNNER_TEMP/body.md"
           if ! gh pr create --base main --head "$branch" --title "Asset ids for $BATCH" --body-file "$RUNNER_TEMP/body.md"; then
             msg="Branch $branch is pushed, but Actions may not open PRs here. Open it at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
             echo "::warning::$msg"; echo "$msg" >> "$GITHUB_STEP_SUMMARY"
