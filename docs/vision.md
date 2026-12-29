@@ -1,6 +1,6 @@
 # System Lands (RBX) — Game Vision
 
-**Status:** Owner vision and decisions recorded 2026-12-28. This document describes the long-term direction for System Lands (RBX) only. It extends the signed-off [v1 Path System canon](research/01-unified-path-system.md) without changing it. Items marked as proposals, risks, or open questions are not new canon and need owner sign-off before they become canon.
+**Status:** Owner vision and decisions recorded 2026-12-28. This document describes the long-term direction for System Lands (RBX) only. It extends the signed-off [v1 Path System canon](research/01-unified-path-system.md) without changing it. Items marked as proposals, risks, or open questions are not new canon and need owner sign-off before they become canon. **Spec signed off by owner 2026-12-29** ([first-loop design spec](design/first-loop-spec.md)).
 
 ## 1. Overview
 

@@ -107,7 +107,7 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 
 ## 6. Build order
 
-The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off. Partway through, the owner playtests the integrated slice (S7) on Android and Xbox before the remaining milestones proceed (decision 47).
+The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which the owner signed off on 2026-12-29. Partway through, the owner playtests the integrated slice (S7) on Android and Xbox before the remaining milestones proceed (decision 47).
 
 1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party of up to 3 people and 1 creature (decision 46), with core stealth (decisions 56–61). Mounted combat follows once this loop is finished (decision 45).
 2. **Banditry and businesses.** Banditry and justice, then craft houses and merchant guilds.

@@ -4,7 +4,7 @@
 
 **Target file:** `docs/research/51-stealth-ambush-detection.md`
 **Scope:** System Lands (RBX) only.
-**Status:** **Adopted in part (2026-12-28).** Decision 56 in [vision §5](../vision.md#5-decisions--owner-2026-12-28) puts stealth in the game and core stealth from this report in the first loop. The details remain proposals pending owner sign-off of the [first-loop spec](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts), whose §3.22 and §8 win where they differ.
+**Status:** **Adopted in part (2026-12-28).** Decision 56 in [vision §5](../vision.md#5-decisions--owner-2026-12-28) puts stealth in the game and core stealth from this report in the first loop. The first-loop details were adopted when the owner signed off (2026-12-29) the [first-loop spec](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts), whose §3.22 and §8 win where they differ.
 
 **Versions read.** Main of system-lands-rbx at `43e69f1` and the open PR #14 branch `design/first-loop-spec` at `73cc4f6`. The [vision](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/vision.md) (decisions 1–55), [outline](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/outline.md), [first-loop spec](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/design/first-loop-spec.md) (below, **spec**), and registry were read from that branch. "Spec §" refers to the first-loop spec; numbered documents refer to existing research. Owner decisions and the v1 Path canon in [01](01-unified-path-system.md) take precedence.
 

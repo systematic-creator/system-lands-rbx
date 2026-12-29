@@ -1,11 +1,11 @@
 # System Lands: First-Loop Design Spec
 
-**Status:** Draft for owner sign-off. No game code is written until the owner signs this off.
+**Status:** Spec signed off by owner 2026-12-29. Building may proceed in the order given in §6.
 **Scope:** The first playable loop of System Lands (RBX): the Valewood opening and small-party adventuring on foot.
 
 ## Reading guide
 
-A short summary for reading on a phone. This spec still needs your sign-off; nothing is built before then.
+A short summary for reading on a phone. This spec was signed off on 2026-12-29.
 
 **The loop.** You wake in Valewood as the Lost Wanderer, with no memory. A skippable 15–20 minute opening takes you from rescuing Gareth, through Fenrahollow, to the Asterisk outpost. After that, each outing is: prepare, travel, explore, gather, fight, sneak, ambush or avoid, haul your goods home, rest, then trade, craft and turn in quests. See [goals and scope](#1-goals-and-scope), [the loops](#2-the-loops) and [the opening](#37-opening-and-guidance).
 
@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–62 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–62 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -1415,7 +1415,7 @@ Total: 137 items, 7 of them for tags and 21 for stealth or Perception. B115 onwa
 | Only four outlaws exist for road ambushes | Groups shrink to the free outlaws; measure event frequency in M9. |
 
 ### 7.2 Open questions and testing defaults
-No open questions remain from the previous list. The earlier answers are decisions 49–55, and core stealth is decision 56, in [vision §5](../vision.md#5-decisions--owner-2026-12-28). This spec as a whole still awaits the owner's sign-off.
+No open questions remain from the previous list. The earlier answers are decisions 49–55, and core stealth is decision 56, in [vision §5](../vision.md#5-decisions--owner-2026-12-28). The spec as a whole was signed off by the owner on 2026-12-29.
 
 The owner answered the four questions from R51 §10 on 2026-12-28, recorded as decisions 57–60, and added decisions 61 and 62:
 - Quiet movement grows a new Stealth proficiency and the entry tiers (I and II) of a dedicated stealth Profession Path, with Agility primary and Dexterity secondary (D57).

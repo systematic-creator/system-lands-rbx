@@ -14,7 +14,7 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | --- | --- |
 | [docs/outline.md](docs/outline.md) | Game design outline (v1): premise and Lost Concord lore, the frontier continent and its regions, the player and the System, the living world, play styles, and build order, with links to the vision and research docs. |
 | [docs/vision.md](docs/vision.md) | Owner's long-term vision (2026-12-28): world and references, camera views and top-down paused planning, adventuring, banditry, non-combat businesses, and colonies growing into kingdoms; solo / private-server decision, small-party adventuring as the first loop, the later owner decisions including universal tags and plain element names, and known risks. |
-| [docs/design/first-loop-spec.md](docs/design/first-loop-spec.md) | Build-ready spec for the first playable loop: systems with numbers, tagged content IDs, architecture, milestones and build backlog (**awaiting owner sign-off**). |
+| [docs/design/first-loop-spec.md](docs/design/first-loop-spec.md) | Build-ready spec for the first playable loop: systems with numbers, tagged content IDs, architecture, milestones and build backlog (**spec signed off by owner 2026-12-29**). |
 
 ## Pre-build research
 

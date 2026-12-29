@@ -1,7 +1,7 @@
 # 45 — Universal tag registry
 
 **Scope:** System Lands (RBX) only.
-**Status:** Owner decision 43 ([vision §5](../vision.md#5-decisions--owner-2026-12-28)) establishes a universal tag system. Decisions 49–55 approve the Element family, the four first-loop element interactions, mana-dense wood in the first loop and the Unknown marker for undiscovered tags. The other particular families, tags, rules and numbers here are proposals. Those used by the [first-loop spec](../design/first-loop-spec.md) are adopted when the owner signs that spec off. Owner decisions, the [v1 Path canon](01-unified-path-system.md) and the invariants in [02](02-portability-architecture.md) take precedence.
+**Status:** Owner decision 43 ([vision §5](../vision.md#5-decisions--owner-2026-12-28)) establishes a universal tag system. Decisions 49–55 approve the Element family, the four first-loop element interactions, mana-dense wood in the first loop and the Unknown marker for undiscovered tags. The other particular families, tags, rules and numbers here are proposals. Those used by the [first-loop spec](../design/first-loop-spec.md) were adopted when the owner signed that spec off on 2026-12-29. Owner decisions, the [v1 Path canon](01-unified-path-system.md) and the invariants in [02](02-portability-architecture.md) take precedence.
 
 **Revision.** This version applies the tag and element research in [46](46-tag-systems-in-games.md), [47](47-tag-mechanics-in-litrpg.md), [48](48-tag-coverage-and-usage-patterns.md), [49](49-tag-system-technical-design-roblox.md), [50](50-elemental-taxonomy.md). Where those reports differ, it follows the resolutions in [49 §9](49-tag-system-technical-design-roblox.md).
 
