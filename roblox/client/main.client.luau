@@ -30,6 +30,7 @@ local devConsole = require(here.ui.dev_console)
 local wiringUi = require(here.wiring_ui)
 local stealthUi = require(here.ui.stealth)
 local guideUi = require(here.ui.guide)
+local plates = require(here.render.plates)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -41,7 +42,7 @@ gui.Parent = playerGui
 
 local buildLabel = Instance.new("TextLabel")
 buildLabel.Name = "BuildLabel"
-buildLabel.Position = UDim2.fromOffset(8, 4)
+buildLabel.Position = UDim2.fromOffset(16, 10)
 buildLabel.Size = UDim2.new(0.3, -8, 0, 44)
 buildLabel.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
 buildLabel.BackgroundTransparency = 0.25
@@ -56,7 +57,7 @@ limit.Parent = buildLabel
 
 perfOverlay.start(gui)
 local perf = gui:FindFirstChild("PerfReadout") :: TextLabel
-perf.Position = UDim2.new(1, -8, 0, 4)
+perf.Position = UDim2.new(1, -16, 0, 10)
 local perfScale = Instance.new("UIScale")
 perfScale.Scale = if GuiService:IsTenFootInterface() then 1.3 else 0.75
 perfScale.Parent = perf
@@ -87,6 +88,7 @@ local hud: any = nil
 local panel: any = slotsUi.new(gui, send, GuiService:IsTenFootInterface())
 local showSave = saveIndicator.new(gui)
 local fightView = telegraph.new()
+local overhead = plates.new(gui)
 local lead = predict.new()
 
 local menus = wiringUi.new(gui, GuiService:IsTenFootInterface(), {
@@ -660,7 +662,7 @@ local function handle(e: any)
 			end
 			local first = snap == nil
 			snap = e
-			guard.call(g, "rigs", rigs.apply, views, e)
+			guard.call(g, "rigs", rigs.apply, views, e, selected)
 			guard.call(g, "combat view", telegraph.apply, fightView, e, views)
 			if not member(focusId) then
 				focusId = e.members[1].id
@@ -670,6 +672,12 @@ local function handle(e: any)
 			end
 			if first then
 				heard = true
+				if e.story == nil then
+					hud.notify(
+						"This world was made before the opening. Start a new world from the game menu to play it.",
+						true
+					)
+				end
 				sentX, sentZ, sentSprint = 0, 0, false
 				table.clear(visible)
 				hud.root.Visible = true
@@ -847,6 +855,16 @@ local function frame(dt: number)
 	guard.frame(g, "combat view", telegraph.step, fightView, dt)
 	guard.frame(g, "edge markers", chud.edges, snap)
 	guard.frame(g, "rigs", rigs.step, views, dt, selected, if cam.view == "first" then focusId else nil)
+	guard.frame(
+		g,
+		"overhead labels",
+		plates.step,
+		overhead,
+		fightView,
+		views,
+		if cam.view == "first" then focusId else nil,
+		dt
+	)
 	local x, z = rigs.position(views, focusId)
 	if x and z then
 		rig.update(cam, x, z, dt)

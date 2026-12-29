@@ -8,6 +8,7 @@ type View = {
 	model: Model,
 	parts: { BasePart },
 	label: TextLabel,
+	bb: BillboardGui,
 	ring: BasePart,
 	x: number,
 	z: number,
@@ -37,6 +38,11 @@ export type Rigs = {
 	frozen: boolean,
 	cursor: BasePart,
 	markKey: string,
+	pool: { BasePart },
+	goals: { BasePart },
+	nums: { TextLabel },
+	goalBb: { BillboardGui },
+	selected: string?,
 }
 
 local rigs = {}
@@ -81,7 +87,18 @@ function rigs.new(): Rigs
 	local cursor = part(folder, Vector3.new(STUDS, 0.1, STUDS), Color3.new(1, 1, 1))
 	cursor.Material = Enum.Material.Neon
 	cursor.Transparency = 1
-	return { folder = folder, marks = marks, views = {}, frozen = false, cursor = cursor, markKey = "" }
+	return {
+		folder = folder,
+		marks = marks,
+		views = {},
+		frozen = false,
+		cursor = cursor,
+		markKey = "",
+		pool = {},
+		goals = {},
+		nums = {},
+		goalBb = {},
+	}
 end
 
 local function make(r: Rigs, m: any, index: number): View
@@ -114,6 +131,7 @@ local function make(r: Rigs, m: any, index: number): View
 		model = model,
 		parts = { body, head, face },
 		label = label,
+		bb = bb,
 		ring = disc(r.folder, 4.5, Color3.fromRGB(255, 240, 120)),
 		x = m.x,
 		z = m.z,
@@ -129,8 +147,49 @@ local function make(r: Rigs, m: any, index: number): View
 	}
 end
 
-local function drawMarks(r: Rigs, snap: any)
-	local key = { tostring(snap.speed == 0) }
+-- Pooled order marks: parts are reused instead of destroyed and recreated on every change.
+local function takePart(r: Rigs, i: number): BasePart
+	local pool = r.pool
+	local p = pool[i]
+	if not p then
+		p = part(r.marks, Vector3.one, Color3.new(1, 1, 1))
+		p.Material = Enum.Material.Neon
+		pool[i] = p
+	end
+	p.Transparency = 0
+	return p
+end
+
+local function takeGoal(r: Rigs, i: number): BasePart
+	local pool = r.goals
+	local g = pool[i]
+	if not g then
+		g = disc(r.marks, 2.5, Color3.new(1, 1, 1))
+		local bb = Instance.new("BillboardGui")
+		bb.Size = UDim2.fromOffset(30, 30)
+		bb.StudsOffsetWorldSpace = Vector3.new(0, 2, 0)
+		bb.AlwaysOnTop = true
+		bb.Parent = g
+		local num = Instance.new("TextLabel")
+		num.Name = "Num"
+		num.Size = UDim2.fromScale(1, 1)
+		num.BackgroundColor3 = Color3.new(0, 0, 0)
+		num.BackgroundTransparency = 0.3
+		num.TextColor3 = Color3.new(1, 1, 1)
+		num.Font = Enum.Font.GothamBold
+		num.TextSize = 18
+		num.Parent = bb
+		pool[i] = g
+		r.nums[i] = num
+		r.goalBb[i] = bb
+	end
+	g.Transparency = 0
+	r.goalBb[i].Enabled = true
+	return g
+end
+
+local function drawMarks(r: Rigs, snap: any, selected: string?)
+	local key = { tostring(snap.speed == 0), tostring(selected) }
 	for _, m in snap.members do
 		for _, o in m.orders do
 			table.insert(
@@ -147,48 +206,65 @@ local function drawMarks(r: Rigs, snap: any)
 		return
 	end
 	r.markKey = joined
-	r.marks:ClearAllChildren()
-	for _, m in snap.members do
+	local usedParts, usedGoals = 0, 0
+	for index, m in snap.members do
 		local v = r.views[m.id]
+		if not v then
+			continue
+		end
+		-- Each member's path is shifted sideways a little so parallel paths stay apart,
+		-- and paths of members that are not selected are dimmed.
+		local dim = selected ~= nil and selected ~= "all" and m.id ~= selected
+		local lane = (index - (#snap.members + 1) / 2) * 0.35
 		local px, pz = m.x, m.z
 		for i, o in m.orders do
 			if o.x and o.z then
 				local a = Vector3.new(px * STUDS, 0.3, pz * STUDS)
 				local b = Vector3.new(o.x * STUDS, 0.3, o.z * STUDS)
 				local len = (b - a).Magnitude
+				local dir = if len > 0.01 then (b - a) / len else Vector3.new(0, 0, 1)
+				local side = Vector3.new(-dir.Z, 0, dir.X) * lane
 				if len > 0.5 then
 					local n = math.min(40, math.floor(len / 3))
 					for k = 1, n do
-						local pos = a:Lerp(b, (k - 0.5) / n)
-						local dash =
-							part(r.marks, Vector3.new(0.5, 0.1, math.min(1.6, len / n * 0.6)), v.color)
-						dash.Material = Enum.Material.Neon
+						local pos = a:Lerp(b, (k - 0.5) / n) + side
+						usedParts += 1
+						local dash = takePart(r, usedParts)
+						dash.Size = Vector3.new(0.5, 0.1, math.min(1.6, len / n * 0.6))
+						dash.Color = v.color
+						dash.Transparency = if dim then 0.65 else 0
 						dash.CFrame = CFrame.lookAt(pos, pos + (b - a))
 					end
 				end
-				local goal = disc(r.marks, 2.5, v.color)
-				placeDisc(goal, o.x, o.z, 0.35)
-				local bb = Instance.new("BillboardGui")
-				bb.Size = UDim2.fromOffset(30, 30)
-				bb.StudsOffsetWorldSpace = Vector3.new(0, 2, 0)
-				bb.AlwaysOnTop = true
-				bb.Parent = goal
-				local num = Instance.new("TextLabel")
-				num.Size = UDim2.fromScale(1, 1)
-				num.BackgroundColor3 = Color3.new(0, 0, 0)
-				num.BackgroundTransparency = 0.3
-				num.TextColor3 = Color3.new(1, 1, 1)
-				num.Font = Enum.Font.GothamBold
-				num.TextSize = 18
-				num.Text = tostring(i)
-				num.Parent = bb
+				usedGoals += 1
+				local goal = takeGoal(r, usedGoals)
+				goal.Color = v.color
+				goal.Transparency = if dim then 0.65 else 0
+				placeDisc(goal, o.x + side.X / STUDS, o.z + side.Z / STUDS, 0.35)
+				local bb = r.goalBb[usedGoals]
+				local num = r.nums[usedGoals]
+				if num then
+					num.Text = tostring(i)
+					num.TextTransparency = if dim then 0.6 else 0
+				end
+				if bb then
+					bb.StudsOffsetWorldSpace = Vector3.new(side.X, 2, side.Z)
+				end
 				px, pz = o.x, o.z
 			end
 		end
 	end
+	for i = usedParts + 1, #r.pool do
+		r.pool[i].Transparency = 1
+	end
+	for i = usedGoals + 1, #r.goals do
+		r.goals[i].Transparency = 1
+		r.goalBb[i].Enabled = false
+	end
 end
 
-function rigs.apply(r: Rigs, snap: any)
+function rigs.apply(r: Rigs, snap: any, selected: string?)
+	r.selected = selected or r.selected
 	r.frozen = snap.speed == 0
 	local seen: { [string]: boolean } = {}
 	for i, m in snap.members do
@@ -213,7 +289,7 @@ function rigs.apply(r: Rigs, snap: any)
 			r.views[id] = nil
 		end
 	end
-	drawMarks(r, snap)
+	drawMarks(r, snap, r.selected)
 end
 
 function rigs.step(r: Rigs, dt: number, selected: string, hidden: string?)

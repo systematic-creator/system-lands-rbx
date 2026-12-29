@@ -173,9 +173,10 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		UDim2.fromOffset(320, 24),
 		Vector2.new(0.5, 0)
 	)
+	-- Notices get their own slot under the area label and the order strip.
 	local notice = text(
 		root,
-		UDim2.new(0.5, 0, 0, if big then 110 else 128),
+		UDim2.new(0.5, 0, 0, if big then 160 else 180),
 		UDim2.fromOffset(340, 40),
 		Vector2.new(0.5, 0)
 	)
