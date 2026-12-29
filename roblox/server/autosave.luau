@@ -18,6 +18,7 @@ export type Auto = {
 	failures: number,
 	saving: boolean,
 	closed: boolean,
+	lost: boolean,
 	onState: ((state: string, detail: any?) -> ())?,
 }
 
@@ -45,6 +46,7 @@ function autosave.new(
 		failures = 0,
 		saving = false,
 		closed = false,
+		lost = false,
 	}
 end
 
@@ -60,17 +62,15 @@ function autosave.request(a: Auto)
 	end
 end
 
-local function write(a: Auto, release: boolean, periodic: boolean): (boolean, any)
-	if a.closed or a.saving then
-		return false, "Save unavailable"
-	end
-	a.saving = true
+local function attempt(a: Auto, release: boolean, periodic: boolean): (boolean, any)
 	local payload = a.snapshot()
 	local encoded, text = pcall(a.ctx.codec.encode, payload)
 	local sum = if encoded then a.ctx.codec.checksum(text) else nil
 	local ok: boolean, detail: any
 	if periodic and sum and sum == a.lastSum then
-		ok, detail = lock.renew(a.ctx, a.handle), nil
+		local gone
+		ok, gone = lock.renew(a.ctx, a.handle)
+		detail = if gone then lock.LOST else nil
 	else
 		report(a, "saving")
 		ok, detail = lock.save(a.ctx, a.handle, payload, release)
@@ -88,20 +88,42 @@ local function write(a: Auto, release: boolean, periodic: boolean): (boolean, an
 			report(a, "saved", detail)
 		end
 	end
+	return ok, detail
+end
+
+local function write(a: Auto, release: boolean, periodic: boolean): (boolean, any)
+	if a.lost then
+		return false, lock.LOST
+	end
+	if a.closed or a.saving then
+		return false, "Save unavailable"
+	end
+	a.saving = true
+	local ran, ok, detail = pcall(attempt, a, release, periodic)
+	if not ran then
+		ok, detail = false, "Save error: " .. tostring(ok)
+	end
 	a.saving = false
 	a.lastSave = a.ctx.now()
 	if ok then
 		a.failures = 0
 		a.due = nil
+	elseif detail == lock.LOST then
+		a.lost = true
+		a.due = nil
+		report(a, "lost", detail)
 	else
 		a.failures += 1
-		a.due = a.lastSave + a.coalesce
+		a.due = a.lastSave + math.min(a.coalesce * 2 ^ (a.failures - 1), math.max(a.interval, a.coalesce))
 		report(a, if a.failures >= 2 then "warning" else "retry", detail)
 	end
 	return ok, detail
 end
 
 function autosave.tick(a: Auto)
+	if a.lost then
+		return
+	end
 	local now = a.ctx.now()
 	if now - a.lastSave >= a.interval then
 		write(a, false, true)

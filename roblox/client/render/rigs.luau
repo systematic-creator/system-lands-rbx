@@ -23,6 +23,11 @@ type View = {
 	down: boolean?,
 	leadX: number?,
 	leadZ: number?,
+	dx: number?,
+	dz: number?,
+	dfx: number?,
+	dfz: number?,
+	flags: number?,
 }
 
 export type Rigs = {
@@ -59,8 +64,11 @@ local function disc(parent: Instance, diameter: number, color: Color3): Part
 	return p
 end
 
+local FLAT = CFrame.Angles(0, 0, math.pi / 2)
+local LYING = CFrame.Angles(math.pi / 2, 0, 0)
+
 local function placeDisc(p: BasePart, x: number, z: number, y: number)
-	p.CFrame = CFrame.new(x * STUDS, y, z * STUDS) * CFrame.Angles(0, 0, math.pi / 2)
+	p.CFrame = CFrame.new(x * STUDS, y, z * STUDS) * FLAT
 end
 
 function rigs.new(): Rigs
@@ -216,9 +224,16 @@ function rigs.step(r: Rigs, dt: number, selected: string, hidden: string?)
 			v.z = v.fromZ + (v.toZ - v.fromZ) * v.t
 		end
 		local x, z = v.x + (v.leadX or 0), v.z + (v.leadZ or 0)
+		local flags = (if v.down then 1 else 0)
+			+ (if id == hidden then 2 else 0)
+			+ (if id == selected or selected == "all" then 4 else 0)
+		if v.dx == x and v.dz == z and v.dfx == v.fx and v.dfz == v.fz and v.flags == flags then
+			continue -- nothing changed since the last frame
+		end
+		v.dx, v.dz, v.dfx, v.dfz, v.flags = x, z, v.fx, v.fz, flags
 		local pos = Vector3.new(x * STUDS, if v.down then 0.7 else 1.7, z * STUDS)
 		local cf = CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz))
-		v.model:PivotTo(if v.down then cf * CFrame.Angles(math.pi / 2, 0, 0) else cf)
+		v.model:PivotTo(if v.down then cf * LYING else cf)
 		local hide = if id == hidden then 1 else 0
 		for _, p in v.parts do
 			p.LocalTransparencyModifier = hide

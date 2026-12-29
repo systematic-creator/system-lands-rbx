@@ -79,28 +79,7 @@ commands.SPECS = {
 	TestFight = { kind = { kind = "string" } },
 } :: { [string]: { [string]: FieldSpec } }
 
-local function isPlain(value: any, depth: number): boolean
-	local t = type(value)
-	if t == "nil" or t == "boolean" or t == "string" then
-		return true
-	end
-	if t == "number" then
-		return value == value and value ~= math.huge and value ~= -math.huge
-	end
-	if t ~= "table" or depth > 6 then
-		return false
-	end
-	for k, v in value :: { [any]: any } do
-		local kt = type(k)
-		if kt ~= "string" and kt ~= "number" then
-			return false
-		end
-		if not isPlain(v, depth + 1) then
-			return false
-		end
-	end
-	return true
-end
+commands.MAX_STRING = 64
 
 -- Returns true, or false plus a reason. Checks type, known command, fields, ranges and plain data.
 function commands.validate(command: any): (boolean, string?)
@@ -112,14 +91,11 @@ function commands.validate(command: any): (boolean, string?)
 	end
 	local spec = commands.SPECS[command.type]
 	if spec == nil then
-		return false, "unknown command: " .. command.type
-	end
-	if not isPlain(command, 0) then
-		return false, "command payload must be plain data"
+		return false, "unknown command: " .. string.sub(command.type, 1, 40)
 	end
 	for key in command :: { [any]: any } do
 		if key ~= "type" and spec[key] == nil then
-			return false, "unexpected field " .. tostring(key) .. " on " .. command.type
+			return false, "unexpected field " .. string.sub(tostring(key), 1, 40) .. " on " .. command.type
 		end
 	end
 	for field, rule in spec do
@@ -133,10 +109,16 @@ function commands.validate(command: any): (boolean, string?)
 		if type(value) ~= rule.kind then
 			return false, "field " .. field .. " must be a " .. rule.kind
 		end
+		if rule.kind == "string" and #(value :: string) > commands.MAX_STRING then
+			return false, "field " .. field .. " is too long"
+		end
 		if rule.kind == "number" then
 			local n = value :: number
 			if rule.integer and n % 1 ~= 0 then
 				return false, "field " .. field .. " must be an integer"
+			end
+			if n ~= n or n == math.huge or n == -math.huge then
+				return false, "command payload must be plain data"
 			end
 			if rule.min ~= nil and n < rule.min then
 				return false, "field " .. field .. " is below " .. tostring(rule.min)

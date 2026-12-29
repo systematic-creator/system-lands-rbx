@@ -5,6 +5,9 @@
 local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 
+local GuiService = game:GetService("GuiService")
+local budget = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").core.budget)
+
 local overlay = {}
 
 local WINDOW_SECONDS = 5
@@ -30,6 +33,7 @@ function overlay.start(parent: ScreenGui)
 	pad.PaddingTop = UDim.new(0, 6)
 	pad.Parent = label
 
+	local device = if GuiService:IsTenFootInterface() then "console" else "phone"
 	local samples: { number } = {}
 	local windowTime = 0
 	local sessionTime = 0
@@ -52,18 +56,24 @@ function overlay.start(parent: ScreenGui)
 			return
 		end
 
-		local sorted = table.clone(samples)
+		local sorted = samples
 		table.sort(sorted)
 		local p95 = sorted[math.max(1, math.ceil(#sorted * 0.95))]
 		local fps = #samples / windowTime
 		local memory = Stats:GetTotalMemoryUsageMb()
+		local state, cap = budget.memory(device, memory)
 
 		label.Text = table.concat({
 			string.format("FPS (5 s): %.1f", fps),
 			string.format("p95 frame: %.2f ms", p95 * 1000),
 			string.format("Worst frame: %.1f ms", worst * 1000),
 			string.format("Frames > 100 ms: %d", longFrames),
-			string.format("Client memory: %.0f MB", memory),
+			string.format(
+				"Memory: %.0f/%d MB%s",
+				memory,
+				cap,
+				if state == "ok" then "" else " (" .. state .. ")"
+			),
 			string.format(
 				"Session: %.0f s, avg %.1f FPS",
 				sessionTime,

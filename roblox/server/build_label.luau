@@ -1,4 +1,4 @@
--- Build label shown on join. Update the stage name as milestones land.
+-- Shown on the client so testers can tell which build they are in.
 return {
-	stage = "S4 combat",
+	stage = "S4 combat (hardened)",
 }

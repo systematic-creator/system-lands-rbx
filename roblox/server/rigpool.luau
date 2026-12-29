@@ -18,8 +18,11 @@ function rigpool.new(cap: number, make: () -> any, bind: (any, string) -> (), pa
 end
 
 -- Brings the pool in line with the wanted IDs. Returns how many are still waiting.
+local scratch: { [string]: boolean } = {}
+
 function rigpool.sync(p: Pool, wanted: { string }, perFrame: number?): number
-	local want: { [string]: boolean } = {}
+	local want: { [string]: boolean } = scratch
+	table.clear(want)
 	for i = 1, math.min(#wanted, p.cap) do
 		want[wanted[i]] = true
 	end

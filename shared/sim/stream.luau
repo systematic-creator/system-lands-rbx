@@ -91,4 +91,41 @@ function stream.update(s: Stream, anchors: { { number } }): ({ string }, { strin
 	return load, drop
 end
 
+-- Frees cached cells that were generated outside the streamed set, for example by a
+-- neighbour scan or a long path. Returns how many were freed.
+function stream.trim(s: Stream, anchors: { { number } }): number
+	local freed = 0
+	local keep = s.radius + s.margin + 1
+	for k, c in s.world.cells do
+		if not s.loaded[k] then
+			local near = false
+			for _, a in anchors do
+				if world.cellDistance(c.cx, c.cz, a[1], a[2]) <= keep then
+					near = true
+					break
+				end
+			end
+			if not near then
+				world.release(s.world, k)
+				freed += 1
+			end
+		end
+	end
+	return freed
+end
+
+-- Puts the cells under the anchors first, so a teleport never leaves the party over nothing.
+function stream.urgent(queue: { string }, anchors: { { number } }): { string }
+	local now = {}
+	for _, a in anchors do
+		local k = world.key(a[1], a[2])
+		local i = table.find(queue, k)
+		if i then
+			table.remove(queue, i)
+			table.insert(now, k)
+		end
+	end
+	return now
+end
+
 return stream

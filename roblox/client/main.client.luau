@@ -25,6 +25,8 @@ local saveIndicator = require(here.ui.save_indicator)
 local telegraph = require(here.render.telegraph)
 local predict = require(here.predict)
 local combatHud = require(here.ui.combat_hud)
+local guard = require(ReplicatedStorage:WaitForChild("Shared").core.guard)
+local devConsole = require(here.ui.dev_console)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -56,6 +58,15 @@ local perfScale = Instance.new("UIScale")
 perfScale.Scale = if GuiService:IsTenFootInterface() then 1.3 else 0.75
 perfScale.Parent = perf
 
+local g = guard.new()
+g.sink = function(e)
+	warn(string.format("[System Lands] %s: %s", e.system, e.message))
+end
+local devLog = devConsole.new(gui, GuiService:IsTenFootInterface())
+game:GetService("ScriptContext").Error:Connect(function(message)
+	guard.record(g, "script", message)
+end)
+
 local commandRemote, eventRemote = remotes.waitFor()
 local function send(cmd: { [string]: any })
 	commandRemote:FireServer(cmd)
@@ -76,12 +87,26 @@ local fightView = telegraph.new()
 local lead = predict.new()
 
 local r = router.new(function(): string
-	if panel.isOpen() or (hud and hud.menuOpen()) then
+	if devLog.isOpen() or panel.isOpen() or (hud and hud.menuOpen()) then
 		return "menu"
 	end
 	return if cam.view == "top" then "top" else "direct"
 end)
+r.onError = function(action, err)
+	guard.record(g, "input " .. action, err)
+end
 hud = hudProto.new(gui, r, GuiService:IsTenFootInterface())
+panel.extra = function()
+	return {
+		{
+			label = "Dev console",
+			fn = function()
+				panel.close()
+				devLog.toggle()
+			end,
+		},
+	}
+end
 local pad = gamepad.start(r)
 local chud = combatHud.new(hud.root, r)
 hud.root.Visible = false
@@ -194,7 +219,7 @@ on("view", function()
 		rig.setView(cam, "top")
 		sprint = false
 		send({ type = "SetControl" })
-		local m = member(focusId)
+		local m = member(focusId) or snap.members[1]
 		reticle.place(cursor, m.x, m.z)
 	end
 	input.setStickVisible(cam.view ~= "top")
@@ -248,7 +273,9 @@ on("confirm", function()
 	end
 end)
 router.on(r, "cancel", function()
-	if panel.isOpen() then
+	if devLog.isOpen() then
+		devLog.toggle()
+	elseif panel.isOpen() then
 		panel.back()
 	elseif not snap then
 		return
@@ -287,6 +314,10 @@ on("blockDown", function()
 		blocking = true
 		send({ type = "Block", on = true })
 	end
+end)
+router.on(r, "releaseAll", function()
+	attackAt = nil
+	router.fire(r, "blockUp")
 end)
 router.on(r, "blockUp", function()
 	if blocking then
@@ -368,6 +399,9 @@ on("orders", function()
 		table.insert(list, { label = "Stance: " .. now, action = "stances" })
 		table.insert(list, { label = "Test fights", action = "tests" })
 	end
+	if not pad.using then
+		table.insert(list, { label = "Game menu", action = "gameMenu" })
+	end
 	table.insert(list, { label = "Close", action = "noop" })
 	hud.openMenu(list)
 end)
@@ -418,7 +452,9 @@ router.on(r, "menuDown", function()
 	end
 end)
 router.on(r, "menuConfirm", function()
-	if panel.isOpen() then
+	if devLog.isOpen() then
+		devLog.toggle()
+	elseif panel.isOpen() then
 		panel.confirm()
 	else
 		hud.confirm()
@@ -427,7 +463,7 @@ end)
 
 input = touch.start(gui, {
 	tap = function(pos: Vector2)
-		if not snap or cam.view ~= "top" or hud.menuOpen() or panel.isOpen() then
+		if not snap or cam.view ~= "top" or r.mode() == "menu" then
 			return
 		end
 		local ray = workspace.CurrentCamera:ScreenPointToRay(pos.X, pos.Y)
@@ -437,7 +473,7 @@ input = touch.start(gui, {
 		end
 	end,
 	drag = function(d: Vector2)
-		if not snap then
+		if not snap or r.mode() == "menu" then
 			return
 		end
 		if cam.view == "top" then
@@ -454,22 +490,36 @@ input = touch.start(gui, {
 	end,
 })
 
-eventRemote.OnClientEvent:Connect(function(list: any)
-	if type(list) ~= "table" then
-		return
-	end
-	for _, e in list do
-		if type(e) ~= "table" then
-			continue
-		end
+local sentX, sentZ, sentSprint, sinceSend, sinceVis = 0, 0, false, 0, 0
+local visible: { [string]: boolean } = {}
+local heard = false
+
+local function handle(e: any)
+	do
 		if e.type == "BuildInfo" then
 			buildLabel.Text = tostring(e.label)
 		elseif e.type == "Snapshot" then
+			if type(e.members) ~= "table" or #e.members == 0 then
+				return
+			end
 			local first = snap == nil
 			snap = e
-			rigs.apply(views, e)
-			telegraph.apply(fightView, e, views)
+			guard.call(g, "rigs", rigs.apply, views, e)
+			guard.call(g, "combat view", telegraph.apply, fightView, e, views)
+			if not member(focusId) then
+				focusId = e.members[1].id
+				if selected ~= "all" then
+					selected = focusId
+				end
+			end
 			if first then
+				heard = true
+				sentX, sentZ, sentSprint = 0, 0, false
+				table.clear(visible)
+				hud.root.Visible = true
+				if e.controlled then
+					input.setStickVisible(true)
+				end
 				selected = e.controlled or e.members[1].id
 				focusId = selected
 				if not e.controlled then
@@ -479,6 +529,7 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 			end
 			refresh()
 		elseif e.type == "Slots" then
+			heard = true
 			snap = nil
 			rigs.apply(views, { speed = 0, members = {} })
 			telegraph.apply(fightView, { speed = 0 }, views)
@@ -507,18 +558,56 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 			telegraph.event(fightView, e, views)
 		elseif e.type == "Notice" then
 			hud.notify(tostring(e.text))
+		elseif e.type == "DevLog" then
+			devLog.setServer(e.lines or {}, e.total or 0)
+		elseif e.type == "CombatEnd" then
+			sentX, sentZ = 0, 0 -- the server may have cleared steering
 		elseif e.type == "CommandRejected" or e.type == "OrderSkipped" then
+			panel.failed(tostring(e.reason))
 			hud.notify(tostring(e.reason))
 		end
 	end
-end)
-send({ type = "RequestBuildInfo" })
+end
 
-local sentX, sentZ, sentSprint, sinceSend, sinceVis = 0, 0, false, 0, 0
-local visible: { [string]: boolean } = {}
+eventRemote.OnClientEvent:Connect(function(list: any)
+	if type(list) ~= "table" then
+		return
+	end
+	for _, e in list do
+		if type(e) == "table" then
+			guard.call(g, "event", handle, e)
+		end
+	end
+end)
+
+send({ type = "RequestBuildInfo" })
+task.spawn(function()
+	local tries = 0
+	while not heard do
+		task.wait(4)
+		if heard then
+			break
+		end
+		tries += 1
+		if tries == 4 then
+			guard.record(g, "connect", "The server is slow to answer. Still trying.")
+		end
+		send({ type = "RequestBuildInfo" })
+	end
+end)
+task.spawn(function()
+	local shown = 0
+	while true do
+		task.wait(0.5)
+		if g.version ~= shown then
+			shown = g.version
+			devLog.setClient(guard.lines(g, 8), g.total)
+		end
+	end
+end)
 local wasPad = pad.using
 
-RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Value + 1, function(dt: number)
+local function frame(dt: number)
 	if not snap then
 		return
 	end
@@ -526,7 +615,7 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		wasPad = pad.using
 		refresh()
 	end
-	local menuOpen = hud.menuOpen() or panel.isOpen()
+	local menuOpen = r.mode() == "menu"
 	local move: Vector2 = if menuOpen then Vector2.zero else gamepad.move(pad)
 	if move.Magnitude == 0 and not menuOpen then
 		move = input.stick
@@ -534,10 +623,11 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 	local wx, wz = blend.toWorld(cam.yaw, move.X, move.Y)
 
 	if cam.view == "top" then
-		rig.zoom(cam, pad.zoom * 12 * dt)
-		rig.pan(cam, pad.right.X * 14 * dt, pad.right.Y * 14 * dt, snap.members)
+		local right = if menuOpen then Vector2.zero else pad.right
+		rig.zoom(cam, if menuOpen then 0 else pad.zoom * 12 * dt)
+		rig.pan(cam, right.X * 14 * dt, right.Y * 14 * dt, snap.members)
 		if pad.using then
-			if pad.right.Magnitude > 0 then
+			if right.Magnitude > 0 then
 				local ox, oz = blend.toWorld(cam.yaw, pad.right.X, pad.right.Y)
 				reticle.move(cursor, ox * 1.4, oz * 1.4, dt, 16)
 			end
@@ -565,7 +655,9 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		end
 		local changed = math.abs(wx - sentX) + math.abs(wz - sentZ) > 0.05 or sprint ~= sentSprint
 		local stopped = wx == 0 and wz == 0 and (sentX ~= 0 or sentZ ~= 0)
-		if stopped or (changed and sinceSend >= 0.1) then
+		-- Repeat now and then so a dropped message cannot leave the character stuck or drifting.
+		local refreshDue = sinceSend >= (if wx ~= 0 or wz ~= 0 then 1 else 3)
+		if stopped or (changed and sinceSend >= 0.1) or refreshDue then
 			sentX, sentZ, sentSprint, sinceSend = wx, wz, sprint, 0
 			send({ type = "Steer", dx = wx, dz = wz, sprint = sprint })
 		end
@@ -588,13 +680,13 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		predict.reset(lead)
 		rigs.lead(views, nil, 0, 0)
 	end
-	telegraph.step(fightView, dt)
-	chud.edges(snap)
-	rigs.step(views, dt, selected, if cam.view == "first" then focusId else nil)
+	guard.frame(g, "combat view", telegraph.step, fightView, dt)
+	guard.frame(g, "edge markers", chud.edges, snap)
+	guard.frame(g, "rigs", rigs.step, views, dt, selected, if cam.view == "first" then focusId else nil)
 	local x, z = rigs.position(views, focusId)
 	if x and z then
 		rig.update(cam, x, z, dt)
-		fadeOccluders(x, z, cam.view, dt)
+		guard.frame(g, "occlusion", fadeOccluders, x, z, cam.view, dt)
 	end
 
 	sinceVis += dt
@@ -608,4 +700,8 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 			visible[m.id] = v
 		end
 	end
+end
+
+RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Value + 1, function(dt: number)
+	guard.frame(g, "frame", frame, dt)
 end)

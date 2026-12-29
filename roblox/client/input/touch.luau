@@ -8,7 +8,7 @@ export type Handlers = {
 	drag: (delta: Vector2) -> (),
 	pinch: (scale: number) -> (),
 }
-export type Touch = { stick: Vector2, setStickVisible: (boolean) -> () }
+export type Touch = { stick: Vector2, setStickVisible: (boolean) -> (), releaseAll: () -> () }
 
 local touch = {}
 
@@ -55,6 +55,7 @@ function touch.start(gui: ScreenGui, h: Handlers): Touch
 	end
 	state = {
 		stick = Vector2.zero,
+		releaseAll = release,
 		setStickVisible = function(v: boolean)
 			base.Visible = v and UserInputService.TouchEnabled
 			if not base.Visible then
@@ -68,6 +69,16 @@ function touch.start(gui: ScreenGui, h: Handlers): Touch
 		if input.UserInputType == Enum.UserInputType.Touch and not stickInput then
 			stickInput = input
 			setStick(input.Position)
+			local conn: RBXScriptConnection
+			conn = input:GetPropertyChangedSignal("UserInputState"):Connect(function()
+				local s = input.UserInputState
+				if s == Enum.UserInputState.End or s == Enum.UserInputState.Cancel then
+					conn:Disconnect()
+					if stickInput == input then
+						release()
+					end
+				end
+			end)
 		end
 	end)
 
@@ -76,6 +87,13 @@ function touch.start(gui: ScreenGui, h: Handlers): Touch
 	local function v2(p: Vector3): Vector2
 		return Vector2.new(p.X, p.Y)
 	end
+
+	state.releaseAll = function()
+		release()
+		table.clear(fingers)
+		mouseDrag = false
+	end
+	UserInputService.WindowFocusReleased:Connect(state.releaseAll)
 
 	UserInputService.InputBegan:Connect(function(input, processed)
 		if processed or input == stickInput then

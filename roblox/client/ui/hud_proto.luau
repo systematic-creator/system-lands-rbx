@@ -216,6 +216,9 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		menu.Visible = true
 	end
 	function api.moveFocus(d: number)
+		if #items == 0 then
+			return
+		end
 		focus = (focus - 1 + d) % #items + 1
 		paint()
 	end

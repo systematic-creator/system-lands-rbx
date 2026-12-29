@@ -267,6 +267,12 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 		showGoods(false)
 	end
 	-- Game menu (D63). World rules, Settings and Field Guide arrive with the S5 menus.
+	function api.failed(reason: string)
+		if frame.Visible and title.Text == "Please wait..." then
+			title.Text = reason
+		end
+	end
+
 	function api.openGameMenu()
 		local list: { Item } = {
 			{ label = "Close", fn = api.close },
@@ -278,6 +284,11 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 			},
 			{ label = "Save and quit", fn = cmd({ type = "SaveQuit" }) },
 		}
+		if api.extra then
+			for _, item in api.extra() do
+				table.insert(list, math.max(1, #list), item)
+			end
+		end
 		show("game", "Game menu (World rules, Settings and Field Guide come later)", list, api.close)
 	end
 	return api

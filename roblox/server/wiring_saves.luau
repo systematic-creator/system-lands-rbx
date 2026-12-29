@@ -29,7 +29,17 @@ local HANDLED = {
 	SaveQuit = true,
 }
 
-function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (any?) -> ()): any
+function wiring.new(
+	index: any,
+	scenario: any,
+	send: ({ any }) -> (),
+	setPlay: (any?) -> (),
+	log: ((string, any) -> ())?
+): any
+	local report = log
+		or function(system: string, err: any)
+			warn("[System Lands] " .. system .. ": " .. tostring(err))
+		end
 	local rand = Random.new()
 	local temporary = false
 	local store = storage.datastore(DataStoreService, function()
@@ -43,7 +53,11 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		temporary = true
 	end
 	local ctx: lock.Ctx = {
-		store = store,
+		store = storage.retrying(store, 3, function(s)
+			task.wait(s)
+		end, function(msg)
+			report("storage", msg)
+		end),
 		codec = require(Shared.save.codec),
 		envelope = require(Shared.save.envelope),
 		migrate = require(Shared.save.migrate),
@@ -62,6 +76,7 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 	local active: any = nil
 	local activeSlot = 0
 	local busy = false
+	local unloadable: { [string]: boolean } = {}
 
 	local function list(user: number, message: string?, restore: any?)
 		local idx, err = slots.read(ctx, user)
@@ -88,8 +103,15 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		})
 	end
 
+	local function abandon()
+		auto, active = nil, nil
+		local ok, err = pcall(setPlay, nil)
+		if not ok then
+			report("close world", err)
+		end
+	end
+
 	local function begin(h: lock.Handle, n: number, st: any)
-		goods.install(st)
 		active, activeSlot = st, n
 		local a = autosave.new(
 			ctx,
@@ -102,6 +124,9 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 			tune.number(tuning, "backup_every")
 		)
 		a.onState = function(state, detail)
+			if state == "retry" or state == "warning" or state == "lost" then
+				report("save", detail or "save failed")
+			end
 			send({
 				{
 					type = "SaveState",
@@ -111,9 +136,20 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 			})
 		end
 		auto = a
-		send({ { type = "WorldOpened", slot = n, temporary = temporary } })
-		setPlay(st)
-		send({ goods.view(st) })
+		local ok, err = pcall(function()
+			local view = goods.view(st)
+			send({ { type = "WorldOpened", slot = n, temporary = temporary } })
+			setPlay(st)
+			send({ view })
+		end)
+		if not ok then
+			report("open world", err)
+			abandon()
+			lock.release(ctx, h)
+			list(h.owner, "This world could not be opened. Your save was not changed.")
+			return
+		end
+		task.spawn(lock.ensureBackup, ctx, h)
 	end
 
 	local function finish(): boolean
@@ -121,11 +157,23 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		if not a then
 			return true
 		end
-		while a.saving do
-			task.wait(0.1)
+		local waited = 0
+		while a.saving and waited < 15 do
+			waited += task.wait(0.1)
 		end
-		setPlay(nil)
+		if a.lost then
+			abandon()
+			return true
+		end
+		local closed, err = pcall(setPlay, nil)
+		if not closed then
+			report("close world", err)
+		end
 		local ok = autosave.close(a)
+		if a.lost then
+			abandon()
+			return true
+		end
 		if not ok then
 			setPlay(active)
 			return false
@@ -160,6 +208,7 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		local w = serialize.attach(st, id, seed)
 		serialize.giveStartingKit(w, st.party.members[1].id)
 		setup(st, true)
+		goods.install(st)
 		local h, why =
 			slots.create(ctx, user, cmd.slot, id, "World " .. seed, serialize.write(st), cmd.replace)
 		if h then
@@ -168,26 +217,43 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 			list(user, why)
 		end
 	end
+	local function offer(user: number, n: number): any
+		local idx = slots.read(ctx, user)
+		local e = idx and idx.slots[tostring(n)]
+		if e and lock.findBackup(ctx, e.world_id, user) then
+			return { slot = n, id = e.world_id, name = e.name }
+		end
+		return nil
+	end
+
 	handlers.OpenWorld = function(user, cmd)
 		if auto then
 			return
 		end
 		local h, payload, why = slots.open(ctx, user, cmd.slot)
 		if not h then
-			local restore = nil
-			if payload == "corrupt" then
-				local idx = slots.read(ctx, user)
-				local e = idx and idx.slots[tostring(cmd.slot)]
-				if e and lock.inspect(ctx, ctx.envelope.key(e.world_id, "backup"), e.world_id, user) then
-					restore = { slot = cmd.slot, id = e.world_id, name = e.name }
-				end
-			end
+			local restore = if payload == "corrupt" or payload == "missing"
+				then offer(user, cmd.slot)
+				else nil
 			list(user, why, restore)
 			return
 		end
-		local st = scenario.empty(payload.header.seed)
-		serialize.read(st, h.worldId, payload)
-		setup(st, false)
+		local ok, st = pcall(function()
+			local s = scenario.empty(payload.header.seed)
+			serialize.read(s, h.worldId, payload)
+			assert(#s.party.members > 0, "save has no party")
+			setup(s, false)
+			goods.install(s)
+			return s
+		end)
+		if not ok then
+			report("load world", st)
+			lock.release(ctx, h)
+			unloadable[h.worldId] = true
+			list(user, "This save could not be loaded. It was left unchanged.", offer(user, cmd.slot))
+			return
+		end
+		unloadable[h.worldId] = nil
 		begin(h, cmd.slot, st)
 	end
 	handlers.DeleteWorld = function(user, cmd)
@@ -207,21 +273,36 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 			return
 		end
 		local _, kind = lock.inspect(ctx, ctx.envelope.key(e.world_id), e.world_id, user)
-		if kind ~= "corrupt" then
+		if
+			kind ~= "corrupt"
+			and kind ~= "missing"
+			and not (type(kind) == "table" and unloadable[e.world_id])
+		then
 			list(user, "That save does not need restoring")
 			return
 		end
 		local ok, why = lock.restore(ctx, e.world_id, user)
 		list(user, if ok then "Backup restored" else why)
 	end
-	handlers.SaveNow = function()
+	handlers.SaveNow = function(user)
 		if auto then
-			autosave.now(auto)
+			local a = auto
+			autosave.now(a)
+			if a.lost then
+				abandon()
+				list(user, lock.LOST)
+			end
 		end
 	end
 	handlers.SaveQuit = function(user)
-		if auto and finish() then
-			list(user, "World saved")
+		local a = auto
+		if not a then
+			return
+		end
+		if finish() then
+			list(user, if a.lost then lock.LOST else "World saved")
+		else
+			send({ { type = "CommandRejected", reason = "Could not save. Try again in a moment." } })
 		end
 	end
 
@@ -236,8 +317,14 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		local ok, err = pcall(handlers[cmd.type] :: any, player.UserId, cmd)
 		busy = false
 		if not ok then
-			warn("[System Lands] save command failed: " .. tostring(err))
-			send({ { type = "CommandRejected", reason = "Something went wrong. Try again." } })
+			report("save command", err)
+			if auto then
+				send({ { type = "CommandRejected", reason = "Something went wrong. Try again." } })
+			elseif not pcall(list, player.UserId, "Something went wrong. Try again.") then
+				send({
+					{ type = "Slots", ok = false, slots = {}, message = "Something went wrong. Try again." },
+				})
+			end
 		end
 	end
 	function api.afterCommand(kind: string)
@@ -252,28 +339,57 @@ function wiring.new(index: any, scenario: any, send: ({ any }) -> (), setPlay: (
 		end
 	end
 	-- Leaving or shutdown: retry briefly, then give up and let the lease expire.
+	function api.refuse(player: Player, kind: string)
+		if auto then
+			send({ { type = "CommandRejected", reason = "One moment, please." } })
+		elseif not busy then
+			busy = true
+			pcall(list, player.UserId, if kind == "ListSlots" then nil else "One moment, then try again.")
+			busy = false
+		end
+	end
+
 	function api.leave()
-		while busy do
-			task.wait(0.1)
+		local waited = 0
+		while busy and waited < 12 do
+			waited += task.wait(0.1)
 		end
 		busy = true
+		local started = os.clock()
 		for _ = 1, 3 do
-			if finish() then
+			local ok, done = pcall(finish)
+			if ok and done then
 				break
 			end
-			task.wait(2)
+			if os.clock() - started > 10 then
+				break
+			end
+			task.wait(1)
 		end
 		if auto then
-			auto, active = nil, nil
-			setPlay(nil)
+			report("save", "gave up saving on leave; the last good save stays")
+			pcall(lock.release, ctx, auto.handle)
+		end
+		if auto then
+			abandon()
 		end
 		busy = false
 	end
 	task.spawn(function()
 		while true do
 			task.wait(1)
-			if auto and not busy then
-				autosave.tick(auto)
+			local a = auto
+			if a and not busy then
+				local ok, err = pcall(autosave.tick, a)
+				if not ok then
+					report("autosave", err)
+				end
+				if a.lost and auto == a and not busy then
+					busy = true
+					abandon()
+					pcall(list, a.handle.owner, lock.LOST)
+					busy = false
+				end
 			end
 		end
 	end)
