@@ -5,7 +5,7 @@
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–46 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–47 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **A11** or **C06** means an audit entry.
@@ -930,14 +930,16 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. |
 | M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by a healer. |
 | M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. |
-| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; 15 minutes within budget. |
-| M4 | Trade, factions, events | S7 | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. |
-| M5 | People and families | S7 | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. |
-| M6 | Creatures, magic, time | S7 | Tame a deer, see both cards, cancel and interrupt a Ritual, watch weather and a season change. |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; 15 minutes within budget. **Owner checkpoint (D47).** |
+| M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. |
+| M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. |
+| M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cancel and interrupt a Ritual, watch weather and a season change. |
 | M7 | Content complete | M4–M6 | Finish Home Again both ways, all side quests and the cistern. |
 | M8 | Setup, accessibility, polish | M7 | Create all three presets, change a rule mid-game, play at 200% text with remapped controls. |
 | M9 | Loop complete | M8 | All of §1.4 passes in the R24 playtest with 3 new players per device. |
 | F1 | Mounted phase (R42 S8) | M9 (D45) | Buy a mount into the shared slot; three riders mount, move, charge, pause, dismount in all views; reload keeps state. Uses R26 speeds (1.5× road, 1.25× open) and R34's +20% charge. Needs its own short spec, including how mounts for two companions fit the single shared slot. |
+
+**S7 review checkpoint (D47)** [fixed]. After S7's acceptance tests pass, the build stops. The owner playtests the slice on an Android phone and on Xbox. Builders hand over the playable slice, the measured performance and save sizes, and a short list of known problems. No M4–M9 work starts until the owner approves going ahead. The owner may instead ask for fixes and another playtest, or for cuts in the order given in §7.1.
 
 ### 6.2 Build backlog
 Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/` = shared/sim, `data/` = shared/data, `srv/` = roblox/server, `cli/` = roblox/client, `ui/` = roblox/client/ui, `t/` = tests/shared. The `.luau` extension is implied. Each milestone's last wiring item connects its modules to the session host.
@@ -1065,7 +1067,7 @@ Total: 114 items, 7 of them for tags. F1 is split later in its own spec.
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 114 items is a large first loop | Gates after S4 and S7. If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 114 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1093,29 +1095,30 @@ These defaults let building start. They are tuning and test questions.
 ## 8. Decision cross-check
 | D | Where | D | Where |
 | --- | --- | --- | --- |
-| 1 | §3.1 | 24 | §3.16 |
-| 2 | §1, §2 | 25 | §3.2 |
-| 3 | §3.7, §4.3 | 26 | §1.5 (colonies out) |
-| 4 | §3.1, §3.10 | 27 | §3.9 |
-| 5 | §3.8 | 28 | §3.15 |
-| 6 | §3.6, §4.9 | 29 | §4.3 |
-| 7 | §3.2, §3.17 | 30 | §3.11 |
-| 8 | §3.6 | 31 | §3.12 |
-| 9 | §3.3 | 32 | §3.4 |
-| 10 | §3.9 | 33 | §3.13 |
-| 11 | §1.5 (colonies out) | 34 | §3.14 |
-| 12 | §3.12 | 35 | §3.9 |
-| 13 | §3.17 | 36 | §4.6 |
-| 14 | §3.15 | 37 | §3.16 |
-| 15 | §1.5, §3.3 | 38 | §3.4 |
-| 16 | §1.5, §6.1 F1 | 39 | §3.15 |
-| 17 | §3.7 | 40 | §1.5 |
-| 18 | §1.5 (jail out) | 41 | §3.9 |
-| 19 | §3.9 | 42 | §3.1 |
-| 20 | §4.3, §4.6 | 43 | §3.21, §4, §5 |
-| 21 | §3.9 | 44 | §3.10 |
-| 22 | §3.9 | 45 | §1.5, §6.1 F1 |
-| 23 | §4.7 | 46 | §3.4, §3.8, §3.16 |
+| 1 | §3.1 | 25 | §3.2 |
+| 2 | §1, §2 | 26 | §1.5 (colonies out) |
+| 3 | §3.7, §4.3 | 27 | §3.9 |
+| 4 | §3.1, §3.10 | 28 | §3.15 |
+| 5 | §3.8 | 29 | §4.3 |
+| 6 | §3.6, §4.9 | 30 | §3.11 |
+| 7 | §3.2, §3.17 | 31 | §3.12 |
+| 8 | §3.6 | 32 | §3.4 |
+| 9 | §3.3 | 33 | §3.13 |
+| 10 | §3.9 | 34 | §3.14 |
+| 11 | §1.5 (colonies out) | 35 | §3.9 |
+| 12 | §3.12 | 36 | §4.6 |
+| 13 | §3.17 | 37 | §3.16 |
+| 14 | §3.15 | 38 | §3.4 |
+| 15 | §1.5, §3.3 | 39 | §3.15 |
+| 16 | §1.5, §6.1 F1 | 40 | §1.5 |
+| 17 | §3.7 | 41 | §3.9 |
+| 18 | §1.5 (jail out) | 42 | §3.1 |
+| 19 | §3.9 | 43 | §3.21, §4, §5 |
+| 20 | §4.3, §4.6 | 44 | §3.10 |
+| 21 | §3.9 | 45 | §1.5, §6.1 F1 |
+| 22 | §3.9 | 46 | §3.4, §3.8, §3.16 |
+| 23 | §4.7 | 47 | §6.1, §7.1 |
+| 24 | §3.16 |   |   |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.

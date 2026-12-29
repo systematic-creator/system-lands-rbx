@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–46 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–47 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -104,7 +104,7 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 
 ## 6. Build order
 
-The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off.
+The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off. Partway through, the owner playtests the integrated slice (S7) on Android and Xbox before the remaining milestones proceed (decision 47).
 
 1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party of up to 3 people and 1 creature (decision 46). Mounted combat follows once this loop is finished (decision 45).
 2. **Banditry and businesses.** Banditry and justice, then craft houses and merchant guilds.
@@ -173,5 +173,6 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 44 | Connected direct-control strikes always hit | §3 |
 | 45 | Mounted combat after the first loop | §5, §6 |
 | 46 | First-loop party: 3 people plus 1 creature | §3, §6 |
+| 47 | Owner review checkpoint at the S7 slice | §6 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).
