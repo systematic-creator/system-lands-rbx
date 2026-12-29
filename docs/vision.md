@@ -80,6 +80,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 24 | Creature status | **Every creature has a compact status card.** Tamed creatures get a fuller card. |
 | 25 | Time | **A day lasts 20 real minutes and a year is 56 days**, with four seasons of 14 days each. This supersedes the earlier proposed 28-day year with four 7-day seasons. |
 | 26 | Remote colony defense | **From a raid warning, the player can remotely pick a colony defense preset.** |
+| 27 | Families, clans and houses | **Family lines, clans and houses are part of the game from the start.** NPCs and the player can form families and households, and lineage is tracked across generations. Clans and houses, from common households up to noble houses, act as social and political groups with names, heads, standing and ties to factions. The player can join or found a clan or house. This overrides the original New Frontier audit, which deferred romance, marriage, children and bloodlines. Design note: keep any romance or marriage content non-explicit and suitable for a 13+ audience. Store lineage compactly and simulate off-screen families in coarse ticks, in line with decision 22. |
 
 ## 6. Relationship to existing canon
 
