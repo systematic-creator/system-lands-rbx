@@ -1,0 +1,266 @@
+--!strict
+-- Prototype HUD (B012): party portraits, action buttons, an Orders list and notices.
+-- Touch targets are 48 px with 8 px spacing (spec 3.18).
+
+local router = require(script.Parent.Parent.input.router)
+
+local hud = {}
+
+export type MenuItem = { label: string, action: string, arg: any? }
+
+local function button(parent: Instance, text: string, w: number): TextButton
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.fromOffset(w, 48)
+	b.BackgroundColor3 = Color3.fromRGB(30, 34, 44)
+	b.BackgroundTransparency = 0.1
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 16
+	b.TextWrapped = true
+	b.Text = text
+	b.Selectable = false
+	b.Parent = parent
+	local c = Instance.new("UICorner")
+	c.CornerRadius = UDim.new(0, 8)
+	c.Parent = b
+	return b
+end
+
+local function text(parent: Instance, pos: UDim2, size: UDim2, anchor: Vector2): TextLabel
+	local l = Instance.new("TextLabel")
+	l.AnchorPoint = anchor
+	l.Position = pos
+	l.Size = size
+	l.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+	l.BackgroundTransparency = 0.3
+	l.TextColor3 = Color3.new(1, 1, 1)
+	l.Font = Enum.Font.GothamMedium
+	l.TextSize = 16
+	l.TextWrapped = true
+	l.Text = ""
+	l.Parent = parent
+	return l
+end
+
+function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
+	local root = Instance.new("Frame")
+	root.Name = "Hud"
+	root.BackgroundTransparency = 1
+	root.Size = UDim2.fromScale(1, 1)
+	root.Parent = gui
+	if big then
+		local s = Instance.new("UIScale")
+		s.Scale = 1.6
+		s.Parent = root
+		root.Size = UDim2.fromScale(1 / 1.6, 1 / 1.6)
+	end
+
+	local party = Instance.new("Frame")
+	party.BackgroundTransparency = 1
+	party.Position = UDim2.fromOffset(8, 52)
+	party.Size = UDim2.fromOffset(150, 230)
+	party.Parent = root
+	local pl = Instance.new("UIListLayout")
+	pl.Padding = UDim.new(0, 8)
+	pl.SortOrder = Enum.SortOrder.LayoutOrder
+	pl.Parent = party
+
+	local bar = Instance.new("Frame")
+	bar.BackgroundTransparency = 1
+	bar.AnchorPoint = Vector2.new(1, 1)
+	bar.Position = UDim2.new(1, -8, 1, -8)
+	bar.Size = UDim2.fromOffset(4 * 88 - 8, 104)
+	bar.Parent = root
+	local grid = Instance.new("UIGridLayout")
+	grid.CellSize = UDim2.fromOffset(80, 48)
+	grid.CellPadding = UDim2.fromOffset(8, 8)
+	grid.SortOrder = Enum.SortOrder.LayoutOrder
+	grid.Parent = bar
+
+	local buttons: { [string]: TextButton } = {}
+	local order = {
+		"view",
+		"pause",
+		"speed",
+		"orders",
+		"toggleFirst",
+		"sprint",
+		"rotateRight",
+		"zoomIn",
+		"zoomOut",
+		"cancel",
+	}
+	local names: { [string]: string } = {
+		view = "View",
+		pause = "Pause",
+		speed = "Speed",
+		orders = "Orders",
+		toggleFirst = "1st / 3rd",
+		sprint = "Sprint",
+		rotateRight = "Rotate",
+		zoomIn = "Zoom +",
+		zoomOut = "Zoom -",
+		cancel = "Undo",
+	}
+	for i, a in order do
+		local b = button(bar, names[a], 80)
+		b.LayoutOrder = i
+		b.Activated:Connect(function()
+			router.fire(r, a)
+		end)
+		buttons[a] = b
+	end
+
+	local status = text(
+		root,
+		UDim2.new(0.5, 0, 0, if big then 34 else 52),
+		UDim2.fromOffset(320, 24),
+		Vector2.new(0.5, 0)
+	)
+	local notice = text(
+		root,
+		UDim2.new(0.5, 0, 0, if big then 62 else 80),
+		UDim2.fromOffset(340, 40),
+		Vector2.new(0.5, 0)
+	)
+	notice.Visible = false
+	local hint = text(root, UDim2.new(0.5, 0, 1, -8), UDim2.new(0.9, 0, 0, 48), Vector2.new(0.5, 1))
+	hint.Visible = false
+
+	local menu = Instance.new("Frame")
+	menu.AnchorPoint = Vector2.new(0.5, 0.5)
+	menu.Position = UDim2.fromScale(0.5, 0.55)
+	menu.Size = UDim2.fromOffset(400, 230)
+	menu.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
+	menu.BackgroundTransparency = 0.15
+	menu.Active = true
+	menu.Visible = false
+	menu.ZIndex = 5
+	menu.Parent = root
+	local mg = Instance.new("UIGridLayout")
+	mg.CellSize = UDim2.fromOffset(190, 48)
+	mg.CellPadding = UDim2.fromOffset(8, 8)
+	mg.FillDirection = Enum.FillDirection.Vertical
+	mg.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	mg.VerticalAlignment = Enum.VerticalAlignment.Center
+	mg.SortOrder = Enum.SortOrder.LayoutOrder
+	mg.Parent = menu
+
+	local portraits: { [string]: any } = {}
+	local allButton = button(party, "All", 140)
+	allButton.LayoutOrder = 99
+	allButton.Activated:Connect(function()
+		router.fire(r, "all")
+	end)
+
+	local items: { MenuItem } = {}
+	local itemButtons: { TextButton } = {}
+	local focus = 1
+	local noticeId = 0
+	local api: any = { root = root }
+
+	local function paint()
+		for i, b in itemButtons do
+			b.BackgroundColor3 = if i == focus
+				then Color3.fromRGB(40, 100, 170)
+				else Color3.fromRGB(30, 34, 44)
+			b.Text = (if i == focus then "> " else "") .. items[i].label
+		end
+	end
+	function api.menuOpen(): boolean
+		return menu.Visible
+	end
+	function api.closeMenu()
+		menu.Visible = false
+	end
+	function api.openMenu(list: { MenuItem })
+		for _, b in itemButtons do
+			b:Destroy()
+		end
+		table.clear(itemButtons)
+		items = list
+		focus = 1
+		for i, item in list do
+			local b = button(menu, item.label, 190)
+			b.LayoutOrder = i
+			b.ZIndex = 6
+			b.Activated:Connect(function()
+				menu.Visible = false
+				router.fire(r, item.action, item.arg)
+			end)
+			itemButtons[i] = b
+		end
+		paint()
+		menu.Visible = true
+	end
+	function api.moveFocus(d: number)
+		focus = (focus - 1 + d) % #items + 1
+		paint()
+	end
+	function api.confirm()
+		local item = items[focus]
+		menu.Visible = false
+		if item then
+			router.fire(r, item.action, item.arg)
+		end
+	end
+	function api.notify(msg: string)
+		noticeId += 1
+		local mine = noticeId
+		notice.Text = msg
+		notice.Visible = true
+		task.delay(3, function()
+			if noticeId == mine then
+				notice.Visible = false
+			end
+		end)
+	end
+	function api.update(
+		snap: any,
+		selected: string,
+		view: string,
+		switches: number,
+		usingPad: boolean,
+		sprint: boolean
+	)
+		local top = view == "top"
+		for i, m in snap.members do
+			local b = portraits[m.id]
+			if not b then
+				b = button(party, m.name, 140)
+				b.LayoutOrder = i
+				local id = m.id
+				b.Activated:Connect(function()
+					router.fire(r, "select", id)
+				end)
+				portraits[m.id] = b
+			end
+			local on = m.id == selected or selected == "all"
+			local extra = if #m.orders > 0
+				then string.format(" (%d/4)", #m.orders)
+				elseif m.holding then " (hold)"
+				else ""
+			b.Text = (if on then "> " else "") .. m.name .. extra
+			b.BackgroundColor3 = if on then Color3.fromRGB(40, 100, 170) else Color3.fromRGB(30, 34, 44)
+		end
+		allButton.Visible = top
+		local viewName = if top then "Top-down" elseif view == "first" then "First person" else "Third person"
+		status.Text = string.format("%s  |  switches: %d", viewName, switches)
+		bar.Visible = not usingPad
+		hint.Visible = usingPad
+		hint.Text = if top
+			then "A move  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  View: switch"
+			else "View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders"
+		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
+		buttons.toggleFirst.Visible = not top
+		buttons.sprint.Visible = not top
+		buttons.sprint.Text = if sprint then "Sprint on" else "Sprint"
+		buttons.rotateRight.Visible = top
+		buttons.zoomIn.Visible = top
+		buttons.zoomOut.Visible = top
+		buttons.cancel.Visible = top
+	end
+	return api
+end
+
+return hud

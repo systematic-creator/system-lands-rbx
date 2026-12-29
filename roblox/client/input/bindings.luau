@@ -1,0 +1,71 @@
+--!strict
+-- Default bindings (B011, spec 3.18). Key names are strings so this table can be tested and remapped.
+
+local bindings = {}
+
+-- Controller, direct control.
+bindings.direct = {
+	ButtonSelect = "view",
+	ButtonR3 = "toggleFirst",
+	DPadDown = "pause",
+	DPadRight = "speed",
+	DPadLeft = "sprint",
+	ButtonL1 = "prev",
+	ButtonR1 = "next",
+	ButtonR2 = "orders",
+	ButtonB = "cancel",
+} :: { [string]: string }
+
+-- Controller, top-down.
+bindings.top = {
+	ButtonSelect = "view",
+	DPadDown = "pause",
+	DPadLeft = "rotateLeft",
+	DPadRight = "rotateRight",
+	ButtonL1 = "prev",
+	ButtonR1 = "next",
+	ButtonA = "confirm",
+	ButtonB = "cancel",
+	ButtonX = "orders",
+} :: { [string]: string }
+
+-- While the Orders list is open.
+bindings.menu = {
+	DPadUp = "menuUp",
+	DPadDown = "menuDown",
+	ButtonA = "menuConfirm",
+	ButtonB = "cancel",
+	ButtonX = "cancel",
+	ButtonR2 = "cancel",
+} :: { [string]: string }
+
+-- Basic developer mapping for keyboard.
+bindings.keyboard = {
+	V = "view",
+	F = "toggleFirst",
+	Space = "pause",
+	T = "speed",
+	LeftShift = "sprint",
+	Tab = "next",
+	Q = "rotateLeft",
+	E = "rotateRight",
+	O = "orders",
+	X = "cancel",
+	G = "all",
+} :: { [string]: string }
+
+-- Never bound: reserved by the platform.
+bindings.RESERVED = { ButtonStart = true } :: { [string]: boolean }
+
+function bindings.action(mode: string, key: string): string?
+	if bindings.RESERVED[key] then
+		return nil
+	end
+	local map = if mode == "menu"
+		then bindings.menu
+		elseif mode == "top" then bindings.top
+		else bindings.direct
+	return map[key]
+end
+
+return bindings

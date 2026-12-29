@@ -16,7 +16,9 @@ local tuning = require(Shared.data.tuning)
 local tune = require(Shared.core.tune)
 local remotes = require(RobloxShared.remotes)
 local buildLabel = require(script.Parent.build_label)
-local gridReference = require(script.Parent.grid_reference)
+local play = require(Shared.api.play)
+local testS1 = require(script.Parent.test_s1)
+local rigsync = require(script.Parent.rigsync)
 
 local commandRemote, eventRemote = remotes.create()
 
@@ -25,7 +27,19 @@ local current = session.new({ registry = registry, tuning = tuning }, {
 	buildLabel = buildLabel.stage,
 })
 
-gridReference.build(workspace)
+local st = testS1.build()
+current.play = st
+local sync = rigsync.new()
+rigsync.update(sync, st)
+
+-- One human plays each world (spec 3.1): the first player to join controls the session.
+local owner: Player? = nil
+
+local function send(list: { any })
+	if owner and #list > 0 then
+		eventRemote:FireClient(owner, list)
+	end
+end
 
 -- Per-player command rate limit: at most `remote_commands_per_second` in any one-second window.
 local limit: number = tune.number(tuning, "remote_commands_per_second")
@@ -57,23 +71,53 @@ commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
 	if not ok then
 		return
 	end
-	-- Clients may only ask for build info in S0. Stepping is driven by the server.
 	if command.type == "RequestBuildInfo" then
 		sendBuildInfo(player)
+		if player == owner then
+			send({ play.snapshot(st) })
+		end
+	elseif player == owner and command.type ~= "AdvanceSteps" then
+		-- Stepping is driven by the server only.
+		local out = session.apply(current, { command })
+		if command.type ~= "Steer" and command.type ~= "SetOnScreen" then
+			table.insert(out, play.snapshot(st))
+		end
+		send(out)
 	end
 end)
 
-Players.PlayerAdded:Connect(sendBuildInfo)
-for _, player in Players:GetPlayers() do
+local function joined(player: Player)
+	if not owner then
+		owner = player
+	end
+	rigsync.attach(sync, player)
 	sendBuildInfo(player)
+end
+
+Players.PlayerAdded:Connect(joined)
+for _, player in Players:GetPlayers() do
+	joined(player)
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)
 	windows[player] = nil
+	if player == owner then
+		owner = nil
+		session.apply(current, { { type = "Steer", dx = 0, dz = 0 } })
+	end
 end)
 
 RunService.Heartbeat:Connect(function(dt: number)
-	session.advance(current, dt)
+	if not owner then
+		return -- nothing advances without a player
+	end
+	local before = current.steps
+	local out = session.advance(current, dt)
+	if current.steps ~= before then
+		rigsync.update(sync, st)
+		table.insert(out, play.snapshot(st))
+	end
+	send(out)
 end)
 
 local info = session.buildInfo(current)

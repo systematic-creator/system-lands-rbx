@@ -25,6 +25,26 @@ commands.SPECS = {
 	AdvanceSteps = {
 		steps = { kind = "number", integer = true, min = 1, max = 100 },
 	},
+	-- S1: time, control and orders (B008, B009).
+	SetSpeed = { speed = { kind = "number", integer = true, min = 0, max = 10 } },
+	TogglePause = {},
+	SetControl = { member = { kind = "string", optional = true } },
+	Steer = {
+		dx = { kind = "number", min = -1, max = 1 },
+		dz = { kind = "number", min = -1, max = 1 },
+		sprint = { kind = "boolean", optional = true },
+	},
+	IssueOrder = {
+		member = { kind = "string" },
+		kind = { kind = "string" },
+		x = { kind = "number", min = -10000, max = 10000, optional = true },
+		z = { kind = "number", min = -10000, max = 10000, optional = true },
+		target = { kind = "string", optional = true },
+		append = { kind = "boolean", optional = true },
+	},
+	UndoOrder = { member = { kind = "string" } },
+	ClearOrders = { member = { kind = "string" } },
+	SetOnScreen = { member = { kind = "string" }, visible = { kind = "boolean" } },
 } :: { [string]: { [string]: FieldSpec } }
 
 local function isPlain(value: any, depth: number): boolean
