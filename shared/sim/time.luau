@@ -79,7 +79,8 @@ function clock.isPaused(c: Clock): boolean
 	return c.speed == 0
 end
 
--- Combat starting or a hostile approaching forces 1x. A paused clock resumes at 1x.
+-- Combat starting drops time to 1x (D64). The player may raise it again during the fight.
+-- A paused clock stays paused and resumes at 1x.
 function clock.forceNormal(c: Clock)
 	c.resumeSpeed = 1
 	if c.speed > 0 then

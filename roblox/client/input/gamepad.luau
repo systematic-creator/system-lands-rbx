@@ -5,6 +5,14 @@ local UserInputService = game:GetService("UserInputService")
 local GuiService = game:GetService("GuiService")
 local bindings = require(script.Parent.bindings)
 local router = require(script.Parent.router)
+local holdtap = require(script.Parent.holdtap)
+
+-- Buttons with a tap and a hold action only act on tap or hold outside menus (D63).
+local holds: { [string]: holdtap.Tracker } = {}
+local holdMenu: { [string]: boolean } = {}
+for key, h in bindings.hold do
+	holds[key] = holdtap.new(h.seconds)
+end
 
 export type Pad = { left: Vector2, right: Vector2, zoom: number, using: boolean, keys: { [string]: boolean } }
 
@@ -42,6 +50,27 @@ function gamepad.start(r: router.Router): Pad
 				router.fire(r, "all")
 				return
 			end
+			local h = bindings.hold[key]
+			if h then
+				if mode == "menu" then
+					-- In a menu the button keeps its plain action, such as moving the selection up.
+					holdMenu[key] = true
+					local action = bindings.action(mode, key)
+					if action then
+						router.fire(r, action)
+					end
+				else
+					holdMenu[key] = false
+					local tracker = holds[key]
+					holdtap.press(tracker, os.clock())
+					task.delay(h.seconds, function()
+						if holdtap.update(tracker, os.clock()) then
+							router.fire(r, h.hold)
+						end
+					end)
+				end
+				return
+			end
 			local action = bindings.action(mode, key)
 			if action then
 				router.fire(r, action)
@@ -74,6 +103,20 @@ function gamepad.start(r: router.Router): Pad
 		local was = pad.keys[key]
 		pad.keys[key] = nil
 		if not was then
+			return
+		end
+		local h = bindings.hold[key]
+		if h and input.UserInputType == Enum.UserInputType.Gamepad1 then
+			if holdMenu[key] then
+				holdMenu[key] = nil
+				return
+			end
+			local result = holdtap.release(holds[key], os.clock())
+			if result == "tap" then
+				router.fire(r, h.tap)
+			elseif result == "hold" then
+				router.fire(r, h.hold)
+			end
 			return
 		end
 		local action = if input.UserInputType == Enum.UserInputType.Gamepad1

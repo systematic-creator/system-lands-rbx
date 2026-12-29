@@ -300,8 +300,8 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 			then "X attack (hold: heavy)  B dodge  Hold RT block  A revive  LB/RB member  D-pad down pause  View: switch"
 			elseif
 				top
-			then "A move/attack  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up pack  View: switch"
-			else "A interact  X attack  B dodge  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
+			then "A move/attack  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up: tap pack, hold game menu  View: switch"
+			else "A interact  X attack  B dodge  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up: tap pack, hold game menu"
 		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
 		buttons.toggleFirst.Visible = not top
 		buttons.sprint.Visible = not top

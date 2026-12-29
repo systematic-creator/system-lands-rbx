@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–62 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–64 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -173,12 +173,12 @@ At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). Th
 **Data:** `header.settings` {version, preset, rules, structure}. **UI:** preset cards, Advanced tab, World rules. **Depends on:** saves.
 
 ### 3.2 Time, seasons and weather
-*Sources: D7, D25; R29; C06, A38.*
+*Sources: D7, D25, D64; R29; C06, A38.*
 
 **Rules and numbers.**
 - Day = 1,200 s [fixed]. Hour = 50 s. Season = 14 days, year = 56 days [fixed]. Order: Spring, Summer, Autumn, Winter. A new year starts the day after Winter 14.
 - Phases: Dawn 05–06, Day 06–19, Dusk 19–20, Night 20–05, identical in every season.
-- Speeds: Pause, 1×, 2×, 5× (C06). 10× exists only in test builds. Combat starting or a hostile approaching forces 1×.
+- Speeds: Pause, 1×, 2×, 5× (C06). 10× exists only in test builds. When combat starts, time drops to 1×; the player may then raise the speed again during the fight (D64). Combat does not lock the speed.
 - Pause freezes the clock, movement, cooldowns, statuses, AI and all simulation tiers. Nothing advances offline (D7).
 - Weather is chosen per 6-hour period starting 00, 06, 12, 18. Weights (Clear / Cloudy / Rain / Fog), with R29's Storm and Snow folded into Cloudy:
   - Spring 35/25/25/15. Summer 45/35/15/5. Autumn 25/35/25/15. Winter 30/55/5/10.
@@ -362,7 +362,7 @@ The heir keeps their own stats, Paths and inventory, inherits the estate and the
 **Data:** character deltas, lineage, households, groups, partnerships, property, life events (5 minor recent, 2 if distant, 8 major), pending deltas, knowledge. **UI:** Inspect panel with Overview, Paths, Abilities, Life, Join; Journal → People and Families; succession screen. **Depends on:** character, time, paths.
 
 ### 3.10 On-foot combat
-*Sources: D4, D5, D16, D37, D44–D46, D52; R20, R34; C07, A20.*
+*Sources: D4, D5, D16, D37, D44–D46, D52, D64; R20, R34; C07, A20.*
 
 **Formulas (R34).**
 - Max Health = round(50 + 8 × (5 + K(VIT)) + 2 × (5 + K(CON))). Ratio is kept when the maximum changes.
@@ -393,6 +393,8 @@ Ranges and the bow Fatigue are new. Unarmed base 4 Blunt. STR governs stake, axe
 - Hostile people surrender at 25% Health (new) and leave once released. Nobody dies from combat in this loop. A surrendered captor or scavenger may be let go; robbing them is not offered.
 - A character is downed at 0 Health. An adjacent ally revives in 2 s at 25% Health. Downed members of a winning side wake at 10% (new) with a serious wound.
 - Whole party down: wake at the last camp or shelter at 30% Health and +20 Fatigue (new). Unequipped materials and trade goods (`use.raw`, `use.part`, `use.goods`) stay in a recoverable pack at the site. Gear, quest items, medicine, food and tallies stay carried (new split). The pack never expires.
+
+**Time speed (D64).** When combat starts, time drops to 1×. During the fight the player may raise it to 2× or 5×, or pause, as usual. A fight that starts while paused stays paused, and resuming returns to 1×.
 
 **Data:** encounter state, cooldowns, statuses, pack location. **UI:** health bars, telegraphs, edge indicators, skill buttons. **Depends on:** character, party, world.
 
@@ -574,7 +576,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 **Data:** §5.3. **UI:** Continue, Worlds, Save and quit, save indicator. **Depends on:** core.
 
 ### 3.18 Controls and UI
-*Sources: D43; R01 §10, R06, R39, R45 §4.4; A31, A32.*
+*Sources: D43, D63; R01 §10, R06, R39, R45 §4.4; A31, A32.*
 
 The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips. Selecting a chip shows its player description. Compact cards show up to three tags and hide `rarity.common`; other rarities are labelled by context, such as **Item rarity**. Filters, sorting, search and counts use only known tags (R45 §4.4–§4.5).
 
@@ -592,13 +594,15 @@ Tile aiming for element interactions is described in §3.11, and stealth control
 | Switch member | Portrait | LB / RB | LB / RB, both = all |
 | Tactical pause | Pause | D-pad down | D-pad down |
 | Switch view | View button | View button | View button |
-| System menu | System | D-pad up | D-pad up |
+| System menu / pack | System | D-pad up (tap) | D-pad up (tap) |
 | Speed / rotate | Speed button | D-pad right speed, left sprint toggle | D-pad left/right rotate; speed in Orders |
-| Game menu | Menu | Menu button | Menu button |
+| Game menu | Menu | Hold D-pad up about 0.5 s (D63) | Hold D-pad up about 0.5 s (D63) |
 | First / third person | Zoom button | Click right stick | — |
 | Sneak | Sneak button | Hold RT + X outside combat | Click right stick |
 | Tile aim | Tile aim button | Click left stick | X → Skill |
 
+
+On Xbox, holding D-pad up for about 0.5 seconds opens the game menu, because Roblox reserves the Menu button; a tap on D-pad up still opens the pack (D63). While a menu, the Orders list or the pack is open, D-pad up only moves the selection. The pack is the Pack / Save panel in the current build.
 
 Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change character. Touch targets ≥ 48dp with 8dp spacing. Handovers need adjacency; Walk over closes the distance and then asks to confirm. Destructive confirmations focus Cancel. Phone layout is landscape. Keyboard and mouse get only a basic developer mapping.
 
@@ -1475,6 +1479,7 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 57 | §1.5, §3.4, §3.5, §3.21, §3.22, §4.7, §6.1 M1 | 60 | §1.5, §3.22, §5.3, §6.1 M3 |
 | 58 | §4.10, §6.1 S7 | 61 | §3.2, §3.15, §3.16, §3.22, §4.4, §5.4 |
 | 59 | §3.22, §4.6 | 62 | §1.5, §3.3, §3.4, §3.9, §3.16, §3.21, §3.22, §4.3, §4.4, §5.3, §6.2 |
+| 63 | §3.18 | 64 | §3.2, §3.10 |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1509,3 +1514,8 @@ Conflicts found while writing and how they were settled:
 - **Perception stat.** D62 makes Perception the 12th core stat and replaces that derived value with K(PERCEPTION) + Observation − 1. This adds a stat to the 11 stats of the signed-off Path canon (R01 §7.1, "No new stats") and of the original audit; the owner decision wins, and the canon stat order and IDs are kept, with PERCEPTION appended. The research reports still say 11 stats and are read as superseded on this point. Creature bands keep their detection values by mapping Dull, Ordinary, Sharp and Keen to PERCEPTION 1, 5, 7 and 9, since a creature adds no Observation. Moving Observation checks from WIS to PERCEPTION leaves WIS with healing, Mana regeneration, burning and poison resistance, and Tracking. The free-point budget stays at 10, so no character gains points to spend.
 
 Rechecked against D1–D62 after adding decision 62. No remaining conflict was found.
+
+- **Xbox game menu.** The earlier table put the game menu on the Menu button, which Roblox reserves on Xbox. D63 moves it to holding D-pad up; a tap keeps opening the pack, which the build already binds to D-pad up.
+- **Time speed in combat.** The earlier §3.2 said combat forces 1×, and S4 refused speeds above 1× during a fight. D64 keeps the drop to 1× when combat starts but lets the player raise the speed again during the fight.
+
+Rechecked against D1–D64 after adding decisions 63 and 64. No remaining conflict was found.

@@ -266,6 +266,20 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 	function api.openGoods()
 		showGoods(false)
 	end
+	-- Game menu (D63). World rules, Settings and Field Guide arrive with the S5 menus.
+	function api.openGameMenu()
+		local list: { Item } = {
+			{ label = "Close", fn = api.close },
+			{
+				label = "Pack / Save",
+				fn = function()
+					showGoods(false)
+				end,
+			},
+			{ label = "Save and quit", fn = cmd({ type = "SaveQuit" }) },
+		}
+		show("game", "Game menu (World rules, Settings and Field Guide come later)", list, api.close)
+	end
 	return api
 end
 
