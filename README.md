@@ -49,6 +49,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/28-creatures-ecosystems-taming.md](docs/research/28-creatures-ecosystems-taming.md) | Creature roles and habitats, Valewood wildlife, taming and bonding, and creatures in parties and colonies (**proposal**). |
 | [docs/research/29-seasons-weather-day-night.md](docs/research/29-seasons-weather-day-night.md) | Shared calendar and seasons, regional weather and forecasts, day/night effects, and weather presentation on Roblox (**proposal**). |
 | [docs/research/30-colony-defense-walls-garrisons-sieges.md](docs/research/30-colony-defense-walls-garrisons-sieges.md) | Colony walls and defenses, garrisons, raid warnings and waves, sieges, and off-screen raids when the player is away (**proposal**). |
+| [docs/research/31-frontier-continent-region-atlas.md](docs/research/31-frontier-continent-region-atlas.md) | Nine-region atlas of the frontier continent, with biomes, clans and houses, resources, travel links, and ports (**proposal**). |
+| [docs/research/32-lore-bible-history-timeline.md](docs/research/32-lore-bible-history-timeline.md) | Lost Concord history and timeline, the failed Threshold Trial, anomalies, beliefs about the Great System, and Lost Wanderer backstory hooks (**proposal**). |
+| [docs/research/33-runes-rituals-magic-system.md](docs/research/33-runes-rituals-magic-system.md) | Magical affinities, Mana, Runes and Rituals, magical Paths, and phone and Xbox controls (**proposal**). |
 
 ## Background
 
