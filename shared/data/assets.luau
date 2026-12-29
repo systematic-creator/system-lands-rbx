@@ -22,7 +22,7 @@ assets.LICENSES = { own = true, ["CC0-1.0"] = true } :: { [string]: boolean }
 assets.list = {
 	img_palette_valewood = {
 		kind = "Image",
-		id = "",
+		id = "98160009284411",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -32,7 +32,7 @@ assets.list = {
 	},
 	mdl_env_tree_oak = {
 		kind = "Model",
-		id = "",
+		id = "119147630988570",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -42,7 +42,7 @@ assets.list = {
 	},
 	mdl_env_tree_pine = {
 		kind = "Model",
-		id = "",
+		id = "139543327940741",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -52,7 +52,7 @@ assets.list = {
 	},
 	mdl_env_bush_berry = {
 		kind = "Model",
-		id = "",
+		id = "121599273253889",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -62,7 +62,7 @@ assets.list = {
 	},
 	mdl_env_rock_large = {
 		kind = "Model",
-		id = "",
+		id = "120482285970200",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -72,7 +72,7 @@ assets.list = {
 	},
 	mdl_env_rock_flat = {
 		kind = "Model",
-		id = "",
+		id = "108203400351286",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -82,7 +82,7 @@ assets.list = {
 	},
 	mdl_env_rock_tall = {
 		kind = "Model",
-		id = "",
+		id = "137352996796509",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -102,7 +102,7 @@ assets.list = {
 	},
 	mdl_prop_campfire = {
 		kind = "Model",
-		id = "",
+		id = "128580743282669",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -112,7 +112,7 @@ assets.list = {
 	},
 	mdl_prop_house_timber = {
 		kind = "Model",
-		id = "",
+		id = "110821838386321",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -122,7 +122,7 @@ assets.list = {
 	},
 	mdl_prop_wall_timber = {
 		kind = "Model",
-		id = "",
+		id = "78631922213904",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -132,7 +132,7 @@ assets.list = {
 	},
 	mdl_wpn_stone_knife = {
 		kind = "Model",
-		id = "",
+		id = "83381191854072",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -142,7 +142,7 @@ assets.list = {
 	},
 	mdl_wpn_short_sword = {
 		kind = "Model",
-		id = "",
+		id = "119025235578114",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
@@ -152,7 +152,7 @@ assets.list = {
 	},
 	mdl_chr_body = {
 		kind = "Model",
-		id = "",
+		id = "121421093734743",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
