@@ -1,6 +1,6 @@
 # Testing the S0 foundation spike
 
-This is the S0 milestone from `docs/design/first-loop-spec.md` section 6.1: a project skeleton and an empty place. It is a draft built before the spec is signed off. Nothing here is gameplay.
+This is the S0 milestone from `docs/design/first-loop-spec.md` section 6.1: a project skeleton and an empty place. Nothing here is gameplay.
 
 S0 passes when a person joins the place, sees a build label that includes the tag count, and records baseline memory and FPS, on an Android phone with touch and on Xbox with a controller.
 
@@ -30,7 +30,7 @@ In Studio you can also use the device emulator (Test tab) to preview phone scree
 
 - A flat patch of tiles. Each tile is 4 studs wide. The brown border marks one 32 x 32 tile cell.
 - A tan cube beside the spawn, one tile wide and one tile tall (4 x 4 x 4 studs), with a sign: "1 tile = 4 studs".
-- Top left: the build label, for example `S0 foundation (draft) | tags: 188 (149 active, 39 reserved)`.
+- Top left: the build label, for example `S0 foundation | tags: 188 (149 active, 39 reserved)`.
 - Top right: a performance readout that updates every 5 seconds: FPS, p95 frame time, worst frame, frames over 100 ms, client memory, and session average FPS.
 - The default Roblox character can walk on the tiles. Custom cameras and controls come in S1.
 
