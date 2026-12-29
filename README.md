@@ -41,6 +41,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/21-world-persistence-datastores.md](docs/research/21-world-persistence-datastores.md) | World saves in Roblox DataStores, ownership and private-server access, size budgets, session locking, backups, and migrations (**proposal**). |
 | [docs/research/22-factions-diplomacy-territory.md](docs/research/22-factions-diplomacy-territory.md) | Factions, territory control, reputation, diplomacy, war and peace, and faction map controls (**proposal**). |
 | [docs/research/23-living-world-storyteller-events.md](docs/research/23-living-world-storyteller-events.md) | Travelling caravans and other groups, off-screen faction activity, world events, storyteller pacing, and spreading news (**proposal**). |
+| [docs/research/24-onboarding-phone-xbox.md](docs/research/24-onboarding-phone-xbox.md) | First-session onboarding on phone and Xbox, just-in-time lessons, tooltip patterns, accessibility, and playtesting (**proposal**). |
+| [docs/research/25-law-justice-guards-trials.md](docs/research/25-law-justice-guards-trials.md) | Guard responses, offenses, fines, hearings, jail, pardons, confiscated items, and lawful-play roles (**proposal**). |
+| [docs/research/26-mounts-caravans-travel-logistics.md](docs/research/26-mounts-caravans-travel-logistics.md) | Carry limits, mounts, carts and wagons, player convoys, carriage services, and Roblox transport implementation (**proposal**). |
 
 ## Background
 
