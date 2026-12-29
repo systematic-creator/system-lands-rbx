@@ -27,6 +27,8 @@ function indicator.new(gui: ScreenGui): (e: any) -> ()
 		l.Visible = true
 		if e.state == "saving" then
 			l.Text = "Saving..."
+		elseif e.state == "lost" then
+			l.Text = "! Opened elsewhere"
 		elseif e.state == "warning" then
 			l.Text = "! Save failed, retrying"
 		else

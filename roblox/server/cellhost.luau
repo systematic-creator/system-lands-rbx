@@ -11,7 +11,7 @@ local props = require(script.Parent.props)
 
 local cellhost = {}
 
-function cellhost.new(): any
+function cellhost.new(log: ((string, any) -> ())?): any
 	local root = Instance.new("Folder")
 	root.Name = "Cells"
 	root.Parent = workspace
@@ -21,12 +21,14 @@ function cellhost.new(): any
 	local built: { [string]: { folder: Folder, props: { [string]: Model } } } = {}
 	local queue: { string } = {}
 	local lastKey = ""
+	local failed: { [string]: number } = {}
+	local ticks = 0
+	local lastAnchors: { { number } } = {}
 
-	local function build(key: string)
+	local function buildUnsafe(key: string, folder: Folder)
 		local cx, cz = world.parseKey(key)
 		local cell = world.cell(st.extra.overworld.world, cx, cz) :: any
-		local folder = Instance.new("Folder")
-		folder.Name = key
+		assert(cell, "no cell " .. key)
 		terrain.build(cell, folder)
 		local list = {}
 		for _, o in cell.objects do
@@ -39,10 +41,33 @@ function cellhost.new(): any
 		built[key] = { folder = folder, props = list }
 	end
 
+	local function build(key: string)
+		if built[key] or not s.loaded[key] then
+			return
+		end
+		local folder = Instance.new("Folder")
+		folder.Name = key
+		local ok, err = pcall(buildUnsafe :: any, key, folder)
+		if ok then
+			failed[key] = nil
+			return
+		end
+		folder:Destroy()
+		built[key] = nil
+		if log then
+			log("cell " .. key, err)
+		end
+		failed[key] = (failed[key] or 0) + 1
+		if failed[key] < 3 then
+			table.insert(queue, key)
+		end
+	end
+
 	function host.clear()
 		root:ClearAllChildren()
 		table.clear(built)
 		table.clear(queue)
+		table.clear(failed)
 		st, s, lastKey = nil, nil, ""
 	end
 
@@ -52,9 +77,13 @@ function cellhost.new(): any
 		end
 		local ow = st.extra.overworld
 		local anchors = overworld.anchors(st)
+		if #anchors == 0 then
+			return
+		end
+		lastAnchors = anchors
 		local sig = ""
 		for _, a in anchors do
-			sig ..= a[1] .. "," .. a[2] .. ";"
+			sig ..= world.key(a[1], a[2]) .. ";"
 		end
 		if sig ~= lastKey then
 			lastKey = sig
@@ -72,18 +101,27 @@ function cellhost.new(): any
 					table.remove(queue, i)
 				end
 				world.release(ow.world, k)
+				failed[k] = nil
+			end
+			for _, k in stream.urgent(queue, anchors) do
+				build(k)
 			end
 		end
 		for _, ch in ow.changed do
 			local b = built[ch.key]
-			if b and b.props[ch.id] then
+			local cx, cz = world.parseKey(ch.key)
+			local cell = world.cell(ow.world, cx, cz)
+			if b and b.props[ch.id] and cell and cell.byId[ch.id] then
 				b.props[ch.id]:Destroy()
-				local cx, cz = world.parseKey(ch.key)
-				local o = (world.cell(ow.world, cx, cz) :: any).byId[ch.id]
+				local o = cell.byId[ch.id]
 				b.props[ch.id] = props.build(ch.key, o, overworld.isDepleted(st, ch.key, o), b.folder)
 			end
 		end
 		table.clear(ow.changed)
+		ticks += 1
+		if ticks % 100 == 0 then
+			stream.trim(s, lastAnchors)
+		end
 	end
 
 	function host.open(nextPlay: any)
@@ -91,12 +129,24 @@ function cellhost.new(): any
 		st = nextPlay
 		s = stream.new(st.extra.overworld.world)
 		host.update()
-		while #queue > 0 do
-			build(table.remove(queue, 1) :: string)
+		for _ = 1, #queue do
+			local k = table.remove(queue, 1)
+			if k then
+				build(k)
+			end
 		end
 	end
 
-	-- One cell per frame keeps building inside the frame budget.
+	function host.counts(): (number, number)
+		local n = 0
+		if st then
+			for _ in st.extra.overworld.world.cells do
+				n += 1
+			end
+		end
+		return n, #root:GetDescendants()
+	end
+
 	function host.step()
 		if st and #queue > 0 then
 			build(table.remove(queue, 1) :: string)

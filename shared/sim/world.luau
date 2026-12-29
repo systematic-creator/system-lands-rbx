@@ -36,7 +36,18 @@ export type World = {
 local world = {}
 world.SIZE = 32
 
+local keyCache: { [number]: string } = {}
+
 function world.key(cx: number, cz: number): string
+	if cx >= 0 and cz >= 0 and cx < 1024 and cz < 1024 and cx % 1 == 0 and cz % 1 == 0 then
+		local i = cz * 1024 + cx
+		local k = keyCache[i]
+		if not k then
+			k = cx .. "_" .. cz
+			keyCache[i] = k
+		end
+		return k
+	end
 	return cx .. "_" .. cz
 end
 

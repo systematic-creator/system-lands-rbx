@@ -107,8 +107,9 @@ function terrain.build(cell: any, parent: Instance)
 			elseif k == "OPEN_GROUND" then
 				terrain.block(parent, "Ground", x0, z0, x1, z1, -2, 0, ground, Enum.Material.Grass)
 			else
+				local look = LOOK[k] or LOOK.ROAD_OPEN
 				local top = if k == "WATER_BLOCKED" then -1 elseif k == "FORD_OPEN" then -0.3 else 0
-				terrain.block(parent, k, x0, z0, x1, z1, -3, top, LOOK[k].color, LOOK[k].mat)
+				terrain.block(parent, k, x0, z0, x1, z1, -3, top, look.color, look.mat)
 			end
 		end
 	end
