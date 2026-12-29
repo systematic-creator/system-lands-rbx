@@ -55,6 +55,14 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/34-stats-combat-formulas-balance.md](docs/research/34-stats-combat-formulas-balance.md) | Stat, damage, hit, status effect, and injury formulas, with party scaling and worked combat examples (**proposal**). |
 | [docs/research/35-items-crafting-recipe-catalog.md](docs/research/35-items-crafting-recipe-catalog.md) | Regional materials, tools, gear tiers, workstations, first-loop recipes, durability, and inventory (**proposal**). |
 | [docs/research/36-economy-and-trade.md](docs/research/36-economy-and-trade.md) | Currency, prices, merchant behavior, regional supply and demand, caravan trade, and anti-exploit rules (**proposal**). |
+| [docs/research/37-cultures-clans-houses-naming.md](docs/research/37-cultures-clans-houses-naming.md) | Regional cultures, households, clans and houses, inheritance and succession, marriage, and name generation (**proposal**). |
+| [docs/research/38-valewood-first-loop-quest-content-catalog.md](docs/research/38-valewood-first-loop-quest-content-catalog.md) | Valewood opening quests, Gareth's Home Again arc, side quests, events, NPCs, and sites (**proposal**). |
+| [docs/research/39-ui-ux-wireframes-spec.md](docs/research/39-ui-ux-wireframes-spec.md) | Phone and Xbox wireframes for status menus, Paths, party orders, inventory, map, and dialogue (**proposal**). |
+| [docs/research/40-audio-music-direction.md](docs/research/40-audio-music-direction.md) | Audio and music direction, adaptive music, and an asset list with IDs left blank (**proposal**). |
+| [docs/research/41-data-schemas-save-format.md](docs/research/41-data-schemas-save-format.md) | Entity schemas, seed-plus-delta saves, three world slots, storage budget, and lineage records (**proposal**). |
+| [docs/research/42-technical-prototypes-performance-budget.md](docs/research/42-technical-prototypes-performance-budget.md) | Technical risk list, prototype plan with pass criteria, device testing, and performance budget (**proposal**). |
+| [docs/research/43-accessibility-and-controls.md](docs/research/43-accessibility-and-controls.md) | Control remapping, text and contrast, colorblind cues, motion settings, and assists (**proposal**). |
+| [docs/research/44-cross-document-consistency-audit.md](docs/research/44-cross-document-consistency-audit.md) | Cross-document conflict audit, proposed resolutions, owner questions, and terminology glossary (**proposal**). |
 
 ## Background
 
