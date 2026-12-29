@@ -1,5 +1,7 @@
 # 02 — Engine-Agnostic Portability Architecture (proposal)
 
+> **Decision 62 (owner, 2026-12-28):** Perception (stat ID `PERCEPTION`) is the 12th core stat. Where this document lists 11 stats or derives awareness or Observation checks from WIS, [vision §5](../vision.md#5-decisions--owner-2026-12-28) and the [first-loop spec §3.4](../design/first-loop-spec.md#34-character-stats-proficiencies-and-skills) now govern: the 12 stats are STR, DEX, CON, WIS, INT, END, CHA, VITALITY, AGILITY, REFLEX, WILLPOWER and PERCEPTION, and a person's Perception = K(PERCEPTION) + Observation − 1.
+
 **Status:** Pre-build research proposal for owner sign-off. No game code exists yet. This document defines where code *will* live so the Roblox build can later be ported to Godot or Unity by swapping adapters and presentation, not by rewriting the System.
 
 **Goal:** Roblox is the proving ground (Android, Xbox, and PC play from day one). If the game proves fun, the design, data, and simulation should carry over to a standalone engine with as little rework as possible.

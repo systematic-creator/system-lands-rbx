@@ -1,8 +1,10 @@
 # 51 — Stealth, sightlines, ambushes, detection and non-lethal takedowns
 
+> **Decisions 61 and 62 (owner, 2026-12-28):** each observer's sight range scales with its Perception, and Perception is the 12th core stat, `PERCEPTION`. Where this report reads observer awareness or the road-ambush Observation checks as K(WIS) + Observation − 1, the [first-loop spec §3.22](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts) now uses K(PERCEPTION) + Observation − 1.
+
 **Target file:** `docs/research/51-stealth-ambush-detection.md`
 **Scope:** System Lands (RBX) only.
-**Status:** **This entire report is a proposal pending owner sign-off.** Every new name, tag, field, rule, and number in it is a **proposal pending owner sign-off**.
+**Status:** **Adopted in part (2026-12-28).** Decision 56 in [vision §5](../vision.md#5-decisions--owner-2026-12-28) puts stealth in the game and core stealth from this report in the first loop. The first-loop details were adopted when the owner signed off (2026-12-29) the [first-loop spec](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts), whose §3.22 and §8 win where they differ.
 
 **Versions read.** Main of system-lands-rbx at `43e69f1` and the open PR #14 branch `design/first-loop-spec` at `73cc4f6`. The [vision](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/vision.md) (decisions 1–55), [outline](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/outline.md), [first-loop spec](https://github.com/systematic-creator/system-lands-rbx/blob/73cc4f6faa6f14eb5f2eb388fd3fe6692d217350/docs/design/first-loop-spec.md) (below, **spec**), and registry were read from that branch. "Spec §" refers to the first-loop spec; numbered documents refer to existing research. Owner decisions and the v1 Path canon in [01](01-unified-path-system.md) take precedence.
 
@@ -384,7 +386,7 @@ This section and all of its names and values are a **proposal pending owner sign
 | §3.8 | Add Sneak, Distraction, Knock out, and Ambush orders; define group sneak behavior and cancellation. |
 | §3.9 | Add the knockout interruption of a routine, the proposed spared modifier, and NPC memory of being spared. |
 | §3.10 | Replace simple detection at 8 tiles with (a)–(b); add ambush bonuses and knockout rules while keeping direct hits, surrender, and encounter limits. |
-| §3.11 | State that steam and Air affect party sight, enemy sight, and witnesses equally, and that sound passes through steam. Leave elemental damage interactions to the pending element decision. |
+| §3.11 | State that steam and Air affect party sight, enemy sight, and witnesses equally, and that sound passes through steam. Elemental damage follows decision 52: Wet ground and an Earth shield each reduce Fire damage by 20%, at most −20% together, and no first-loop interaction increases damage. |
 | §3.15 | Use the unified witness rule; pause a knocked-out witness's pending report; add lawful knockout clarification. |
 | §3.16 | Add doubled hearing for Greyroot hounds; tame creatures follow sneak orders. |
 | §3.17 and §5.3 | Add saved stealth records described in (b), migration defaults, and the 4 KB cap. |
