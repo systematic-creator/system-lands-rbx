@@ -1,12 +1,18 @@
 # System Lands (RBX)
 
-**System Lands (RBX)** is a freedom-first LitRPG. It is a single-player, isometric-style overhead party-command game that zooms into 3D first- or third-person direct control, built on Roblox for mobile and Xbox first, with PC later.
+**System Lands (RBX)** is a freedom-first, region-based, open-world 3D LitRPG fantasy game. It is solo / private-server only at first, with an isometric-style overhead party-command view that zooms into 3D first- or third-person direct control, built on Roblox for mobile and Xbox first, with PC later.
 
 Paths are the encompassing progression layer, with Class Paths and Profession Paths as categories alongside General, Solo, and Party Paths. The System data and rules are designed to be engine-agnostic so the game can be ported to another engine later.
 
 ## Status: pre-build research
 
 **The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository still holds design and research only; no game code exists yet. Anything marked as a proposal needs owner sign-off before it becomes canon.
+
+## Game vision
+
+| Document | Contents |
+| --- | --- |
+| [docs/vision.md](docs/vision.md) | Owner's long-term vision (2026-12-28): world and references, camera views and top-down paused planning, adventuring, banditry, non-combat businesses, and colonies growing into kingdoms; solo / private-server decision, small-party adventuring as the first loop, and known risks. |
 
 ## Pre-build research
 
