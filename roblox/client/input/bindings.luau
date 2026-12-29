@@ -15,6 +15,7 @@ bindings.direct = {
 	ButtonR2 = "orders",
 	ButtonB = "cancel",
 	DPadUp = "pack",
+	ButtonA = "interact",
 } :: { [string]: string }
 
 -- Controller, top-down.
@@ -55,6 +56,7 @@ bindings.keyboard = {
 	X = "cancel",
 	G = "all",
 	I = "pack",
+	R = "interact",
 } :: { [string]: string }
 
 -- Never bound: reserved by the platform.

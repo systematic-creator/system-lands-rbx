@@ -68,7 +68,7 @@ function follow.step(
 	end
 
 	local result = "moving"
-	local needPath = not movement.hasPath(m)
+	local needPath = not movement.hasPath(m) and f.stuck == 0
 	if f.goalX and f.goalZ and movement.distance(f.goalX, f.goalZ, gx, gz) > 1 then
 		needPath = true
 	end

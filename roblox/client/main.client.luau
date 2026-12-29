@@ -20,6 +20,7 @@ local rigs = require(here.render.rigs)
 local hudProto = require(here.ui.hud_proto)
 local timeBanner = require(here.ui.time_banner)
 local slotsUi = require(here.ui.slots)
+local fadeOccluders = require(here.render.occlusion).new()
 local saveIndicator = require(here.ui.save_indicator)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -223,6 +224,9 @@ on("orders", function()
 		{ label = "Change speed", action = "speed" },
 		{ label = "Reset camera", action = "resetCam" },
 	}
+	if cam.view == "top" and snap.world and snap.world.prompt then
+		table.insert(list, 1, { label = "Leader: interact", action = "interact" })
+	end
 	if cam.view ~= "top" then
 		table.insert(list, 1, { label = "All follow", action = "allFollow" })
 		table.insert(list, 2, { label = "All hold", action = "allHold" })
@@ -244,6 +248,9 @@ on("clear", function()
 end)
 on("resetCam", function()
 	rig.reset(cam)
+end)
+on("interact", function()
+	send({ type = "Interact" })
 end)
 on("pack", function()
 	panel.openGoods()
@@ -343,6 +350,8 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 			panel.setGoods(e)
 		elseif e.type == "SaveState" then
 			showSave(e)
+		elseif e.type == "Notice" then
+			hud.notify(tostring(e.text))
 		elseif e.type == "CommandRejected" or e.type == "OrderSkipped" then
 			hud.notify(tostring(e.reason))
 		end
@@ -409,6 +418,7 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 	local x, z = rigs.position(views, focusId)
 	if x and z then
 		rig.update(cam, x, z, dt)
+		fadeOccluders(x, z, cam.view, dt)
 	end
 
 	sinceVis += dt

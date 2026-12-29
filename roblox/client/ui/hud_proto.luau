@@ -118,6 +118,21 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		router.fire(r, "pack")
 	end)
 
+	local act = button(root, "Interact", 140)
+	act.AnchorPoint = Vector2.new(1, 1)
+	act.Position = UDim2.new(1, -156, 1, -120)
+	act.Visible = false
+	act.Activated:Connect(function()
+		router.fire(r, "interact")
+	end)
+	local where = text(
+		root,
+		UDim2.new(0.5, 0, 0, if big then 62 else 80),
+		UDim2.fromOffset(340, 44),
+		Vector2.new(0.5, 0)
+	)
+	where.Visible = false
+
 	local status = text(
 		root,
 		UDim2.new(0.5, 0, 0, if big then 34 else 52),
@@ -126,7 +141,7 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	)
 	local notice = text(
 		root,
-		UDim2.new(0.5, 0, 0, if big then 62 else 80),
+		UDim2.new(0.5, 0, 0, if big then 110 else 128),
 		UDim2.fromOffset(340, 40),
 		Vector2.new(0.5, 0)
 	)
@@ -255,10 +270,26 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		status.Text = string.format("%s  |  switches: %d", viewName, switches)
 		bar.Visible = not usingPad
 		pack.Visible = not usingPad
+		local w = snap.world
+		act.Visible = not usingPad and w ~= nil and w.prompt ~= nil and not top
+		where.Visible = w ~= nil
+		if w then
+			local line = string.format(
+				"%s [%s]  explored %d, seen %d",
+				if w.inside then "Indoors" else w.biome,
+				w.cell,
+				w.explored,
+				w.seen
+			)
+			if w.prompt then
+				line ..= "\n" .. (if usingPad and not top then "A: " else "") .. w.prompt
+			end
+			where.Text = line
+		end
 		hint.Visible = usingPad
 		hint.Text = if top
 			then "A move  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up pack  View: switch"
-			else "View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
+			else "A interact  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
 		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
 		buttons.toggleFirst.Visible = not top
 		buttons.sprint.Visible = not top
