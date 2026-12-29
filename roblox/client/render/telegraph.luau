@@ -3,6 +3,7 @@
 -- Heavy attacks are marked with a wider shape and the word HEAVY, so color is never the only cue.
 
 local STUDS = 4
+local stealth = require(script.Parent.Parent.ui.stealth)
 local telegraph = {}
 
 local function part(parent: Instance, size: Vector3, color: Color3): Part
@@ -37,14 +38,14 @@ end
 
 local function bar(adornee: BasePart, height: number, withName: boolean): any
 	local bb = Instance.new("BillboardGui")
-	bb.Size = UDim2.fromOffset(170, 48)
+	bb.Size = UDim2.fromOffset(230, 48)
 	bb.StudsOffsetWorldSpace = Vector3.new(0, height, 0)
 	bb.AlwaysOnTop = true
 	bb.MaxDistance = 160
 	bb.Adornee = adornee
 	bb.Parent = adornee
 	local back = Instance.new("Frame")
-	back.Position = UDim2.fromOffset(40, 38)
+	back.Position = UDim2.fromOffset(70, 38)
 	back.Size = UDim2.fromOffset(90, 8)
 	back.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 	back.BorderSizePixel = 0
@@ -100,19 +101,11 @@ local function makeFoe(v: any, f: any): any
 	local warn = part(v.folder, Vector3.one, Color3.fromRGB(255, 170, 40))
 	warn.Material = Enum.Material.Neon
 	warn.Transparency = 1
-	local cone = {}
-	if f.hostile then
-		for i = 1, 2 do
-			cone[i] = part(v.folder, Vector3.one, Color3.fromRGB(255, 255, 255))
-			cone[i].Transparency = 1
-		end
-	end
 	model.Parent = v.folder
 	return {
 		model = model,
 		bar = b,
 		warn = warn,
-		cone = cone,
 		y = shape[1].Y / 2 + (if f.shape == "person" then 0 else 0.6),
 		x = f.x,
 		z = f.z,
@@ -123,9 +116,6 @@ end
 local function drop(r: any)
 	r.model:Destroy()
 	r.warn:Destroy()
-	for _, c in r.cone do
-		c:Destroy()
-	end
 end
 
 local function stateText(f: any): string
@@ -143,10 +133,8 @@ local function stateText(f: any): string
 		return if f.heavy then "!! HEAVY !!" else "! Attack"
 	elseif f.block then
 		return "Blocking"
-	elseif f.notice == "Alerted" then
-		return "!"
-	elseif f.notice and (f.meter or 0) >= 20 then
-		return string.format("? %s %d", f.notice, f.meter)
+	elseif f.notice then
+		return stealth.meter(f.notice, f.meter or 0)
 	end
 	return ""
 end
@@ -249,7 +237,6 @@ end
 
 local HEAVY, LIGHT = Color3.fromRGB(255, 50, 50), Color3.fromRGB(255, 180, 40)
 local FALLEN = CFrame.Angles(0, 0, math.pi / 2)
-local CONE = math.rad(60)
 
 function telegraph.step(v: any, dt: number)
 	local k = math.min(1, dt * 12)
@@ -285,16 +272,6 @@ function telegraph.step(v: any, dt: number)
 			r.warn.Transparency = 0.75 - 0.5 * (f.prog or 0)
 		else
 			r.warn.Transparency = 1
-		end
-		-- Edges of the 120 degree sight cone while the foe is not fighting.
-		for i, c in r.cone do
-			if f.sight and f.notice ~= "Alerted" then
-				local ang = math.atan2(f.fz, f.fx) + (if i == 1 then 1 else -1) * CONE
-				strip(c, r.x, r.z, math.cos(ang), math.sin(ang), f.sight, 0.3, 0.2)
-				c.Transparency = 0.6
-			else
-				c.Transparency = 1
-			end
 		end
 	end
 	for i = #v.pops, 1, -1 do

@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local overworld = require(Shared.api.overworld)
 local combat = require(Shared.api.combat)
+local sheets = require(Shared.api.sheets)
 local worldScenario = require(script.Parent.wiring_world)
 
 local scenario = {}
@@ -16,6 +17,7 @@ function scenario.setup(st: any, isNew: boolean)
 	worldScenario.setup(st, isNew)
 	-- Until camps exist, the starting point is the shelter.
 	combat.install(st, overworld.start())
+	sheets.install(st, overworld.start())
 end
 
 return scenario

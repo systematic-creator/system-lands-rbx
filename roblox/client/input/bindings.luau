@@ -17,6 +17,7 @@ bindings.direct = {
 	DPadUp = "pack",
 	ButtonA = "interact",
 	ButtonX = "attackDown",
+	ButtonY = "inspect",
 } :: { [string]: string }
 
 -- Controller, top-down.
@@ -30,6 +31,8 @@ bindings.top = {
 	ButtonA = "confirm",
 	ButtonB = "cancel",
 	ButtonX = "orders",
+	ButtonY = "inspect",
+	ButtonR3 = "sneak",
 	DPadUp = "pack",
 } :: { [string]: string }
 
@@ -40,7 +43,13 @@ bindings.menu = {
 	ButtonA = "menuConfirm",
 	ButtonB = "cancel",
 	ButtonX = "cancel",
-	ButtonR2 = "cancel",
+	ButtonL1 = "tabPrev",
+	ButtonR1 = "tabNext",
+	DPadLeft = "tabPrev",
+	DPadRight = "tabNext",
+	ButtonL2 = "memberPrev",
+	ButtonR2 = "memberNext",
+	ButtonY = "menuPause",
 } :: { [string]: string }
 
 -- Basic developer mapping for keyboard.
@@ -61,6 +70,8 @@ bindings.keyboard = {
 	J = "attackDown",
 	K = "blockDown",
 	M = "gameMenu",
+	C = "sneak",
+	Y = "inspect",
 } :: { [string]: string }
 
 -- Buttons that do one thing on a tap and another on a hold (D63). Values are the tap and hold actions.
@@ -70,9 +81,9 @@ bindings.hold = {
 
 -- Actions fired when a held key is let go.
 bindings.release =
-	{ attackDown = "attackUp", blockDown = "blockUp", orders = "blockUp" } :: { [string]: string }
+	{ attackDown = "attackUp", blockDown = "blockUp", orders = "ordersUp" } :: { [string]: string }
 
--- Never bound: reserved by the platform.
+-- Keyboard inside menus.
 bindings.keyboardMenu = {
 	Up = "menuUp",
 	W = "menuUp",
@@ -84,6 +95,11 @@ bindings.keyboardMenu = {
 	X = "cancel",
 	Backspace = "cancel",
 	O = "cancel",
+	Q = "tabPrev",
+	Left = "tabPrev",
+	E = "tabNext",
+	Right = "tabNext",
+	P = "menuPause",
 } :: { [string]: string }
 
 -- Roblox keeps the Menu button and Escape for its own menu.

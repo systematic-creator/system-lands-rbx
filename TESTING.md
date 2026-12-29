@@ -73,8 +73,8 @@ You start in third person with three party members on a 32 x 32 tile area with a
 ## Android phone (touch)
 
 1. Walk with the left stick and drag elsewhere to turn the camera. Check that walking on the road is faster than on grass and that the two allies follow.
-2. Tap **1st / 3rd**, then **View**, then **View** again. Repeat until the counter reaches 20. Nobody should jump to a new place and each switch should finish within half a second.
-3. In top-down, tap the ground to move the selected member. Check the clock keeps running. Drag to pan, pinch or use **Zoom + / -**, and tap **Rotate**.
+2. Tap **Orders → 1st / 3rd person**, then **View**, then **View** again. Repeat until the counter reaches 20. Nobody should jump to a new place and each switch should finish within half a second.
+3. In top-down, tap the ground to move the selected member. Check the clock keeps running. Drag to pan, pinch or use **Zoom**, and tap **Rotate**.
 4. Tap **Pause**. Confirm the clock and all members stay frozen for 60 seconds.
 5. While paused, tap two or three ground spots for one member, tap **Undo** once, then tap **Resume**. The member should follow the remaining plan.
 6. Pause again, give an order, then tap **View**. Time should resume in direct control.
@@ -97,9 +97,9 @@ The game now opens on a Worlds menu with three slots. Saves use Roblox DataStore
 
 ## Android phone (touch)
 
-1. Create a world in slot 1. Tap **Pack / Save**, then **Test: add wood + mana-dense wood**. Check that plain wood and mana-dense wood are separate rows.
-2. Tap a row to give one item to the next member. Tap **Save now** and look for "Saved" with a size.
-3. Walk somewhere, then **Pack / Save → Save and quit**.
+1. Create a world in slot 1. Tap **System → Pack**, then **Test: add wood + mana-dense wood**. Check that plain wood and mana-dense wood are separate rows.
+2. Tap a row and give one item to another member. Tap **Menu → Save now** and look for "Saved" with a size.
+3. Walk somewhere, then **Menu → Save and quit**.
 4. Create worlds in slots 2 and 3. Check each starts with only the starting kit and 10 tallies.
 5. Reopen slot 1. Position, clock, items and the separate mana-dense stack should be as you left them. Repeat **Save and quit → Continue** several times (20 cycles are also run automatically).
 6. Leave the experience without saving through the menu, rejoin and continue. Recent progress should be there.
@@ -108,7 +108,7 @@ The game now opens on a Worlds menu with three slots. Saves use Roblox DataStore
 ## Xbox (controller)
 
 1. Use D-pad up/down, A to choose and B to go back in the Worlds menu.
-2. In a world, tap D-pad up (under half a second) to open Pack / Save.
+2. In a world, tap D-pad up (under half a second) to open the System menu.
 3. Repeat steps 1–7 above with the controller. Check that the delete confirmation starts on **Cancel**.
 
 # S3 streaming (B023–B029)
@@ -131,7 +131,7 @@ Worlds now open in a streamed 20 x 12 cell Valewood with coarse geography (the d
 
 # S4 combat and AI (B030–B037, B117, B118, B136)
 
-Open **Orders → Test fights** to start a fight. The first fight hands out test weapons: knives for the first two members, a shield for the second and a bow for the third. Enemies appear about 11 tiles ahead, facing away. White lines on the ground show the edges of their sight. Walk around in front of them, or attack, to start the fight. The starting point stands in for a camp, and there is no natural healing yet, so use **Test fights → Heal party**.
+Open **Orders → Test fights** to start a fight. The first fight hands out test weapons: knives for the first two members, a shield for the second and a bow for the third. Enemies appear about 11 tiles ahead, facing away. Vision cones on the ground show their sight (in top-down, or while sneaking). Walk around in front of them, or attack, to start the fight. The starting point stands in for a camp, and there is no natural healing yet, so use **Test fights → Heal party**.
 
 ## Android phone (touch)
 
@@ -157,11 +157,11 @@ Decision 63: on Xbox, holding D-pad up for about 0.5 seconds opens the game menu
 
 ## Xbox (controller)
 
-1. In a world, in third person, tap D-pad up and let go quickly. Pack / Save should open. Close it with B.
-2. Hold D-pad up for about a second. The game menu should open once, while the button is still held, and Pack / Save should not open when you let go. Try **Pack / Save** and **Save and quit** from it, then reopen the world.
+1. In a world, in third person, tap D-pad up and let go quickly. the System menu should open. Close it with B.
+2. Hold D-pad up for about a second. The game menu should open once, while the button is still held, and the System menu should not open when you let go. Try **Save now** and **Save and quit** from it, then reopen the world.
 3. Repeat steps 1 and 2 in top-down view.
-4. Open **Orders**, then press D-pad up. The selection should move up, and holding D-pad up should not open the game menu. Close Orders. Do the same inside Pack / Save.
-5. Hold D-pad up for about a quarter of a second and release. Only Pack / Save should open.
+4. Open **Orders**, then press D-pad up. The selection should move up, and holding D-pad up should not open the game menu. Close Orders. Do the same inside the System menu.
+5. Hold D-pad up for about a quarter of a second and release. Only the System menu should open.
 6. Set the speed to 5x with D-pad right (or **Orders → Change speed** in top-down). Start **Orders → Test fights → Hound pack** and start the fight. The banner should drop to 1x when "Combat!" appears.
 7. During the fight, change speed to 2x and then 5x. The speed should change and the fight should run faster. Pause with D-pad down and resume; play continues at the speed you chose.
 8. Pause before a fight starts, then start one. The game should stay paused, and resuming should return to 1x.
@@ -169,7 +169,7 @@ Decision 63: on Xbox, holding D-pad up for about 0.5 seconds opens the game menu
 ## Android phone (touch)
 
 1. Set the speed to 5x, start a test fight, and check that the banner drops to 1x when combat starts.
-2. During the fight, tap **Speed** to raise it to 2x and 5x. The fight should speed up.
+2. During the fight, use **Orders → Change speed** to raise it to 2x and 5x. The fight should speed up.
 
 # Foundation hardening and smoke checklist
 
@@ -189,7 +189,7 @@ What changed:
 4. Switch through all three views.
 5. Pause, give a move order in top-down, and resume.
 6. Start **Orders → Test fights → Lone hound** and fight briefly.
-7. Open **Game menu → Dev console** (phone: **Orders → Game menu**; Xbox: hold D-pad up). It should say "no errors". If it doesn't, photograph it.
+7. Open **Game menu → Dev console** (phone: **Menu**; Xbox: hold D-pad up). It should say "no errors". If it doesn't, photograph it.
 8. Check memory is under budget.
 9. Save and quit, then continue.
 10. Leave the experience and rejoin straight away. The world should open without a "open in another session" message.
@@ -208,4 +208,30 @@ What changed:
 
 ## Keyboard (optional)
 
-WASD moves, M opens the game menu, and W/S or the arrow keys, Enter and Backspace work inside menus.
+WASD moves, I opens the System menu, Y inspects, C sneaks, M opens the game menu, Q/E switch tabs, and W/S or the arrow keys, Enter and Backspace work inside menus.
+
+# S5 interface shell (B038–B044, B119, B136)
+
+The System menu has six tabs: Status, Pack, Paths, Journal, Map and Messages. Opening it does not pause the game. Paths, growth, quests and the two people near the start are sample content for now, and what you tell those people is forgotten on reload. The game menu holds World rules, Settings, Field Guide, Save now and Save and quit. On the phone, **Change speed** and **1st / 3rd person** are now inside **Orders**, and one **Zoom** button steps in and then back out.
+
+## Android phone (touch)
+
+1. Tap **System**. Check that Status lists 12 stats including Perception, that **(switch)** changes member and that **Show growth** lists proficiencies. Try **Pause to read**.
+2. In **Pack**, add test wood, tap a row and give some to another member. Tap a tag to read its description.
+3. In **Paths**, open a Path. Use **Filter** and check that the list narrows.
+4. Look at **Journal**, **Map** (only discovered cells are drawn) and **Messages**.
+5. Tap **Inspect** and choose the Young collector. Most tabs should be locked.
+6. Walk up to the Young collector and tap **Interact**. Ask about them, then about the notebook, promise to look and choose "Count on me." Inspect again: they should be Trusted and show 12 stats.
+7. Talk to the Trader, buy something and sell something. The stall is open 06:00–20:00.
+8. In top-down, pause and queue a few orders. The strip under the location shows the plan.
+9. Start **Orders → Test fights → Lone hound**. In top-down its vision cone should show and stop at walls. In third person, tap **Sneak**: you move slower, the cone appears and a label shows Hidden, Being noticed or Detected. Each notice state has its own mark and name.
+10. In **Menu → Settings**, change **Vision cones** to Selected and Off.
+11. Check that no buttons overlap and that all text is readable.
+
+## Xbox (controller)
+
+1. Tap D-pad up to open the System menu. LB/RB or D-pad left/right change tabs, LT/RT change member, Y pauses and resumes, A chooses and B goes back.
+2. Press Y in the world to inspect.
+3. Repeat steps 1–10 above.
+4. In third person, hold RT and press X to sneak. Letting go of RT alone opens Orders. In top-down, click the right stick to sneak. While paused in third person, X opens Orders.
+5. Hold D-pad up and open World rules, Settings and Field Guide. Check that long lists scroll with the selection.

@@ -3,6 +3,9 @@
 -- Touch targets are 48 px with 8 px spacing (spec 3.18).
 
 local router = require(script.Parent.Parent.input.router)
+local partybar = require(script.Parent.partybar)
+local orderstrip = require(script.Parent.orderstrip)
+local stealth = require(script.Parent.stealth)
 
 local hud = {}
 
@@ -81,25 +84,24 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	local order = {
 		"view",
 		"pause",
-		"speed",
 		"orders",
-		"toggleFirst",
+		"inspect",
+		"sneak",
 		"sprint",
 		"rotateRight",
 		"zoomIn",
-		"zoomOut",
 		"cancel",
 	}
 	local names: { [string]: string } = {
 		view = "View",
 		pause = "Pause",
-		speed = "Speed",
+		inspect = "Inspect",
+		sneak = "Sneak",
 		orders = "Orders",
-		toggleFirst = "1st / 3rd",
+
 		sprint = "Sprint",
 		rotateRight = "Rotate",
-		zoomIn = "Zoom +",
-		zoomOut = "Zoom -",
+		zoomIn = "Zoom",
 		cancel = "Undo",
 	}
 	for i, a in order do
@@ -111,16 +113,23 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		buttons[a] = b
 	end
 
-	local pack = button(root, "Pack / Save", 140)
+	local pack = button(root, "System", 110)
 	pack.AnchorPoint = Vector2.new(1, 1)
 	pack.Position = UDim2.new(1, -8, 1, -120)
 	pack.Activated:Connect(function()
 		router.fire(r, "pack")
 	end)
 
-	local act = button(root, "Interact", 140)
+	local menuButton = button(root, "Menu", 80)
+	menuButton.AnchorPoint = Vector2.new(1, 1)
+	menuButton.Position = UDim2.new(1, -126, 1, -120)
+	menuButton.Activated:Connect(function()
+		router.fire(r, "gameMenu")
+	end)
+
+	local act = button(root, "Interact", 136)
 	act.AnchorPoint = Vector2.new(1, 1)
-	act.Position = UDim2.new(1, -156, 1, -120)
+	act.Position = UDim2.new(1, -214, 1, -120)
 	act.Visible = false
 	act.Activated:Connect(function()
 		router.fire(r, "interact")
@@ -169,6 +178,17 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	mg.Parent = menu
 
 	local portraits: { [string]: any } = {}
+	local fills: { [string]: Frame } = {}
+	local strip = text(
+		root,
+		UDim2.new(0.5, 0, 0, if big then 110 else 128),
+		UDim2.fromOffset(340, 44),
+		Vector2.new(0.5, 0)
+	)
+	strip.Visible = false
+	local exposure = text(root, UDim2.new(0.5, 0, 0.5, 28), UDim2.fromOffset(300, 26), Vector2.new(0.5, 0))
+	exposure.Visible = false
+	notice.ZIndex = 3
 	local allButton = button(party, "All", 140)
 	allButton.LayoutOrder = 99
 	allButton.Activated:Connect(function()
@@ -251,6 +271,8 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		local top = view == "top"
 		local cb = snap.combat
 		local fight = cb ~= nil and cb.active
+		local sv = snap.stealth
+		local me = snap.controlled or (if selected == "all" then snap.members[1].id else selected)
 		for i, m in snap.members do
 			local b = portraits[m.id]
 			if not b then
@@ -261,19 +283,18 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 					router.fire(r, "select", id)
 				end)
 				portraits[m.id] = b
+				local fill = Instance.new("Frame")
+				fill.BorderSizePixel = 0
+				fill.Position = UDim2.new(0, 6, 1, -5)
+				fill.BackgroundColor3 = Color3.fromRGB(90, 210, 110)
+				fill.Parent = b
+				fills[m.id] = fill
 			end
 			local on = m.id == selected or selected == "all"
-			local extra = if #m.orders > 0
-				then string.format(" (%d/4)", #m.orders)
-				elseif m.holding then " (hold)"
-				else ""
-			local hp = cb and cb.party[i]
-			b.Text = (if on then "> " else "") .. m.name .. extra
-			if hp then
-				b.Text ..= if hp.state == "down"
-					then "\nDOWN"
-					else string.format("\n%d/%d%s", hp.hp, hp.max, if hp.wounded then " hurt" else "")
-			end
+			local label, frac = partybar.entry(m, cb and cb.party[i], on, sv and sv.sneaking[m.id])
+			b.Text = label
+			fills[m.id].Visible = frac ~= nil
+			fills[m.id].Size = UDim2.new(frac or 0, -12 * (frac or 0), 0, 4)
 			b.BackgroundColor3 = if on then Color3.fromRGB(40, 100, 170) else Color3.fromRGB(30, 34, 44)
 		end
 		allButton.Visible = top
@@ -281,8 +302,16 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		status.Text = string.format("%s  |  switches: %d", viewName, switches)
 		bar.Visible = not usingPad
 		pack.Visible = not usingPad
+		menuButton.Visible = not usingPad
+		local plan = orderstrip.text(snap, selected, view)
+		strip.Visible = plan ~= nil
+		strip.Text = plan or ""
+		local seen = stealth.label(sv, me)
+		exposure.Visible = seen ~= nil and not top
+		exposure.Text = seen or ""
+		buttons.sneak.Text = if sv and sv.sneaking[me] then "Sneak on" else "Sneak"
 		local w = snap.world
-		local prompt = (cb and cb.prompt) or (w and w.prompt)
+		local prompt = (cb and cb.prompt) or (sv and sv.prompt) or (w and w.prompt)
 		act.Visible = not usingPad and prompt ~= nil and not top
 		where.Visible = w ~= nil
 		if w then
@@ -303,15 +332,13 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 			then "X attack (hold: heavy)  B dodge  Hold RT block  A revive  LB/RB member  D-pad down pause  View: switch"
 			elseif
 				top
-			then "A move/attack  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up: tap pack, hold game menu  View: switch"
-			else "A interact  X attack  B dodge  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up: tap pack, hold game menu"
+			then "A move/attack  B undo  X orders  Y inspect  R3 sneak  LB/RB member (both: all)  D-pad: down pause, left/right rotate, up System (hold: menu)  LT/RT zoom  View: switch"
+			else "A interact  X attack  B dodge  Y inspect  RT orders  RT+X sneak  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint, up System (hold: menu)"
 		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
-		buttons.toggleFirst.Visible = not top
 		buttons.sprint.Visible = not top
 		buttons.sprint.Text = if sprint then "Sprint on" else "Sprint"
 		buttons.rotateRight.Visible = top
 		buttons.zoomIn.Visible = top
-		buttons.zoomOut.Visible = top
 		buttons.cancel.Visible = top
 	end
 	return api
