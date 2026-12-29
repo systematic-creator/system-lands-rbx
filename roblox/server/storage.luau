@@ -98,4 +98,55 @@ function storage.datastore(service: any, newOptions: () -> any): Store
 	}
 end
 
+-- Retries failed calls with growing delays. Update transforms must be safe to run twice,
+-- because a write that reported failure may still have landed.
+function storage.retrying(
+	inner: Store,
+	attempts: number,
+	wait: (number) -> (),
+	onError: ((string) -> ())?
+): Store
+	local function pause(i: number, op: string, err: any)
+		if onError then
+			onError(op .. " failed: " .. tostring(err))
+		end
+		if i < attempts then
+			wait(0.5 * 2 ^ (i - 1))
+		end
+	end
+	return {
+		get = function(store, key)
+			local ok, v = false, nil
+			for i = 1, attempts do
+				ok, v = inner.get(store, key)
+				if ok then
+					break
+				end
+				pause(i, "read", v)
+			end
+			return ok, v
+		end,
+		update = function(store, key, fn)
+			local ok, v = false, nil
+			for i = 1, attempts do
+				ok, v = inner.update(store, key, fn)
+				if ok then
+					break
+				end
+				pause(i, "write", v)
+			end
+			return ok, v
+		end,
+		remove = function(store, key)
+			for i = 1, attempts do
+				if inner.remove(store, key) then
+					return true
+				end
+				pause(i, "remove", key)
+			end
+			return false
+		end,
+	}
+end
+
 return storage

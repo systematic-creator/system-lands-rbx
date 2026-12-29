@@ -33,6 +33,25 @@ local function normalize(v: any): any
 	if type(v) ~= "table" or v.version ~= 1 or type(v.slots) ~= "table" then
 		return nil
 	end
+	for _, e in v.slots do
+		if
+			type(e) ~= "table"
+			or type(e.world_id) ~= "string"
+			or #e.world_id ~= 20
+			or not string.match(e.world_id, "^[a-z0-9]+$")
+		then
+			return nil
+		end
+		if type(e.name) ~= "string" then
+			e.name = "World"
+		end
+		if type(e.saved) ~= "number" then
+			e.saved = 0
+		end
+	end
+	if v.last ~= nil and not valid(v.last) then
+		v.last = nil
+	end
 	return v
 end
 
@@ -96,6 +115,9 @@ function slots.create(
 	}
 	local done = edit(ctx, user, function(i)
 		local cur = i.slots[k]
+		if cur and cur.world_id == worldId then
+			return true
+		end
 		if (cur and cur.world_id) ~= oldId then
 			return false
 		end
@@ -159,20 +181,32 @@ function slots.delete(ctx: lock.Ctx, user: number, n: number, confirmId: string?
 	if not ok then
 		return false, "Could not reach the save. Try again."
 	end
-	if type(root) == "table" and type(root.lock) == "table" and (root.lock.expires or 0) > ctx.now() then
+	if
+		type(root) == "table"
+		and type(root.lock) == "table"
+		and type(root.lock.expires) == "number"
+		and root.lock.expires > ctx.now()
+	then
 		return false, "This world is open in another session"
 	end
+	local tried = false
 	local done = edit(ctx, user, function(i)
 		local e = i.slots[tostring(n)]
 		if not e or e.world_id ~= confirmId then
 			return false
 		end
+		tried = true
 		i.slots[tostring(n)] = nil
 		if i.last == n then
 			i.last = nil
 		end
 		return true
 	end)
+	if not done and tried then
+		local again = slots.read(ctx, user)
+		local left = again and again.slots[tostring(n)]
+		done = again ~= nil and (left == nil or left.world_id ~= confirmId)
+	end
 	if not done then
 		return false, "Could not delete the world"
 	end

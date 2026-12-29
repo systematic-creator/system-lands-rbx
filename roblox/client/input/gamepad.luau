@@ -14,7 +14,14 @@ for key, h in bindings.hold do
 	holds[key] = holdtap.new(h.seconds)
 end
 
-export type Pad = { left: Vector2, right: Vector2, zoom: number, using: boolean, keys: { [string]: boolean } }
+export type Pad = {
+	left: Vector2,
+	right: Vector2,
+	zoom: number,
+	using: boolean,
+	keys: { [string]: boolean },
+	releaseAll: () -> (),
+}
 
 local gamepad = {}
 
@@ -32,12 +39,44 @@ function gamepad.start(r: router.Router): Pad
 		zoom = 0,
 		using = UserInputService.GamepadEnabled and not UserInputService.TouchEnabled,
 		keys = {},
+		releaseAll = function() end,
 	}
 	local triggers: { [string]: number } = {}
+	local active: any = nil
+
+	-- Lets go of everything held, for example when a controller disconnects.
+	pad.releaseAll = function()
+		table.clear(pad.keys)
+		table.clear(triggers)
+		table.clear(holdMenu)
+		for _, t in holds do
+			holdtap.cancel(t)
+		end
+		pad.left, pad.right, pad.zoom = Vector2.zero, Vector2.zero, 0
+		router.fire(r, "releaseAll")
+	end
+	UserInputService.GamepadDisconnected:Connect(function(which)
+		if active == nil or active == which then
+			active = nil
+			pad.releaseAll()
+			if UserInputService.TouchEnabled or UserInputService.KeyboardEnabled then
+				pad.using = false
+			end
+		end
+	end)
+	UserInputService.GamepadConnected:Connect(function(which)
+		active = active or which
+		if not UserInputService.TouchEnabled then
+			pad.using = true
+		end
+	end)
+	UserInputService.WindowFocusReleased:Connect(pad.releaseAll)
+	GuiService.MenuOpened:Connect(pad.releaseAll)
 
 	UserInputService.InputBegan:Connect(function(input, processed)
 		local key = input.KeyCode.Name
-		if input.UserInputType == Enum.UserInputType.Gamepad1 then
+		if bindings.isPad(input.UserInputType.Name) then
+			active = input.UserInputType
 			pad.using = true
 			pad.keys[key] = true
 			local mode = r.mode()
@@ -77,17 +116,27 @@ function gamepad.start(r: router.Router): Pad
 			end
 		elseif input.UserInputType == Enum.UserInputType.Keyboard and not processed then
 			pad.keys[key] = true
-			local action = bindings.keyboard[key]
+			local action = bindings.keyAction(r.mode(), key)
 			if action then
 				router.fire(r, action)
 			end
-		elseif input.UserInputType == Enum.UserInputType.Touch then
+		elseif input.UserInputType == Enum.UserInputType.Touch and pad.using then
 			pad.using = false
+			pad.releaseAll()
 		end
 	end)
 	UserInputService.InputChanged:Connect(function(input)
-		if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
+		if not bindings.isPad(input.UserInputType.Name) then
 			return
+		end
+		if active ~= nil and active ~= input.UserInputType then
+			if input.Position.Magnitude < 0.5 then
+				return
+			end
+			active = input.UserInputType
+		end
+		if not pad.using and input.Position.Magnitude > 0.5 then
+			pad.using = true
 		end
 		if input.KeyCode == Enum.KeyCode.Thumbstick1 then
 			pad.left = dead(input.Position)
@@ -106,7 +155,8 @@ function gamepad.start(r: router.Router): Pad
 			return
 		end
 		local h = bindings.hold[key]
-		if h and input.UserInputType == Enum.UserInputType.Gamepad1 then
+		local isPad = bindings.isPad(input.UserInputType.Name)
+		if h and isPad then
 			if holdMenu[key] then
 				holdMenu[key] = nil
 				return
@@ -119,9 +169,7 @@ function gamepad.start(r: router.Router): Pad
 			end
 			return
 		end
-		local action = if input.UserInputType == Enum.UserInputType.Gamepad1
-			then bindings.direct[key]
-			else bindings.keyboard[key]
+		local action = if isPad then bindings.direct[key] else bindings.keyboard[key]
 		local up = action and bindings.release[action]
 		if up then
 			router.fire(r, up)

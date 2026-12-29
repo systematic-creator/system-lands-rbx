@@ -43,7 +43,7 @@ end
 
 -- Drops hit and miss events about actors the client cannot see.
 function replicate.events(list: { any }, arena: any): { any }
-	if not arena then
+	if not arena or #list == 0 then
 		return list
 	end
 	local out = {}

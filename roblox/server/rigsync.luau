@@ -14,6 +14,7 @@ export type Sync = {
 	rigs: { [string]: BasePart },
 	frozen: boolean,
 	pool: rigpool.Pool,
+	wanted: { string },
 }
 
 local function poolAnchor(folder: Folder): Part
@@ -53,7 +54,7 @@ function rigsync.new(): Sync
 	focus.Transparency = 1
 	focus.Size = Vector3.one
 	focus.Parent = workspace
-	return { folder = folder, focus = focus, rigs = {}, frozen = false, pool = newPool(folder) }
+	return { folder = folder, focus = focus, rigs = {}, frozen = false, pool = newPool(folder), wanted = {} }
 end
 
 -- The server rig is an invisible authoritative anchor. The client draws the visible rig from snapshots,
@@ -93,7 +94,8 @@ function rigsync.update(s: Sync, st: any)
 	end
 	local arena = st.extra.combat
 	if arena then
-		local wanted = {}
+		local wanted = s.wanted
+		table.clear(wanted)
 		for _, f in arena.list do
 			if f.side ~= "party" and f.tier ~= "abstract" and not f.hidden then
 				table.insert(wanted, f.id)

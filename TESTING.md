@@ -170,3 +170,42 @@ Decision 63: on Xbox, holding D-pad up for about 0.5 seconds opens the game menu
 
 1. Set the speed to 5x, start a test fight, and check that the banner drops to 1x when combat starts.
 2. During the fight, tap **Speed** to raise it to 2x and 5x. The fight should speed up.
+
+# Foundation hardening and smoke checklist
+
+This pass hardens S0–S4. It adds no gameplay. `tests/smoke/smoke_spec.luau` runs the real server and client scripts together in a stand-in engine, and `tests/roblox/hardening_spec.luau` covers the recovery rules. Neither replaces a device run.
+
+What changed:
+- Storage calls retry up to 3 times. Every world gets a backup when it is first opened. A damaged, missing or unloadable save offers its backup. Saves from a newer version are still refused untouched.
+- An error in one system is caught and logged. A red **Errors** button appears at the bottom of the screen. **Game menu → Dev console** shows the same log.
+- The first player on a server keeps it. Any connected controller works, and held inputs are released when a controller disconnects or the Roblox menu opens.
+- The performance readout shows memory against its budget (1,000 MB phone, 2,000 MB Xbox).
+
+## Smoke checklist (about 5 minutes per device)
+
+1. Join. The Worlds menu appears within 15 seconds on a phone or 10 on Xbox.
+2. Create or continue a world. Ground, party and HUD appear.
+3. Walk for 10 seconds and stop. The character stops with you.
+4. Switch through all three views.
+5. Pause, give a move order in top-down, and resume.
+6. Start **Orders → Test fights → Lone hound** and fight briefly.
+7. Open **Game menu → Dev console** (phone: **Orders → Game menu**; Xbox: hold D-pad up). It should say "no errors". If it doesn't, photograph it.
+8. Check memory is under budget.
+9. Save and quit, then continue.
+10. Leave the experience and rejoin straight away. The world should open without a "open in another session" message.
+
+## Android phone (touch)
+
+- Drag the stick and lift your finger outside it. Movement stops.
+- Switch to another app mid-walk and come back. Nothing keeps moving.
+- If you have a Bluetooth controller, connect it and press a button. Touching the screen brings the touch buttons back.
+
+## Xbox (controller)
+
+- Hold the left stick, open the Roblox menu and close it. The character is not still walking.
+- Turn the controller off and on again. Controls come back.
+- Confirm the View button switches views.
+
+## Keyboard (optional)
+
+WASD moves, M opens the game menu, and W/S or the arrow keys, Enter and Backspace work inside menus.

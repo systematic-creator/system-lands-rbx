@@ -168,6 +168,7 @@ function telegraph.apply(v: any, snap: any, rigs: any)
 			v.foes[f.id] = r
 		end
 		r.data = f
+		r.drawn = nil
 		if v.frozen or (f.x - r.x) ^ 2 + (f.z - r.z) ^ 2 > 64 then
 			r.x, r.z = f.x, f.z
 		end
@@ -246,18 +247,31 @@ local function strip(
 	p.CFrame = CFrame.lookAt(mid, mid + Vector3.new(dx, 0, dz))
 end
 
+local HEAVY, LIGHT = Color3.fromRGB(255, 50, 50), Color3.fromRGB(255, 180, 40)
+local FALLEN = CFrame.Angles(0, 0, math.pi / 2)
+local CONE = math.rad(60)
+
 function telegraph.step(v: any, dt: number)
 	local k = math.min(1, dt * 12)
 	for _, r in v.foes do
 		local f = r.data
+		if r.drawn == f then
+			continue
+		end
 		if not v.frozen then
 			r.x += (f.x - r.x) * k
 			r.z += (f.z - r.z) * k
+			if math.abs(f.x - r.x) + math.abs(f.z - r.z) < 0.005 then
+				r.x, r.z = f.x, f.z
+			end
+		end
+		if v.frozen or (r.x == f.x and r.z == f.z) then
+			r.drawn = f
 		end
 		local fallen = f.state ~= "up"
 		local pos = Vector3.new(r.x * STUDS, if fallen then 0.8 else r.y, r.z * STUDS)
 		local cf = CFrame.lookAt(pos, pos + Vector3.new(f.fx, 0, f.fz))
-		r.model:PivotTo(if fallen then cf * CFrame.Angles(0, 0, math.pi / 2) else cf)
+		r.model:PivotTo(if fallen then cf * FALLEN else cf)
 		if f.act == "strike" and f.ax then
 			local width = if f.ranged
 				then 0.8
@@ -267,7 +281,7 @@ function telegraph.step(v: any, dt: number)
 				width = 5
 			end
 			strip(r.warn, r.x, r.z, f.ax, f.az, f.range, width, 0.3)
-			r.warn.Color = if f.heavy then Color3.fromRGB(255, 50, 50) else Color3.fromRGB(255, 180, 40)
+			r.warn.Color = if f.heavy then HEAVY else LIGHT
 			r.warn.Transparency = 0.75 - 0.5 * (f.prog or 0)
 		else
 			r.warn.Transparency = 1
@@ -275,7 +289,7 @@ function telegraph.step(v: any, dt: number)
 		-- Edges of the 120 degree sight cone while the foe is not fighting.
 		for i, c in r.cone do
 			if f.sight and f.notice ~= "Alerted" then
-				local ang = math.atan2(f.fz, f.fx) + (if i == 1 then 1 else -1) * math.rad(60)
+				local ang = math.atan2(f.fz, f.fx) + (if i == 1 then 1 else -1) * CONE
 				strip(c, r.x, r.z, math.cos(ang), math.sin(ang), f.sight, 0.3, 0.2)
 				c.Transparency = 0.6
 			else

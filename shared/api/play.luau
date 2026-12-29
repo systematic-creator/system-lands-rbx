@@ -5,6 +5,7 @@
 local clock = require("../sim/time")
 local movement = require("../sim/movement")
 local party = require("../sim/party")
+local guard = require("../core/guard")
 
 export type Event = { type: string, [string]: any }
 export type CommandHandler = (cmd: any, out: { Event }) -> (boolean, string?)
@@ -17,6 +18,7 @@ export type Play = {
 	hooks: { StepHook },
 	extra: { [string]: any },
 	snapshotParts: { [string]: () -> any },
+	guard: guard.Guard?, -- set by the host; tests leave it nil so errors surface
 }
 
 local play = {}
@@ -78,8 +80,21 @@ function play.new(terrain: movement.Terrain, pather: movement.Pather?): Play
 	return st
 end
 
+local HOOK_NAMES: { string } = {}
+for i = 1, 32 do
+	HOOK_NAMES[i] = "system " .. i
+end
+
 function play.step(st: Play, dt: number, out: { Event })
 	clock.advance(st.clock, dt)
+	local g = st.guard
+	if g then
+		guard.frame(g, "movement", party.step, st.party, dt, out)
+		for i, hook in st.hooks do
+			guard.frame(g, HOOK_NAMES[i] or "system", hook, dt, out)
+		end
+		return
+	end
 	party.step(st.party, dt, out)
 	for _, hook in st.hooks do
 		hook(dt, out)
@@ -117,7 +132,16 @@ function play.snapshot(st: Play): Event
 		members = members,
 	}
 	for key, fn in st.snapshotParts do
-		snap[key] = fn()
+		if st.guard then
+			local ok, part = pcall(fn)
+			if ok then
+				snap[key] = part
+			else
+				guard.record(st.guard, "snapshot " .. key, part)
+			end
+		else
+			snap[key] = fn()
+		end
 	end
 	return snap
 end

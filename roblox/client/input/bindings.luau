@@ -60,6 +60,7 @@ bindings.keyboard = {
 	R = "interact",
 	J = "attackDown",
 	K = "blockDown",
+	M = "gameMenu",
 } :: { [string]: string }
 
 -- Buttons that do one thing on a tap and another on a hold (D63). Values are the tap and hold actions.
@@ -72,7 +73,32 @@ bindings.release =
 	{ attackDown = "attackUp", blockDown = "blockUp", orders = "blockUp" } :: { [string]: string }
 
 -- Never bound: reserved by the platform.
-bindings.RESERVED = { ButtonStart = true } :: { [string]: boolean }
+bindings.keyboardMenu = {
+	Up = "menuUp",
+	W = "menuUp",
+	Down = "menuDown",
+	S = "menuDown",
+	Return = "menuConfirm",
+	KeypadEnter = "menuConfirm",
+	Space = "menuConfirm",
+	X = "cancel",
+	Backspace = "cancel",
+	O = "cancel",
+} :: { [string]: string }
+
+-- Roblox keeps the Menu button and Escape for its own menu.
+bindings.RESERVED = { ButtonStart = true, Escape = true } :: { [string]: boolean }
+
+function bindings.isPad(inputType: string): boolean
+	return string.sub(inputType, 1, 7) == "Gamepad"
+end
+
+function bindings.keyAction(mode: string, key: string): string?
+	if bindings.RESERVED[key] then
+		return nil
+	end
+	return if mode == "menu" then bindings.keyboardMenu[key] else bindings.keyboard[key]
+end
 
 function bindings.action(mode: string, key: string): string?
 	if bindings.RESERVED[key] then

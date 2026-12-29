@@ -12,6 +12,7 @@ local tags = require("../core/tags")
 local tune = require("../core/tune")
 local tagSchema = require("../schema/tags")
 local play = require("./play")
+local guard = require("../core/guard")
 
 export type Content = {
 	registry: any,
@@ -87,6 +88,8 @@ function session.buildInfo(s: Session): events.Event
 end
 
 -- Runs a number of fixed steps. Later milestones run movement, combat and detection here.
+local NONE: { scheduler.Scheduled } = {}
+
 local function runSteps(s: Session, count: number, out: { events.Event })
 	local dt = 1 / tune.number(s.tuning, "fixed_step_hz")
 	local st = s.play
@@ -100,7 +103,7 @@ local function runSteps(s: Session, count: number, out: { events.Event })
 		end
 		s.steps += 1
 		s.simSeconds = s.steps * dt
-		local due = scheduler.popDue(s.scheduler, s.simSeconds)
+		local due = if #s.scheduler.entries > 0 then scheduler.popDue(s.scheduler, s.simSeconds) else NONE
 		for _, entry in due do
 			table.insert(out, { type = "Scheduled", kind = entry.kind, at = entry.at })
 		end
@@ -129,7 +132,19 @@ function session.apply(s: Session, list: { any }): { events.Event }
 			if not handler then
 				table.insert(out, events.commandRejected(command.type, "Not available right now"))
 			else
-				local done, why = handler(command, out :: any)
+				local done: boolean, why: string?
+				local g = (s.play :: play.Play).guard
+				if g then
+					local ran, a, b = pcall(handler, command, out :: any)
+					if ran then
+						done, why = a, b
+					else
+						guard.record(g, "command " .. command.type, a)
+						done, why = false, "That didn't work. Try again."
+					end
+				else
+					done, why = handler(command, out :: any)
+				end
 				if not done then
 					table.insert(out, events.commandRejected(command.type, why or "rejected"))
 				end
