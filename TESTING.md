@@ -265,7 +265,7 @@ Start a **new world**. Older saves keep the test world. The tracked goal and its
 ## Android phone (touch)
 
 1. You wake alone in the Awakening Clearing. Walk to the bundle and tap **Interact**.
-2. Follow the road east and examine the tracks at the waymark. Go north into the captors' camp, talk to Gareth and untie him. "Leadership 1" shows.
+2. Follow the road east and examine the tracks at the waymark. Go north into the captors' camp (see the stealth rescue below), talk to Gareth and untie him. "Leadership 1" shows.
 3. Open **System → Pack** and give Gareth one item.
 4. Take the trail cache on the road, turn north to the overlook, use it, then examine the tracks in Fenrahollow. A lone hound waits to the south.
 5. At the first camp use the fire to eat, treat and rest.
@@ -297,3 +297,22 @@ Presets replace the old stances. Use a world with at least two party members. Se
 
 1. Open the screen with RT → **Companion behavior**, or hold D-pad up for the game menu.
 2. D-pad moves, A chooses, B goes back, LB/RB change tab and LT/RT change member. Repeat the steps above.
+
+# M3 stealth rescue and road ambush (B125, B137)
+
+Start a new world. Random road ambushes arrive in M4; until then use the test entries.
+
+## Android phone (touch)
+
+1. Walk north from the road toward the captors' camp. Lesson prompts appear above the goal. They never pause the game, and the Field Guide keeps them.
+2. Sneak into the brush south of the patrol path. The captor walks a 30 s round and waits 10 s at the west end. Cross then and untie Gareth.
+3. In another world, try **Orders → Distract**, a knockout from behind, or **Orders → Ambush**.
+4. The sign south of the camp offers paying 5 tallies or fighting. A captor who surrenders flees.
+5. With Gareth in the party, choose **Orders → Test fights → Road ambush (Observation 6)** and walk east. Examine the scattered goods. Gareth calls out the Barkcutters.
+6. Walk closer and choose to pay, talk or fight. Or go to Esi in Asterisk and warn her.
+7. Choose **Road ambush (Observation 1)** and walk in. "Ambush!" shows with a direction before they attack. You can pause during the warning, then fight or run.
+
+## Xbox (controller)
+
+1. Repeat the steps above. The first prompt names RT + X. A examines signs and chooses.
+2. D-pad down pauses during the ambush warning.

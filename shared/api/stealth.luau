@@ -92,7 +92,12 @@ function stealth.attach(a: any)
 	end
 	a.detect = function(arena: any, dt: number)
 		local began = if s.now then s.now() else 0
-		schedule.step(arena, dt, enemy.perceive)
+		schedule.step(arena, dt, function(ar: any, e: any, step: number)
+			-- Barkcutters lying in wait hold still until their ambush springs.
+			if not e.lurk then
+				enemy.perceive(ar, e, step)
+			end
+		end)
 		if s.now then
 			local ms = (s.now() - began) * 1000
 			s.level = schedule.govern(s.gov, dt, ms, ms)
