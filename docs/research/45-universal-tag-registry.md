@@ -3,6 +3,8 @@
 **Scope:** System Lands (RBX) only.
 **Status:** Owner decision 43 ([vision §5](../vision.md#5-decisions--owner-2026-12-28)) establishes a universal tag system. The particular families, tags, rules and numbers here are proposals. Those used by the [first-loop spec](../design/first-loop-spec.md) are adopted when the owner signs that spec off. Owner decisions, the [v1 Path canon](01-unified-path-system.md) and the invariants in [02](02-portability-architecture.md) take precedence.
 
+**Revision.** This version applies the tag and element research in [46](46-tag-systems-in-games.md), [47](47-tag-mechanics-in-litrpg.md), [48](48-tag-coverage-and-usage-patterns.md), [49](49-tag-system-technical-design-roblox.md), [50](50-elemental-taxonomy.md). Where those reports differ, it follows the resolutions in [49 §9](49-tag-system-technical-design-roblox.md).
+
 ## 1. What a tag is
 
 A tag is a yes-or-no label that several kinds of content share, so that one rule can refer to "any wood" or "any arcane skill" without listing each one.
@@ -10,7 +12,7 @@ A tag is a yes-or-no label that several kinds of content share, so that one rule
 - A tag is **not** a number. Weight, damage, durability, supply tier, Path grade and Loyalty stay typed fields.
 - A tag is **not** a unique identity. "Exactly this item" refers to the item ID.
 - A tag is **not** hidden state. Ownership, stolen goods, recruitment state and factions stay in their own fields, and a filter must never expose a fact the player has not learned (D19, D21).
-- Tags say nothing about Concord ancestry (D29) or morality.
+- Tags **never** describe morality, ancestry or bloodline power (D29), or the nature of the Great System. `civic.outlaw` marks an openly known legal standing attached to a role, not moral worth. `origin.concord` marks objects and places left by the Concord, not people. Light and Darkness elements carry no moral meaning (47 §5–§6).
 
 ### 1.1 Entity types
 
@@ -20,7 +22,7 @@ A tag is a yes-or-no label that several kinds of content share, so that one rule
 | Ability | Skills, proficiencies, Runes, Rituals, titles, perks | Role (perks may inherit their source's tags) |
 | Item | Materials, components, gear, food, quest items | Use, Rarity |
 | Recipe | Crafting and building recipes | Role |
-| Creature | Species and variants | Creature kind, Ecology, Biome, Rarity |
+| Creature | Species and variants | Creature kind, Ecology, Rarity; at least one `spawn_biomes` entry |
 | Character | Player and NPCs | Creature kind, Age; NPCs add their job's tags |
 | Group | Factions, houses, clans | Role |
 | World object | Nodes, pre-generated trees and rocks, devices, markers, caches | Origin, Feature |
@@ -37,13 +39,23 @@ Every definition of these types carries at least one tag. Records with no gamepl
 | --- | --- | --- |
 | **Type**, authored on the definition | An oak is `origin.nature`, `feat.tree`, `mat.wood` | No |
 | **Type**, derived from a typed field | `dmg.cut` from the weapon's damage type | No |
-| **Inherited** from another definition | A recipe takes its output's Use tags; an NPC takes its job's tags | No |
+| **Inherited** from another definition, one step only | A recipe takes its output's Use and Material tags; an NPC takes its job's tags; a perk may take its source's | No |
 | **Instance, generated** from the world seed | A tree's starting age and `trait.mana_dense` | Only if it later differs from what the seed gives |
-| **Instance, derived** from saved state | `age.elder` from age; `elem.merewake` from affinity; `biome.forest` from the cell | No, the state is already saved |
+| **Instance, derived** from saved state | `age.elder` from age; `elem.water` from affinity; `biome.forest` from the current cell; `errand.threat` from a theft cause | No, the state is already saved |
 | **Instance, acquired** | `trait.mana_dense` on harvested wood | Yes, on that record |
 
-An entity's effective tags are the union of all sources. Tags are only added; no source removes a type tag.
+**Resolution order** (49 §1):
+1. The definition's authored type tags and the tags derived from its typed fields.
+2. Explicitly inherited tags.
+3. Generated and acquired instance tags. Later, an explicit removal rule may drop an instance tag here.
+4. Derived instance tags: current age, affinity, the actual biome of the current cell, event cause and active statuses.
+5. Implicit defaults such as `rarity.common`, only where that family is still empty.
 
+The result is deduplicated. When the field behind a derived tag changes, the new derived tag replaces the old one. No source removes a type tag.
+
+- **One step of inheritance.** The source contributes only its own authored and type-derived tags, never tags it inherited from elsewhere. Chains longer than one step and cycles fail validation. Review tools show the resolved list.
+- **Spawn biomes and actual biome.** Creature and world-object definitions list the biomes they can spawn in under a separate `spawn_biomes` field, using IDs from the same Biome family. Generation reads that list; hand-placed authored objects may stand elsewhere. A placed creature or object's only `biome.*` tag is the biome of the cell it is in now. Cells, regions and places keep their own Biome tags. Items in an inventory take no biome from their holder.
+- **Temporary tags.** Conditions from statuses, wounds and area effects are derived from those records and disappear with them. An area effect is stored once on its cell or area. Temporary tags are never written to `tg`.
 - **Single source of truth.** Where a typed field already holds the fact, the tag is derived from it and cannot be authored separately. This covers damage type, danger, creature kind, affinity and human age. If the older `kind` field in [35 §8](35-items-crafting-recipe-catalog.md) and Use tags overlap, the first Use tag fills `kind`.
 - **Implicit defaults.** A definition that leaves Rarity out is `rarity.common`.
 - **Harvesting.** Only traits marked transferable in the registry pass from a node to what it yields. In the first loop that is `trait.mana_dense`. Tree age does not pass on.
@@ -52,21 +64,21 @@ An entity's effective tags are the union of all sources. Tags are only added; no
 
 ## 3. Registry
 
-Family count: 22. Tag count: 170, of which 146 are used in the first loop and 24 are reserved for later content. A reserved tag is defined now so later work reuses it. First-loop content may not reference one except in an example.
+Family count: 22. Tag count: 185, of which 146 are used in the first loop and 39 are reserved for later content (49 §9, 50 §5). A reserved tag is defined now so later work reuses it. First-loop content may not reference one except in an example.
 
 | Family | Prefix | Tags | Of which later | Storage |
 | --- | --- | --- | --- | --- |
 | Discipline | `disc.` | 3 | 0 | Type |
 | Role | `role.` | 10 | 0 | Type |
 | Form | `form.` | 17 | 0 | Type |
-| Element | `elem.` | 4 | 0 | Type |
+| Element | `elem.` | 19 | 15 | Type |
 | Damage | `dmg.` | 5 | 0 | Type |
 | Material | `mat.` | 16 | 6 | Type |
 | Use | `use.` | 25 | 0 | Type |
 | Origin | `origin.` | 3 | 0 | Type |
 | Feature | `feat.` | 8 | 0 | Type |
 | Age | `age.` | 6 | 0 | Instance |
-| Biome | `biome.` | 13 | 6 | Type |
+| Biome | `biome.` | 13 | 6 | Type on places; derived on placed things |
 | Climate | `climate.` | 4 | 3 | Type |
 | Place | `place.` | 9 | 0 | Type |
 | Danger | `danger.` | 4 | 2 | Type |
@@ -78,9 +90,11 @@ Family count: 22. Tag count: 170, of which 146 are used in the first loop and 24
 | Civic | `civic.` | 5 | 0 | Type |
 | Errand | `errand.` | 9 | 0 | Type |
 | Condition | `cond.` | 11 | 2 | Type |
-| **Total** | 22 families | 170 | 24 | |
+| **Total** | 22 families | 185 | 39 | |
 
-ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores, at most 32 characters. Family prefixes never overlap content ID prefixes such as `item.`, `site.`, `habitat.` or `status.`. The four innate social traits in the spec therefore use `persona.*`; they are personality choices with their own effects, not tags.
+ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and single underscores, at most 32 characters. The name starts with a letter and does not end in an underscore. Family prefixes never overlap content ID prefixes such as `item.`, `site.`, `habitat.` or `status.`. The four innate social traits in the spec therefore use `persona.*`; they are personality choices with their own effects, not tags.
+
+**Visibility and descriptions.** Every tag has a `visibility` of `public`, `discoverable` or `internal` (49 §9). A family without its own Visibility line defaults to `public`. A `discoverable` tag also names the existing knowledge rule that reveals it. `internal` tags serve rules only and are never shown or filterable; no current tag needs that. A single entity can be stricter than the family default: on NPCs, Discipline, Role, Form, Civic, Element and human Age tags appear only as far as the player's familiarity with that person allows (D19). Every public and discoverable tag has a short player description, given in the tables below, that matches what the rule does. This text is a draft for the localization strings.
 
 ### 3.1 Discipline
 
@@ -90,11 +104,11 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** 0 or more. Plain everyday work such as ordinary trading carries none.
 - **Consumed by:** Path prerequisites and later Class scoring; synergies; filters on Paths, skills and recipes.
 
-| Tag | Used by |
-| --- | --- |
-| `disc.martial` | Filter for arms training; later martial synergies |
-| `disc.spiritual` | Mending and calming filter; later prerequisites for Paths of care and living bonds |
-| `disc.arcane` | Magical-act filter and later arcane prerequisites |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `disc.martial` | Power from trained bodies and weapons | Filter for arms training; later martial synergies |
+| `disc.spiritual` | Care for living things, bonds and mending | Mending and calming filter; later prerequisites for Paths of care and living bonds |
+| `disc.arcane` | Shaped magic, Runes and Rituals | Magical-act filter and later arcane prerequisites |
 
 ### 3.2 Role
 
@@ -104,18 +118,18 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type (an NPC's comes from their job). **How many:** 1 or more on each Path and skill. A Path has exactly one of `combat` and `noncombat`; the rest add detail.
 - **Consumed by:** NPC stat spreads; understudy choice; Class scoring; filters.
 
-| Tag | Used by |
-| --- | --- |
-| `role.combat` | Fighter stat spread; Paths and quest filters |
-| `role.noncombat` | Paths and skill filter |
-| `role.production` | Picks producer-type Paths for generated workers; recipe filter |
-| `role.management` | Organizer filter and understudy matching |
-| `role.gathering` | Decides which harvested goods feed gathering perks; Paths filter |
-| `role.social` | Quest and Paths filter |
-| `role.support` | Companion AI finds helpful skills; filter |
-| `role.exploration` | Observe and discover filter; understudy matching |
-| `role.stealth` | Hunter Class scoring |
-| `role.defense` | Warden Class scoring; companion AI finds protective skills |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `role.combat` | Used for fighting | Fighter stat spread; Paths and quest filters |
+| `role.noncombat` | Used outside fighting | Paths and skill filter |
+| `role.production` | Making goods and structures | Picks producer-type Paths for generated workers; recipe filter |
+| `role.management` | Leading and organizing | Organizer filter and understudy matching |
+| `role.gathering` | Collecting resources | Decides which harvested goods feed gathering perks; Paths filter |
+| `role.social` | Dealing with people | Quest and Paths filter |
+| `role.support` | Helping allies | Companion AI finds helpful skills; filter |
+| `role.exploration` | Finding and studying things | Observe and discover filter; understudy matching |
+| `role.stealth` | Staying unseen | Hunter Class scoring |
+| `role.defense` | Protecting against harm | Warden Class scoring; companion AI finds protective skills |
 
 ### 3.3 Form
 
@@ -125,40 +139,57 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** 0 or more
 - **Consumed by:** Class scoring; R01 §8.3 merge recipes; perk targets; AI choice of action.
 
-| Tag | Used by |
-| --- | --- |
-| `form.bow` | Hunter Class scoring |
-| `form.melee` | Close Guard counts melee hits |
-| `form.ranged` | Keep distance stance prefers these actions |
-| `form.hunt` | Hunter Class scoring |
-| `form.track` | Hunter Class scoring |
-| `form.observe` | Observe actions; Trailwise steps |
-| `form.trap` | Placed-trap handling |
-| `form.control` | AI does not repeat control on a target already stopped |
-| `form.ward` | Overlap check for protective magic |
-| `form.party` | Warden Class scoring |
-| `form.solo` | Lone bonuses; Paths filter |
-| `form.build` | Warden Class scoring; building-speed bonuses |
-| `form.farm` | Fieldkeeper steps |
-| `form.trade` | Trader stat spread and steps; People filter |
-| `form.treat` | Treatment perks such as Steady Hands |
-| `form.inscribe` | Inscription practice; later Runewright prerequisites |
-| `form.rite` | Ritual prerequisites and filter |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `form.bow` | Use of bows | Hunter Class scoring |
+| `form.melee` | Close-range fighting | Close Guard counts melee hits |
+| `form.ranged` | Acts from a distance | Keep distance stance prefers these actions |
+| `form.hunt` | Hunting beasts | Hunter Class scoring |
+| `form.track` | Following tracks | Hunter Class scoring |
+| `form.observe` | Studying what is around you | Observe actions; Trailwise steps |
+| `form.trap` | Setting and handling traps | Placed-trap handling |
+| `form.control` | Stops or moves an opponent | AI does not repeat control on a target already stopped |
+| `form.ward` | Protective magic | Overlap check for protective magic |
+| `form.party` | Working with companions | Warden Class scoring |
+| `form.solo` | Acting alone | Lone bonuses; Paths filter |
+| `form.build` | Construction work | Warden Class scoring; building-speed bonuses |
+| `form.farm` | Farm work | Fieldkeeper steps |
+| `form.trade` | Buying and selling | Trader stat spread and steps; People filter |
+| `form.treat` | Treating injuries | Treatment perks such as Steady Hands |
+| `form.inscribe` | Carving Runes | Inscription practice; later Runewright prerequisites |
+| `form.rite` | Performing Rituals | Ritual prerequisites and filter |
 
 ### 3.4 Element
 
-- **Purpose:** One element for each of R33's four affinities. There are no separate fire, frost, light or storm elements.
-- **ID format:** `elem.<name>`, for example `elem.cinderwake`.
+- **Purpose:** The kind of magic something uses or holds. Elements have plain names (D48). The list, tiers and components come from [50 — Elemental taxonomy](50-elemental-taxonomy.md) §2 and §5 and are pending owner sign-off of that chart: 5 base, 8 advanced and 6 rare elements.
+- **ID format:** `elem.<name>`, for example `elem.fire`.
 - **Carried by:** Skills, Runes, Rituals, Paths, items, creatures, NPCs and characters, world objects, locations, status effects.
-- **Storage:** Type. On a character, derived from the saved affinity.. **How many:** 0 or 1. Untagged means no element.
-- **Consumed by:** Affinity gating; mapping to damage type; later resistances and reactions.
+- **Storage:** Type. On a character, derived from the saved `affinity`. **How many:** 0 or 1. Later, a character may show up to 3: its one innate element, one specialization and one learned element, each derived from its own saved field and labelled as such. Untagged means no element.
+- **Visibility:** `discoverable`. The player's own element appears when their aptitude is revealed; an NPC's appears through familiarity or after seeing it used; a creature's or object's appears through Observation. An element on a skill, Rune or item the player already knows is shown with it.
+- **Consumed by:** Aptitude and casting permission; mapping to damage type; element filters; later strengths, resistances and surface reactions.
+- **Tiers and components:** each row also stores `element_tier` and, for composite advanced elements, `components`. Components feed only the later interaction chart. They add no tags, and a query for `elem.water` does not match `elem.ice`.
 
-| Tag | Used by |
-| --- | --- |
-| `elem.cinderwake` | (warmth, light, fire) Gates Cinderwake magic; harms as Heat |
-| `elem.merewake` | (water, soothing) Gates Merewake magic; harms as Flow; later puts out Burning |
-| `elem.loamwake` | (stone, roots, protection) Gates Loamwake magic; harmful effects deal Flow |
-| `elem.galevane` | (air, pushing) Gates Galevane magic; harms as Flow; later clears steam |
+| Tag | Tier | Components | Player description | Used by |
+| --- | --- | --- | --- | --- |
+| `elem.fire` | Base | — | Warmth, flame, and burning | Gates Fire magic such as Warmth Flick; harms as Heat |
+| `elem.water` | Base | — | Flowing water, wetting, and soothing | Gates Water magic such as Dawn Thread; harms as Flow; later puts out Burning |
+| `elem.earth` | Base | — | Soil and stone used for barriers and binding | Gates Earth magic such as Root Shield; harmful effects deal Flow |
+| `elem.air` | Base | — | Wind, breaths of air, and clearing effects | Gates Air magic such as Side Gust; harms as Flow; later clears steam |
+| `elem.kinetic` *(later)* | Base | — | Direct force and movement | Later: gates Kinetic magic and its interaction rules (50) |
+| `elem.ice` *(later)* | Advanced | Water, Air | Cold that freezes water and slows targets | Later: gates Ice magic and its interaction rules (50) |
+| `elem.lightning` *(later)* | Advanced | Fire, Air | Quick electrical bursts that travel through water | Later: gates Lightning magic and its interaction rules (50) |
+| `elem.steam` *(later)* | Advanced | Fire, Water | Hot vapor that obscures a small area | Later: gates Steam magic and its interaction rules (50) |
+| `elem.nature` *(later)* | Advanced | Earth, Water | Growth and control of living plants | Later: gates Nature magic and its interaction rules (50) |
+| `elem.metal` *(later)* | Advanced | Earth, Fire | Shaping and reinforcing metal | Later: gates Metal magic and its interaction rules (50) |
+| `elem.sound` *(later)* | Advanced | Kinetic, Air | Vibrations that signal, distract, or interrupt | Later: gates Sound magic and its interaction rules (50) |
+| `elem.light` *(later)* | Advanced | — | Illumination and revealing magical traces | Later: gates Light magic and its interaction rules (50) |
+| `elem.darkness` *(later)* | Advanced | — | Shadow and concealment | Later: gates Darkness magic and its interaction rules (50) |
+| `elem.mind` *(later)* | Rare | — | Sensing nearby emotions and sending simple willing messages | Later: gates Mind magic and its interaction rules (50) |
+| `elem.space` *(later)* | Rare | — | Bending short distances within sight | Later: gates Space magic and its interaction rules (50) |
+| `elem.time` *(later)* | Rare | — | Briefly slowing or hastening one local action | Later: gates Time magic and its interaction rules (50) |
+| `elem.life` *(later)* | Rare | — | Mending ordinary injuries and restoring plants | Later: gates Life magic and its interaction rules (50) |
+| `elem.death` *(later)* | Rare | — | Ending lingering magical effects and weakening a target's defenses | Later: gates Death magic and its interaction rules (50) |
+| `elem.gravity` *(later)* | Rare | — | Increasing or reducing weight in a small area | Later: gates Gravity magic and its interaction rules (50) |
 
 ### 3.5 Damage
 
@@ -168,13 +199,13 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type, derived from the attack's damage field. **How many:** Exactly 1 per damaging attack
 - **Consumed by:** Armor percentage; inventory and creature filters.
 
-| Tag | Used by |
-| --- | --- |
-| `dmg.cut` | 100% Armor; can carry the Cut status |
-| `dmg.pierce` | 90% Armor |
-| `dmg.blunt` | 80% Armor |
-| `dmg.heat` | 75% Armor plus Ward |
-| `dmg.flow` | 75% Armor plus Ward |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `dmg.cut` | Slicing damage. Armor applies fully | 100% Armor; can carry the Cut status |
+| `dmg.pierce` | Stabbing damage. 90% of Armor applies | 90% Armor |
+| `dmg.blunt` | Crushing damage. 80% of Armor applies | 80% Armor |
+| `dmg.heat` | Fire damage. Armor and Ward apply at 75% | 75% Armor plus Ward |
+| `dmg.flow` | Other magical damage. Armor and Ward apply at 75% | 75% Armor plus Ward |
 
 ### 3.6 Material
 
@@ -184,60 +215,61 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** Usually 1–2. Required on materials.
 - **Consumed by:** Recipe inputs; repair; creature diets; prices.
 
-| Tag | Used by |
-| --- | --- |
-| `mat.wood` | Any-wood inputs, repair, Ritual fuel and campfires |
-| `mat.stone` | Stone inputs and Inscription |
-| `mat.fiber` | Fiber inputs and clothing repair |
-| `mat.cord` | Binding inputs |
-| `mat.herb` | Poultice inputs; herbalists' buying |
-| `mat.hide` | Hide inputs; bedroll repair |
-| `mat.leather` | Leather inputs |
-| `mat.produce` | Deer diet and berry inputs |
-| `mat.meat` | Hound diet; roast inputs |
-| `mat.catch` | Fish and other landed catch; roast inputs |
-| `mat.grain` *(later)* | Later food inputs and trade |
-| `mat.ore` *(later)* | Later smelting |
-| `mat.metal` *(later)* | Later forged inputs and repair |
-| `mat.clay` *(later)* | Later kiln inputs |
-| `mat.cloth` *(later)* | Later tailoring and repair |
-| `mat.crystal` *(later)* | Later resonant inputs |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `mat.wood` | Made of wood | Any-wood inputs, repair, Ritual fuel and campfires |
+| `mat.stone` | Made of stone | Stone inputs and Inscription |
+| `mat.fiber` | Plant fiber | Fiber inputs and clothing repair |
+| `mat.cord` | Cord for binding | Binding inputs |
+| `mat.herb` | Useful herb | Poultice inputs; herbalists' buying |
+| `mat.hide` | Untreated animal hide | Hide inputs; bedroll repair |
+| `mat.leather` | Tanned leather | Leather inputs |
+| `mat.produce` | Fruit and other crops | Deer diet and berry inputs |
+| `mat.meat` | Animal meat | Hound diet; roast inputs |
+| `mat.catch` | Fish and other catch | Fish and other landed catch; roast inputs |
+| `mat.grain` *(later)* | Grain | Later food inputs and trade |
+| `mat.ore` *(later)* | Unsmelted ore | Later smelting |
+| `mat.metal` *(later)* | Worked metal | Later forged inputs and repair |
+| `mat.clay` *(later)* | Clay | Later kiln inputs |
+| `mat.cloth` *(later)* | Woven cloth | Later tailoring and repair |
+| `mat.crystal` *(later)* | Crystal | Later resonant inputs |
 
 ### 3.7 Use
 
 - **Purpose:** What an item or fixture is for.
 - **ID format:** `use.<name>`, for example `use.raw`.
 - **Carried by:** Items, structures, fixtures (recipes inherit their output's tags).
+- **Tools:** anything with `use.cutter`, `use.chopper`, `use.miner`, `use.rod` or `use.hammer` also carries `use.tool`. `use.meal` marks prepared meals; diets that exclude meals say so with `none`.
 - **Storage:** Type. **How many:** 1 or more on every item
 - **Consumed by:** Inventory filters; wipe pack; prices; merchants; Rune targets; tool matching; auto-eat.
 
-| Tag | Used by |
-| --- | --- |
-| `use.raw` | Unworked material; left in the wipe pack |
-| `use.part` | Worked component; left in the wipe pack |
-| `use.goods` | Sold only; left in the wipe pack |
-| `use.food` | Kept after a wipe; winter price |
-| `use.meal` | Gives Well Fed; counts for Trail Cook |
-| `use.medicine` | Herbalists buy it; kept after a wipe |
-| `use.weapon` | Weapon filter |
-| `use.ammo` | Arrow recovery; stack of 50 |
-| `use.armor` | Target for the Keeping Rune |
-| `use.shield` | Target for the Keeping Rune; 70% block |
-| `use.clothing` | Outer-layer filter |
-| `use.relic` | Quest item: cannot be sold, dropped or crafted with |
-| `use.kit` | Reusable camp gear filter |
-| `use.bench` | Any station with it serves Bench recipes |
-| `use.fire` | Any station with it serves Fire recipes |
-| `use.light` | Removes the night or fog detection penalty nearby |
-| `use.text` | Carries Rune knowledge |
-| `use.storage` | Holds stored goods |
-| `use.shelter` | Counts as sheltered camp |
-| `use.tool` | Target for the Reading Rune |
-| `use.cutter` | Speeds fiber cutting |
-| `use.chopper` | Speeds wood cutting |
-| `use.miner` | Speeds stone gathering |
-| `use.rod` | Required to fish |
-| `use.hammer` | Speeds building and repair |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `use.raw` | Unworked material for crafting | Unworked material; left in the wipe pack |
+| `use.part` | Worked crafting component | Worked component; left in the wipe pack |
+| `use.goods` | Trade goods for selling | Sold only; left in the wipe pack |
+| `use.food` | Can be eaten | Kept after a wipe; winter price |
+| `use.meal` | A prepared meal that leaves you Well Fed | Gives Well Fed; counts for Trail Cook |
+| `use.medicine` | Treats or prevents harm | Herbalists buy it; kept after a wipe |
+| `use.weapon` | Held for fighting | Weapon filter |
+| `use.ammo` | Ammunition for a ranged weapon | Arrow recovery; stack of 50 |
+| `use.armor` | Worn protection | Target for the Keeping Rune |
+| `use.shield` | Held for blocking | Target for the Keeping Rune; 70% block |
+| `use.clothing` | Outer-layer clothing | Outer-layer filter |
+| `use.relic` | Needed for a quest. Cannot be sold or dropped | Quest item: cannot be sold, dropped or crafted with |
+| `use.kit` | Reusable camp gear | Reusable camp gear filter |
+| `use.bench` | Station for workbench recipes | Any station with it serves Bench recipes |
+| `use.fire` | Station for cooking and fire recipes | Any station with it serves Fire recipes |
+| `use.light` | Lights the area nearby | Removes the night or fog detection penalty nearby |
+| `use.text` | Holds writing or Rune knowledge | Carries Rune knowledge |
+| `use.storage` | Holds stored goods | Holds stored goods |
+| `use.shelter` | Makes a camp sheltered | Counts as sheltered camp |
+| `use.tool` | A tool for work | Target for the Reading Rune |
+| `use.cutter` | Cuts fiber faster | Speeds fiber cutting |
+| `use.chopper` | Cuts wood faster | Speeds wood cutting |
+| `use.miner` | Gathers stone faster | Speeds stone gathering |
+| `use.rod` | Needed for fishing | Required to fish |
+| `use.hammer` | Builds and repairs faster | Speeds building and repair |
 
 ### 3.8 Origin
 
@@ -247,11 +279,11 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** Exactly 1 on world objects and structures; optional elsewhere
 - **Consumed by:** Foraging; property checks; magical traces.
 
-| Tag | Used by |
-| --- | --- |
-| `origin.nature` | Forage role gathers only from these |
-| `origin.built` | Repair and property handling |
-| `origin.concord` | Reading Rune shows traces on these |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `origin.nature` | Grown or found in nature | Forage role gathers only from these |
+| `origin.built` | Made by people | Repair and property handling |
+| `origin.concord` | Left by the Lost Concord | Reading Rune shows traces on these |
 
 ### 3.9 Feature
 
@@ -261,16 +293,16 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** Exactly 1
 - **Consumed by:** Regrowth; Bushcraft steps; spacing in generation.
 
-| Tag | Used by |
-| --- | --- |
-| `feat.tree` | Regrows after 7 days; wood steps |
-| `feat.plant` | Regains 2 charges a day; plant steps |
-| `feat.rock` | Stone handling; no regrowth unless its definition gives some |
-| `feat.shoal` | Fishing handling |
-| `feat.blockade` | Clearable roadblock handling; does not regrow |
-| `feat.device` | Inspectable mechanism or marked object |
-| `feat.marker` | Orientation object |
-| `feat.cache` | First opening earns Loot practice |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `feat.tree` | A standing tree | Regrows after 7 days; wood steps |
+| `feat.plant` | A plant that regrows daily | Regains 2 charges a day; plant steps |
+| `feat.rock` | A source of stone | Stone handling; no regrowth unless its definition gives some |
+| `feat.shoal` | A place to fish | Fishing handling |
+| `feat.blockade` | Blocks the way until cleared | Clearable roadblock handling; does not regrow |
+| `feat.device` | A mechanism or marked object to inspect | Inspectable mechanism or marked object |
+| `feat.marker` | A landmark for finding your way | Orientation object |
+| `feat.cache` | A container of stored goods | First opening earns Loot practice |
 
 ### 3.10 Age
 
@@ -280,38 +312,38 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Instance. **How many:** Exactly 1 of the applicable three
 - **Consumed by:** Placement and harvesting for trees; recruitment, combat and succession rules for people.
 
-| Tag | Used by |
-| --- | --- |
-| `age.young` | Trees in their growing years, the usual stage in ordinary woods. Standard harvest |
-| `age.old` | Long-established trees, commoner near groves. Slow to fell, richer harvest |
-| `age.ancient` | Remnant trees of Ancient Forest. Observed rather than felled |
-| `age.child` | People under 18. Cannot fight, be recruited or be targeted |
-| `age.adult` | People aged 18–49. May work and be recruited |
-| `age.elder` | People 50 and over. Same rights as adults; drives late-life notices |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `age.young` | A tree in its usual growing years | Trees in their growing years, the usual stage in ordinary woods. Standard harvest |
+| `age.old` | A long-established tree. Slower to fell, gives more wood | Long-established trees, commoner near groves. Slow to fell, richer harvest |
+| `age.ancient` | A very old tree. Can be studied, not felled | Remnant trees of Ancient Forest. Observed rather than felled |
+| `age.child` | Under 18. Cannot fight or be recruited | People under 18. Cannot fight, be recruited or be targeted |
+| `age.adult` | Aged 18 to 49 | People aged 18–49. May work and be recruited |
+| `age.elder` | Aged 50 or over | People 50 and over. Same rights as adults; drives late-life notices |
 
 ### 3.11 Biome
 
 - **Purpose:** Local landscape, following R31.
 - **ID format:** `biome.<name>`, for example `biome.forest`.
 - **Carried by:** Cells, locations, regions, habitats, creatures, world objects.
-- **Storage:** Type. A placed object inherits its cell's biome.. **How many:** 1 per cell; 1 or more on regions, creatures and object types
+- **Storage:** Type on cells, locations, regions and habitats. Creature and world-object definitions use these IDs only in `spawn_biomes`; a placed one derives its tag from its current cell. **How many:** 1 per cell and per placed creature or object; 1 or more on regions and habitats
 - **Consumed by:** Generation and spawning; map filters.
 
-| Tag | Used by |
-| --- | --- |
-| `biome.forest` | Trees and deer |
-| `biome.ancient_forest` | Ancient trees; higher mana-dense chance |
-| `biome.meadow` | Berries and herbs |
-| `biome.coast` | Shore stones |
-| `biome.riverbank` | Fishing spots and fiber |
-| `biome.gully` | Stone and hounds |
-| `biome.farmland` | Domestic animals; no wild nodes |
-| `biome.hills` *(later)* | Later Hollenreach placement |
-| `biome.wetland` *(later)* | Later Weylmere placement |
-| `biome.upland` *(later)* | Later high plateau and mountain placement |
-| `biome.badlands` *(later)* | Later Orvane placement |
-| `biome.tundra` *(later)* | Later Kestrow placement |
-| `biome.volcanic` *(later)* | Later volcanic pockets |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `biome.forest` | Woodland | Trees and deer |
+| `biome.ancient_forest` | Very old woodland with a stronger trace of mana | Ancient trees; higher mana-dense chance |
+| `biome.meadow` | Open grassland | Berries and herbs |
+| `biome.coast` | Shoreline | Shore stones |
+| `biome.riverbank` | Land beside a river | Fishing spots and fiber |
+| `biome.gully` | Rocky ravine | Stone and hounds |
+| `biome.farmland` | Worked fields | Domestic animals; no wild nodes |
+| `biome.hills` *(later)* | Rolling hills | Later Hollenreach placement |
+| `biome.wetland` *(later)* | Marshes and fens | Later Weylmere placement |
+| `biome.upland` *(later)* | High ground | Later high plateau and mountain placement |
+| `biome.badlands` *(later)* | Barren, broken land | Later Orvane placement |
+| `biome.tundra` *(later)* | Cold, open land | Later Kestrow placement |
+| `biome.volcanic` *(later)* | Volcanic ground | Later volcanic pockets |
 
 ### 3.12 Climate
 
@@ -321,12 +353,12 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** Exactly 1
 - **Consumed by:** Picks the weather table.
 
-| Tag | Used by |
-| --- | --- |
-| `climate.temperate` | Temperate weather table |
-| `climate.marsh` *(later)* | Fen weather table |
-| `climate.cold` *(later)* | Cold weather table |
-| `climate.dry` *(later)* | Dry weather table |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `climate.temperate` | Mild seasons | Temperate weather table |
+| `climate.marsh` *(later)* | Damp marsh weather | Fen weather table |
+| `climate.cold` *(later)* | Cold weather | Cold weather table |
+| `climate.dry` *(later)* | Dry weather | Dry weather table |
 
 ### 3.13 Place
 
@@ -336,17 +368,17 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** 1–2 per location
 - **Consumed by:** Event placement; building limits; map filter.
 
-| Tag | Used by |
-| --- | --- |
-| `place.settlement` | Settlement rules; no stranded-traveller event |
-| `place.campsite` | Camp and wake-up filter |
-| `place.holdings` | Held land: no player building |
-| `place.wilds` | Open land: events and building allowed |
-| `place.ruin` | Discovery and lore placement |
-| `place.vault` | Rules for an enclosed interior |
-| `place.lookout` | Reveals nearby cells |
-| `place.roadside` | Roadside events |
-| `place.anomaly` | Target for calming Rituals |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `place.settlement` | A lived-in settlement | Settlement rules; no stranded-traveller event |
+| `place.campsite` | A place to camp | Camp and wake-up filter |
+| `place.holdings` | Someone's land. No building | Held land: no player building |
+| `place.wilds` | Open, unclaimed land | Open land: events and building allowed |
+| `place.ruin` | Remains of an old site | Discovery and lore placement |
+| `place.vault` | An enclosed interior | Rules for an enclosed interior |
+| `place.lookout` | A high point that reveals nearby land | Reveals nearby cells |
+| `place.roadside` | Beside a road | Roadside events |
+| `place.anomaly` | A disturbed place that a Ritual can calm | Target for calming Rituals |
 
 ### 3.14 Danger
 
@@ -356,12 +388,12 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type, derived from the danger field. **How many:** Exactly 1
 - **Consumed by:** Soft gates (D9) and enemy scaling.
 
-| Tag | Used by |
-| --- | --- |
-| `danger.low` | Standard enemies |
-| `danger.moderate` | 1.2× Health and 1.1× damage |
-| `danger.high` *(later)* | Later: 1.4× Health and 1.2× damage (R34) |
-| `danger.severe` *(later)* | Later scaling for the hardest regions in R31 |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `danger.low` | Ordinary dangers | Standard enemies |
+| `danger.moderate` | Stronger enemies | 1.2× Health and 1.1× damage |
+| `danger.high` *(later)* | Dangerous enemies | Later: 1.4× Health and 1.2× damage (R34) |
+| `danger.severe` *(later)* | The most dangerous lands | Later scaling for the hardest regions in R31 |
 
 ### 3.15 Rarity
 
@@ -370,12 +402,13 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Carried by:** Items, creatures, world objects, Paths.
 - **Storage:** Type, unless a later rule derives it. **How many:** Exactly 1. Left implicit on common things.
 - **Consumed by:** Generation weights and sorting.
+- **Display:** compact cards hide `rarity.common`. Other values are labelled by context, such as **Item rarity**, so they are not confused with Path grades or rare Elite Class Paths.
 
-| Tag | Used by |
-| --- | --- |
-| `rarity.common` | Full generation weight |
-| `rarity.uncommon` | Reduced generation weight; sorts above common |
-| `rarity.rare` | Low generation weight; marks rare Paths later |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `rarity.common` | Found often | Full generation weight |
+| `rarity.uncommon` | Found now and then | Reduced generation weight; sorts above common |
+| `rarity.rare` | Found seldom | Low generation weight; marks rare Paths later |
 
 ### 3.16 Trait
 
@@ -383,13 +416,14 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **ID format:** `trait.<name>`, for example `trait.mana_dense`.
 - **Carried by:** World objects, items, creatures.
 - **Storage:** Instance. **How many:** 0–2 stored per instance
+- **Visibility:** `discoverable` on things in the world, revealed by Observation or by gathering. Shown on items the player carries.
 - **Consumed by:** Recipe inputs and bonuses; prices; later resistances.
 
-| Tag | Used by |
-| --- | --- |
-| `trait.mana_dense` | Rare. Passes to harvested material, raises its value, extends Camp Ward |
-| `trait.sturdy` *(later)* | Later: tougher material for sturdier results |
-| `trait.warded` *(later)* | Later: carries Ward against Heat and Flow |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `trait.mana_dense` | Rich in mana. Worth more and lengthens Camp Ward | Rare. Passes to harvested material, raises its value, extends Camp Ward |
+| `trait.sturdy` *(later)* | Tougher than usual | Later: tougher material for sturdier results |
+| `trait.warded` *(later)* | Guarded against magical damage | Later: carries Ward against Heat and Flow |
 
 ### 3.17 Creature kind
 
@@ -399,11 +433,11 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type, derived from species or character kind. **How many:** Exactly 1
 - **Consumed by:** Bonuses against a kind; how defeat ends.
 
-| Tag | Used by |
-| --- | --- |
-| `kind.beast` | Keen Quarry's bonus; Beast Dismantle |
-| `kind.person` | Surrenders in place of defeat |
-| `kind.bird` *(later)* | Later flying behavior |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `kind.beast` | An animal | Keen Quarry's bonus; Beast Dismantle |
+| `kind.person` | A person | Surrenders in place of defeat |
+| `kind.bird` *(later)* | A bird | Later flying behavior |
 
 ### 3.18 Ecology
 
@@ -413,13 +447,13 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** Exactly 1
 - **Consumed by:** Wild behavior and hunting targets.
 
-| Tag | Used by |
-| --- | --- |
-| `eco.prey` | Flees; target of predators |
-| `eco.predator` | Hunts prey; supplies hound events |
-| `eco.sentinel` | Holds ground and warns (R28's territorial guardian) |
-| `eco.domestic` | Belongs to someone; cannot be attacked |
-| `eco.forager` *(later)* | Later R28 scavenger behavior |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `eco.prey` | Flees from danger | Flees; target of predators |
+| `eco.predator` | Hunts other animals | Hunts prey; supplies hound events |
+| `eco.sentinel` | Guards its ground | Holds ground and warns (R28's territorial guardian) |
+| `eco.domestic` | A kept animal | Belongs to someone; cannot be attacked |
+| `eco.forager` *(later)* | Scavenges for food | Later R28 scavenger behavior |
 
 ### 3.19 Bond
 
@@ -429,12 +463,12 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** 0 or more. Without `tameable` a creature cannot be tamed.
 - **Consumed by:** Taming, orders and the encounter budget (D37).
 
-| Tag | Used by |
-| --- | --- |
-| `bond.tameable` | Taming is offered |
-| `bond.carrier` | Carry order |
-| `bond.brawler` | Guard order; adds 0.5 to the budget while guarding |
-| `bond.mount` *(later)* | Riding in F1 |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `bond.tameable` | Can be tamed | Taming is offered |
+| `bond.carrier` | Can carry goods when tamed | Carry order |
+| `bond.brawler` | Can guard you when tamed | Guard order; adds 0.5 to the budget while guarding |
+| `bond.mount` *(later)* | Can be ridden | Riding in F1 |
 
 ### 3.20 Civic
 
@@ -444,33 +478,33 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type, from the job or group. **How many:** 0–2
 - **Consumed by:** Service cover by understudies; hostility; People filter.
 
-| Tag | Used by |
-| --- | --- |
-| `civic.vendor` | Trades in opening hours and is covered by an understudy |
-| `civic.healer` | Offers healer visits |
-| `civic.officer` | Receives reports and settles cases |
-| `civic.speaker` | Speaks for a group |
-| `civic.outlaw` | Can start hostile |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `civic.vendor` | Buys and sells | Trades in opening hours and is covered by an understudy |
+| `civic.healer` | Treats injuries | Offers healer visits |
+| `civic.officer` | Takes reports | Receives reports and settles cases |
+| `civic.speaker` | Speaks for a group | Speaks for a group |
+| `civic.outlaw` | Openly lives outside local law | Can start hostile |
 
 ### 3.21 Errand
 
 - **Purpose:** The kind of quest or event.
 - **ID format:** `errand.<name>`, for example `errand.main`.
 - **Carried by:** Quests, quest templates, events.
-- **Storage:** Type. **How many:** 1–3
+- **Storage:** Type, except that `errand.threat` is derived on an event whose saved cause is theft. **How many:** 1–3
 - **Consumed by:** Storyteller weighting; completion count; Journal filter.
 
-| Tag | Used by |
-| --- | --- |
-| `errand.main` | Main arc filter |
-| `errand.side` | Counts toward the two required side quests |
-| `errand.generated` | Tied to a real event and can expire |
-| `errand.supply` | Goods to hand over |
-| `errand.retrieve` | Something to bring back |
-| `errand.parley` | Has a spoken resolution |
-| `errand.threat` | Multiplied by the hostile weight |
-| `errand.mishap` | Unweighted by hostility; Journal and notice filter |
-| `errand.encounter` | Roadside meeting; notice filter |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `errand.main` | Part of the main story | Main arc filter |
+| `errand.side` | An optional side quest | Counts toward the two required side quests |
+| `errand.generated` | Arose from a world event. Can expire | Tied to a real event and can expire |
+| `errand.supply` | Deliver goods | Goods to hand over |
+| `errand.retrieve` | Bring something back | Something to bring back |
+| `errand.parley` | Can be settled by talking | Has a spoken resolution |
+| `errand.threat` | A hostile threat | Multiplied by the hostile weight; derived on a robbed cargo |
+| `errand.mishap` | An accident or mishap | Unweighted by hostility; Journal and notice filter |
+| `errand.encounter` | A roadside meeting | Roadside meeting; notice filter |
 
 ### 3.22 Condition
 
@@ -480,23 +514,23 @@ ID format is `<family>.<name>`: lowercase ASCII letters, digits and underscores,
 - **Storage:** Type. **How many:** 1–3
 - **Consumed by:** Status cap, resistance stat and cures.
 
-| Tag | Used by |
-| --- | --- |
-| `cond.boon` | Helpful effect |
-| `cond.bane` | Harmful effect; timed combat banes count toward the cap of 3 |
-| `cond.linger` | Deals damage over time |
-| `cond.hinder` | Slows movement or actions; status filter |
-| `cond.stop` | Prevents action; followed by immunity |
-| `cond.body` | Resisted by CON |
-| `cond.need` | Caused by hunger or Fatigue |
-| `cond.wound` | Ordinary wound treatment |
-| `cond.lasting` | Lasting-injury treatment |
-| `cond.mind` *(later)* | Later: resisted by WIL |
-| `cond.taint` *(later)* | Later: resisted by WIS |
+| Tag | Player description | Used by |
+| --- | --- | --- |
+| `cond.boon` | Helpful | Helpful effect |
+| `cond.bane` | Harmful | Harmful effect; timed combat banes count toward the cap of 3 |
+| `cond.linger` | Hurts over time | Deals damage over time |
+| `cond.hinder` | Slows you | Slows movement or actions; status filter |
+| `cond.stop` | Stops you acting | Prevents action; followed by immunity |
+| `cond.body` | Resisted by CON | Resisted by CON |
+| `cond.need` | Caused by hunger or Fatigue | Caused by hunger or Fatigue |
+| `cond.wound` | A treatable wound | Ordinary wound treatment |
+| `cond.lasting` | A lasting injury | Lasting-injury treatment |
+| `cond.mind` *(later)* | Resisted by WILLPOWER | Later: resisted by WIL |
+| `cond.taint` *(later)* | Resisted by WIS | Later: resisted by WIS |
 
 ### Notes on particular families
 
-- **Element.** Each element is the in-world element of one affinity in [33 — Runes, Rituals and magic](33-runes-rituals-magic-system.md). A candidate for a cold, light or healing effect belongs to the nearest of the four: light with Cinderwake, cold or soothing with Merewake. Harmful Cinderwake effects deal Heat and the other three deal Flow ([34](34-stats-combat-formulas-balance.md)). The first loop adds no elemental resistances.
+- **Element.** The 19 elements are those of [50 — Elemental taxonomy](50-elemental-taxonomy.md). The four invented affinity names in the earlier draft were removed before release and have no aliases or tombstones. Harmful Fire effects deal Heat and all other harmful elements deal Flow ([34](34-stats-combat-formulas-balance.md)). Only Fire, Water, Earth and Air are active in the first loop. Strengths, weaknesses, surface reactions, specializations and learned elements come later. Then the chart is separate interaction data keyed by element IDs, with no tag per resistance pair. Ordinary materials and physical attacks carry no element, and `trait.mana_dense` stays neutral.
 - **Age of trees.** `age.young` is the broad first stage and covers most ordinary woodland. The registry keeps to the owner's three stages.
 - **Materials on finished goods.** The Material tag on gear names its main material and, except for leather gear in the first loop, its repair material. Basic recipe inputs accept only raw materials (`use.raw`), so an axe never counts as stone.
 - **Diet.** Deer and sheep eat `mat.produce` without `use.meal`. Hounds eat `mat.meat` without `use.meal`.
@@ -519,8 +553,8 @@ R01's example tags and the loose tags in older reports map onto the registry. Th
 | build, construction | `form.build` |
 | shield (on a skill) | `role.defense` |
 | movement | `form.control` for forced movement, otherwise `role.exploration` |
-| fire | `elem.cinderwake` |
-| earth | `elem.loamwake` |
+| fire | `elem.fire` |
+| earth | `elem.earth` |
 | cut | `dmg.cut` |
 | cutting_tool | `use.cutter` |
 
@@ -541,6 +575,8 @@ Class scoring reads only each Class's listed query, so broader shared tags such 
 - Results that feed the simulation are returned in a stable order: definition ID, then instance or entry ID.
 - One entity counts once per query, however many of its tags match.
 - Tag-based bonuses obey the existing caps: +50% additive per kind and one multiplier per kind of at most ×1.25.
+- An invalid query returns an error and no entities. It never matches everything.
+- Later extensions from 49 §2, not used in the first loop: nested query objects inside a clause (at most 2 levels, 16 terms, 4 `oneOf` alternatives) and a `prefer` list of up to 4 weights from −5 to 5 that only ranks matches. Weights never apply to automatic crafting or Class scoring.
 
 ### 4.2 Recipe inputs by tag
 
@@ -573,7 +609,7 @@ A prerequisite over tags has the form `{ from, match, need, at }`, where `from` 
 | `skills` | known skills at level `at` or higher | 2 arcane skills at level 5 |
 | `proficiencies` | proficiencies at level `at` or higher | Any `role.gathering` proficiency at 4 |
 | `actions` | successful actions whose definition matches, with R01's throttle | 10 `form.inscribe` actions |
-| `self` | the character's own tags | `elem.merewake` |
+| `self` | the character's own tags | `elem.water` |
 | `place` | tags of the location where the action happens | Inside `biome.ancient_forest` |
 
 - Prerequisites combine with all-of or any-of. Dormant and completed Paths count toward `paths`.
@@ -582,13 +618,25 @@ A prerequisite over tags has the form `{ from, match, need, at }`, where `from` 
 - Tag prerequisites may gate later content only. The eight canon Paths, everyday farming and trade, and every required quest step must stay open without a particular element or trait. Class candidates are filtered first, then scored (R33).
 - Class Paths still advance on Insight alone. Tags never grant proficiency levels, Insight or Leadership.
 - A synergy is a perk or bonus whose target is a query, for example "+5% speed on `form.build` work". The Paths screen shows which active Paths share tags with the equipped Class ([07](07-progression-pacing-economy.md)).
+- **Merge and evolution preview.** Before the player confirms a skill merge or evolution, the confirmation shows the tags the resulting skill will have (47 §4). The first loop applies this to its canon merges and evolutions; the wider set of merges comes later. Completed Tiers and granted rewards are kept.
 
 ### 4.4 Other consumers
 
-- **Spawning.** A generated object or creature may appear where its Biome tags include the cell's biome. Habitat tables still set the numbers in the first loop. Instance traits roll from a table keyed by biome, using an independent seeded stream.
+- **Spawning.** A generated object or creature may appear where its `spawn_biomes` list includes the cell's biome. Once placed, it carries that cell's biome. Habitat tables still set the numbers in the first loop. Instance traits roll from a table keyed by biome, using an independent seeded stream.
 - **AI preferences.** Diets, prey choice, and skill choice by role are queries. They advise the existing priority order and do not override it.
-- **Damage and resistance.** Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
-- **Filters.** Lists offer chips for the families relevant to that screen. Chips in one family combine as `any`; different families combine as `all`. Filters show display names with an icon or word, never color alone. They work by controller without typing.
+- **Damage and resistance.** Later element interactions follow 50 §3. Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
+- **Filters.** Lists offer chips for the families relevant to that screen. Chips in one family combine as `any`; different families combine as `all`. Filters show display names with an icon or word, never color alone. They work by controller without typing. Filters, sorting, search and result counts use only tags the player knows.
+
+### 4.5 Gradual discovery
+
+Tags are revealed in stages through knowledge the game already tracks (47 §3, 49 §9). This adds no new discovery system and saves nothing extra.
+
+- **First look:** the plain category and the `public` tags.
+- **Observation:** less obvious properties such as `trait.mana_dense`, through Observation, gathering or the Reading Rune.
+- **Familiarity:** an NPC's tags follow the inspection levels (D19), and their element appears once known.
+- **Unknown:** where a category the player can reasonably learn is still hidden, show one fixed **Unknown** marker and never a count of hidden tags.
+- Revealed tags are always accurate. Ownership disputes, stolen goods, secret harm and ancestry are never revealed as tags.
+- Deeper discovery, such as a codex of hidden traits per species or separate lore names for categories, is optional later content.
 
 ## 5. Saving (R41)
 
@@ -596,19 +644,19 @@ Follow [41 §5](41-data-schemas-save-format.md#5-datastore-budget-q4--estimates-
 
 - Type, inherited and derived tags cost **0 bytes** per save.
 - Seed-generated instance tags cost **0 bytes** until changed. A felled tree that regrows as the same type needs no tag data beyond its existing regrowth delta.
-- Acquired or changed instance tags go in one optional field on the existing record, `tg`, holding stable string IDs: `"tg":["trait.mana_dense"]`. Leave the field out when empty. At most **2** are stored per record.
+- Acquired or changed instance tags go in one optional field on the existing record, `tg`, holding sorted stable string IDs: `"tg":["trait.mana_dense"]`. Leave the field out when empty. At most **2** are stored per record, and never a type tag. In the first loop the only stored tag is `trait.mana_dense` on wood. Removing an acquired trait later deletes it from `tg`. A later `tg_off` field, for removing a seed-generated trait, would share the limit of 2 and need a schema migration.
 - Stored IDs remain strings, as 02 requires. Integer codes are a fallback only if measurement demands it, and would need a fixed, append-only table.
-- One stored tag costs about 25 bytes. In the first loop each such tree yields one unit per growth cycle. An allowance of 200 tagged records × 60 bytes, enough to cover a split stack, is **12 KB** and raises the spec's 159 KB estimate to 171 KB, inside its 200 KB target. Mana-dense wood grows only while fewer than 200 units exist in the world, so hoarding cannot exceed that allowance.
-- In R41's larger stages the same per-record cost applies. Later traits that could sit on thousands of records, such as one per tree in 2,000 cells, must be generated or derived. Storing two tags on 5,000 trees would add roughly 200 KB.
+- By 49 §4, the `trait.mana_dense` entry costs **26 bytes**. One and two maximum-length IDs cost 42 and 77 bytes. In the first loop each such tree yields one unit per growth cycle. 200 separate stacks at 26 bytes add 5.2 KB. The planning allowance of 200 tagged records × 60 bytes is **12 KB** and raises the spec's 159 KB estimate to **171 KB**, inside its 200 KB target. The rest of a split stack belongs to the inventory budget. Mana-dense wood grows only while fewer than 200 units exist in the world, so hoarding cannot exceed that allowance. Across the three slots this is 36 KB of tags, 72 KB with backups and 108 KB with migration backups too.
+- With the same 12 KB allowance, R41's stages become **100.1 KB** for its first loop, **401.5 KB** for the middle stage and **1,570 KB** for the later kingdom. The middle stage now exceeds 400 KB, so it uses R41's split layout (core, lineage and population, regional sections) and its spec must build split writes. In 49's stress cases, one two-tag record per changed cell gives 428 KB for the middle stage and 1,712 KB for the kingdom. Later traits that could sit on thousands of records must be generated or derived. Later character elements are stored in their own optional fields, outside `tg`.
 - Do not add region, cell or cohort-wide tags one object at a time; record them once at that level.
 - Retired instance tags in a save are mapped through the registry's alias table during load. An unknown tag fails validation and the save is left untouched, as R41 requires for incompatible data.
 - The root `content` version covers the registry, so no separate field is needed.
 
-At runtime, type tags are interned and indexed once at load from tag to definitions. Queries on hot paths, such as combat, resolve against that index.
+At runtime, gameplay tags are stable string IDs held in plain Luau sets, indexed once at load from tag to definitions. Queries on hot paths, such as combat, resolve against that index. Roblox CollectionService tags and attributes only link a model to its data record. Performance targets and tests are in 49 §5 and §8.
 
 ## 6. Governance
 
-**Registry row:** `id`, `family`, `label_key`, `definition`, `carriers`, `source` (type or instance), `consumers` (rule IDs, or `filter:<screen>`), `availability` (active, reserved, retired), `transferable`, `since` (content version), `replaced_by`.
+**Registry row** (49 §9): `id`, `family`, `label_key`, `description_key` (required unless internal), `definition`, `carriers`, `source` (a list from type, derived, inherited, instance), `derived_from`, `visibility` (public, discoverable, internal), `reveal` (required for discoverable), `consumers` (rule IDs, or `filter:<screen>`), `availability` (active, reserved, retired), `transferable`, `since` (content version), `deprecated_in`, `replaced_by`. Optional fields are `derived_from`, `deprecated_in` and `replaced_by`. Element rows add `element_tier` and optional `components`. Family carriers, counts and exclusive groups live once in a family table; aliases and search synonyms live in separate maps in the same registry. A definition holds `tags` and, for creatures and world objects, `spawn_biomes`.
 
 **Adding a tag**
 1. Look for an existing tag or alias that already means it.
@@ -621,22 +669,23 @@ At runtime, type tags are interned and indexed once at load from tag to definiti
 - Reject synonyms and spelling variants of an existing tag (`timber` for `wood`, `magic` for `arcane`, `craft` for `production`). Put them in the alias or search-synonym list instead.
 - Reject negated tags such as `untameable`; use `none`. `role.noncombat` is the one exception, kept because it is the owner's name and a filter of its own.
 - Do not combine two meanings in one tag (`magic_wood`); use an `all` query.
-- Do not repeat another family's meaning. Where two look close, `role.production` is making things, `form.build` is construction, `use.medicine` is an item and `form.treat` is the act.
+- Do not repeat another family's meaning. Where two look close, `origin.nature` is a natural origin, `mat.metal` and `use.light` describe objects, `cond.mind` is a kind of resisted effect, and the same words under `elem.` name magic alone. Likewise `role.production` is making things, `form.build` is construction, `use.medicine` is an item and `form.treat` is the act.
 
 **Permanence**
-- Never rename or reuse an ID. The display label and wording may change if the meaning holds.
-- To retire a tag, mark it retired, name a replacement when there is one, and keep the alias for as long as old saves or data can mention it. Retired IDs stay in the registry.
-- Tags are flat. There is no parent hierarchy beyond the family.
+- After release, never rename or reuse an ID. The display label and wording may change if the meaning holds.
+- To retire a tag, optionally deprecate it first with `deprecated_in` to block new uses, then mark it retired, name a replacement when there is one, and keep the alias for as long as old saves or data can mention it. Retired IDs stay in the registry.
+- Tags are flat. There is no parent hierarchy beyond the family. Element components serve only the interaction chart. Interface-only filter groups may come later.
 
-**Automatic checks** fail the build on an unknown tag, a tag on a disallowed entity type, a broken cardinality rule, an untagged definition, an active tag without a consumer, a negated or duplicate ID, a deleted ID, or an input query nothing can satisfy.
+**Automatic checks** fail the build on an unknown tag, a tag on a disallowed entity type, a broken cardinality rule, an untagged definition, an active tag without a consumer, a negated or duplicate ID, a deleted ID, or an input query nothing can satisfy. They also fail on inheritance deeper than one step or in a cycle, a missing visibility, reveal rule or description, a derived tag authored separately, a specific tool without `use.tool`, a filter consumer that no screen implements, and unknown or cyclic element components. Near-duplicates raise a warning for review (49 §3).
 
 ## 7. Worked examples
 
 **An oak tree.**
 ```json
-{ "id": "node.tree", "label": "Oak", "tags": ["origin.nature", "feat.tree", "mat.wood", "biome.forest", "biome.ancient_forest", "rarity.common"], "yields": "item.wood" }
+{ "id": "node.tree", "label": "Oak", "tags": ["origin.nature", "feat.tree", "mat.wood", "rarity.common"],
+  "spawn_biomes": ["biome.forest", "biome.ancient_forest"], "yields": "item.wood" }
 ```
-The world seed gives the oak at cell (11, 5), node 3, the instance tags `age.old` and `trait.mana_dense`. It also inherits `biome.forest` from the cell. It matches `all: [feat.tree, trait.mana_dense]`. Until someone touches it the save holds nothing for it. The first unit gathered becomes a stack of `item.wood` with `"tg":["trait.mana_dense"]`, and the cell stores that tree's normal charge delta.
+The world seed gives the oak at cell (11, 5), node 3, the instance tags `age.old` and `trait.mana_dense`. Its only Biome tag is `biome.forest`, derived from that cell. The player sees `trait.mana_dense` after observing or gathering. It matches `all: [feat.tree, trait.mana_dense]`. Until someone touches it the save holds nothing for it. The first unit gathered becomes a stack of `item.wood` with `"tg":["trait.mana_dense"]`, and the cell stores that tree's normal charge delta.
 
 **An arcane Path** (illustration of R33's later Runewright; not first-loop content).
 ```json
@@ -645,7 +694,7 @@ The world seed gives the oak at cell (11, 5), node 3, the instance tags `age.old
     { "from": "actions", "match": { "all": ["form.inscribe"] }, "need": 3 },
     { "from": "actions", "action": "gather", "match": { "all": ["mat.stone", "use.raw"] }, "need": 5 } ] } }
 ```
-The counts are illustrative. Because universal Runes exist, this Profession Path needs no `elem` tag. A later Merewake Mender would instead require `{ "from": "self", "match": { "all": ["elem.merewake"] } }` alongside its Class requirement.
+The counts are illustrative. Because universal Runes exist, this Profession Path needs no `elem` tag. A later Water Mender would instead require `{ "from": "self", "match": { "all": ["elem.water"] } }` alongside its Class requirement.
 
 **A recipe.**
 ```json
@@ -657,14 +706,15 @@ In the first loop only field herb matches. A later marsh herb with the same two 
 
 **A creature.**
 ```json
-{ "id": "creature.greyroot_hound", "tags": ["eco.predator", "bond.tameable", "bond.brawler", "biome.forest", "biome.gully", "rarity.common"],
+{ "id": "creature.greyroot_hound", "tags": ["eco.predator", "bond.tameable", "bond.brawler", "rarity.common"],
+  "spawn_biomes": ["biome.forest", "biome.gully"],
   "diet": { "all": ["mat.meat"], "none": ["use.meal"] }, "hunts": { "all": ["eco.prey"] } }
 ```
-`kind.beast` and `dmg.cut` are derived from its species and attack. In the world, a predator looks for `eco.prey`, `bond.tameable` offers taming, and `bond.brawler` with the Guard order adds 0.5 to the encounter budget. Nothing extra is saved for a tamed hound.
+`kind.beast` and `dmg.cut` are derived from its species and attack, and its Biome tag from the cell it is in. In the world, a predator looks for `eco.prey`, `bond.tameable` offers taming, and `bond.brawler` with the Guard order adds 0.5 to the encounter budget. Nothing extra is saved for a tamed hound.
 
 ## 8. First-loop assignments
 
-Notation: `disc: arcane, spiritual` means `disc.arcane` and `disc.spiritual`. Derived tags are written out here for review. The same assignments appear beside the content in [spec §4](../design/first-loop-spec.md).
+Notation: `disc: arcane, spiritual` means `disc.arcane` and `disc.spiritual`. Derived tags are written out here for review. The same assignments appear beside the content in [spec §4](../design/first-loop-spec.md). `spawn_biomes: forest, gully` lists where a creature or world object may spawn (`biome.forest`, `biome.gully`). It is not a tag on the individual, which takes the biome of its current cell.
 
 ### 8.1 Paths
 Class scoring queries: Hunter `any: [form.bow, form.track, role.stealth, form.hunt]`; Warden `any: [role.defense, form.party, form.build]`.
@@ -698,10 +748,10 @@ Class scoring queries: Hunter `any: [form.bow, form.track, role.stealth, form.hu
 | `skill.snare_trap` | `disc: martial`; `role: combat, stealth`; `form: trap, control` |
 | `skill.brace` | `disc: martial`; `role: defense` |
 | `skill.rally_call` | `disc: martial`; `role: support`; `form: party` |
-| `skill.warmth_flick` | `disc: arcane`; `role: combat`; `form: ranged`; `elem: cinderwake`; `dmg: heat` |
-| `skill.dawn_thread` | `disc: arcane, spiritual`; `role: combat, support`; `form: ranged`; `elem: merewake`; `dmg: flow` |
-| `skill.root_shield` | `disc: arcane`; `role: defense, support`; `form: ward`; `elem: loamwake` |
-| `skill.side_gust` | `disc: arcane`; `role: combat`; `form: ranged, control`; `elem: galevane` |
+| `skill.warmth_flick` | `disc: arcane`; `role: combat`; `form: ranged`; `elem: fire`; `dmg: heat` |
+| `skill.dawn_thread` | `disc: arcane, spiritual`; `role: combat, support`; `form: ranged`; `elem: water`; `dmg: flow` |
+| `skill.root_shield` | `disc: arcane`; `role: defense, support`; `form: ward`; `elem: earth` |
+| `skill.side_gust` | `disc: arcane`; `role: combat`; `form: ranged, control`; `elem: air` |
 | `skill.longshot` | `disc: martial`; `role: combat`; `form: bow, ranged`; `dmg: pierce` |
 | `skill.snap_shot` | `disc: martial`; `role: combat`; `form: bow, ranged`; `dmg: pierce` |
 | `skill.covering_shot` | `disc: martial`; `role: combat, support`; `form: bow, ranged, control`; `dmg: pierce` |
@@ -829,15 +879,15 @@ Recipes also inherit their output's Use and Material tags for filtering. Each st
 Standing trees (`feat.tree`) also carry one of `age.young`, `age.old`, `age.ancient`, and rarely `trait.mana_dense`.
 | Object | Tags |
 | --- | --- |
-| `node.berry_bush` | `origin: nature`; `feat: plant`; `mat: produce`; `biome: meadow, forest`; `rarity: common` |
-| `node.fiber_plant` | `origin: nature`; `feat: plant`; `mat: fiber`; `biome: riverbank, meadow`; `rarity: common` |
-| `node.field_herb` | `origin: nature`; `feat: plant`; `mat: herb`; `biome: riverbank, meadow`; `rarity: uncommon` |
-| `node.tree` | `origin: nature`; `feat: tree`; `mat: wood`; `biome: forest, ancient_forest`; `rarity: common` |
-| `node.tree_alder` | `origin: nature`; `feat: tree`; `mat: wood`; `biome: riverbank, coast`; `rarity: common` |
+| `node.berry_bush` | `origin: nature`; `feat: plant`; `mat: produce`; `spawn_biomes: meadow, forest`; `rarity: common` |
+| `node.fiber_plant` | `origin: nature`; `feat: plant`; `mat: fiber`; `spawn_biomes: riverbank, meadow`; `rarity: common` |
+| `node.field_herb` | `origin: nature`; `feat: plant`; `mat: herb`; `spawn_biomes: riverbank, meadow`; `rarity: uncommon` |
+| `node.tree` | `origin: nature`; `feat: tree`; `mat: wood`; `spawn_biomes: forest, ancient_forest`; `rarity: common` |
+| `node.tree_alder` | `origin: nature`; `feat: tree`; `mat: wood`; `spawn_biomes: riverbank, coast`; `rarity: common` |
 | `node.fallen_tree` | `origin: nature`; `feat: blockade`; `mat: wood`; `rarity: common` |
-| `node.stone_deposit` | `origin: nature`; `feat: rock`; `mat: stone`; `biome: gully, forest`; `rarity: common` |
-| `node.shore_stones` | `origin: nature`; `feat: rock`; `mat: stone`; `biome: coast`; `rarity: common` |
-| `node.fishing_spot` | `origin: nature`; `feat: shoal`; `mat: catch`; `biome: riverbank, coast`; `rarity: common` |
+| `node.stone_deposit` | `origin: nature`; `feat: rock`; `mat: stone`; `spawn_biomes: gully, forest`; `rarity: common` |
+| `node.shore_stones` | `origin: nature`; `feat: rock`; `mat: stone`; `spawn_biomes: coast`; `rarity: common` |
+| `node.fishing_spot` | `origin: nature`; `feat: shoal`; `mat: catch`; `spawn_biomes: riverbank, coast`; `rarity: common` |
 | `obj.vw.practice_stone` | `origin: concord`; `feat: device`; `mat: stone`; `disc: arcane` |
 | `obj.vw.dial_cabinet` | `origin: concord`; `feat: device` |
 | `obj.vw.counterweight` | `origin: concord`; `feat: device` |
@@ -915,15 +965,15 @@ Player-founded houses and unnamed households take `role.social` by default.
 ### 8.10 Creatures and foes
 | Creature | Tags |
 | --- | --- |
-| `creature.fernback_deer` | `kind: beast`; `eco: prey`; `bond: tameable, carrier`; `biome: forest, meadow, riverbank`; `rarity: common` |
-| `creature.greyroot_hound` | `kind: beast`; `eco: predator`; `bond: tameable, brawler`; `dmg: cut`; `biome: forest, gully`; `rarity: common` |
-| `creature.greyroot_hound_weak` | `kind: beast`; `eco: predator`; `dmg: cut`; `biome: forest`; `rarity: common` |
-| `creature.mossbell` | `kind: beast`; `eco: sentinel`; `dmg: blunt`; `biome: forest`; `rarity: rare` |
-| `creature.hearth_sheep` | `kind: beast`; `eco: domestic`; `biome: farmland`; `rarity: common` |
+| `creature.fernback_deer` | `kind: beast`; `eco: prey`; `bond: tameable, carrier`; `spawn_biomes: forest, meadow, riverbank`; `rarity: common` |
+| `creature.greyroot_hound` | `kind: beast`; `eco: predator`; `bond: tameable, brawler`; `dmg: cut`; `spawn_biomes: forest, gully`; `rarity: common` |
+| `creature.greyroot_hound_weak` | `kind: beast`; `eco: predator`; `dmg: cut`; `spawn_biomes: forest`; `rarity: common` |
+| `creature.mossbell` | `kind: beast`; `eco: sentinel`; `dmg: blunt`; `spawn_biomes: forest`; `rarity: rare` |
+| `creature.hearth_sheep` | `kind: beast`; `eco: domestic`; `spawn_biomes: farmland`; `rarity: common` |
 | `tpl.npc.barkcutter` | `kind: person`; `disc: martial`; `role: combat`; `form: melee`; `civic: outlaw` |
 
 ### 8.11 Quests and events
-A cargo loss caused by theft gains `errand.threat` on that instance.
+A cargo loss caused by theft also matches `errand.threat`. The tag is derived from the cause already saved on the event record and is never stored.
 | Quest | Tags |
 | --- | --- |
 | `quest.vw.wake` | `errand: main`; `role: exploration` |
@@ -962,7 +1012,7 @@ A cargo loss caused by theft gains `errand.threat` on that instance.
 | `status.marked` | `cond: bane` |
 | `status.braced` | `cond: boon` |
 | `status.rallied` | `cond: boon` |
-| `status.shielded` | `cond: boon`; `elem: loamwake` |
+| `status.shielded` | `cond: boon`; `elem: earth` |
 | `status.ward` | `cond: boon` |
 | `status.well_fed` | `cond: boon` |
 | `status.hungry` | `cond: need` |
@@ -979,3 +1029,5 @@ A cargo loss caused by theft gains `errand.threat` on that instance.
 
 ## 9. Open points
 - Whether later content should add Paths devoted wholly to `disc.spiritual`. None is designed yet.
+- The element list, tiers and aptitude rules await owner sign-off of the chart in 50 (D48).
+- Later candidates, none registered yet: `trait.discordant` and `trait.seasoned`, and Anomaly and Environment families (47, 48). Each is added only with the content that uses it, and new families need owner approval.

@@ -101,6 +101,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 45 | Mounted combat timing | **Mounted combat (phase F1) is built after the first loop is finished.** This sets the timing left open by decision 16. |
 | 46 | First-loop party cap | **In the first loop the party holds at most 3 people plus 1 creature in the shared slot** (decision 37). |
 | 47 | S7 review checkpoint | **The build pauses for a review checkpoint at the integrated playable slice (S7).** The owner playtests it on Android and Xbox before milestones M4–M9 proceed. |
+| 48 | Plain element names | **Elements use plain names; the invented [doc 33](research/33-runes-rituals-magic-system.md) affinity names are rejected (2026-12-28).** The element list and its tiers come from [doc 50](research/50-elemental-taxonomy.md), pending owner sign-off of the chart. |
 
 ## 6. Relationship to existing canon
 

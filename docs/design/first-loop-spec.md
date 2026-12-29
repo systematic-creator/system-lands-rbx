@@ -5,12 +5,12 @@
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–47 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–48 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
-- **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **A11** or **C06** means an audit entry.
+- **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **A11** or **C06** means an audit entry.
 - Every number is a **tunable default** stored in a data table, unless it is tagged **[fixed]**. Fixed values come from an owner decision, signed-off canon, or an invariant, and builders must not tune them.
-- **(new)** marks a value or rule this spec sets because no source gave one. Signing off this spec adopts those, along with the research values it selselects.
+- **(new)** marks a value or rule this spec sets because no source gave one. Signing off this spec adopts those, along with the research values it selects.
 - Time is simulation time at 1× unless marked real time. Distance is in tiles (1 tile = 4 studs).
 - Round to the nearest whole number with halves upward unless a rule says otherwise.
 - Anything a source doc leaves for later, or that this spec does not include, is out of scope. Section 1.5 lists the exclusions.
@@ -52,7 +52,7 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 8. Every content definition passes tag validation, and every requirement in the decision cross-check (§8) passes.
 
 ### 1.5 Scope
-**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); the shared tag registry (D43); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; basic magic; world setup; three save slots; touch and controller input; accessibility basics.
+**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air (D48); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
 
 **Immediately next:** F1, the mounted phase, built after the first loop is finished (D16, D45, A33, A34) and described in §6.
 
@@ -66,6 +66,7 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 - Advanced, Adept, Elite and rare Paths; gear tiers 2–4, forging and quality grades; salvage; preserved food; Poisoned and Shaken.
 - Generated quests other than The Missing Cart; the events and sites marked deferred in §4.
 - Modifier Runes, land and structure Runes, surface reactions, advanced magic, the Runecaster, Waymarker and Runewright Paths.
+- The other 15 elements, elemental strengths and weaknesses, specializations and learned elements (R50); nested and weighted tag queries, removal of seeded traits and later traits (R47–R49).
 - Visitor play, co-op and a PC-specific control pass; crossbows; jumping and fall damage; weather-based travel penalties, storms, snow, seasonal crop effects and festivals.
 - Noble houses, succession disputes, diplomacy, wars, indirect standing and faction recruitment.
 - Skill merges and evolutions beyond the two canon examples; custom controller profile lists and narration.
@@ -177,6 +178,7 @@ At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). Th
 - Site loot is created once and persists. Solved mechanisms stay solved.
 - Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. Results are deterministic. No required step depends on a check.
 - Load (R26, R35): C = 30. Capacity = max(20, 30 + 2 × K(STR)). Light ≤ 75% (100% speed); Heavy ≤ 100% (85%, +50% travel Fatigue); Overloaded ≤ 125% (60%, no sprint); above 125% refuse the pickup. Equipped gear counts. Stacks hold 20, arrows 50, durable gear 1. Ground piles hold 4 stacks [fixed]. Tallies weigh nothing.
+- Each cell has one biome. Creature and node definitions list where generation may place them in `spawn_biomes`; hand-placed ones keep their authored spots. A placed creature or object carries only the biome of the cell it is in (R45 §2, R49 §1).
 
 **Data:** region discovery array, cell deltas (nodes, removed objects, site state, structures, ground piles). **UI:** Map tab, carry bar. **Depends on:** core, saves.
 
@@ -198,7 +200,7 @@ IDs use `prof.*`: `swords`, `daggers`, `axes`, `spears`, `hammers`, `bows`, `sta
 
 **Leadership.** Leadership 1 is granted exactly once, at the earlier of Gareth joining temporarily or the first permanent recruit (D32) [fixed]. The grant is applied in the same transaction as that recruitment. No further Leadership is gained here. The first-loop party cap is 3 people including the leader, plus 1 creature in the shared slot (D46) [fixed]. The schema keeps later caps (4 at 3–4, 5 at 5–7, 6 at 8+) and the Outpost appointment source.
 
-**Skills.** 4 slots [fixed]; Minor and Lesser cost 1, Greater 2. Level caps 10/15/20. Practice to the next skill level = 5 × current level successful uses (new). Each level above 1 adds +2% to that skill's numeric effect (new). Passives with no scalable number do not scale. Outside combat the player can change equipped skills. Grants with no free slot stay known.
+**Skills.** 4 slots [fixed]; Minor and Lesser cost 1, Greater 2. Level caps 10/15/20. Practice to the next skill level = 5 × current level successful uses (new). Each level above 1 adds +2% to that skill's numeric effect (new). Passives with no scalable number do not scale. Outside combat the player can change equipped skills. Grants with no free slot stay known. Before the player confirms a merge or evolution, the screen previews the tags of the resulting skill (R45 §4.3, R47 §4).
 
 Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of one kind cap at +50%. Only one multiplier per kind applies, at most ×1.25.
 
@@ -353,17 +355,18 @@ Ranges and the bow Fatigue are new. Unarmed base 4 Blunt. STR governs stake, axe
 **Data:** encounter state, cooldowns, statuses, pack location. **UI:** health bars, telegraphs, edge indicators, skill buttons. **Depends on:** character, party, world.
 
 ### 3.11 Magic
-*Sources: D30, D38, D43; R33, R34 §3.*
+*Sources: D30, D38, D43, D48; R33, R34 §3, R50.*
 
-- One innate affinity, equally likely: `affinity.cinderwake`, `affinity.merewake`, `affinity.loamwake`, `affinity.galevane`. The player may pick one at creation instead. NPCs have a 20% chance. It is revealed on examining the practice stone, on the first fight, or on reaching Fenrahollow.
+- Elements have plain names (D48) [fixed]. One innate affinity grants one specific element and is equally likely (25% each): `affinity.fire` (Fire), `affinity.water` (Water), `affinity.earth` (Earth), `affinity.air` (Air). Trait rerolls never change it. The player may pick one at creation instead. NPCs have a 20% chance. It is revealed on examining the practice stone, on the first fight, or on reaching Fenrahollow.
 - Mana = min(120, 30 + 3 × INT), or 15 without an aptitude. Regeneration starts after max(1.5, 3 − 0.1 × (WIS − 5)) s: 0.5/s in combat, 1.5/s outside, 3/s resting; halved at Fatigue ≥ 90. Companions hold 12 Mana in reserve.
 - Minor cast: 8 Mana, 1 Fatigue, 0.6 s, 4 s cooldown. Effects are in §4.8. Healing magic never removes wounds.
+- Each affinity gives the character the matching `elem.*` tag, derived and never saved separately. Harmful Fire deals Heat and harmful Water, Earth or Air deals Flow. This loop has no elemental strengths, weaknesses or surface reactions, and ordinary creatures and materials carry no element. Kinetic and all advanced and rare elements stay reserved in R45 §3.4. Families pass on no guaranteed element.
 - Runes: learn by studying 3 s or reading a tablet. `rune.keeping` (universal): inscribed on armor or a shield (`use.armor`, `use.shield`), blocks 4 damage of the next hit taken (new). `rune.reading` (universal): inscribed on a tool (`use.tool`), shows magical traces within 6 tiles for 10 s (new). Learning either also teaches both Rituals (new). Sources: Alderwen Teaching Court, Bellroot Cistern and Tavi's lessons.
 - Inscription: outside combat, 6 s, 6 Mana, 2 Fatigue, 1 stone; one Rune per item; 5 activations; 5 s cooldown. Earns Inscription practice.
 - Rituals, outside combat, 1 lead and up to 2 helpers within 3 tiles; 3 Fatigue each; Mana split evenly, remainder on the lead; two helpers give −25% time.
   - `ritual.camp_ward`: 15 s, 10 Mana, 1 wood, 1 fiber. For 5 minutes warns of hostiles within 4 tiles and prevents one camp interruption. If the player chooses one `trait.mana_dense` wood for it, the ward lasts 8 minutes (new).
   - `ritual.settling_circle`: 20 s, 12 Mana, 2 stone. Calms the Repeating Glade.
-  - Ordinary materials for Runes, Rituals and campfires are chosen as in §3.13. Each affinity gives the character the matching `elem.*` tag.
+  - Ordinary materials for Runes, Rituals and campfires are chosen as in §3.13.
   - Materials, Mana and Fatigue are spent when it starts with no refund; cancelling before the start keeps them (D30) [fixed].
 
 **Data:** affinity, revealed flag, Mana, known Runes and Rituals, per-item Rune and charges, active ward. **UI:** Mana bar, Journal → Runes, ritual preview. **Depends on:** combat, crafting.
@@ -400,10 +403,10 @@ Short rest: 20 s, −10 Fatigue, +10% Health, once per 2 minutes. Sleep with bed
 *Sources: D33, D38, D43; R05, R35, R45 §4.2; A17, A18, A21.*
 
 - One gather action yields 1 item and uses 1 charge: 4 s by hand, 3 s with the right tier 1 tool. Contents in §4.5.
-- Plants regain 2 charges per day while no party member is in that cell. A felled tree returns after 7 days. Stone deposits do not regrow (R35); renewable shore stones and merchants keep stone available. Fallen roadside trees from events do not return by themselves.
+- Plants regain 2 charges per day while no party member is in that cell. A felled tree returns after 7 days with the same seeded age and trait. Trees do not age during play in this loop (R49 §9). Stone deposits do not regrow (R35); renewable shore stones and merchants keep stone available. Fallen roadside trees from events do not return by themselves.
 - Recipe inputs for raw materials and components are tag queries (R45 §4.2), so "any wood" means `all: [mat.wood, use.raw]`. Lists of tools and stations work the same way. With today's items this accepts exactly what the named inputs in §4.5 accept. Units come from the lowest value first. Each physical unit is still reserved and consumed once. Thick hide supplies 2 hide units, and surplus from that item is lost after a warning.
 - Standing trees have one age each, chosen from the world seed (new): `age.old` on 20% of ordinary trees and 80% in and beside the Old Grove, `age.ancient` on half the trees in the Ancient Forest pocket, otherwise `age.young`. Trees on the opening route are all young and none is mana-dense. Old trees hold 8 charges and their actions take 1 s longer. Ancient trees cannot be gathered; each can be observed once for Observation practice and Trailwise steps.
-- 2% of trees off the opening route are `trait.mana_dense`, 15% in the Ancient Forest pocket (new). Observing or gathering reveals the age and trait. The first unit taken in each growth cycle keeps `trait.mana_dense` and has 1.5× base value. If the tree is ancient, one fallen branch with the trait can be picked up every 7 days. No trait wood appears while 200 such units exist in the world. Normal recipes, fuel and Rituals skip trait wood unless the player selects it. It stacks separately.
+- 2% of trees off the opening route are `trait.mana_dense`, 15% in the Ancient Forest pocket (new). Observing or gathering reveals the age and trait. The first unit taken in each growth cycle keeps `trait.mana_dense` and has 1.5× base value. If the tree is ancient, one fallen branch with the trait can be picked up every 7 days. No trait wood appears while 200 such units exist in the world, whatever the gathering setting. Normal recipes, fuel and Rituals skip trait wood unless the player selects it. It stacks separately.
 - Stations: hands, campfire, camp workbench, and the Asterisk workbench free of charge (D33) [fixed]. Work time 3 s by hand, 5 s at a station, 20 s for a structure (new). The hammer cuts structure and repair building time by 25% (new).
 - Reserve inputs, station and output space before starting. Consume and produce once on completion. Cancelling earlier releases everything. Weight lost in crafting is logged as waste.
 - Known from the start: sharpened stone, lashings, stone knife, bandage. Others appear when the character first carries an input, except recipes taught by Paths. Fishing nets 1 raw fish per 6 s at marked spots holding 6 charges.
@@ -472,7 +475,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 ### 3.16 Creatures
 *Sources: D16, D24, D37, D43, D46; R28; A14, A30, A34.*
 
-- Four habitats (§4.2) hold counts and update daily. +1 per species per day below capacity. At most 8 wild creatures are visible. A touched creature gets its own ID. Drops appear once.
+- Four habitats (§4.2) hold counts and update daily. Generated creatures are placed only in cells whose biome is in their species' `spawn_biomes` list; placed authored creatures keep their authored spots. +1 per species per day below capacity. At most 8 wild creatures are visible. A touched creature gets its own ID. Drops appear once.
 - Compact card for every creature: species, role, state, condition word, observed behavior, food if known.
 - One shared slot for a travelling tamed creature or, from F1, a bought mount (D37) [fixed]. It is separate from the Leadership cap (D46).
 - Taming here covers `bond.tameable` creatures, the Fernback deer and the Greyroot hound. Diet is a query: `mat.produce` for deer, `mat.meat` for hounds, never `use.meal`. Approach by walking slowly, not sprinting. Offer food from the inventory: 2 successes for a deer and 3 for a hound, at least 60 s apart. A hound accepts only when it is alone, has not attacked, and the offering is placed from 4 tiles away. Sprint or combat ends the attempt. Other species show "Cannot be tamed".
@@ -486,7 +489,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 
 - Three independent slots [fixed]. No character, item, tally or progress moves between worlds.
 - Stores `SL_PlayerIndex` (key `User_<UserId>`) and `SL_Worlds` (keys `w_<id>`, `w_<id>_backup`, `w_<id>_premig`). World IDs are 20 characters.
-- Write inline only; read both inline and split envelopes. Autosave every 3 real minutes. Event saves (recruit, Path Tier, quest done, combat end, rest, succession) coalesce for 15 s. Also Save and quit, leaving, and shutdown. Refresh the backup every third autosave.
+- Write inline only; read both inline and split envelopes. Split writes are deferred to the later build that needs them (§5.3). Autosave every 3 real minutes. Event saves (recruit, Path Tier, quest done, combat end, rest, succession) coalesce for 15 s. Also Save and quit, leaving, and shutdown. Refresh the backup every third autosave.
 - Session lock lease 10 minutes, renewed every 3, checked on every write. A failed read never creates a world. Replacing a world builds the new one first and then swaps the slot. Deleting asks for confirmation and is final after it.
 - Load validates everything before writing, resolving retired tag IDs through the alias table. Incompatible saves are refused untouched.
 
@@ -495,7 +498,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 ### 3.18 Controls and UI
 *Sources: D43; R01 §10, R06, R39, R45 §4.4; A31, A32.*
 
-The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips.
+The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips. Selecting a chip shows its player description. Compact cards show up to three tags and hide `rarity.common`; other rarities are labelled by context, such as **Item rarity**. Filters, sorting, search and counts use only known tags (R45 §4.4–§4.5).
 
 Default bindings (new where R06 and R39 leave them open). Buttons reserved by the platform are never bound. Because Class rewards can add slots beyond 4, LT + D-pad left/right pages to a second set of skills.
 | Action | Touch | Controller, direct | Controller, top-down |
@@ -536,31 +539,35 @@ Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change charac
 ### 3.20 Presentation and audio
 *Sources: R05 §5, R08, R40; C11.*
 
-Priority: characters, interactions, nodes and structures, routes, terrain, decoration. Decorations never imitate usable objects. Road, bridge, ford and deep water look distinct. Audio cues are named by stable keys from R40 with blank asset IDs; a missing sound is silent and its caption still shows. Limits: 16 sounds on phone, 32 on Xbox. Separate music, effects and ambience volume.
+Priority: characters, interactions, nodes and structures, routes, terrain, decoration. Decorations never imitate usable objects. Road, bridge, ford and deep water look distinct. Audio cues are named by stable keys from R40, such as `aud.magic.fire`, with blank asset IDs; a missing sound is silent and its caption still shows. Limits: 16 sounds on phone, 32 on Xbox. Separate music, effects and ambience volume.
 
 ### 3.21 Tags
-*Sources: D43; R01 §8.3 and §11, R07, R41, [R45](../research/45-universal-tag-registry.md).*
+*Sources: D19, D29, D43, D48; R01 §8.3 and §11, R07, R41, R45, R46–R50.*
 
-Every kind of content in §4 carries tags from one master registry (D43) [fixed]. R45 holds the full list, the matching rules and governance. 146 tags in 22 families are active here, and 24 more are reserved for later.
+Every kind of content in §4 carries tags from one master registry (D43) [fixed]. R45 holds the full list, the matching rules and governance. Of its 185 tags in 22 families, 146 are active here and 39 are reserved for later, 15 of them elements.
 
 - **One registry.** Every tag ID used anywhere must exist in `shared/data/tags`. No rule or definition invents its own. IDs are never renamed or reused.
 - **Purpose.** Each tag drives a rule or a named filter. Purely decorative scenery is not tagged.
-- **Effective tags** combine the type tags on the definition, tags derived from typed fields (damage, danger, kind, affinity, human age), inherited tags (a recipe from its output, an NPC from its job, an object from its cell) and acquired instance tags.
-- **Queries** are `{all, any, none}` with at most one level of `oneOf`. An entity counts once, and results come back in stable ID order.
-- **Stored instance tags** are limited to 2 per record. In this loop only `trait.mana_dense` on wood is ever stored.
+- **Effective tags** are resolved in order from the type tags on the definition and tags derived from typed fields (damage, danger, kind); inherited tags (a recipe from its output, an NPC from its job); generated and acquired instance tags; tags derived from current state (affinity, human age, the cell's biome, an event's cause); and implicit defaults.
+- **Inheritance** goes one step only. The source passes on its own type tags and nothing it inherited.
+- **Biomes.** `spawn_biomes` says where a creature or object may spawn. Its Biome tag is the biome where it actually is.
+- **Queries** are `{all, any, none}` with at most one level of `oneOf`. An entity counts once, and results come back in stable ID order. An invalid query matches nothing.
+- **Stored instance tags** are limited to 2 per record. In this loop only `trait.mana_dense` on wood is ever stored. `errand.threat` on a robbed cargo is derived from the event's saved cause.
 - **Consumers:** Class scoring and step sources (§3.5), damage types and status limits (§3.10), Rune targets and affinity gating (§3.11), recipe inputs, tools, stations and trees (§3.13), prices and merchants (§3.14), event weights (§3.15), diets, taming and orders (§3.16), stat spreads and understudies (§4.3), and filters (§3.18).
-- **Secrecy.** Clients receive only tags for facts the player knows. An NPC's element tag stays hidden until their affinity is known, and job tags follow the inspection levels in §3.9.
+- **Visibility.** Every tag is `public`, `discoverable` or `internal`, and each visible tag has a player description (R45 §3).
+- **Gradual discovery.** Clients receive only tags for facts the player knows (R45 §4.5). A tree's trait appears on Observation or gathering. An NPC's job tags follow the inspection levels in §3.9, and their element stays hidden until their affinity is known. A learnable hidden category shows one **Unknown** marker, never a count. Filters, sorting and counts use the same view.
+- **Excluded subjects.** No tag describes morality, ancestry or the nature of the Great System.
 - **Limits.** Tags add no progression by themselves. No required quest step or first-loop Path depends on an element or a rare trait.
 - Proficiencies, factions, groups, Runes, Rituals, stations and statuses carry the tags listed in R45 §8.
 
-**Data:** registry, alias table, per-definition `tags`, optional saved `tg`. **UI:** filter chips and labelled chips on details. **Depends on:** core.
+**Data:** registry, alias table, per-definition `tags` and `spawn_biomes`, optional saved `tg`. **UI:** filter chips and labelled chips with descriptions on details. **Depends on:** core.
 
 ## 4. Content
 
 ### 4.1 ID rules
 IDs are lowercase (stat IDs keep the R02 form), stable and never reused. Save retirement aliases if one is replaced. Authored IDs from R38 are kept. Generated instances use `<kind>.gen_<counter>`.
 
-**Tag notation.** `role: combat, defense` means the registry IDs `role.combat` and `role.defense`. Anything without a Rarity tag here is `rarity.common`. R45 §8 repeats these assignments, and this spec wins if the two differ.
+**Tag notation.** `role: combat, defense` means the registry IDs `role.combat` and `role.defense`. Anything without a Rarity tag here is `rarity.common`. R45 §8 repeats these assignments, and this spec wins if the two differ. `spawn_biomes: forest, gully` lists where a creature or world object may spawn (`biome.forest`, `biome.gully`). It is not a tag on the individual, which takes the biome of its current cell.
 
 ### 4.2 Locations
 `region.valewood` is 20 × 12 cells (new), x east from 0 to 19, y south from 0 to 11. The sea lies along x = 0. Crossing the map east–west on road takes about 3.5 minutes. The main track runs west to east near y = 6. Region tags: `climate: temperate`; `biome: forest, coast`; `danger: low`. Each cell has one Biome tag, which is `biome.forest` except where the coast, waterways, farmland, gullies, clearings and the sites below say otherwise.
@@ -628,11 +635,11 @@ If a service holder is away or has died, their understudy, the next adult of the
 ### 4.4 Creatures and foes
 | ID | Name | Health | Armor | REF/CON | Attack | Budget | Drops | Tags |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `creature.fernback_deer` | Fernback deer | 30 | 0 | 8/5 | Flees. Food: 2 berries | — | hide, raw meat | `kind: beast`; `eco: prey`; `bond: tameable, carrier`; `biome: forest, meadow, riverbank` |
-| `creature.greyroot_hound` | Greyroot hound | 40 | 0 | 7/5 | Harrier, Cut 8 every 1.6 s, Cut status. Food: raw meat | 1 | hide, fang | `kind: beast`; `eco: predator`; `bond: tameable, brawler`; `dmg: cut`; `biome: forest, gully` |
-| `creature.greyroot_hound_weak` | Lone hound (opening) | 25 | 0 | 5/5 | Cut 5 every 2 s | 1 | hide | `kind: beast`; `eco: predator`; `dmg: cut`; `biome: forest` |
-| `creature.mossbell` | Mossbell | 110 | 10 | 3/8 | Charger, Blunt 16 heavy every 4 s up to 5 tiles, Stunned; Blunt 8 light every 2.5 s otherwise | 2 | thick hide, shed horn | `kind: beast`; `eco: sentinel`; `dmg: blunt`; `biome: forest`; `rarity: rare` |
-| `creature.hearth_sheep` | Hearth sheep | 25 | 0 | 5/5 | Owned, cannot be attacked | — | none | `kind: beast`; `eco: domestic`; `biome: farmland` |
+| `creature.fernback_deer` | Fernback deer | 30 | 0 | 8/5 | Flees. Food: 2 berries | — | hide, raw meat | `kind: beast`; `eco: prey`; `bond: tameable, carrier`; `spawn_biomes: forest, meadow, riverbank` |
+| `creature.greyroot_hound` | Greyroot hound | 40 | 0 | 7/5 | Harrier, Cut 8 every 1.6 s, Cut status. Food: raw meat | 1 | hide, fang | `kind: beast`; `eco: predator`; `bond: tameable, brawler`; `dmg: cut`; `spawn_biomes: forest, gully` |
+| `creature.greyroot_hound_weak` | Lone hound (opening) | 25 | 0 | 5/5 | Cut 5 every 2 s | 1 | hide | `kind: beast`; `eco: predator`; `dmg: cut`; `spawn_biomes: forest` |
+| `creature.mossbell` | Mossbell | 110 | 10 | 3/8 | Charger, Blunt 16 heavy every 4 s up to 5 tiles, Stunned; Blunt 8 light every 2.5 s otherwise | 2 | thick hide, shed horn | `kind: beast`; `eco: sentinel`; `dmg: blunt`; `spawn_biomes: forest`; `rarity: rare` |
+| `creature.hearth_sheep` | Hearth sheep | 25 | 0 | 5/5 | Owned, cannot be attacked | — | none | `kind: beast`; `eco: domestic`; `spawn_biomes: farmland` |
 | `tpl.npc.barkcutter` | Barkcutter captor or scavenger | 70 | 4 | 5/5 | Brute: axe Cut 8, heavy every 5 s; one in three carries a bow (Pierce 6) | 1 | none | `kind: person`; `disc: martial`; `role: combat`; `form: melee`; `civic: outlaw` |
 
 Values not in R34 §8 are new. Other stats are 5. A tamed hound fights with the same numbers. A Barkcutter's damage tag comes from the weapon carried. Defeated animals are gathered with one 3 s Beast Dismantle action.
@@ -692,7 +699,7 @@ Values for fang, thick hide, shed horn, tablet and the missing R36 prices, and m
 
 Meals keep ingredient Food Value. That is 29 entries. Meal item tags: all `use: food, meal`, plus `mat: meat`, `mat: catch` and `mat: produce`.
 
-Recipe tags for the 23 recipes above (each recipe also shows its output's item tags):
+Recipe tags for the 23 recipes above (each recipe also inherits its output's Use and Material tags):
 | Recipe | Tags |
 | --- | --- |
 | `recipe.sharpened_stone` | `role: production` |
@@ -723,15 +730,15 @@ Quest items, unsellable, 0.2 weight: `item.tavi_notebook`, `item.carved_whistle`
 
 | Node | Item | Charges | Faster with | Practice by hand / with tool | Tags |
 | --- | --- | --- | --- | --- | --- |
-| `node.berry_bush` | berries | 8 | — | bushcraft | `origin: nature`; `feat: plant`; `mat: produce`; `biome: meadow, forest` |
-| `node.fiber_plant` | fiber | 8 | knife | bushcraft | `origin: nature`; `feat: plant`; `mat: fiber`; `biome: riverbank, meadow` |
-| `node.field_herb` | field herb | 4 | — | herbalism | `origin: nature`; `feat: plant`; `mat: herb`; `biome: riverbank, meadow`; `rarity: uncommon` |
-| `node.tree` (oak) | wood | 6 | axe | bushcraft / axes | `origin: nature`; `feat: tree`; `mat: wood`; `biome: forest, ancient_forest` |
-| `node.tree_alder` (alder) | wood | 6 | axe | bushcraft / axes | `origin: nature`; `feat: tree`; `mat: wood`; `biome: riverbank, coast` |
+| `node.berry_bush` | berries | 8 | — | bushcraft | `origin: nature`; `feat: plant`; `mat: produce`; `spawn_biomes: meadow, forest` |
+| `node.fiber_plant` | fiber | 8 | knife | bushcraft | `origin: nature`; `feat: plant`; `mat: fiber`; `spawn_biomes: riverbank, meadow` |
+| `node.field_herb` | field herb | 4 | — | herbalism | `origin: nature`; `feat: plant`; `mat: herb`; `spawn_biomes: riverbank, meadow`; `rarity: uncommon` |
+| `node.tree` (oak) | wood | 6 | axe | bushcraft / axes | `origin: nature`; `feat: tree`; `mat: wood`; `spawn_biomes: forest, ancient_forest` |
+| `node.tree_alder` (alder) | wood | 6 | axe | bushcraft / axes | `origin: nature`; `feat: tree`; `mat: wood`; `spawn_biomes: riverbank, coast` |
 | `node.fallen_tree` | wood | 4 | axe | bushcraft / axes | `origin: nature`; `feat: blockade`; `mat: wood` |
-| `node.stone_deposit` | stone | 6 | pick | bushcraft / mining | `origin: nature`; `feat: rock`; `mat: stone`; `biome: gully, forest` |
-| `node.shore_stones` | stone | 3, regains 2 a day (new) | pick | bushcraft / mining | `origin: nature`; `feat: rock`; `mat: stone`; `biome: coast` |
-| `node.fishing_spot` | raw fish | 6, regains 2 a day | rod required | fishing | `origin: nature`; `feat: shoal`; `mat: catch`; `biome: riverbank, coast` |
+| `node.stone_deposit` | stone | 6 | pick | bushcraft / mining | `origin: nature`; `feat: rock`; `mat: stone`; `spawn_biomes: gully, forest` |
+| `node.shore_stones` | stone | 3, regains 2 a day (new) | pick | bushcraft / mining | `origin: nature`; `feat: rock`; `mat: stone`; `spawn_biomes: coast` |
+| `node.fishing_spot` | raw fish | 6, regains 2 a day | rod required | fishing | `origin: nature`; `feat: shoal`; `mat: catch`; `spawn_biomes: riverbank, coast` |
 
 At least 3 of each common node lie on the opening route, and at least 40 stone deposits exist across the map. `node.tree` is an oak and the alder variant (new) grows by water; both behave alike and count as the same common node. Standing trees also hold an Age tag and sometimes `trait.mana_dense` (§3.13).
 
@@ -782,7 +789,7 @@ Persuasion prompts: Marn wants assurance the party retreats from hopeless fights
 | `event.vw.hounds` | Major (minor on Calm) | Habitat has hounds | Hounds near a farm or road; hunt, drive off, or warn | 1 / 2 / 3 hounds | `errand: threat`; `role: combat` |
 | `event.vw.toll` | Major | Caravan en route | Two of the generated outlaws demand 10 tallies; pay, talk them down (Hard), take another road, or fight | Caravan detours / full / full | `errand: threat, parley`; `role: social, combat` |
 
-A robbed cargo also counts as `errand.threat`. Deferred from R38: shortage, gathering and anomaly events, the five other templates, Broken Stone Line. Helping the stranded traveller makes them Open for 3 days. Warning about hounds gives +2 standing with the nearest faction.
+A robbed cargo also counts as `errand.threat`, derived from the `cause` saved on the event and never stored as a tag. Deferred from R38: shortage, gathering and anomaly events, the five other templates, Broken Stone Line. Helping the stranded traveller makes them Open for 3 days. Warning about hounds gives +2 standing with the nearest faction.
 
 ### 4.7 Paths
 The eight canon Paths keep every rule in R01 §11. Only their step sources and unquantified perks are filled in here (new).
@@ -822,12 +829,12 @@ Cooldown and numeric effects not given in R01 or R34 are new. Hit bonuses follow
 | `skill.snare_trap` | Snare Trap | Minor | Place on a tile; first enemy takes a Slowed roll, 15 s cooldown | `disc: martial`; `role: combat, stealth`; `form: trap, control` |
 | `skill.brace` | Brace | Lesser | 20% defensive bonus for 4 s, 12 s cooldown | `disc: martial`; `role: defense` |
 | `skill.rally_call` | Rally Call | Minor | Allies within 4 tiles −10 Fatigue and +5 hit for 6 s, 20 s cooldown | `disc: martial`; `role: support`; `form: party` |
-| `skill.warmth_flick` | Warmth Flick | Minor | Heat 12 at range; lights a fire outside combat | `disc: arcane`; `role: combat`; `form: ranged`; `elem: cinderwake`; `dmg: heat` |
-| `skill.dawn_thread` | Dawn Thread | Minor | Flow 8 at range, or heal 10 + K(WIS) + 0.5 × K(INT) | `disc: arcane, spiritual`; `role: combat, support`; `form: ranged`; `elem: merewake`; `dmg: flow` |
-| `skill.root_shield` | Root Shield | Minor | Absorb 12 + K(INT) for 6 s on self or adjacent ally | `disc: arcane`; `role: defense, support`; `form: ward`; `elem: loamwake` |
-| `skill.side_gust` | Side Gust | Minor | Push one enemy 1 tile and interrupt a normal wind-up; not Mossbell | `disc: arcane`; `role: combat`; `form: ranged, control`; `elem: galevane` |
+| `skill.warmth_flick` | Warmth Flick | Minor | Heat 12 at range; lights a fire outside combat | `disc: arcane`; `role: combat`; `form: ranged`; `elem: fire`; `dmg: heat` |
+| `skill.dawn_thread` | Dawn Thread | Minor | Flow 8 at range, or heal 10 + K(WIS) + 0.5 × K(INT) | `disc: arcane, spiritual`; `role: combat, support`; `form: ranged`; `elem: water`; `dmg: flow` |
+| `skill.root_shield` | Root Shield | Minor | Absorb 12 + K(INT) for 6 s on self or adjacent ally | `disc: arcane`; `role: defense, support`; `form: ward`; `elem: earth` |
+| `skill.side_gust` | Side Gust | Minor | Push one enemy 1 tile and interrupt a normal wind-up; not Mossbell | `disc: arcane`; `role: combat`; `form: ranged, control`; `elem: air` |
 
-Canon examples: `skill.longshot` (range 14), `skill.snap_shot` (0.7 s cycle), `skill.covering_shot` (also interrupts an enemy attacking an ally) evolve from Aimed Shot. Merge `skill.keen_quarry` combines both inputs and gives +10 hit against `kind.beast`. `skill.hunters_mark_deep` lasts 15 s; `skill.brace_deep` gives 25%. These are Deepened Mark and Deepened Brace. Skill levels scale damage, healing and absorption only. Evolved and deepened skills keep their source's tags, except Covering Shot (`disc: martial`; `role: combat, support`; `form: bow, ranged, control`; `dmg: pierce`) and Keen Quarry (`disc: martial`; `role: combat, exploration`; `form: bow, observe`; `dmg: pierce`).
+Canon examples: `skill.longshot` (range 14), `skill.snap_shot` (0.7 s cycle), `skill.covering_shot` (also interrupts an enemy attacking an ally) evolve from Aimed Shot. Merge `skill.keen_quarry` combines both inputs and gives +10 hit against `kind.beast`. `skill.hunters_mark_deep` lasts 15 s; `skill.brace_deep` gives 25%. These are Deepened Mark and Deepened Brace. Skill levels scale damage, healing and absorption only. Evolved and deepened skills inherit their source's tags one step and show them before confirmation, except Covering Shot (`disc: martial`; `role: combat, support`; `form: bow, ranged, control`; `dmg: pierce`) and Keen Quarry (`disc: martial`; `role: combat, exploration`; `form: bow, observe`; `dmg: pierce`).
 
 ### 4.9 Titles
 | ID | Title | Earned by | Bonus | Tags |
@@ -865,7 +872,9 @@ tools/           check-boundaries, check-tags, export-json, sim-runner
 ```
 `shared/core` is a new folder for helpers that `system` and `sim` may use. A name may be one file or a folder of files, as the backlog shows.
 
-**Content and tag schema (D43, R45).** Every definition in a tagged content table has `tags: [tag ID]`. Rules that select groups hold a query `{all?, any?, none?}` or `{oneOf: [query]}` instead of ad hoc lists. A recipe input is `{item, n}` or `{match, n}`, and an item may set `units`. A registry row is `{id, family, label_key, carriers, source, consumers, availability, transferable, derived_from?, replaced_by?}`. `shared/core` cannot load data, so the session passes the registry in at start-up to build an immutable index. Derived and inherited tags are resolved then. `tools/check-tags` runs in CI and rejects unknown, misused, unused, deleted or duplicate tags and queries that nothing satisfies.
+**Content and tag schema (D43, R45).** Every definition in a tagged content table has `tags: [tag ID]`, and creatures and world objects add `spawn_biomes: [biome tag ID]`. Rules that select groups hold a query `{all?, any?, none?}` or `{oneOf: [query]}` instead of ad hoc lists. A recipe input is `{item, n}` or `{match, n}`, and an item may set `units`. A registry row is `{id, family, label_key, description_key, definition, carriers, source, consumers, visibility, reveal?, availability, transferable, since, derived_from?, deprecated_in?, replaced_by?, element_tier?, components?}` (R45 §6). `shared/core` cannot load data, so the session passes the registry in at start-up to build an immutable index. Derived and inherited tags are resolved then. `tools/check-tags` runs in CI and rejects unknown, misused, unused, deleted or duplicate tags, queries that nothing satisfies, inheritance deeper than one step, and missing visibility or descriptions.
+
+**Tag runtime (R49 §1, §5).** Gameplay tags are stable string IDs held in plain Luau sets `{[tagId] = true}` in `shared/core`, with an index from tag to definitions and cached instance results that are dropped when the entity, job, cell or status changes. Tags exist whether or not an entity has a model. The adapter may use one generic CollectionService tag to mark interactable models and one attribute holding the entity ID. These only link a model to its data, are cleared before a pooled model is reused, and never hold gameplay tags. Bitsets wait unless measurements require them.
 
 ### 5.2 Runtime and streaming (R04, R11, R12)
 - The server owns one session. Fixed step 10 Hz for combat and movement; slower work goes through one event scheduler. The client sends commands and predicts only its own movement.
@@ -875,6 +884,7 @@ tools/           check-boundaries, check-tags, export-json, sim-runner
 - Simulation tiers: **Full** in the 3×3 cells around each party anchor (10 Hz for party and combat, 5 Hz others); **Reduced** in the 5×5 ring (1–2 Hz); **Abstract** outside, on scheduled events. Caps: 24 full and 24 reduced rigs including the party. Priority: party, engaged enemies, interacting NPCs, civilians, ambient. Actors in combat or conversation are pinned.
 - Generate at most 2 NPCs per frame. Never more than 10 distant life checks per second. Send only what the player may know.
 - Remote commands are type-checked, range-checked and rate-limited to 20 per second.
+- Tag replication follows §3.21: the server sends each client only known tags. No gameplay tag is stored in replicated engine tags or attributes.
 
 ### 5.3 Save schema v1 (subset of R41)
 ```
@@ -882,23 +892,25 @@ root: { schema=1, content, gen_world, gen_npc, topology, world_id, owner, lock, 
 header:   { seed, sim_seconds, next_id, settings }
 rng:      { combat, storyteller, weather, life, loot }
 player:   { controlled_id, leadership_granted, aging_anchor, guidance, lessons, flags }
-characters: { [id] = { kind,  // characters, creatures and cell deltas also allow tg? pos, cell, state, cond{hp,fat,mana,sat}, stats, usp,
+characters: { [id] = { kind, pos, cell, state, cond{hp,fat,mana,sat}, stats, usp,
               prof, skills, paths, titles, wound, injury, affinity, runes,
-              job, home, recruit, loyalty, know, trait } }
+              job, home, recruit, loyalty, know, trait, tg? } }
 lineages: { [id] = { p1, p2, adopt, age0, day0, died } }
 households, groups, unions, property, debts
 inventories: { [id] = { holder, tallies, items[] } }   // items: def, qty, owner, dur, fresh, rune, stolen, tg?
 reservations, life_events, pending_life, cohorts
 regions.valewood: { discovery, cells{ [key] = deltas }, weather, habitats }
-creatures{ [id] = { species, pos, hp, bond, order, inv, rider } }, party{ members, reserve, slot_creature, orders }
-quests, factions, crimes, events, storyteller, economy{ ledger, tx }
+creatures{ [id] = { species, pos, hp, bond, order, inv, rider, tg? } }, party{ members, reserve, slot_creature, orders }
+quests, factions, crimes, events, storyteller, economy{ ledger, tx }   // events keep cause
 businesses={}, colonies={}, migration_recovery={}
 ```
 Player age uses a stored accumulated age plus the day counting resumed. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
 
-`tg` is an optional list of at most 2 instance tag IDs, omitted when empty (R45 §5). Type, derived and seed-generated tags are never written. The load step applies registry aliases before validation. Stacks with different `tg` stay apart.
+`tg` is an optional sorted list of at most 2 instance tag IDs, omitted when empty (R45 §5). The schema also allows it on cell deltas, though this loop writes it only on item stacks. `affinity` holds one of the IDs in §3.11. Type, derived and seed-generated tags are never written. The load step applies registry aliases before validation. Stacks with different `tg` stay apart.
 
-**Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, 200 tagged records × 0.06 = 12, total 171 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe up to 400 KB.
+**Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, 200 tagged records × 0.06 = 12, total 171 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe below 400 KB. The real mana-dense entry is 26 bytes, so 200 separate stacks add 5.2 KB (164.2 KB total); the 12 KB allowance is the planning figure from R49 §4.
+
+**Later save sizes (R41 §5, R49 §4).** Adding the same 12 KB takes R41's middle stage, a larger Valewood with neighboring regions, from 389.5 KB to **401.5 KB**, over the 400 KB inline limit. That stage therefore writes in R41's split layout instead of trimming history: core state 51 KB (party 9, global 20, events 10, tags 12), lineage and population 250.5 KB (NPCs 170, lineage 62.5, groups 18), and regional cells 100 KB, each under the 500 KB section target and published through one root commit. The build that first allows worlds of that size must add split writes and measure them. This loop stays under 200 KB and needs only the existing reader for split envelopes.
 
 ### 5.4 Performance budget (R42)
 | Measure | Low-end Android (2–3 GB) | Xbox |
@@ -911,7 +923,7 @@ Player age uses a stored accumulated age plus the day counting resumed. Committe
 | Scene | < 1,000 draw calls, < 1M triangles | measured |
 | Sounds | 16 | 32 |
 
-Server: p95 frame ≤ 16.67 ms; AI and pathing 3 ms (hard 4) including 0.25 ms life events; 1 ms rig recycling; 2 ms cell building; 1 ms other simulation; memory under 50%. Camera switch ≤ 0.5 s, menu open ≤ 0.3 s, 95% of paths start within 0.5 s. Measure 3 runs of at least 3 minutes each. Tag lookups come out of the budget of the system that calls them; resolving effective tags for one object should stay under 0.05 ms (new).
+Server: p95 frame ≤ 16.67 ms; AI and pathing 3 ms (hard 4) including 0.25 ms life events; 1 ms rig recycling; 2 ms cell building; 1 ms other simulation; memory under 50%. Camera switch ≤ 0.5 s, menu open ≤ 0.3 s, 95% of paths start within 0.5 s. Measure 3 runs of at least 3 minutes each. Tag lookups come out of the budget of the system that calls them (R49 §5): tag memory ≤ 1 MB server and ≤ 0.5 MB phone client (1 MB Xbox); index build ≤ 30 ms; one object's effective tags < 0.05 ms; per frame ≤ 0.3 ms of the AI budget, ≤ 0.2 ms of cell building and ≤ 0.2 ms of other simulation; client filtering ≤ 1 ms on phone and ≤ 0.5 ms on Xbox. Confirm at S7.
 
 ## 6. Milestones and build backlog
 
@@ -930,10 +942,10 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. |
 | M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by a healer. |
 | M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. |
-| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; 15 minutes within budget. **Owner checkpoint (D47).** |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag; 15 minutes within budget. **Owner checkpoint (D47).** |
 | M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. |
 | M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. |
-| M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cancel and interrupt a Ritual, watch weather and a season change. |
+| M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cast with each of the four elements, cancel and interrupt a Ritual, watch weather and a season change. |
 | M7 | Content complete | M4–M6 | Finish Home Again both ways, all side quests and the cistern. |
 | M8 | Setup, accessibility, polish | M7 | Create all three presets, change a rule mid-game, play at 200% text with remapped controls. |
 | M9 | Loop complete | M8 | All of §1.4 passes in the R24 playtest with 3 new players per device. |
@@ -948,8 +960,8 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B001 | S0 | Repo tooling and boundary check | `rokit.toml`, `selene.toml`, `tools/check-boundaries/main` |
 | B002 | S0 | RNG, IDs, fixed step | `shared/core/rng`, `shared/core/ids`, `t/core_spec` |
 | B003 | S0 | Tuning table and scheduler | `shared/core/tune`, `shared/core/scheduler`, `t/scheduler_spec` |
-| B004 | S0 | Tag index, effective tags and queries | `shared/core/tags`, `shared/core/tagquery`, `t/tags_spec` |
-| B005 | S0 | Tag registry data and validator | `data/tags`, `shared/schema/tags`, `tools/check-tags/main` |
+| B004 | S0 | Tag sets, effective tags, one-step inheritance and queries | `shared/core/tags`, `shared/core/tagquery`, `t/tags_spec` |
+| B005 | S0 | Tag registry with visibility, descriptions, elements and validator | `data/tags`, `shared/schema/tags`, `tools/check-tags/main` |
 | B006 | S0 | Session, commands, events | `shared/api/session`, `shared/api/commands`, `shared/api/events` |
 | B007 | S0 | Place, host, remotes | `roblox/places/default.project.json`, `srv/host`, `roblox/shared/remotes` |
 | B008 | S1 | Clock and movement | `sim/time`, `sim/movement`, `t/movement_spec` |
@@ -968,7 +980,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B021 | S2 | Slots index and autosave | `srv/slots`, `srv/autosave`, `tests/roblox/slots_spec` |
 | B022 | S2 | Slot menu and wiring | `ui/slots`, `ui/save_indicator`, `srv/wiring_saves` |
 | B023 | S3 | Cell model and generator | `sim/world`, `sim/worldgen`, `t/world_spec` |
-| B024 | S3 | Biome placement and generated tree tags | `sim/placement`, `data/biomes`, `t/placement_spec` |
+| B024 | S3 | Spawn biomes, cell biome and generated tree tags | `sim/placement`, `data/biomes`, `t/placement_spec` |
 | B025 | S3 | Grid A* pathing | `sim/pathing`, `sim/pathqueue`, `t/pathing_spec` |
 | B026 | S3 | Cell streaming lifecycle | `sim/stream`, `srv/cellhost`, `t/stream_spec` |
 | B027 | S3 | Terrain and prop rendering | `srv/terrain`, `srv/props`, `cli/render/occlusion` |
@@ -985,7 +997,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B038 | S5 | Navigation stack and widgets | `ui/nav`, `ui/widgets`, `ui/theme` |
 | B039 | S5 | Status and inspect prototypes | `ui/status`, `ui/inspect` |
 | B040 | S5 | Inventory and transfer panel | `ui/inventory`, `ui/transfer` |
-| B041 | S5 | Tag chips and filter panel | `ui/tagchips`, `ui/tagfilter` |
+| B041 | S5 | Tag chips, descriptions and filter panel | `ui/tagchips`, `ui/tagfilter` |
 | B042 | S5 | Party bar and order strip | `ui/partybar`, `ui/orderstrip` |
 | B043 | S5 | Dialogue frame and map frame | `ui/dialogue`, `ui/map` |
 | B044 | S5 | Paths frame and S5 wiring | `ui/paths`, `cli/wiring_ui` |
@@ -1000,7 +1012,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B053 | M1 | Tag-based prerequisites and step sources | `sys/tagrules`, `t/tagrules_spec` |
 | B054 | M1 | Rewards, perks, caps | `sys/rewards`, `sys/perks`, `t/rewards_spec` |
 | B055 | M1 | Insight and Class offers | `sys/classes`, `sys/insight`, `t/classes_spec` |
-| B056 | M1 | Skills, facets, merges | `sys/skills`, `sys/evolve`, `t/skills_spec` |
+| B056 | M1 | Skills, facets, merges and merge tag preview | `sys/skills`, `sys/evolve`, `t/skills_spec` |
 | B057 | M1 | Leadership, titles, Race Level | `sys/leadership`, `sys/titles`, `t/titles_spec` |
 | B058 | M1 | Canon Path data | `data/paths/general`, `data/paths/profession`, `data/paths/class` |
 | B059 | M1 | Added Paths, skills, titles data | `data/paths/everyday`, `data/skills`, `data/titles` |
@@ -1028,10 +1040,10 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B081 | M4 | Caravan | `sim/economy/caravan`, `sim/economy/producers`, `t/flow_spec` |
 | B082 | M4 | Factions and standing | `sim/factions`, `data/factions`, `t/factions_spec` |
 | B083 | M4 | Theft, witnesses, cases | `sim/crime`, `ui/case`, `t/crime_spec` |
-| B084 | M4 | Storyteller and events | `sim/storyteller`, `data/events`, `t/storyteller_spec` |
+| B084 | M4 | Storyteller, events and derived threat tag | `sim/storyteller`, `data/events`, `t/storyteller_spec` |
 | B085 | M4 | Missing Cart template | `sim/quests_gen`, `data/quests/templates`, `t/gen_quest_spec` |
 | B086 | M4 | Trade UI, notices, wiring | `ui/trade`, `ui/notices`, `srv/wiring_society` |
-| B087 | M5 | Familiarity and inspection data | `sim/people/knowledge`, `srv/inspect_dto`, `t/knowledge_spec` |
+| B087 | M5 | Familiarity, inspection data and known-tag view | `sim/people/knowledge`, `srv/inspect_dto`, `t/knowledge_spec` |
 | B088 | M5 | Willingness and routes | `sim/recruit/score`, `sim/recruit/routes`, `t/recruit_spec` |
 | B089 | M5 | Covert harm and discovery | `sim/people/harm`, `t/harm_spec` |
 | B090 | M5 | Loyalty and camp talk | `sim/recruit/loyalty`, `data/dialogue/camp`, `t/loyalty_spec` |
@@ -1040,7 +1052,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B093 | M5 | Families, join UI, wiring | `ui/families`, `ui/join`, `srv/wiring_people` |
 | B094 | M6 | Habitats and wildlife | `sim/creatures/habitat`, `sim/creatures/wild`, `t/habitat_spec` |
 | B095 | M6 | Taming and shared slot | `sim/creatures/tame`, `ui/creaturecard`, `t/tame_spec` |
-| B096 | M6 | Mana and casting | `sim/magic/mana`, `sim/magic/cast`, `data/magic` |
+| B096 | M6 | Mana, elements and casting | `sim/magic/mana`, `sim/magic/cast`, `data/magic` |
 | B097 | M6 | Runes and Rituals | `sim/magic/runes`, `sim/magic/ritual`, `t/magic_spec` |
 | B098 | M6 | Weather and lighting | `sim/weather`, `cli/render/sky`, `t/weather_spec` |
 | B099 | M6 | Season visuals and wiring | `cli/render/seasons`, `ui/clock`, `srv/wiring_wild` |
@@ -1081,16 +1093,24 @@ Total: 114 items, 7 of them for tags. F1 is split later in its own spec.
 | No testers or no Xbox at hand | Automated checks continue, but a device gate stays open. Plan access before S1. |
 | Missing audio | Blank keys are silent; captions and visuals carry the information. |
 | Tag sprawl or surprise substitutions | Registry governance in R45 §6, CI checks, a preview of chosen inputs. |
+| A hidden tag leaks through a filter or an engine tag | Gameplay tags stay in server data; only known tags are sent. Tested with B087. |
+| Element list changes at sign-off | Only four elements are active; the other 15 are data rows that first-loop content cannot use. |
 | Direct control outclasses ordered fighting | Compare clear times and damage taken between modes in S4 and M9, and bring any large gap to the owner. D44 itself is fixed. |
 
 ### 7.2 Open questions
-These defaults let building start. They are tuning and test questions.
+The defaults below let building start. Question 7 is the chart sign-off that D48 leaves open.
 1. **World scale.** 4 studs per tile and a 20 × 12 cell Valewood, confirmed in S1 and S3.
 2. **Ages for D41.** Starting at 24 and passing at 60 gives 168 hours. A longer life span would need either a slower clock or more than about 170 hours.
 3. **Race Level.** Shown with no rewards.
 4. **Healer visits.** Four visits can clear a lasting injury, or stop at 1 point so medicine must finish it.
 5. **Devices and targets.** Which exact phones and console, and whether 30/60 FPS stands.
 6. **Rare trait in the first loop.** Mana-dense wood is worth 1.5× and lengthens Camp Ward to 8 minutes. Keep that, or hold the trait back until later content uses it.
+7. **Element chart (D48).** Approve the 19 plain-named elements in R50 and R45 §3.4 (5 base, 8 advanced, 6 rare), with no separate Concord element.
+8. **Starting elements.** Fire, Water, Earth and Air only, or add Kinetic, or Kinetic, Lightning and Ice.
+9. **Magical Aptitude.** One specific innate element. Later, allow one specialization and one learned element, and let rare elements be innate 5% of the time.
+10. **Element interactions.** Strengths, weaknesses and surface reactions all start after the first loop.
+11. **Undiscovered tags.** Show one Unknown marker where more can be learned, or hide the category completely.
+12. **Tree ages.** Trees keep their seeded age, including after regrowth, rather than aging in play.
 
 ## 8. Decision cross-check
 | D | Where | D | Where |
@@ -1099,7 +1119,7 @@ These defaults let building start. They are tuning and test questions.
 | 2 | §1, §2 | 26 | §1.5 (colonies out) |
 | 3 | §3.7, §4.3 | 27 | §3.9 |
 | 4 | §3.1, §3.10 | 28 | §3.15 |
-| 5 | §3.8 | 29 | §4.3 |
+| 5 | §3.8 | 29 | §3.21, §4.3 |
 | 6 | §3.6, §4.9 | 30 | §3.11 |
 | 7 | §3.2, §3.17 | 31 | §3.12 |
 | 8 | §3.6 | 32 | §3.4 |
@@ -1113,12 +1133,12 @@ These defaults let building start. They are tuning and test questions.
 | 16 | §1.5, §6.1 F1 | 40 | §1.5 |
 | 17 | §3.7 | 41 | §3.9 |
 | 18 | §1.5 (jail out) | 42 | §3.1 |
-| 19 | §3.9 | 43 | §3.21, §4, §5 |
-| 20 | §4.3, §4.6 | 44 | §3.10 |
+| 19 | §3.9, §3.21 | 43 | §3.21, §4, §5 |
+| 20 | §3.9, §4.3, §4.6 | 44 | §3.10 |
 | 21 | §3.9 | 45 | §1.5, §6.1 F1 |
 | 22 | §3.9 | 46 | §3.4, §3.8, §3.16 |
 | 23 | §4.7 | 47 | §6.1, §7.1 |
-| 24 | §3.16 |   |   |
+| 24 | §3.16 | 48 | §1.5, §3.11, §3.21, §4.8, §7.2 |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1133,3 +1153,9 @@ Conflicts found while writing and how they were settled:
 - **Mounted timing.** R42 S8 allowed F1 straight after S7. D45 places it after M9.
 - **Ancient Forest.** §3.3 referred to a pocket that §4.2 did not place, so Deepbough Hollow now places it.
 - **Three riders in F1.** Whether companions can ride while D37 gives one shared slot stays with the F1 spec. D46 sets only the first-loop cap.
+- **Elements.** D48 rejects the invented affinity names. The four starting elements map one to one onto the existing skills' roles: Fire, Water, Earth and Air. R33 originally kept two surface reactions in the first loop; following R50 they are deferred.
+- **Tag storage.** R45 once stored `errand.threat` on one kind of event, against the rule that only mana-dense wood stores a tag. It is now derived (R49).
+- **Per-object tags.** D43 keeps per-instance tags such as a tree's age or mana-dense per object. They are held per object at runtime; while they equal what the seed generates, leaving them out of the save loses nothing.
+- **Mid-stage save.** R41's middle stage reaches 401.5 KB with tags and moves to the split layout (§5.3).
+
+Rechecked against D1–D48 after applying R46–R50. No remaining conflict was found.

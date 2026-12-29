@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–47 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–48 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -65,6 +65,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Leadership.** The player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source (decision 32).
 - **Party size.** In the first loop the party holds up to 3 people plus 1 creature in the shared slot (decision 46).
 - **Tags.** Everything in the game, from Paths and items to creatures, quests and individual trees, is categorized with tags from one shared registry. Tags drive rules or filters, and type tags are stored once per definition (decision 43). See [45 — Universal tag registry](research/45-universal-tag-registry.md).
+- **Elements.** Elements use plain names such as Fire, Water, Earth and Air. The invented affinity names from the earlier magic research are rejected, and the element list and its tiers come from [50 — Elemental taxonomy](research/50-elemental-taxonomy.md), pending owner sign-off of the chart (decision 48).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
@@ -174,5 +175,6 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 45 | Mounted combat after the first loop | §5, §6 |
 | 46 | First-loop party: 3 people plus 1 creature | §3, §6 |
 | 47 | Owner review checkpoint at the S7 slice | §6 |
+| 48 | Plain element names; chart from doc 50 awaiting sign-off | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).
