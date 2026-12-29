@@ -8,7 +8,8 @@ local movement = require("../movement")
 local road: any = {}
 road.EVENT = "event.vw.road_ambush"
 road.FOE = "tpl.npc.barkcutter"
-road.CHECKS = { { d = 12, need = 10 }, { d = 8, need = 5 }, { d = 4, need = 0 } }
+-- The 4-tile check is difficulty 2 (D66), so an ordinary character can be caught off guard.
+road.CHECKS = { { d = 12, need = 10 }, { d = 8, need = 5 }, { d = 4, need = 2 } }
 road.OFFER = 3
 road.PRICE = 5
 road.WARN, road.WARN_BRACED = 1.5, 2.5
