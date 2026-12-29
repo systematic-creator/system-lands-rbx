@@ -23,7 +23,10 @@ V.__index = function(v, k)
 	error("bad vector member " .. tostring(k))
 end
 function V.new(x, y, z)
-	assert(type(x or 0) == "number" and type(y or 0) == "number" and type(z or 0) == "number", "vector needs numbers")
+	assert(
+		type(x or 0) == "number" and type(y or 0) == "number" and type(z or 0) == "number",
+		"vector needs numbers"
+	)
 	return setmetatable({ X = x or 0, Y = y or 0, Z = z or 0 }, V)
 end
 V.__add = function(a, b)
@@ -79,7 +82,7 @@ local CFrame = {
 		return CF.new()
 	end,
 	lookAt = function(a, b)
-		assert(a and b)
+		assert(a and b, "lookAt needs two points")
 		return CF.new(a)
 	end,
 }
@@ -148,7 +151,8 @@ end
 
 function engine.new(opts)
 	opts = opts or {}
-	local E = { now = 0, errors = {}, warnings = {}, data = opts.data or {}, tasks = {}, close = {}, render = {} }
+	local E =
+		{ now = 0, errors = {}, warnings = {}, data = opts.data or {}, tasks = {}, close = {}, render = {} }
 
 	local function signal()
 		local s = { fns = {} }
@@ -580,7 +584,8 @@ function engine.new(opts)
 				f.Parent = parent
 				mount(path, f)
 			elseif string.match(name, "%.luau$") then
-				local isScript = string.match(name, "%.(server)%.luau$") or string.match(name, "%.(client)%.luau$")
+				local isScript = string.match(name, "%.(server)%.luau$")
+					or string.match(name, "%.(client)%.luau$")
 				local m = new("ModuleScript", (string.gsub(name, "%..*$", "")))
 				m._path = path
 				sources[path] = sources[path] or fs.readFile(path)
@@ -643,7 +648,11 @@ function engine.new(opts)
 	end
 	function E.find(text, class)
 		for _, d in player.PlayerGui:GetDescendants() do
-			if (not class or d.ClassName == class) and string.find(tostring(d.Text), text, 1, true) and shown(d) then
+			if
+				(not class or d.ClassName == class)
+				and string.find(tostring(d.Text), text, 1, true)
+				and shown(d)
+			then
 				return d
 			end
 		end
