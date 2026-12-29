@@ -47,4 +47,16 @@ add("arrow", "Arrow", 0.05, 2, 50, { "use.ammo", "mat.wood" })
 add("fiber_wrap", "Fiber wrap", 0.4, 14, 1, { "use.armor", "mat.fiber" })
 add("simple_bow", "Simple bow", 1.2, 20, 1, { "use.weapon", "mat.wood" }, "dmg.pierce")
 
+add(
+	"stone_knife",
+	"Stone knife",
+	0.5,
+	20,
+	1,
+	{ "use.weapon", "use.tool", "use.cutter", "mat.stone" },
+	"dmg.cut"
+)
+add("stone_axe", "Stone axe", 2, 24, 1, { "use.weapon", "use.tool", "use.chopper", "mat.stone" }, "dmg.cut")
+add("wooden_shield", "Wooden shield", 2.5, 23, 1, { "use.shield", "mat.wood" })
+
 return items

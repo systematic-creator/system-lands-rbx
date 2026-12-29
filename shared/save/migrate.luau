@@ -44,6 +44,12 @@ function migrate.prepare(payload: any, from: number, index: any, steps: Steps?):
 	if not ok then
 		return nil, why
 	end
+	-- Records written before D62 load PERCEPTION at 5 (B136).
+	for _, c in p.characters do
+		if c.stats and c.stats.PERCEPTION == nil then
+			c.stats.PERCEPTION = 5
+		end
+	end
 	return p, from ~= schema.VERSION or changed > 0
 end
 

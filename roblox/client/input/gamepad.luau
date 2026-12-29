@@ -70,7 +70,19 @@ function gamepad.start(r: router.Router): Pad
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input)
-		pad.keys[input.KeyCode.Name] = nil
+		local key = input.KeyCode.Name
+		local was = pad.keys[key]
+		pad.keys[key] = nil
+		if not was then
+			return
+		end
+		local action = if input.UserInputType == Enum.UserInputType.Gamepad1
+			then bindings.direct[key]
+			else bindings.keyboard[key]
+		local up = action and bindings.release[action]
+		if up then
+			router.fire(r, up)
+		end
 	end)
 	return pad
 end

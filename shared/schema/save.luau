@@ -182,6 +182,39 @@ function schema.validate(p: any, index: any): (boolean, string?)
 			"controlled character not in party"
 		)
 		need(type(party.orders) == "table", "bad party orders")
+		need(party.stances == nil or type(party.stances) == "table", "bad stances")
+		local function pair(v: any): boolean
+			return type(v) == "table" and num(v[1]) and num(v[2])
+		end
+		local cb = party.combat
+		if cb ~= nil and need(type(cb) == "table" and type(cb.foes) == "table", "bad combat") then
+			for _, foe in cb.foes do
+				need(
+					type(foe) == "table"
+						and type(foe.id) == "string"
+						and pair(foe.pos)
+						and pair(foe.home)
+						and num(foe.hp)
+						and (foe.face == nil or pair(foe.face)),
+					"bad foe"
+				)
+			end
+			for _, pos in cb.packs or {} do
+				need(pair(pos), "bad pack")
+			end
+		end
+		if
+			type(p.stealth) == "table"
+			and p.stealth.watchers ~= nil
+			and need(type(p.stealth.watchers) == "table", "bad watchers")
+		then
+			for _, wt in p.stealth.watchers do
+				need(
+					type(wt) == "table" and num(wt.meter) and type(wt.st) == "string" and pair(wt.last),
+					"bad watcher"
+				)
+			end
+		end
 	end
 
 	local region = p.regions.valewood

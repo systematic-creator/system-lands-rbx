@@ -20,6 +20,9 @@ type View = {
 	t: number,
 	color: Color3,
 	index: number,
+	down: boolean?,
+	leadX: number?,
+	leadZ: number?,
 }
 
 export type Rigs = {
@@ -212,22 +215,31 @@ function rigs.step(r: Rigs, dt: number, selected: string, hidden: string?)
 			v.x = v.fromX + (v.toX - v.fromX) * v.t
 			v.z = v.fromZ + (v.toZ - v.fromZ) * v.t
 		end
-		local pos = Vector3.new(v.x * STUDS, 1.7, v.z * STUDS)
-		v.model:PivotTo(CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz)))
+		local x, z = v.x + (v.leadX or 0), v.z + (v.leadZ or 0)
+		local pos = Vector3.new(x * STUDS, if v.down then 0.7 else 1.7, z * STUDS)
+		local cf = CFrame.lookAt(pos, pos + Vector3.new(v.fx, 0, v.fz))
+		v.model:PivotTo(if v.down then cf * CFrame.Angles(math.pi / 2, 0, 0) else cf)
 		local hide = if id == hidden then 1 else 0
 		for _, p in v.parts do
 			p.LocalTransparencyModifier = hide
 		end
 		v.label.Visible = hide == 0
-		placeDisc(v.ring, v.x, v.z, 0.2)
+		placeDisc(v.ring, x, z, 0.2)
 		v.ring.Transparency = if (id == selected or selected == "all") and hide == 0 then 0.3 else 1
+	end
+end
+
+function rigs.lead(r: Rigs, id: string?, ox: number, oz: number)
+	for key, v in r.views do
+		v.leadX = if key == id then ox else 0
+		v.leadZ = if key == id then oz else 0
 	end
 end
 
 function rigs.position(r: Rigs, id: string): (number?, number?)
 	local v = r.views[id]
 	if v then
-		return v.x, v.z
+		return v.x + (v.leadX or 0), v.z + (v.leadZ or 0)
 	end
 	return nil, nil
 end

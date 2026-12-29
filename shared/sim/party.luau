@@ -34,6 +34,9 @@ export type Party = {
 	pather: movement.Pather,
 	handlers: { [string]: Handler },
 	checkMove: ((x: number, z: number) -> string?)?,
+	-- Combat hooks (B037). `override` returns true when combat drives the member this step.
+	override: ((m: Member, o: orders.Order?, dt: number) -> boolean)?,
+	checkOrder: ((m: Member, kind: string, target: string?) -> string?)?,
 }
 
 local party = {}
@@ -132,6 +135,8 @@ local function validate(p: Party, m: Member, kind: string, x: number?, z: number
 		if p.byId[target] == nil or target == m.id then
 			return "Choose another party member to follow"
 		end
+	elseif p.checkOrder and p.handlers[kind] then
+		return p.checkOrder(m, kind, target)
 	end
 	return nil
 end
@@ -296,7 +301,7 @@ end
 function party.step(p: Party, dt: number, out: { Notice })
 	local cap = groupCap(p)
 	local leader = if p.controlled then p.byId[p.controlled] else p.members[1]
-	if p.controlled and leader then
+	if p.controlled and leader and not (p.override and p.override(leader, nil, dt)) then
 		movement.steer(
 			leader.mover,
 			p.terrain,
@@ -315,6 +320,9 @@ function party.step(p: Party, dt: number, out: { Notice })
 			slot += 1
 		end
 		local o = orders.current(m.queue)
+		if p.override and p.override(m, o, dt) then
+			continue
+		end
 		if o then
 			local result = runOrder(p, m, o, dt, cap)
 			if result == "done" then
