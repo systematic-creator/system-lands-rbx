@@ -44,6 +44,10 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/24-onboarding-phone-xbox.md](docs/research/24-onboarding-phone-xbox.md) | First-session onboarding on phone and Xbox, just-in-time lessons, tooltip patterns, accessibility, and playtesting (**proposal**). |
 | [docs/research/25-law-justice-guards-trials.md](docs/research/25-law-justice-guards-trials.md) | Guard responses, offenses, fines, hearings, jail, pardons, confiscated items, and lawful-play roles (**proposal**). |
 | [docs/research/26-mounts-caravans-travel-logistics.md](docs/research/26-mounts-caravans-travel-logistics.md) | Carry limits, mounts, carts and wagons, player convoys, carriage services, and Roblox transport implementation (**proposal**). |
+| [docs/research/27-npc-lives-status-recruitment.md](docs/research/27-npc-lives-status-recruitment.md) | NPC status menus, seeded life and Path histories, life events, and recruitment that depends on each NPC's circumstances (**proposal**). |
+| [docs/research/28-creatures-ecosystems-taming.md](docs/research/28-creatures-ecosystems-taming.md) | Creature roles and habitats, Valewood wildlife, taming and bonding, and creatures in parties and colonies (**proposal**). |
+| [docs/research/29-seasons-weather-day-night.md](docs/research/29-seasons-weather-day-night.md) | Shared calendar and seasons, regional weather and forecasts, day/night effects, and weather presentation on Roblox (**proposal**). |
+| [docs/research/30-colony-defense-walls-garrisons-sieges.md](docs/research/30-colony-defense-walls-garrisons-sieges.md) | Colony walls and defenses, garrisons, raid warnings and waves, sieges, and off-screen raids when the player is away (**proposal**). |
 
 ## Background
 
