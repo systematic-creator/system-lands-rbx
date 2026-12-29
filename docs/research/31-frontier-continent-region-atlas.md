@@ -45,7 +45,7 @@ Nine regions form a roughly rectangular continent. The map is schematic and not 
 
 **Danger bands:** use four descriptive bands: **Low**, **Moderate**, **High**, and **Severe**. These describe typical encounters away from settlements. They are not character levels, Path Tiers, or regional locks. Border roads toward a more dangerous region are safer than its interior, and every region has safer roads for traders and experienced travellers. Material availability uses a separate scale, the **supply tiers** in [35 §2](35-items-crafting-recipe-catalog.md).
 
-**Peoples:** each region has native communities as well as later settlers, refugees, and travellers. The native groups named below are proposed cultures of people native to this continent; they are not defined in advance as descendants of the Concord. Each clan or house has a named head, standing, and faction ties when the owner develops it under decision 27. The player can join or found a clan or house under the same general rules.
+**Peoples:** each region has native communities as well as later settlers, refugees, and travellers. The native groups named below are proposed cultures of people native to this continent; under owner decision 29, some native communities partly descend from Concord survivors and others never had Concord ties, and no culture is defined only by that descent. Each clan or house has a named head, standing, and faction ties when the owner develops it under decision 27. The player can join or found a clan or house under the same general rules.
 
 ## 3. Regions — proposal
 
@@ -173,7 +173,7 @@ All regions use the shared clock and the four existing climate profiles in [29](
 7. **Sennavar Plateau:** centers on the main surviving site of the failed Trial.
 8. **Kestrow Reach** and **Merrowen Coast:** later optional regions, in either order, showing the distant ends of the Concord network.
 
-Build only Valewood first. Add the remaining regions during the later **more regions** stage, after the first loop, banditry, businesses, and colonies ([outline §6](../outline.md#6-build-order)). Give each region a stable string ID, such as `region_southmere`. If new regions are added to an existing world, preserve existing terrain and locations or provide an explicit migration ([02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants)).
+Build only Valewood first. Add the remaining regions during the later **more regions** stage, after the first loop and the later play styles. The build order after the first loop stays open until the first-loop plan is done (decision 40; [outline §6](../outline.md#6-build-order)). Give each region a stable string ID, such as `region_southmere`. If new regions are added to an existing world, preserve existing terrain and locations or provide an explicit migration ([02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants)).
 
 ## 6. Coastlines and ports — proposal
 
@@ -202,4 +202,4 @@ Ports initially support fishing, markets, and local life. Keep their piers nonfu
 2. Are nine regions a suitable final size, or should the later pair be reduced or combined?
 3. Should Sennavar Plateau hold the central site of the failed Threshold Trial?
 4. What is the continent's name? This atlas leaves it unnamed as the frontier continent.
-5. Are any present-day native peoples descendants of Concord survivors, or should that question remain open for later lore?
+5. ~~Are any present-day native peoples descendants of Concord survivors, or should that question remain open for later lore?~~ Resolved by decision 29: some native communities partly descend from Concord survivors, and others never had Concord ties.

@@ -407,3 +407,10 @@ Unlock: assist an ally 5 times (block a hit aimed at an ally, revive, heal, or f
 | 8 | Balance and skills | **+5 per stat** cap from Paths; **+50%** additive perk cap; **×1.25** multiplier cap. Start with **4 skill slots** (Minor/Lesser/Greater cost **1/1/2**). Skill merges are **permanent** in v1. |
 | 9 | Rank names and starters | Presentation-only ranks **Novice → Apprentice → Journeyman → Expert** (not the legacy Apprentice I–IV → Adept). All **8 starter Valewood Paths** approved; **Warden** is new RBX content. |
 | 10 | Public documentation | Approved: publish the sanitized [05 — Original System Lands audit](05-original-system-lands-audit.md) and fold these decisions into this document and [02 — Portability architecture](02-portability-architecture.md). |
+
+## Addendum — later owner decisions (not part of the signed-off v1 text)
+
+**Addendum note.** The signed-off text above is unchanged. These later owner decisions in [vision §5](../vision.md#5-decisions--owner-2026-12-28) extend it:
+
+- **Decision 32 (Leadership):** the player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. The Outpost appointment named in §11.6 remains another source. Granting Leadership when Gareth joins temporarily does not make him a permanent companion.
+- **Decision 38 (proficiencies):** three new proficiencies are added: **Inscription** (rune carving), **Mining** (split from Stoneworking) and **Fishing** (split from Bushcraft). Proficiencies remain the underlying action-growth tracks.

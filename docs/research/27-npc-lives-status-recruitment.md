@@ -139,7 +139,7 @@ Store the NPC generator version in the world save. Each player has three separat
 
 Use the world-event limits in [23](23-living-world-storyteller-events.md). Personal life events should usually be quiet. Avoid several severe losses for the same household in a short period. By default, party defeat remains recoverable; ordinary NPC deaths are rare, and the owner should decide how often they occur.
 
-Births, aging, families, clans, and houses exist from the start under decisions 22 and 27 in [vision §5](../vision.md#5-decisions--owner-2026-12-28). Use the coarse ticks and compact lineage records proposed in [37 §8](37-cultures-clans-houses-naming.md) and [41 §7](41-data-schemas-save-format.md), including for distant NPCs. The aging rate is still an owner question.
+Births, aging, families, clans, and houses exist from the start under decisions 22 and 27 in [vision §5](../vision.md#5-decisions--owner-2026-12-28). Use the coarse ticks and compact lineage records proposed in [37 §8](37-cultures-clans-houses-naming.md) and [41 §7](41-data-schemas-save-format.md), including for distant NPCs. Under owner decision 35, NPCs age 1 life-year every 7 in-game days on a separate life clock, and the 56-day calendar year stays. The player character ages at half that rate unless a world setting turns player aging off (decision 41).
 
 **Player learns through:** the NPC's dialogue, visible changes at home or work, the status menu, companions' comments, or news carried by travelers under [13](13-banditry-crime-notoriety.md) and [23](23-living-world-storyteller-events.md). Show notifications only for people the player knows or has marked as important. Do not announce distant events instantly.
 
@@ -307,6 +307,6 @@ Before the player ever meets this guard, the guard's spouse meets the player on 
 1. ~~How much is visible on first inspection?~~ Resolved by decision 19: basic status first, more as the player gets to know the NPC.
 2. How often may ordinary NPCs die from world events when companion defeat is recoverable by default?
 3. Reformed bandits can be recruited (decision 20). Still open: should any other NPC groups be excluded besides children and essential role holders?
-4. Births, aging, and family lines exist from the start (decisions 22 and 27). Still open: on what time scale do NPCs age?
+4. Births, aging, and family lines exist from the start (decisions 22 and 27). Decision 35 sets the time scale: 1 life-year every 7 in-game days.
 5. ~~Should everyday professions exist?~~ Resolved by decision 23: everyday Profession Paths such as farming and trading exist.
 6. ~~Should player-caused harm never improve recruitment?~~ Resolved by decision 21: undiscovered harm can ease recruitment, with a chance of discovery.

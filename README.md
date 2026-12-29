@@ -63,7 +63,7 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/42-technical-prototypes-performance-budget.md](docs/research/42-technical-prototypes-performance-budget.md) | Technical risk list, prototype plan with pass criteria, device testing, and performance budget (**proposal**). |
 | [docs/research/43-accessibility-and-controls.md](docs/research/43-accessibility-and-controls.md) | Control remapping, text and contrast, colorblind cues, motion settings, and assists (**proposal**). |
 | [docs/research/44-cross-document-consistency-audit.md](docs/research/44-cross-document-consistency-audit.md) | Cross-document conflict audit, proposed resolutions, owner questions, and terminology glossary (**proposal**). |
-| [docs/research/44a-audit-resolutions.md](docs/research/44a-audit-resolutions.md) | Resolution log for the consistency audit, listing applied fixes and questions awaiting the owner (**proposal**). |
+| [docs/research/44a-audit-resolutions.md](docs/research/44a-audit-resolutions.md) | Resolution log for the consistency audit, listing applied fixes and the owner decisions that resolved the remaining questions (**proposal**). |
 
 ## Background
 

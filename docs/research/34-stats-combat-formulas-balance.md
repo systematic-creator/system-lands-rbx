@@ -130,14 +130,14 @@ Owner decision 12 says **lasting injuries always exist**, but medicine can heal 
 - Keep one ordinary wound and, separately, at most **one lasting injury** per character. A further lasting-injury result while one exists refreshes nothing and adds no second injury.
 - **Falls:** measure height relative to the character's own height until tile size is settled. A fall of up to **2** character-heights does no damage. Above that, damage = maximum Health × **8% × (height − 2)**, capped at **80%** of maximum Health. Reduce this by **2% relative per K(AGI)**, limited to a reduction between 0% and 20%. Armor does not reduce falls.
 - A fall causing at least **20%** of maximum Health gives a sore leg; at least **40%** gives a serious wound and rolls for a lasting leg injury. Warn players with visible ledges. Normal walking never causes hidden fall damage.
-- **Treatment:** use doc 18's physical medicine. One bandage and one herbal poultice begin treatment of a lasting injury and halve its effective stat penalty immediately. After **2 sleeps** with that treatment, the injury is fully healed. Without medicine, the lasting injury remains, but the character can still travel and take support or crafting roles. A brace still removes its combat penalty while worn, as in doc 18.
+- **Treatment:** use doc 18's physical medicine. One bandage and one herbal poultice begin treatment of a lasting injury and halve its effective stat penalty immediately. After **2 sleeps** with that treatment, the injury is fully healed. Without medicine, the lasting injury remains, but the character can still travel and take support or crafting roles. Under owner decision 31, repeated healer visits also reduce a lasting injury, and a brace lessens its penalty while worn without curing it, as in doc 18.
 - Relaxed also retains lasting injuries, but halves their starting chance and their penalties.
 - **Downed:** at 0 Health, a character is downed. An adjacent ally revives them; propose a **2-second** revive to **25%** of maximum Health. If a whole party is defeated, everyone wakes at the last camp or shelter at **30%** Health with the recoverable dropped pack described in [09](09-party-adventuring-core-loop.md). No permanent loss by default.
 - **Natural recovery:** no automatic Health recovery during combat. Outside combat, a short rest restores **10%** of maximum Health, and sleep restores **50% + 2% × K(VIT)**, limited to **40–70%**. Starvation prevents this natural recovery under doc 18. Restoring Health does not remove wounds.
 
 ## 7. Party scaling (Q6) — proposal
 
-Use the prototype Leadership caps only as a baseline: no Leadership allows the leader only; levels 1–2 allow **3**; 3–4 allow **4**; 5–7 allow **5**; 8 or more allow **6** ([05 §3](05-original-system-lands-audit.md#3-runtime-registry-prototype-baselines)). The owner has not fixed these caps. If the opening grants Leadership earlier, use the cap that was actually granted.
+Use the prototype Leadership caps only as a baseline: no Leadership allows the leader only; levels 1–2 allow **3**; 3–4 allow **4**; 5–7 allow **5**; 8 or more allow **6** ([05 §3](05-original-system-lands-audit.md#3-runtime-registry-prototype-baselines)). The owner has not fixed these caps. Under owner decision 32, the player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first; an Outpost appointment remains another source. Use the cap that was actually granted.
 
 | Human party members | Enemy budget | Example standard Valewood encounter |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ Use the prototype Leadership caps only as a baseline: no Leadership allows the l
 
 Count an ordinary Greyroot hound as **1** budget unit and a Mossbell as **2**. A budget is a maximum; use fewer enemies when fewer creatures are present. The opening first fight is always one weak enemy ([24](24-onboarding-phone-xbox.md)).
 
-- A travelling tamed creature has its own creature slot under [28 §5](28-creatures-ecosystems-taming.md#5-party-colony-and-camera-views-q4--proposal). Add **0.5** budget units only if that creature is set to guard or otherwise fight; one creature slot does not change Leadership limits.
+- A travelling tamed creature has its own creature slot under [28 §5](28-creatures-ecosystems-taming.md#5-party-colony-and-camera-views-q4--proposal). Under owner decision 37, that slot is one shared slot for any travelling tamed creature or bought mount. Add **0.5** budget units only if that creature is set to guard or otherwise fight; only fighting creatures add to encounter difficulty, and the shared slot does not change Leadership limits.
 - Fix the encounter when the party approaches and the enemies become visible, before combat. Use nearby existing creatures or NPCs; do not create duplicate animals outside habitat records. If too few exist, start with fewer.
 - Do not add enemies when a companion joins mid-fight, and do not increase individual Health or damage mid-fight. Downed or jailed members do not retroactively change an encounter.
 - Keep the doc 20 limit of one simultaneous heavy attack against one character in the first loop. Cap active first-loop combat at **3** human party members, **1** creature, and **4** enemies; later cap it at **6** human members, **1** creature, and **6** enemies unless device tests support more. Update status effects every **0.5 seconds**; resolve individual hits when they occur.
@@ -210,8 +210,8 @@ A different allocation for a caster puts **+5 INT** and **+5 WIS** into those st
 
 ## 10. Open questions for the owner
 
-1. Should lasting injuries heal only through medicine? (They exist on Relaxed as well, under decision 12.)
+1. ~~Should lasting injuries heal only through medicine?~~ Resolved by decision 31: medicine fully heals them, repeated healer visits also reduce them, and braces lessen their penalty. (They exist on Relaxed as well, under decision 12.)
 2. Is a base hit chance of 85% suitable for direct control, or should a direct physical strike that connects always hit?
-3. Which Leadership caps should be final, and when does the Lost Wanderer receive Leadership?
+3. Which Leadership caps should be final? The timing of the Leadership grant is resolved by decision 32.
 4. Should a fighting tamed creature increase the enemy budget?
 5. Is the proposed 20% baseline chance of a lasting injury after a serious wound appropriate for the opening hours?

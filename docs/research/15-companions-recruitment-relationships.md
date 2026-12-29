@@ -102,7 +102,7 @@ For later Hardship or Final modes:
 - Before a fight, mark dangerous encounters. When a companion is downed, show a persistent portrait warning and the remaining rescue time. The timer stops during tactical pause.
 - Show what happens to the whole party after a total defeat on the setting screen before the player chooses.
 
-**Lasting injuries:** they always exist, including in the first loop (decision 12 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)), alongside temporary wounds ([18 §5](18-light-survival-camping-wounds.md)). A severe defeat may leave a non-graphic lasting condition, such as a stiff shoulder that a healer can treat over several days or with a crafted brace. The companion stays useful, for example by taking a support or settlement role. No dismemberment or gore.
+**Lasting injuries:** they always exist, including in the first loop (decision 12 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)), alongside temporary wounds ([18 §5](18-light-survival-camping-wounds.md)). A severe defeat may leave a non-graphic lasting condition, such as a stiff shoulder. Medicine can fully heal it, repeated healer visits also reduce it, and a crafted brace lessens its penalty (owner decision 31). The companion stays useful, for example by taking a support or settlement role. No dismemberment or gore.
 
 After any permanent loss or departure, remaining companions who knew that person may mention them once at the next rest. Unique companions' essential information must already be obtainable elsewhere.
 

@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–27 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–42 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -15,16 +15,16 @@ This outline puts the whole design in one place. Follow the links for the detail
 
 ## 1. Premise and lore
 
-- **Setting.** A rediscovered frontier continent, populated by small settlements, Guild expeditions, refugees, factions and native peoples. Other continents and ocean travel come later as expansions (see §2). Proposed: "rediscovered" is the outsiders' term for the continent, since native peoples already live there, and native dialogue can challenge it ([32](research/32-lore-bible-history-timeline.md)).
+- **Setting.** A rediscovered frontier continent, populated by small settlements, Guild expeditions, refugees, factions and native peoples. Other continents and ocean travel come later as expansions (see §2). Proposed: "rediscovered" is the outsiders' term for the continent, since native peoples already live there, and native dialogue can challenge it ([32](research/32-lore-bible-history-timeline.md)). Some native communities partly descend from Concord survivors, and others never had Concord ties; no culture is defined only by that descent (decision 29).
 - **The Lost Concord.** A lost civilization that mastered the complementary arts of Runes and Rituals, helped by widespread education and unusually broad magical aptitude. It was specialized rather than advanced in everything.
 - **The Threshold Trial.** The Concord attempted a continent-scale Threshold Trial that used the land itself as a runic ritual structure for large-scale teleportation. It failed catastrophically and left corruption, glitches and anomalies across the continent. Threshold Trials test readiness for what lies beyond the current stage, including possible settlement-tier gates. They act as gates only where the current design already names one and add no new Path or character locks (proposed wording).
 - **The Great System.** Inhabitants know that status screens, stats, proficiencies, skills, classes and professions exist. It measures capability, not morality or legitimacy. Its nature and purpose stay a mystery: no creator or purpose is canon unless the owner approves one.
 - **The player: the Lost Wanderer.** A Concord-era person displaced forward in time by the failed Trial, who wakes with amnesia at the **Awakening Clearing** in Valewood. Character creation: free visual customization, all 11 stats start at 5 with 10 free points, 3 innate-trait rerolls, and exactly one guaranteed innate Magical Aptitude.
 - **Opening.**
   1. Wake at the Awakening Clearing; learn gathering, primitive crafting, Observation and System recognition without forcing the player's choices.
-  2. Rescue **Gareth Ashwood**, a hunter held captive, a survivor of a razed village.
+  2. Rescue **Gareth Ashwood**, a hunter held captive, a survivor of a razed village. The village is **Fenrahollow**, burned by a splinter band of Red Gulch Barkcutters after its residents refused a toll (decision 36).
   3. Travel to the **ruined village**, where carriage-wheel tracks and footprints lead east.
-  4. Follow the tracks to **Asterisk**, a newly founded Adventurers' Guild Outpost still under construction.
+  4. Follow the tracks to **Asterisk**, a newly founded Adventurers' Guild Outpost still under construction. The **Asterisk Survey Guild** is a separate partner guild that shares this outpost and has its own standing (decision 28).
   - Gareth is a temporary teammate in the tutorial and joins permanently only after his personal quest, **Home Again**, is fulfilled. The opening is a skippable guided tutorial (decision 17).
 - Sources: [05 — Original System Lands audit](research/05-original-system-lands-audit.md), [24 — Onboarding on phone and Xbox](research/24-onboarding-phone-xbox.md).
 
@@ -61,24 +61,29 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 
 - **Paths** are the progression layer: Class Paths, Profession Paths, and General, Solo and Party Paths, with proficiencies as the underlying action-growth tracks. There is no generic character level. See [01 — Unified Path System (v1 canon)](research/01-unified-path-system.md).
 - **Everyday Profession Paths** such as farming and trading exist alongside adventuring Paths (decision 23).
+- **Proficiencies.** Three new proficiencies are added: Inscription for rune carving, Mining (split from Stoneworking) and Fishing (split from Bushcraft) (decision 38).
+- **Leadership.** The player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source (decision 32).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
 - **Sessions.** Solo / private-server only at first (decision 1). Three world save slots per player; characters and items never move between worlds (decision 13).
+- **World setup.** Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders (decision 42). Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41) and permadeath. Structural settings are locked at creation: world seed, region count, NPC population scale and starting region. Scales that affect performance or save size, such as NPC count, creature density and settlement limits, have hard caps sized for phone, Xbox and the save budget. The game starts with a small set of settings and adds more over time.
+- **Player aging.** The player character ages at half the NPC rate, 1 life-year every 14 in-game days, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off (decision 41).
 
 ## 4. The living world
 
 - **NPC status and lives.** Every NPC and character has its own LitRPG status menu and a simulated life, outlined by the Paths they have taken and completed (decision 10). On first inspection the player sees basic status; more of an NPC's Paths and history are revealed as the player gets to know them (decision 19).
-- **Births and aging.** NPCs are born and age from the start (decision 22). Births and aging run in coarse, low-cost ticks, especially for off-screen NPCs.
+- **Births and aging.** NPCs are born and age from the start (decision 22). Births and aging run in coarse, low-cost ticks, especially for off-screen NPCs. NPCs age 1 life-year every 7 in-game days on a separate life clock; the 56-day calendar year stays (decision 35).
 - **Family lines, clans and houses.** Part of the game from the start (decision 27). NPCs and the player can form families and households, and lineage is tracked across generations in compact records. Clans and houses, from common households to noble houses, act as social and political groups with names, heads, standing and ties to factions. The player can join or found a clan or house. Romance and marriage stay non-explicit and suitable for 13+.
 - **Recruitment.** The player starts solo and recruits a first companion early (decision 3). In most viable cases NPCs can be recruited in varying ways, depending on their circumstances (decision 10).
   - Reformed bandits can be recruited (decision 20).
   - Harm the player secretly causes can make an NPC easier to recruit, as long as the NPC never finds out. There is always a chance of discovery, and discovery has lasting consequences (hostility, notoriety, a broken relationship), with no graphic depiction (decision 21).
   - See [15 — Companions and recruitment](research/15-companions-recruitment-relationships.md) and [27 — NPC lives, status and recruitment](research/27-npc-lives-status-recruitment.md).
-- **Defeat and injuries.** Companion defeat is recoverable by default (decision 4). Lasting injuries always exist, but medicine can heal them (decision 12).
+- **Defeat and injuries.** Companion defeat is recoverable by default (decision 4). Lasting injuries always exist, but medicine can heal them (decision 12). Lasting injuries can be fully healed by medicine; repeated healer visits also reduce them, and braces lessen their penalty (decision 31).
+- **Money and crafting.** The currency is tallies, alongside barter, with a steady capped inflow of new tallies (up to 20 per settlement per day) balanced by tally sinks such as upkeep, fees and repairs (decision 34). One fine unit equals 5 tallies, and non-money penalties stay (decision 39). The Asterisk workbench is free for basic personal crafting in the first loop; the rental business comes later (decision 33). Ritual materials are consumed once a Ritual starts, with no refund if it is interrupted; cancelling before the start keeps them (decision 30). See [36 — Economy and trade](research/36-economy-and-trade.md) and [33 — Runes, Rituals and magic](research/33-runes-rituals-magic-system.md).
 - **Factions** remember what the player does and respond through standing. See [22 — Factions, diplomacy and territory](research/22-factions-diplomacy-territory.md).
 - **Storyteller.** Patterned event pacing with Calm, Standard and Eventful settings (decision 14). Authored stories are mixed with quests generated from real world events (decision 8). See [23 — Living world and storyteller](research/23-living-world-storyteller-events.md).
-- **Creatures.** Every creature has a compact status card; tamed creatures get a fuller card (decision 24). See [28 — Creatures, ecosystems and taming](research/28-creatures-ecosystems-taming.md).
+- **Creatures.** Every creature has a compact status card; tamed creatures get a fuller card (decision 24). One shared slot covers any travelling tamed creature or bought mount, and only fighting creatures add to encounter difficulty (decision 37). See [28 — Creatures, ecosystems and taming](research/28-creatures-ecosystems-taming.md).
 - **Seasons.** A day lasts 20 real minutes and a year is 56 days, with four seasons of 14 days each (decision 25). Weather changes with the seasons and the region's climate.
 - **Simulation cost.** Distant NPCs and families are simulated abstractly, and histories are generated from seeds when first needed. See [12 — NPC and off-screen simulation](research/12-npc-party-ai-offscreen-simulation.md) and [21 — World persistence](research/21-world-persistence-datastores.md).
 
@@ -102,7 +107,7 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 4. **More regions.** The rest of the frontier continent, using the region atlas once it is approved.
 5. **Other continents.** Ocean travel and other continents, as expansions.
 
-The exact order of banditry, businesses and colonies is still listed as an open question in [vision §8](vision.md#8-open-questions); the order above follows the owner's latest direction.
+This order after the first loop is **provisional**. Decision 40 keeps the build order after the first loop open until the first-loop plan is done, and it is still listed as an open question in [vision §8](vision.md#8-open-questions).
 
 ## 7. Overrides of the original design
 
@@ -110,7 +115,7 @@ The exact order of banditry, businesses and colonies is still listed as an open 
 - Decision 25 replaces the earlier proposed 28-day year with the 56-day year.
 - The original audit flags a story conflict over whether Gareth becomes a permanent companion. The vision settles it: he is temporary in the tutorial and joins permanently only after **Home Again**.
 
-The applied cross-document corrections and the questions still awaiting the owner are listed in the [audit resolution log](research/44a-audit-resolutions.md).
+The applied cross-document corrections, including those from owner decisions 28–41, are listed in the [audit resolution log](research/44a-audit-resolutions.md).
 
 ## 8. Where each owner decision appears
 
@@ -143,5 +148,20 @@ The applied cross-document corrections and the questions still awaiting the owne
 | 25 | 20-minute day, 56-day year | §2, §4 |
 | 26 | Remote defense preset from a raid warning | §5 |
 | 27 | Family lines, clans and houses from the start | §4, §7 |
+| 28 | Survey Guild is a separate partner guild sharing Asterisk | §1 |
+| 29 | Some native communities partly descend from Concord survivors | §1 |
+| 30 | Ritual materials consumed at start, no refund if interrupted | §4 |
+| 31 | Lasting injuries healed by medicine; healer visits and braces help | §4 |
+| 32 | Leadership 1 when Gareth joins or at the first permanent recruit | §3 |
+| 33 | Free basic crafting at the Asterisk workbench | §4 |
+| 34 | Tallies plus barter, with capped inflow and sinks | §4 |
+| 35 | NPCs age 1 life-year every 7 in-game days | §4 |
+| 36 | A splinter Barkcutter band burned Fenrahollow | §1 |
+| 37 | One shared slot for a travelling creature or mount | §4 |
+| 38 | Inscription, Mining and Fishing proficiencies | §3 |
+| 39 | One fine unit equals 5 tallies | §4 |
+| 40 | Build order after the first loop stays open | §6 |
+| 41 | Player ages at half the NPC rate; heir continues; world setting | §3 |
+| 42 | World setup screen with presets and an Advanced tab | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).

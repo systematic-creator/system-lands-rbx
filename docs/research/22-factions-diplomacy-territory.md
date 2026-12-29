@@ -46,9 +46,9 @@ All factions below are original proposals.
 
 | Faction | Type and base | Wants | Relationships |
 | --- | --- | --- | --- |
-| **Asterisk Survey Guild** | Guild based at **Asterisk**, the Guild Outpost | Finish the outpost, map Valewood, keep eastern roads open | Neutral toward the two neighboring realms; cooperates with Lantern Keepers |
+| **Asterisk Survey Guild** | Separate partner guild sharing **Asterisk**, the Adventurers' Guild Outpost, with its own standing (decision 28) | Finish the outpost, map Valewood, keep eastern roads open | Neutral toward the two neighboring realms; cooperates with Lantern Keepers |
 | **Valewood Hearth Council** | Village coalition around settlements in Valewood | Protect farms and forests; rebuild the ruined western areas | Friendly with the Survey Guild; dislikes Barkcutters |
-| **The Red Gulch Barkcutters** | Outlaw group in northern Valewood | Collect tolls and take cargo from traders | Rivals of the Hearth Council; secretly trade stolen goods through intermediaries |
+| **The Red Gulch Barkcutters** | Outlaw group in northern Valewood | Collect tolls and take cargo from traders. A splinter band burned Gareth's village, Fenrahollow, after its residents refused a toll (decision 36) | Rivals of the Hearth Council; secretly trade stolen goods through intermediaries |
 | **March of Hollenreach** | Realm neighboring Valewood to the east | Secure a border ford and obtain timber | Rival of the southern realm; trades with the Survey Guild |
 | **Southmere Compact** | League of merchant towns south of Valewood | Maintain trade routes and access to the same ford | Rival of Hollenreach; friendly toward the Hearth Council |
 | **Lantern Keepers** | Small guild studying Lost Concord ruins | Preserve ruins and recover records | Cooperates with the Survey Guild; opposes stripping ruins for materials |

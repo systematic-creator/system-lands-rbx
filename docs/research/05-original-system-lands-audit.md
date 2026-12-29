@@ -129,3 +129,11 @@ The legacy Wildwood workbook is historical and **is not canon**. The owner appro
 - Candidate seeds: 24 traits, 8 aptitudes, 55 items, and 12 professions (Forager, Woodcutter, Miner, Hunter, Fisher, Cook, Carpenter, Smith, Tanner, Healer, Scholar, Trader). Any adopted profession would be implemented as a **Profession Path**.
 - The workbook also lists 10 classes, including Hunter. **Warden** is new RBX content and was not in the original material.
 - Other superseded workbook content includes 20×20 cells, a 5×5 Valewood, 4 starting companions, a shared inventory, thirst/water, 3× speed, and the legacy rank ladder (Apprentice I–IV → Adept).
+
+## Addendum — later owner decisions
+
+**Addendum note.** The summary above records the original material. Later owner decisions in [vision §5](../vision.md#5-decisions--owner-2026-12-28) add to it:
+
+- **Decision 32:** the player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source. The §3 Leadership caps stay prototype baselines.
+- **Decision 38:** three new proficiencies are added to the §1 list: **Inscription** (rune carving), **Mining** (split from Stoneworking) and **Fishing** (split from Bushcraft).
+- **Decision 34:** the currency is tallies, alongside barter. This is a new currency and does not adopt the legacy workbook's silver currency or prices (§6).

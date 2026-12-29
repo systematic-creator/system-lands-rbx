@@ -64,9 +64,9 @@ Primitive harvesting by hand remains possible for wood, stone, fiber, berries, a
 | --- | --- | --- |
 | **Stone knife** | Cut fiber; prepare drops already recorded from creatures; light Cut weapon | Bushcraft when gathering; Beast Dismantle when preparing a recorded drop; Daggers in combat |
 | **Axe** | Cut trees and clear fallen trees | Axes only when actually using the axe |
-| **Pick** | Gather stone and, at the required tier, metal ore | Stoneworking |
+| **Pick** | Gather stone and, at the required tier, metal ore | Mining (decision 38) |
 | **Hammer** | Build and repair stations and structures; not required for the Primitive Shelter | Construction or Carpentry, according to the work |
-| **Fishing rod** | Catch fish at a known shore or bank | Bushcraft |
+| **Fishing rod** | Catch fish at a known shore or bank | Fishing (decision 38) |
 | **Forager's sickle** | Gather fiber and herbs faster | Bushcraft or Herbalism |
 
 | Tool tier | Materials | Durability | Gathering time | Access |
@@ -105,7 +105,7 @@ Use the gear bands and damage types proposed in doc 34. Each character has **mai
 | **Hands / ground** | Nothing | Prototype hand recipes, bandages, teaching tablets, camp workbench | Anywhere the worker can stand | First loop |
 | **Camp workbench** | 3 wood + 2 fiber | Tools, band-1 weapons and armor, leather, bedrolls, brace | Travelling camp, Asterisk rented space with permission, or owned settlement | First loop |
 | **Campfire** | 1 wood per lighting | Cooked meals | Camp, under doc 18 | First loop |
-| **Existing Asterisk workbench** | Already present | Same recipes as camp workbench; allow free use during the opening, then a rental later | Asterisk Guild Outpost | First loop |
+| **Existing Asterisk workbench** | Already present | Same recipes as camp workbench; free basic personal crafting in the first loop (decision 33); the rental business comes later | Asterisk Guild Outpost | First loop |
 | **Forge** | 6 stone + 4 wood + 2 iron ingots | Charcoal, ingots, metal gear and tools | Existing NPC smithies; later rented premises or owned settlement | Deferred |
 | **Kiln** | 6 clay + 2 stone | Fired brick and clay containers | Southmere or Weylmere workshops; rented premises; settlements | Deferred |
 | **Loom** | 4 wood + 2 lashings | Speeds up linen and wool cloth production | Workshops and settlements | Deferred; optional |
@@ -139,9 +139,9 @@ Quantities are one unit unless shown. All listed recipes are available at profic
 | **Leather** | 2 hide | Workbench | Leatherworking | 1 processed material |
 | **Bandage** | 2 fiber | Hands | Bushcraft | 1 bandage, preserving [18 §5](18-light-survival-camping-wounds.md#5-wounds-and-treatment-q4--proposal) |
 | **Herbal poultice** | 1 bandage + 1 field herb | Hands | Herbalism | 1 poultice; marsh and other regional medicinal herbs can substitute later |
-| **Brace** | 1 wood + 2 fiber | Hands | Carpentry | Removes a lasting injury's combat penalty while worn; does not cure it |
+| **Brace** | 1 wood + 2 fiber | Hands | Carpentry | Lessens a lasting injury's penalty while worn (decision 31); does not cure it |
 | **Bedroll set** | 1 hide + 3 fiber | Hands | Tailoring | Reusable camp bedroll; Asterisk can also sell one |
-| **Fishing rod** | 1 wood + 2 fiber | Hands | Bushcraft | Tier 1 fishing tool |
+| **Fishing rod** | 1 wood + 2 fiber | Hands | Fishing | Tier 1 fishing tool |
 | **Torch** | 1 wood + 1 fiber | Hands | Bushcraft | Light for 3 minutes of simulation time; steadies light, no flashing |
 | **Roasted trail meal** | 1 raw meat or 1 raw fish + 2 berries, or 6 berries alone | Campfire | Cooking | 1 meal; preserves total Food Value under doc 18 |
 | **Teaching tablet** | 1 wood + knowledge of the Rune | Hands | Inscription if learned; otherwise none | 1 physical tablet recording one known Rune, per doc 33 |
@@ -224,7 +224,9 @@ On phone, show recipes as a searchable or filtered list with **Can make** first.
 | **First loop** | Supply tier 1 materials; section 6 recipes except Permanent Outpost; hands, camp workbench, campfire, Asterisk workbench; standard quality and basic durability |
 | **Businesses and settlements** | Permanent Outpost and more storage; quality choices; brick and cloth production; salvaging; automated bills |
 | **Later regions** | Supply tiers 2–4, forges, kilns, higher tool and gear tiers, resonant gear |
-| **Undecided** | Crossbows; any additional proficiency such as Mining or Fishing |
+| **Undecided** | Crossbows |
+
+Owner decision 38 adds three new proficiencies: **Inscription** (rune carving), **Mining** (split from Stoneworking) and **Fishing** (split from Bushcraft).
 
 ## 10. Open questions for the owner
 
@@ -232,4 +234,4 @@ On phone, show recipes as a searchable or filtered list with **Can make** first.
 2. Should hand gathering remain available for every basic resource, as proposed here?
 3. Should quality be deterministic, and should only standard quality appear in the first loop?
 4. Is a base transport capacity of C = 30 weight units suitable?
-5. Should Mining and Fishing become separate proficiencies, or remain under Stoneworking and Bushcraft?
+5. ~~Should Mining and Fishing become separate proficiencies, or remain under Stoneworking and Bushcraft?~~ Resolved by decision 38: Mining and Fishing are separate proficiencies, and Inscription is added.

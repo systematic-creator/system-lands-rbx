@@ -90,6 +90,7 @@ Use the stores `SL_PlayerIndex` and `SL_Worlds` from doc 21.
 - Decision 13 provides **three world save slots**. Propose showing all three from the start; doc 21 suggested that the first loop could show only one.
 - Deleting or replacing a world requires confirmation naming that world. Create a replacement under a **new world ID**. Switch the slot only after the new world is ready, then remove the old world. If creation fails, retain the old world.
 - Keep user preferences, such as audio settings, separate from world data. They must not contain characters, items, or progression.
+- **World setup settings (decision 42):** store each world's preset, its locked structural settings (world seed, region count, NPC population scale, starting region) and its current rule settings in the world header. Rule settings can change mid-game; structural settings cannot. Any setting that scales NPC count, creature density or settlement limits is clamped to a hard cap sized for phone, Xbox and the save budget in §5, on creation and on load. Save a settings version so later additions get defaults through migration.
 - The server checks the world ID on every load and on every referenced entity through its containing world. Reject transfers, imports, or joins carrying another world's character or item. Visiting another player's private server does not bring in the visitor's characters or items.
 - Check that every generated key is at most **50 characters**. With a 20-character world ID, `w_<worldId>_premig` is 29 characters.
 
@@ -137,7 +138,7 @@ If a split save stops before its root commit, load the previous committed manife
 
 ## 7. Births, aging, and families (Q6) — proposal
 
-- Births and aging exist from the start under decision 22. Doc 37 proposes one life-year every **7 simulation days**; save this family-clock rule as a versioned world setting so a later change does not silently alter ages.
+- Births and aging exist from the start under decision 22. Owner decision 35 sets one life-year every **7 simulation days** for NPCs; save this family-clock rule as a versioned world rule so a later change does not silently alter ages. Under decision 41, the player character ages at half that rate, one life-year every **14 simulation days**, unless the world's player-aging setting is off; save that setting and the player's heir succession with the world.
 - Save each person's **initial age** and the simulation day at which it was recorded, or their birth day. Calculate current age from saved simulation time at weekly family-clock ticks. Do not store a new record for every birthday.
 - Group initial generated people into birth cohorts where their detailed records have not been generated. A settlement manifest stores cohort counts by approximate age and the household blueprints needed to reconstruct individuals.
 - Process births as settlement-level checks. For a successful birth, allocate one stable person ID, save parent links and household membership, and record one birth event. Apply the event once even if two household members are simulated at different levels of detail.
@@ -151,5 +152,5 @@ If a split save stops before its root commit, load the previous committed manife
 1. ~~Should all three slots be visible from the start?~~ Resolved by decision 13: yes.
 2. Should the save system support split writes during the first loop or only read both formats until splitting is needed?
 3. Should every deceased ancestor's compact lineage record be retained indefinitely?
-4. Is the proposed family clock from doc 37 approved for saved worlds?
+4. ~~Is the proposed family clock from doc 37 approved for saved worlds?~~ Resolved by decision 35: yes, one life-year every 7 simulation days for NPCs.
 5. How long should a deleted world remain recoverable, if at all?

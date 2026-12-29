@@ -48,7 +48,7 @@ Every NPC and character, including guards, fellow prisoners, and victims, has it
 
 ## 3. Offenses and consequences (Q3) — proposal
 
-Fines below are **relative units**, because no currency or base prices are canon ([07](07-progression-pacing-economy.md)). Convert one unit to the game's currency when the economy is defined. Return of stolen property is separate from the fine.
+Fines below are in **relative units**. One fine unit equals **5 tallies** (owner decision 39; [36 §2](36-economy-and-trade.md)), and the no-money alternatives stay. Return of stolen property is separate from the fine.
 
 | Offense | First or minor response | Standard consequence | No-money alternative |
 | --- | --- | --- | --- |

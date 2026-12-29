@@ -97,12 +97,12 @@ Keep **personal property**, **house property**, and **leadership** separate.
 - Marriage between houses improves relations between those houses only if both publicly welcome it. It does **not** automatically create a military alliance.
 - Either adult may separate by agreement or through a local mediation. Children keep relationships with both parents. Former partners retain their own property.
 - **Births:** consenting adult households can choose to have a child through a non-graphic family event. Propose checking each eligible household **once every 14 simulation days**, with a **10%** chance if the household wants another child and has enough food and space. A new child receives a new stable ID and compact lineage links.
-- **Aging:** propose a family clock separate from historical dating. Every **7 simulation days**, each NPC gains **1 life-year**, using coarse weekly ticks. A child becomes an adult at **18 life-years**, after **126 simulation days**, about **42 hours** at 1× or **8.4 hours** at 5×. This makes generational change visible without changing the calendar in decision 25. The owner should confirm this scale.
+- **Aging:** owner decision 35 approves a family clock separate from historical dating. Every **7 simulation days**, each NPC gains **1 life-year**, using coarse weekly ticks. A child becomes an adult at **18 life-years**, after **126 simulation days**, about **42 hours** at 1× or **8.4 hours** at 5×. This makes generational change visible without changing the calendar in decision 25. Under owner decision 41, the player character ages at half the NPC rate, **1 life-year every 14 simulation days**, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off.
 - Children live at home, learn ordinary skills through safe activities, and are never recruited into adventuring, crime, or combat. Adulthood unlocks normal recruitment checks; it does not make recruitment automatic.
 - Aging and births occur from the start for distant NPCs too, at reduced frequency under [12](12-npc-party-ai-offscreen-simulation.md). Generate an unseen child's record only once. Nothing advances offline.
 - Families may teach Runes, crafts, and customs. They do not guarantee a Magical Aptitude, consistent with doc 33.
 - **Adoption:** two adults, or one adult, may adopt a child with approval from the child's existing guardian or local caregiver and, where the child can express it, the child's agreement. An adopted child has the same inheritance rights as any other child. Keep the child's earlier family history.
-- **Death:** ordinary NPC deaths remain rare and non-graphic, as in doc 27. The Lost Wanderer does not die by default; whether the player character ages is left to the owner.
+- **Death:** ordinary NPC deaths remain rare and non-graphic, as in doc 27. The Lost Wanderer does not die by default from combat defeat (decision 4). Player aging and death from old age follow decision 41.
 
 ## 6. Joining or founding a house (Q5) — proposal
 
@@ -153,8 +153,8 @@ All entries are proposed original names. Given names have no required gender. Pr
 
 ## 9. Open questions for the owner
 
-1. Is the proposed aging rate of one life-year per 7 simulation days suitable, and should the player character age?
+1. ~~Is the proposed aging rate of one life-year per 7 simulation days suitable, and should the player character age?~~ Resolved by decisions 35 and 41: NPCs age one life-year every 7 simulation days, and the player character ages at half that rate unless a world setting turns player aging off.
 2. Should the Lost Wanderer be able to discover a Concord-era family history, or remain without a defined family?
 3. Should Valewood offer marriage and house founding during the first loop, or only show existing NPC families until later?
 4. Are the proposed succession customs and heads suitable for the atlas groups?
-5. Do any present-day native communities descend from Concord survivors? This report leaves that question open.
+5. ~~Do any present-day native communities descend from Concord survivors?~~ Resolved by decision 29: some partly do, and others never had Concord ties; no culture is defined only by that descent.
