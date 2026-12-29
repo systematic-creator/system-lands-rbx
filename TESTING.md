@@ -22,7 +22,7 @@ rojo build roblox/places/default.project.json --output system-lands-s0.rbxl
 
 ## 2. Open the place
 
-There is no published test place for this spike. Open `system-lands-s0.rbxl` in Roblox Studio on a desktop, or publish it to a private test place that already exists. Do not create a new public place for this test.
+Every push to `main` runs `.github/workflows/publish.yml`, which checks and builds the place and publishes it to the private test experience. It can also be run by hand from the Actions tab. It needs the repository secret `ROBLOX_API_KEY` (Place Publishing, write) and the repository variables `SL_UNIVERSE_ID` and `SL_PLACE_ID`; until all three are set it skips publishing with a notice. You can also open the built file in Roblox Studio on a desktop.
 
 In Studio you can also use the device emulator (Test tab) to preview phone screen sizes, but the acceptance run must be on a real Android phone and a real Xbox.
 
