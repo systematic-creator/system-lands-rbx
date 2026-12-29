@@ -1,0 +1,64 @@
+# Builds the System Lands place and publishes it to the private test experience.
+#
+#   push to main       -> run checks, build, publish
+#   workflow_dispatch  -> the same, on demand (main only)
+#
+# Secret:     ROBLOX_API_KEY   (Open Cloud key with Place Publishing write access)
+# Variables:  SL_UNIVERSE_ID, SL_PLACE_ID
+# Publishing is skipped with a notice when any of these is missing.
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Check and build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - name: Run checks
+        run: bash tools/run-checks.sh
+      - name: rojo build
+        run: |
+          mkdir -p build
+          rojo build roblox/places/default.project.json --output build/system-lands.rbxl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: system-lands-place
+          path: build/system-lands.rbxl
+          retention-days: 7
+
+  publish:
+    name: Publish to the test place
+    needs: build
+    if: github.repository == 'systematic-creator/system-lands-rbx' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: system-lands-place
+          path: build
+      - name: Publish (skips if the secret or a variable is missing)
+        env:
+          ROBLOX_API_KEY: ${{ secrets.ROBLOX_API_KEY }}
+          SL_UNIVERSE_ID: ${{ vars.SL_UNIVERSE_ID }}
+          SL_PLACE_ID: ${{ vars.SL_PLACE_ID }}
+        run: bash tools/publish.sh build/system-lands.rbxl
