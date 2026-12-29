@@ -217,6 +217,35 @@ function schema.validate(p: any, index: any): (boolean, string?)
 		end
 	end
 
+	-- Stealth records (B126, B135). All optional.
+	local sv = p.stealth
+	if type(sv) == "table" then
+		for _, k in { "ko", "carry", "sneak", "spared", "calls", "paid", "met", "plan", "ambush" } do
+			need(sv[k] == nil or type(sv[k]) == "table", "bad stealth " .. k)
+		end
+		if not err then
+			for _, k in sv.ko or {} do
+				need(type(k) == "table" and num(k.t) and (k.imm == nil or num(k.imm)), "bad knockout")
+			end
+			for id, tid in sv.carry or {} do
+				need(type(id) == "string" and type(tid) == "string", "bad carry")
+			end
+			for _, c in sv.calls or {} do
+				need(
+					type(c) == "table"
+						and num(c.t)
+						and type(c.at) == "table"
+						and num(c.at[1])
+						and num(c.at[2]),
+					"bad call"
+				)
+			end
+			if sv.plan then
+				need(type(sv.plan.o) == "table" and type(sv.plan.mode) == "string", "bad ambush plan")
+			end
+		end
+	end
+
 	local region = p.regions.valewood
 	if
 		need(

@@ -19,6 +19,7 @@ local paths = require(ui.paths)
 local dialogue = require(ui.dialogue)
 local map = require(ui.map)
 local stealth = require(ui.stealth)
+local ambush = require(ui.ambush)
 local cones = require(script.Parent.render.cones)
 
 local wiring = {}
@@ -188,6 +189,10 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		n.changed()
 	end
 
+	function api.ambush()
+		ctx.sheets.ambush = nil
+		ctx.request("ambush")
+	end
 	function api.inspect()
 		ctx.request("nearby")
 	end
@@ -286,6 +291,23 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 				nav.push(n, "pick", function()
 					return inspect.picker(ctx, body.list)
 				end)
+			end
+			return
+		end
+		if kind == "ambush" then
+			if body.closed then
+				nav.drop(n, "ambushTarget")
+				nav.drop(n, "ambush")
+			elseif not ctx.sheets.ambush then
+				ctx.sheets.ambush = body
+				nav.push(n, "ambush", function()
+					return ambush.screen(ctx)
+				end)
+			else
+				ctx.sheets.ambush = body
+				if nav.isOpen(n) then
+					n.changed()
+				end
 			end
 			return
 		end

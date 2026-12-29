@@ -30,6 +30,8 @@ end
 
 local HOUND, CUTTER = "creature.greyroot_hound", "tpl.npc.barkcutter"
 combat.TEST_FIGHTS = {
+	guard = { CUTTER },
+	pair = { CUTTER, CUTTER },
 	lone = { "creature.greyroot_hound_weak" },
 	hounds = { HOUND, HOUND, HOUND, HOUND },
 	cutters = { CUTTER, CUTTER, CUTTER, CUTTER },
@@ -128,6 +130,8 @@ local function spendArrows(st: any)
 	end
 end
 
+combat.refresh = refresh
+
 -- Half of fired arrows, rounded down, come back after the fight.
 local function recoverArrows(st: any)
 	local a, w = st.extra.combat, st.extra.world
@@ -144,7 +148,7 @@ end
 local function clearFoes(a: any)
 	for i = #a.list, 1, -1 do
 		local f = a.list[i]
-		if f.side == "foe" and not f.crowd then
+		if f.side == "foe" and not f.crowd and not f.keep then
 			encounter.remove(a, f.id)
 		end
 	end
@@ -190,7 +194,15 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 
 	for _, rec in saved.foes or {} do
 		if creatures.foes[rec.def] then
-			local f = combat.addFoe(st, rec.id, rec.def, rec.home[1], rec.home[2], { bow = rec.bow })
+			local f = combat.addFoe(
+				st,
+				rec.id,
+				rec.def,
+				rec.home[1],
+				rec.home[2],
+				{ bow = rec.bow, group = rec.group }
+			)
+			f.keep = rec.keep
 			f.mover.x, f.mover.z = rec.pos[1], rec.pos[2]
 			f.hp = rec.hp
 			f.homeFx, f.homeFz = rec.face and rec.face[1], rec.face and rec.face[2]
@@ -261,6 +273,8 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 					hp = r(f.hp),
 					state = f.state,
 					bow = if f.bow then true else nil,
+					group = f.group,
+					keep = f.keep,
 				})
 				if f.state == "up" and f.meter.value > 0 then
 					table.insert(watchers, {
@@ -787,6 +801,13 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 					r(f.mover.x), r(f.mover.z), r(f.mover.facingX), r(f.mover.facingZ)
 				row.hostile = f.hostile
 				row.far = f.tier == "reduced" or nil
+				if f.ko then
+					row.ko, row.carried = math.ceil(f.ko), f.carriedBy
+				elseif f.spared then
+					row.spared = true
+				elseif a.stealth and a.stealth.calls[f.id] then
+					row.call = true
+				end
 				if f.hostile and f.state == "up" then
 					row.meter = math.floor(f.meter.value)
 					row.notice = f.meter.state

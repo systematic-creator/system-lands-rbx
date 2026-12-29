@@ -78,7 +78,16 @@ function enemy.perceive(arena: any, e: any, dt: number)
 		best = math.min(best, math.max(0, 99 - e.meter.value) / dt)
 	end
 	local far = movement.distance(e.mover.x, e.mover.z, e.homeX, e.homeZ) > LEASH
-	local changed = notice.step(e.meter, dt, best, 0, who and who.mover.x, who and who.mover.z, far)
+	local heard, src = 0, who
+	if arena.hear then
+		local h, by = arena.hear(arena, e)
+		heard = h
+		if h > best then
+			src = by
+			who = who or by
+		end
+	end
+	local changed = notice.step(e.meter, dt, best, heard, src and src.mover.x, src and src.mover.z, far)
 	if who and (not e.focus or not actions.up(arena.byId[e.focus]) or changed) then
 		e.focus = who.id
 	end
@@ -94,6 +103,9 @@ function enemy.step(arena: any, e: any, dt: number)
 	end
 	if e.act then
 		e.mover.moving = false
+		return
+	end
+	if arena.drive and arena.drive(arena, e, dt) then
 		return
 	end
 	local m = e.meter

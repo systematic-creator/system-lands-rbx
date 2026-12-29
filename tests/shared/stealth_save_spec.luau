@@ -1,0 +1,75 @@
+--!strict
+local t = require("./harness")
+local f = require("./fixture")
+local k = require("./sneaky")
+local ko = require("../../shared/sim/stealth/knockout")
+local carry = require("../../shared/sim/stealth/carry")
+local save = require("../../shared/sim/stealth/save")
+local sight = require("../../shared/sim/stealth/sight")
+local contracts = require("../../shared/api/contracts")
+local serialize = require("../../shared/save/serialize")
+local schema = require("../../shared/schema/save")
+local codec = require("../../shared/save/codec")
+
+t.test("empty stealth is omitted", function()
+	local st = k.world()
+	t.eq(serialize.write(st).stealth, nil)
+	k.reload(st)
+end)
+t.test("reload while carrying keeps the timer", function()
+	local st, a = k.world()
+	local e = k.guard(st, "e1", 50.5, 49.5)
+	ko.apply(e, 42)
+	carry.attach(a.byId.m1, e)
+	a.byId.m1.mover.sneaking = true
+	save.pay(a.stealth, "x")
+	local st2, b = k.reload(st)
+	t.eq(b.byId.e1.state, "ko")
+	t.eq(b.byId.e1.ko, 42)
+	t.eq(b.byId.m1.carrying, "e1")
+	t.ok(b.byId.m1.mover.carrying and b.byId.m1.mover.sneaking)
+	t.ok(not save.pay(b.stealth, "x"))
+	k.play(st2, 2)
+	t.near(b.byId.e1.ko, 40, 0.01)
+end)
+t.test("plans and immunity survive", function()
+	local st = k.world()
+	local e = k.guard(st, "e1", 50.5, 40.5)
+	local o = k.guard(st, "e2", 52.5, 40.5)
+	o.immune = 12
+	k.cmd(st, { type = "Ambush", op = "assign", member = "m1", target = e.id, kind = "Attack" })
+	local _, b = k.reload(st)
+	t.eq(b.stealth.plan.orders.m1.target, "e1")
+	t.eq(b.byId.e2.immune, 12)
+end)
+t.test("limits and validation", function()
+	local s = { paid = {} }
+	for i = 1, 40 do
+		save.pay(s, "k" .. i)
+	end
+	t.eq(#s.paid, 32)
+	local met = {}
+	for i = 1, 8 do
+		met[i] = string.rep("m", 700)
+	end
+	local out = save.trim({ met = met, ko = { e = { t = 5 } } })
+	t.ok(#codec.encode(out) <= 4000 and out.ko.e)
+	local p = serialize.write((k.world()))
+	p.stealth = { ko = { e = { t = "x" } } }
+	t.ok(not schema.validate(p, f.index))
+end)
+t.test("perception follows the progression contract", function()
+	local st, a = k.world()
+	local e = k.guard(st, "e1", 50.5, 40.5)
+	t.eq(sight.range(e.factor, false, false), 8)
+	contracts.provide(st, "progress", {
+		profLevel = function(_id: string, prof: string)
+			return if prof == "prof.observation" then 5 else 3
+		end,
+	})
+	st.extra.contracts.refresh()
+	t.near(sight.range(e.factor, false, false), 8.8, 1e-9)
+	t.eq(a.byId.m1.stealth, 3)
+	t.eq(sight.band(7), "Sharp")
+end)
+t.finish("stealth_save_spec")

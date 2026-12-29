@@ -58,16 +58,7 @@ function sheets.condition(hp: number, max: number): string
 	return "Badly hurt"
 end
 
-function sheets.perceptionWord(v: number): string
-	if v >= 9 then
-		return "Keen"
-	elseif v >= 7 then
-		return "Sharp"
-	elseif v >= 5 then
-		return "Ordinary"
-	end
-	return "Dull"
-end
+sheets.perceptionWord = sight.band
 
 function sheets.buyPrice(unit: number, qty: number): number
 	return math.ceil(unit * qty * 1.2 - 1e-9)
@@ -352,7 +343,7 @@ function sheets.install(st: any, startX: number, startZ: number)
 		then
 			local d = creatures.foes[f.def]
 			local vis, unknown = tagview.visible(idx(), d.tags)
-			local cond = sheets.condition(f.hp, f.maxHp)
+			local cond = if f.state == "ko" then "Knocked out" else sheets.condition(f.hp, f.maxHp)
 			if f.person then
 				return {
 					kind = "person",
@@ -368,7 +359,7 @@ function sheets.install(st: any, startX: number, startZ: number)
 					unknown = unknown,
 				}
 			end
-			local c = proto.creatures[f.def] or {}
+			local c = creatures.cards[f.def] or {}
 			local state = if f.state ~= "up"
 				then "Defeated"
 				elseif notice.alert(f.meter) then "Hostile"
@@ -385,6 +376,7 @@ function sheets.install(st: any, startX: number, startZ: number)
 				tameable = table.find(d.tags, "bond.tameable") ~= nil,
 				perception = sheets.perceptionWord(d.per),
 				per = d.per,
+				sight = math.floor(sight.range(f.factor, false, false) * 10 + 0.5) / 10,
 				tags = vis,
 				unknown = unknown,
 			}

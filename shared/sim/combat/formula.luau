@@ -100,7 +100,11 @@ end
 
 -- Positional bonus: an ambush opener replaces the flank bonus.
 function formula.positionBonus(flank: boolean, ambush: boolean): number
-	return if ambush then n("ambush_bonus") elseif flank then n("flank_bonus") else 0
+	-- From the side or rear the larger of the two applies, never both (B122).
+	if ambush then
+		return if flank then math.max(n("ambush_bonus"), n("flank_bonus")) else n("ambush_bonus")
+	end
+	return if flank then n("flank_bonus") else 0
 end
 
 function formula.interrupts(kStr: number, kCon: number): boolean

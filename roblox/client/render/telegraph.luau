@@ -95,9 +95,10 @@ local function makeFoe(v: any, f: any): any
 		then CFrame.new(0, 2.4, 0)
 		else CFrame.new(0, shape[1].Y * 0.4, -shape[1].Z / 2 - 0.3)
 	model.PrimaryPart = body
-	local b = bar(body, shape[1].Y / 2 + 4, f.hostile)
+	local named = f.hostile == true or f.spared == true or f.ko ~= nil
+	local b = bar(body, shape[1].Y / 2 + 4, named)
 	b.fill.BackgroundColor3 = Color3.fromRGB(230, 80, 70)
-	b.gui.Enabled = f.hostile == true
+	b.gui.Enabled = named
 	local warn = part(v.folder, Vector3.one, Color3.fromRGB(255, 170, 40))
 	warn.Material = Enum.Material.Neon
 	warn.Transparency = 1
@@ -119,7 +120,10 @@ local function drop(r: any)
 end
 
 local function stateText(f: any): string
-	if f.state == "surrendered" then
+	local extra = stealth.state(f)
+	if extra then
+		return extra
+	elseif f.state == "surrendered" then
 		return "Surrendered"
 	elseif f.state == "defeated" then
 		return "Defeated"
@@ -187,7 +191,7 @@ function telegraph.apply(v: any, snap: any, rigs: any)
 		end
 		if b then
 			paint(b, m)
-			b.gui.Enabled = cb.active or m.hp < m.max or m.act == "revive"
+			b.gui.Enabled = cb.active or m.hp < m.max or m.act == "revive" or stealth.state(m) ~= nil
 			if rig then
 				rig.down = m.state == "down"
 			end
@@ -256,7 +260,8 @@ function telegraph.step(v: any, dt: number)
 			r.drawn = f
 		end
 		local fallen = f.state ~= "up"
-		local pos = Vector3.new(r.x * STUDS, if fallen then 0.8 else r.y, r.z * STUDS)
+		local pos =
+			Vector3.new(r.x * STUDS, if f.carried then 3.6 elseif fallen then 0.8 else r.y, r.z * STUDS)
 		local cf = CFrame.lookAt(pos, pos + Vector3.new(f.fx, 0, f.fz))
 		r.model:PivotTo(if fallen then cf * FALLEN else cf)
 		if f.act == "strike" and f.ax then

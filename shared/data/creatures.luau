@@ -121,4 +121,13 @@ c.foes = {
 	},
 }
 
+-- Compact card text (B132).
+c.cards = {
+	["creature.fernback_deer"] = { role = "Prey", behavior = "Flees when startled", food = "Berries" },
+	["creature.greyroot_hound"] = { role = "Predator", behavior = "Harries its target", food = "Raw meat" },
+	["creature.greyroot_hound_weak"] = { role = "Predator", behavior = "Harries its target" },
+	["creature.mossbell"] = { role = "Sentinel", behavior = "Warns, then charges" },
+	["creature.hearth_sheep"] = { role = "Livestock", behavior = "Grazes calmly" },
+}
+
 return c
