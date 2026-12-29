@@ -2,6 +2,7 @@
 -- Performance and memory budget checks (spec 5.4).
 
 local budget = {}
+-- Initial ceilings from spec 5.4 ("recalibrate after S0"), not a device limit.
 budget.CLIENT_MB = { phone = 1000, console = 2000 }
 budget.FPS = { phone = 30, console = 60 }
 budget.WARN_FRACTION = 0.85

@@ -228,6 +228,10 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 				end,
 			},
 			{ label = "Save and quit", fn = cmd({ type = "SaveQuit" }) },
+			{
+				label = "Start a new world (saves this one, opens the world list)",
+				fn = cmd({ type = "SaveQuit" }),
+			},
 		}
 		if api.extra then
 			for _, item in api.extra() do

@@ -98,7 +98,8 @@ local function makeFoe(v: any, f: any): any
 	local named = f.hostile == true or f.spared == true or f.ko ~= nil
 	local b = bar(body, shape[1].Y / 2 + 4, named)
 	b.fill.BackgroundColor3 = Color3.fromRGB(230, 80, 70)
-	b.gui.Enabled = named
+	b.gui.Enabled = false -- drawn by render.plates, under the HUD
+	b.named = named
 	local warn = part(v.folder, Vector3.one, Color3.fromRGB(255, 170, 40))
 	warn.Material = Enum.Material.Neon
 	warn.Transparency = 1
@@ -191,7 +192,9 @@ function telegraph.apply(v: any, snap: any, rigs: any)
 		end
 		if b then
 			paint(b, m)
-			b.gui.Enabled = cb.active or m.hp < m.max or m.act == "revive" or stealth.state(m) ~= nil
+			b.frac = math.clamp(m.hp / math.max(m.max, 1), 0, 1)
+			b.want = cb.active or m.hp < m.max or m.act == "revive" or stealth.state(m) ~= nil
+			b.gui.Enabled = false -- drawn by render.plates, under the HUD
 			if rig then
 				rig.down = m.state == "down"
 			end
@@ -261,9 +264,15 @@ function telegraph.step(v: any, dt: number)
 		end
 		local fallen = f.state ~= "up"
 		local pos =
-			Vector3.new(r.x * STUDS, if f.carried then 3.6 elseif fallen then 0.8 else r.y, r.z * STUDS)
+			Vector3.new(r.x * STUDS, if f.carried then 3.6 elseif fallen then 0.35 else r.y, r.z * STUDS)
 		local cf = CFrame.lookAt(pos, pos + Vector3.new(f.fx, 0, f.fz))
 		r.model:PivotTo(if fallen then cf * FALLEN else cf)
+		local sink = if fallen and not f.carried then 0.55 else 0
+		for _, q in r.model:GetChildren() do
+			if q:IsA("BasePart") then
+				q.LocalTransparencyModifier = sink
+			end
+		end
 		if f.act == "strike" and f.ax then
 			local width = if f.ranged
 				then 0.8

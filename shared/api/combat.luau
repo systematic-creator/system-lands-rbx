@@ -14,6 +14,7 @@ local actions = require("../sim/combat/actions")
 local encounter = require("../sim/combat/encounter")
 local status = require("../sim/combat/status")
 local sight = require("../sim/stealth/sight")
+local separation = require("../sim/separation")
 local notice = require("../sim/stealth/notice")
 local targeting = require("../sim/ai/targeting")
 local companion = require("../sim/ai/companion")
@@ -752,6 +753,7 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 			refresh(st)
 		end
 		encounter.step(a, dt)
+		separation.apply(a)
 		spendArrows(st)
 		for _, e in a.out do
 			local f = a.byId[e.id]

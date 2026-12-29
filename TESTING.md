@@ -332,3 +332,23 @@ Start a new world. Random road ambushes arrive in M4; until then use the test en
 
 1. Repeat the steps. Tips name controller buttons. RT opens Orders to skip; hold D-pad up for the game menu.
 2. To answer the auto-pause offer in a fight, press D-pad down and then X.
+
+# Playtest fixes (12/29 phone playtest)
+
+The build label at the top left now reads "M3 opening". If it still says "S4 combat (hardened)", the place is an old server or the app has not reloaded.
+
+## Android phone (touch)
+
+1. The top-left build label and the top-right perf readout sit clear of the screen edge and rounded corners.
+2. Load a world saved before M3. A notice says: "This world was made before the opening. Start a new world from the game menu to play it."
+3. Tap **Menu**. The game menu lists **Start a new world (saves this one, opens the world list)**. It saves and shows the world list, where an empty slot says **New world**.
+4. Start a fight with **Orders → Test fights → Hound pack**. Foe nameplates and health bars stack upward instead of piling up, and they no longer draw over the area label or party labels. Defeated labels fade out after about 3 seconds.
+5. Party members stop at melee range instead of standing inside hounds. Defeated hounds sink and fade and do not push anyone.
+6. In top-down, tap **All** and give each member a few move orders. Each member's path has its own color and is shifted slightly sideways, so the numbered waypoints stay readable. Select one member: the other members' paths dim.
+7. Tap an unreachable spot. "Can't walk there" appears in its own slot below the area label and the order strip.
+8. Watch the perf readout for 3 minutes. Note memory and the worst frame. The 1,000 MB figure is the spec's initial phone ceiling (spec 5.4, "recalibrate after S0"), and "(near)" means 85% of it.
+
+## Xbox (controller)
+
+1. Repeat the steps above with the controller. Hold D-pad up to open the game menu and choose **Start a new world**.
+2. In top-down, press LB + RB to select All and check the paths.
