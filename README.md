@@ -4,9 +4,9 @@
 
 Paths are the encompassing progression layer, with Class Paths and Profession Paths as categories alongside General, Solo, and Party Paths. The System data and rules are designed to be engine-agnostic so the game can be ported to another engine later.
 
-## Status: pre-build research
+## Status: building (S0 foundation)
 
-**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository still holds design and research only; no game code exists yet. Anything marked as a proposal needs owner sign-off before it becomes canon.
+**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository holds the design and research, plus the game code built from the signed-off first-loop spec. **Built so far: S0 foundation (B001–B007).** See [TESTING.md](TESTING.md). Anything marked as a proposal needs owner sign-off before it becomes canon.
 
 ## Game vision
 

@@ -1,0 +1,5 @@
+std = "roblox"
+
+[rules]
+# shared/ must stay engine-agnostic; tools/check-boundaries enforces that separately.
+global_usage = "allow"
