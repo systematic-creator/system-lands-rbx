@@ -22,6 +22,9 @@ local timeBanner = require(here.ui.time_banner)
 local slotsUi = require(here.ui.slots)
 local fadeOccluders = require(here.render.occlusion).new()
 local saveIndicator = require(here.ui.save_indicator)
+local telegraph = require(here.render.telegraph)
+local predict = require(here.predict)
+local combatHud = require(here.ui.combat_hud)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -69,6 +72,8 @@ local sprint = false
 local hud: any = nil
 local panel: any = slotsUi.new(gui, send, GuiService:IsTenFootInterface())
 local showSave = saveIndicator.new(gui)
+local fightView = telegraph.new()
+local lead = predict.new()
 
 local r = router.new(function(): string
 	if panel.isOpen() or (hud and hud.menuOpen()) then
@@ -78,12 +83,14 @@ local r = router.new(function(): string
 end)
 hud = hudProto.new(gui, r, GuiService:IsTenFootInterface())
 local pad = gamepad.start(r)
+local chud = combatHud.new(hud.root, r)
 hud.root.Visible = false
 
 local function refresh()
 	if snap then
 		setBanner(snap.elapsed, snap.speed)
 		hud.update(snap, selected, cam.view, cam.switches, pad.using, sprint)
+		chud.update(snap, cam.view, pad.using)
 	end
 end
 
@@ -120,12 +127,47 @@ local function selectMember(id: string)
 	refresh()
 end
 
-local function order(kind: string, x: number?, z: number?)
+local function order(kind: string, x: number?, z: number?, target: string?)
 	-- While paused, orders queue up as a plan. Otherwise a new order replaces the current one.
-	send({ type = "IssueOrder", member = selected, kind = kind, x = x, z = z, append = snap.speed == 0 })
+	send({
+		type = "IssueOrder",
+		member = selected,
+		kind = kind,
+		x = x,
+		z = z,
+		target = target,
+		append = snap.speed == 0,
+	})
+end
+
+local function fighting(): boolean
+	return snap ~= nil and snap.combat ~= nil and snap.combat.active
 end
 
 local function actAt(x: number, z: number, allowPick: boolean)
+	if snap.combat then
+		local downed, foes = {}, {}
+		for i, m in snap.combat.party do
+			if m.state == "down" then
+				table.insert(downed, snap.members[i])
+			end
+		end
+		for _, f in snap.combat.foes do
+			if f.hostile and f.state == "up" then
+				table.insert(foes, f)
+			end
+		end
+		local ally = reticle.pick(downed, x, z, 1)
+		if ally and ally ~= selected then
+			order("Revive", nil, nil, ally)
+			return
+		end
+		local foe = reticle.pick(foes, x, z, 1.3)
+		if foe then
+			order("Attack", nil, nil, foe)
+			return
+		end
+	end
 	local picked = if allowPick then reticle.pick(snap.members, x, z, 0.8) else nil
 	if picked then
 		selectMember(picked)
@@ -214,9 +256,88 @@ router.on(r, "cancel", function()
 		hud.closeMenu()
 	elseif cam.view == "top" then
 		send({ type = if snap.speed == 0 then "UndoOrder" else "ClearOrders", member = selected })
+	else
+		router.fire(r, "dodge")
 	end
 end)
+
+-- Direct combat. A press held for 0.35 s becomes a heavy attack.
+local attackAt: number? = nil
+local blocking = false
+local steerX, steerZ = 0, 0
+on("attackDown", function()
+	if cam.view ~= "top" and not hud.menuOpen() and not panel.isOpen() then
+		attackAt = os.clock()
+	end
+end)
+router.on(r, "attackUp", function()
+	local at = attackAt
+	attackAt = nil
+	if at and snap and cam.view ~= "top" then
+		send({ type = "Attack", heavy = os.clock() - at >= 0.35 })
+	end
+end)
+on("dodge", function()
+	if cam.view ~= "top" then
+		send({ type = "Dodge", dx = steerX, dz = steerZ })
+	end
+end)
+on("blockDown", function()
+	if cam.view ~= "top" and not hud.menuOpen() and not panel.isOpen() then
+		blocking = true
+		send({ type = "Block", on = true })
+	end
+end)
+router.on(r, "blockUp", function()
+	if blocking then
+		blocking = false
+		if snap then
+			send({ type = "Block", on = false })
+		end
+	end
+end)
+
+local STANCES = { "Balanced", "Guard", "Keep distance", "Hold", "Passive" }
+on("stances", function()
+	local list: { any } = {}
+	for _, s in STANCES do
+		table.insert(list, { label = s, action = "stance", arg = s })
+	end
+	table.insert(list, { label = "Close", action = "noop" })
+	hud.openMenu(list)
+end)
+on("stance", function(s)
+	send({ type = "SetStance", member = if cam.view == "top" then selected else "all", stance = s })
+	hud.notify("Stance: " .. tostring(s))
+end)
+on("tests", function()
+	local list: { any } = {}
+	for _, e in
+		{
+			{ "Lone hound", "lone" },
+			{ "Hound pack", "hounds" },
+			{ "Barkcutters", "cutters" },
+			{ "Mossbell", "mossbell" },
+			{ "Down an ally", "down" },
+			{ "Wipe party", "wipe" },
+			{ "Heal party", "heal" },
+			{ "Stress crowd", "crowd" },
+		}
+	do
+		table.insert(list, { label = e[1], action = "test", arg = e[2] })
+	end
+	table.insert(list, { label = "Close", action = "noop" })
+	hud.openMenu(list)
+end)
+on("test", function(kind)
+	send({ type = "TestFight", kind = kind })
+end)
+
 on("orders", function()
+	if fighting() and cam.view ~= "top" and pad.using then
+		router.fire(r, "blockDown")
+		return
+	end
 	local list: { any } = {
 		{ label = "Follow", action = "order", arg = "Follow" },
 		{ label = "Hold", action = "order", arg = "Hold" },
@@ -228,11 +349,34 @@ on("orders", function()
 		table.insert(list, 1, { label = "Leader: interact", action = "interact" })
 	end
 	if cam.view ~= "top" then
+		table.remove(list, 1)
+		table.remove(list, 1)
 		table.insert(list, 1, { label = "All follow", action = "allFollow" })
 		table.insert(list, 2, { label = "All hold", action = "allHold" })
 	end
+	if snap.combat then
+		local who = if cam.view == "top" then "" else "All "
+		local now = ""
+		for _, m in snap.combat.party do
+			if m.id == focusId then
+				now = m.stance
+			end
+		end
+		table.insert(list, 1, { label = who .. "Attack", action = "fightOrder", arg = "Attack" })
+		table.insert(list, 2, { label = who .. "Revive", action = "fightOrder", arg = "Revive" })
+		table.insert(list, 3, { label = who .. "Retreat", action = "fightOrder", arg = "Retreat" })
+		table.insert(list, { label = "Stance: " .. now, action = "stances" })
+		table.insert(list, { label = "Test fights", action = "tests" })
+	end
 	table.insert(list, { label = "Close", action = "noop" })
 	hud.openMenu(list)
+end)
+on("fightOrder", function(kind)
+	if cam.view == "top" then
+		order(kind :: string)
+	else
+		send({ type = "IssueOrder", member = "all", kind = kind })
+	end
 end)
 on("order", function(kind)
 	order(kind :: string)
@@ -320,6 +464,7 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 			local first = snap == nil
 			snap = e
 			rigs.apply(views, e)
+			telegraph.apply(fightView, e, views)
 			if first then
 				selected = e.controlled or e.members[1].id
 				focusId = selected
@@ -332,6 +477,10 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 		elseif e.type == "Slots" then
 			snap = nil
 			rigs.apply(views, { speed = 0, members = {} })
+			telegraph.apply(fightView, { speed = 0 }, views)
+			chud.edges(nil)
+			predict.reset(lead)
+			attackAt, blocking = nil, false
 			rigs.setCursor(views, nil, nil)
 			hud.closeMenu()
 			hud.root.Visible = false
@@ -350,6 +499,8 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 			panel.setGoods(e)
 		elseif e.type == "SaveState" then
 			showSave(e)
+		elseif e.type == "Hit" or e.type == "Miss" then
+			telegraph.event(fightView, e, views)
 		elseif e.type == "Notice" then
 			hud.notify(tostring(e.text))
 		elseif e.type == "CommandRejected" or e.type == "OrderSkipped" then
@@ -403,6 +554,11 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		rig.look(cam, -pad.right.X * 2.5 * dt, pad.right.Y * 1.8 * dt)
 		sinceSend += dt
 		wx, wz = math.clamp(wx, -1, 1), math.clamp(wz, -1, 1)
+		steerX, steerZ = wx, wz
+		if attackAt and os.clock() - attackAt >= 0.35 then
+			attackAt = nil
+			send({ type = "Attack", heavy = true })
+		end
 		local changed = math.abs(wx - sentX) + math.abs(wz - sentZ) > 0.05 or sprint ~= sentSprint
 		local stopped = wx == 0 and wz == 0 and (sentX ~= 0 or sentZ ~= 0)
 		if stopped or (changed and sinceSend >= 0.1) then
@@ -414,6 +570,22 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		sentX, sentZ, sentSprint = 0, 0, false
 	end
 
+	local me
+	if cam.view ~= "top" and snap.speed > 0 and snap.combat then
+		for i, m in snap.combat.party do
+			if m.id == snap.controlled and m.state == "up" and not m.act and not m.stun then
+				me = m
+				local ox, oz = predict.step(lead, steerX, steerZ, m.speed, snap.members[i].moving, dt)
+				rigs.lead(views, m.id, ox, oz)
+			end
+		end
+	end
+	if not me then
+		predict.reset(lead)
+		rigs.lead(views, nil, 0, 0)
+	end
+	telegraph.step(fightView, dt)
+	chud.edges(snap)
 	rigs.step(views, dt, selected, if cam.view == "first" then focusId else nil)
 	local x, z = rigs.position(views, focusId)
 	if x and z then

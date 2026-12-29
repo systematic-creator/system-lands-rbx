@@ -17,7 +17,9 @@ local tune = require(Shared.core.tune)
 local remotes = require(RobloxShared.remotes)
 local buildLabel = require(script.Parent.build_label)
 local play = require(Shared.api.play)
-local scenario = require(script.Parent.wiring_world)
+local scenario = require(script.Parent.wiring_combat)
+local authority = require(script.Parent.authority)
+local replicate = require(script.Parent.replicate)
 local rigsync = require(script.Parent.rigsync)
 local wiringSaves = require(script.Parent.wiring_saves)
 
@@ -42,21 +44,11 @@ local function send(list: { any })
 end
 
 -- Per-player command rate limit: at most `remote_commands_per_second` in any one-second window.
-local limit: number = tune.number(tuning, "remote_commands_per_second")
-local windows: { [Player]: { start: number, count: number } } = {}
+local gate = authority.new(tune.number(tuning, "remote_commands_per_second"))
+local cache = replicate.new()
 
-local function allow(player: Player): boolean
-	local now = os.clock()
-	local window = windows[player]
-	if window == nil or now - window.start >= 1 then
-		windows[player] = { start = now, count = 1 }
-		return true
-	end
-	if window.count >= limit then
-		return false
-	end
-	window.count += 1
-	return true
+local function snapshot(): any
+	return replicate.filter(cache, play.snapshot(st))
 end
 
 local saves = wiringSaves.new(current.tagIndex, scenario, send, function(nextPlay: any?)
@@ -65,8 +57,9 @@ local saves = wiringSaves.new(current.tagIndex, scenario, send, function(nextPla
 	if st then
 		cells.open(st)
 		sync.frozen = false
+		cache = replicate.new()
 		rigsync.update(sync, st)
-		send({ play.snapshot(st) })
+		send({ snapshot() })
 	else
 		rigsync.clear(sync)
 		cells.clear()
@@ -78,7 +71,7 @@ local function sendBuildInfo(player: Player)
 end
 
 commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
-	if not allow(player) then
+	if not authority.allow(gate, player, os.clock()) then
 		return
 	end
 	local ok = commands.validate(command)
@@ -88,19 +81,19 @@ commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
 	if command.type == "RequestBuildInfo" then
 		sendBuildInfo(player)
 		if player == owner and st then
-			send({ play.snapshot(st) })
+			send({ snapshot() })
 		elseif player == owner then
 			saves.handle(player, { type = "ListSlots" })
 		end
 	elseif player == owner and saves.handles(command.type) then
 		saves.handle(player, command)
-	elseif player == owner and st and command.type ~= "AdvanceSteps" then
+	elseif authority.mayPlay(player == owner, st ~= nil, command.type) then
 		-- Stepping is driven by the server only.
-		local out = session.apply(current, { command })
+		local out = replicate.events(session.apply(current, { command }), st.extra.combat)
 		saves.afterCommand(command.type)
 		cells.update()
 		if command.type ~= "Steer" and command.type ~= "SetOnScreen" then
-			table.insert(out, play.snapshot(st))
+			table.insert(out, snapshot())
 		end
 		send(out)
 	end
@@ -120,7 +113,7 @@ for _, player in Players:GetPlayers() do
 end
 
 Players.PlayerRemoving:Connect(function(player: Player)
-	windows[player] = nil
+	authority.forget(gate, player)
 	if player == owner then
 		saves.leave()
 		owner = nil
@@ -133,11 +126,17 @@ RunService.Heartbeat:Connect(function(dt: number)
 	end
 	cells.step()
 	local before = current.steps
-	local out = session.advance(current, dt)
+	local out = replicate.events(session.advance(current, dt), st and st.extra.combat)
 	if current.steps ~= before then
 		rigsync.update(sync, st)
 		cells.update()
-		table.insert(out, play.snapshot(st))
+		for _, e in out do
+			if e.type == "CombatEnd" then
+				saves.requestSave()
+				saves.afterCommand("")
+			end
+		end
+		table.insert(out, snapshot())
 	end
 	send(out)
 end)

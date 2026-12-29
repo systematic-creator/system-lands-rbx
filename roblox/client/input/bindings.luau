@@ -16,6 +16,7 @@ bindings.direct = {
 	ButtonB = "cancel",
 	DPadUp = "pack",
 	ButtonA = "interact",
+	ButtonX = "attackDown",
 } :: { [string]: string }
 
 -- Controller, top-down.
@@ -57,7 +58,13 @@ bindings.keyboard = {
 	G = "all",
 	I = "pack",
 	R = "interact",
+	J = "attackDown",
+	K = "blockDown",
 } :: { [string]: string }
+
+-- Actions fired when a held key is let go.
+bindings.release =
+	{ attackDown = "attackUp", blockDown = "blockUp", orders = "blockUp" } :: { [string]: string }
 
 -- Never bound: reserved by the platform.
 bindings.RESERVED = { ButtonStart = true } :: { [string]: boolean }

@@ -1,0 +1,66 @@
+--!strict
+local t = require("./harness")
+local formula = require("../../shared/sim/combat/formula")
+local status = require("../../shared/sim/combat/status")
+
+t.test("damage pipeline", function()
+	t.eq(formula.damage({ base = 10, factor = 1, kStat = 0, dmg = "dmg.cut", armor = 0 }), 10)
+	t.eq(formula.damage({ base = 10, factor = 1.5, kStat = 0, dmg = "dmg.cut", armor = 0, crit = true }), 23)
+	t.near(formula.reduction(40, "dmg.cut"), 0.5, 1e-9)
+	t.near(formula.reduction(40, "dmg.blunt"), 32 / 72, 1e-9)
+	t.near(formula.reduction(40, "dmg.cut", 0.9), 0.75, 1e-9)
+	t.eq(formula.damage({ base = 10, factor = 1, kStat = 0, dmg = "dmg.cut", armor = 0, block = 0.7 }), 3)
+	t.eq(formula.damage({ base = 1, factor = 1, kStat = 0, dmg = "dmg.cut", armor = 40, block = 0.7 }), 1)
+end)
+t.test("hit and crit chances", function()
+	t.eq(formula.hitChance({ kDex = 0, kRef = 0 }), 85)
+	t.eq(formula.hitChance({ kDex = 2, kRef = 0, prof = 3 }), 90)
+	t.eq(formula.hitChance({ kDex = 0, kRef = 0, flank = true, ambush = true }), 95)
+	t.eq(formula.hitChance({ kDex = -4, kRef = 30 }), 50)
+	t.eq(formula.critChance(0, true, 4), 7)
+	t.eq(formula.critChance(0, false, 4), 5)
+	t.eq(formula.critChance(50, false), 20)
+end)
+t.test("direct hits never roll", function()
+	local aim = { kDex = 0, kRef = 0 }
+	t.ok(formula.hits(true, true, aim, function(): number
+		error("rolled")
+	end))
+	t.ok(not formula.hits(true, false, aim, function()
+		return 0
+	end))
+	t.ok(not formula.hits(false, true, aim, function()
+		return 90
+	end))
+	t.ok(formula.hits(false, true, aim, function()
+		return 80
+	end))
+end)
+t.test("arcs, bonuses and interrupts", function()
+	t.ok(formula.inArc(1, 0, 1, 0.9, 90))
+	t.ok(not formula.inArc(1, 0, 1, 1.1, 90))
+	t.eq(formula.positionBonus(true, true), 0.2)
+	t.ok(formula.interrupts(0, 3) and not formula.interrupts(0, 4))
+end)
+t.test("statuses", function()
+	t.eq(status.chance("status.cut", 10), 5)
+	local s = status.new()
+	t.ok(not status.try(s, "status.cut", 0, true, 0))
+	t.ok(status.try(s, "status.cut", 0, false, 0))
+	t.ok(not status.apply(s, "status.cut"))
+	local total = 0
+	for _ = 1, 45 do
+		total += status.step(s, 0.1)
+	end
+	t.eq(total, 4)
+	status.apply(s, "status.stunned")
+	for _ = 1, 9 do
+		status.step(s, 0.1)
+	end
+	t.ok(not status.apply(s, "status.stunned"))
+	status.apply(s, "status.slowed")
+	t.eq(status.speedMult(s), 0.75)
+	status.clear(s)
+	t.eq(status.count(s), 0)
+end)
+t.finish("formula_spec")

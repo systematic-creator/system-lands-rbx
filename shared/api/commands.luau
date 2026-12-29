@@ -71,6 +71,12 @@ commands.SPECS = {
 	TestGrant = {},
 	-- S3: world interaction (B029).
 	Interact = {},
+	-- S4: combat (B037).
+	Attack = { heavy = { kind = "boolean", optional = true } },
+	Dodge = { dx = { kind = "number", min = -1, max = 1 }, dz = { kind = "number", min = -1, max = 1 } },
+	Block = { on = { kind = "boolean" } },
+	SetStance = { member = { kind = "string" }, stance = { kind = "string" } },
+	TestFight = { kind = { kind = "string" } },
 } :: { [string]: { [string]: FieldSpec } }
 
 local function isPlain(value: any, depth: number): boolean

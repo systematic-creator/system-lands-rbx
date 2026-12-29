@@ -128,3 +128,25 @@ Worlds now open in a streamed 20 x 12 cell Valewood with coarse geography (the d
 
 1. Repeat the steps above. A interacts in direct control. In top-down, use **X → Leader: interact**.
 2. Check that canopies between the camera and your character fade.
+
+# S4 combat and AI (B030–B037, B117, B118, B136)
+
+Open **Orders → Test fights** to start a fight. The first fight hands out test weapons: knives for the first two members, a shield for the second and a bow for the third. Enemies appear about 11 tiles ahead, facing away. White lines on the ground show the edges of their sight. Walk around in front of them, or attack, to start the fight. The starting point stands in for a camp, and there is no natural healing yet, so use **Test fights → Heal party**.
+
+## Android phone (touch)
+
+1. Start **Lone hound**. Walk into its sight and watch the "?" meter fill. Step out of sight while it reads Investigating: it should walk to where it last saw you, look around and go back.
+2. Tap **Attack** to strike. Hold it for a heavy attack. Direct strikes that reach should never show "Miss".
+3. When an orange or red shape appears on the ground, tap **Dodge** or hold **Block**.
+4. Start **Hound pack** or **Barkcutters** (3 against 4) and win. Barkcutters surrender instead of falling.
+5. In a fight, choose **Test fights → Down an ally**. Walk next to them and tap **Interact** to revive, or let the other ally do it.
+6. Harvest a tree, then choose **Test fights → Wipe party**. You should wake at the start with 30% health. Walk back and recover your pack.
+7. In top-down, pause, tap an enemy to order an attack, then resume. Ordered attacks can miss. Try **Orders → Stance**, **Retreat** and **Revive**.
+8. Save and quit during a fight. After continuing, the fight is still on and enemies wait 2 seconds.
+9. Turn on **Test fights → Stress crowd**, fight a pack, and record FPS and memory. The banner outside combat shows full + reduced rigs (at most 24 + 24).
+
+## Xbox (controller)
+
+1. Repeat the steps above. X attacks (hold for heavy), B dodges, holding RT blocks during combat and A revives. Open **Orders** with RT outside combat.
+2. In top-down, put the cursor on an enemy or a downed ally and press A.
+3. Check that telegraphs, health bars and the off-screen "!" markers are readable from the couch.

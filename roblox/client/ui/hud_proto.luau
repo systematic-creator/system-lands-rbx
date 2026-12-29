@@ -152,7 +152,7 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	local menu = Instance.new("Frame")
 	menu.AnchorPoint = Vector2.new(0.5, 0.5)
 	menu.Position = UDim2.fromScale(0.5, 0.55)
-	menu.Size = UDim2.fromOffset(400, 230)
+	menu.Size = UDim2.fromOffset(600, 286)
 	menu.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
 	menu.BackgroundTransparency = 0.15
 	menu.Active = true
@@ -246,6 +246,8 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		sprint: boolean
 	)
 		local top = view == "top"
+		local cb = snap.combat
+		local fight = cb ~= nil and cb.active
 		for i, m in snap.members do
 			local b = portraits[m.id]
 			if not b then
@@ -262,7 +264,13 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 				then string.format(" (%d/4)", #m.orders)
 				elseif m.holding then " (hold)"
 				else ""
+			local hp = cb and cb.party[i]
 			b.Text = (if on then "> " else "") .. m.name .. extra
+			if hp then
+				b.Text ..= if hp.state == "down"
+					then "\nDOWN"
+					else string.format("\n%d/%d%s", hp.hp, hp.max, if hp.wounded then " hurt" else "")
+			end
 			b.BackgroundColor3 = if on then Color3.fromRGB(40, 100, 170) else Color3.fromRGB(30, 34, 44)
 		end
 		allButton.Visible = top
@@ -271,7 +279,8 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		bar.Visible = not usingPad
 		pack.Visible = not usingPad
 		local w = snap.world
-		act.Visible = not usingPad and w ~= nil and w.prompt ~= nil and not top
+		local prompt = (cb and cb.prompt) or (w and w.prompt)
+		act.Visible = not usingPad and prompt ~= nil and not top
 		where.Visible = w ~= nil
 		if w then
 			local line = string.format(
@@ -281,15 +290,18 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 				w.explored,
 				w.seen
 			)
-			if w.prompt then
-				line ..= "\n" .. (if usingPad and not top then "A: " else "") .. w.prompt
+			if prompt then
+				line ..= "\n" .. (if usingPad and not top then "A: " else "") .. prompt
 			end
 			where.Text = line
 		end
 		hint.Visible = usingPad
-		hint.Text = if top
-			then "A move  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up pack  View: switch"
-			else "A interact  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
+		hint.Text = if fight and not top
+			then "X attack (hold: heavy)  B dodge  Hold RT block  A revive  LB/RB member  D-pad down pause  View: switch"
+			elseif
+				top
+			then "A move/attack  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up pack  View: switch"
+			else "A interact  X attack  B dodge  View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
 		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
 		buttons.toggleFirst.Visible = not top
 		buttons.sprint.Visible = not top
