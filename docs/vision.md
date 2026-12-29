@@ -95,6 +95,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 39 | Fines | **One fine unit equals 5 tallies**, and non-money penalties stay. |
 | 40 | Build order after the first loop | **The build order after the first loop stays open** until the first-loop plan is done. It remains listed in §8. |
 | 41 | Player character aging | **The player character ages at half the NPC rate: 1 life-year every 14 in-game days**, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off. |
+| 42 | World setup screen | **Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders.** Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41), and permadeath. Structural settings are locked when the world is created: world seed, region count, NPC population scale and starting region. Every scale that affects performance or save size (NPC count, creature density, settlement limits) has hard caps sized for phone, Xbox and the save budget in [41 — Data schemas and save format](research/41-data-schemas-save-format.md). Start with a small set of settings and add more over time. |
 
 ## 6. Relationship to existing canon
 

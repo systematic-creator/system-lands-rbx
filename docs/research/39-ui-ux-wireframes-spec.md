@@ -34,12 +34,15 @@ World: first-person / third-person / top-down
   Select creature -----> Compact card --> Full card, if tamed
   Talk ----------------> Dialogue --> Recruitment | Trade --> return to dialogue
   Select storage ------> Transfer
+  New world -----------> World setup: Story | Standard | Hardcore | Advanced --> Generate
+  Pause menu ----------> World rules (rule settings only)
 ~~~
 
 - Inventory and equipment open from **Status → Carrying**; a direct Inventory button may also appear on the phone HUD. Do not add a sixth System tab.
 - Closing a linked screen returns to the previous screen and restores its selection. Use one navigation stack.
 - Opening menus does not itself pause. Provide a separate **Pause to read** control in solo play under doc 27. In a private server with several human players, do not pause for everyone until the owner decides who controls pause.
 - Build panels from standard Roblox UI elements, with calm framed surfaces and the earthy palette roles in [08](08-valewood-art-direction.md). Do not use custom asset IDs.
+- **World setup (decision 42):** before a world is generated, show Story, Standard and Hardcore presets and an Advanced tab of sliders, in the style of *ARK* and *Conan Exiles*. Mark structural settings (world seed, region count, NPC population scale, starting region) as locked after creation, in words as well as visually. Sliders that affect performance or save size stop at their hard caps and say why. After creation, the pause menu's World rules screen shows only rule settings that can change mid-game, such as XP, gathering, damage, raid frequency, the storyteller, player aging and permadeath. Start with a small set of settings. Use the shared touch-target, text and controller rules above.
 
 ## 3. Status menus (Q1) — proposal
 

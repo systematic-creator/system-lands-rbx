@@ -90,6 +90,7 @@ Use the stores `SL_PlayerIndex` and `SL_Worlds` from doc 21.
 - Decision 13 provides **three world save slots**. Propose showing all three from the start; doc 21 suggested that the first loop could show only one.
 - Deleting or replacing a world requires confirmation naming that world. Create a replacement under a **new world ID**. Switch the slot only after the new world is ready, then remove the old world. If creation fails, retain the old world.
 - Keep user preferences, such as audio settings, separate from world data. They must not contain characters, items, or progression.
+- **World setup settings (decision 42):** store each world's preset, its locked structural settings (world seed, region count, NPC population scale, starting region) and its current rule settings in the world header. Rule settings can change mid-game; structural settings cannot. Any setting that scales NPC count, creature density or settlement limits is clamped to a hard cap sized for phone, Xbox and the save budget in §5, on creation and on load. Save a settings version so later additions get defaults through migration.
 - The server checks the world ID on every load and on every referenced entity through its containing world. Reject transfers, imports, or joins carrying another world's character or item. Visiting another player's private server does not bring in the visitor's characters or items.
 - Check that every generated key is at most **50 characters**. With a 20-character world ID, `w_<worldId>_premig` is 29 characters.
 

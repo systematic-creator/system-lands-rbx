@@ -73,7 +73,7 @@ Sources: [RimWorld Save file](https://rimworldwiki.com/wiki/Save_file), [Kenshi 
 
 | Section | Save | Do not save |
 | --- | --- | --- |
-| Header | World ID, owner and access list, save schema version, content version, world generator version, topology version, world seed, generation, simulation time | Engine instance references |
+| Header | World ID, owner and access list, save schema version, content version, world generator version, topology version, world seed, generation, simulation time, and the world's setup settings: the chosen preset, locked structural settings (world seed, region count, NPC population scale, starting region) and current rule settings (decision 42) | Engine instance references |
 | Characters | Stable character IDs, position, stats, Health, Fatigue, satiety, wounds, relationships, equipment, current role; for every NPC and character, the seed and changed life history behind its individual status menu, including household and life circumstances | Rigs, animations, camera state |
 | Titles and orders | Earned titles, companion defeat and recovery state, and saved unstarted troop orders | Visual effects of titles |
 | Paths and skills | Active, Dormant, and Completed Paths in their slots for the player and NPCs (generated NPC history can be stored as a seed plus deltas); current steps; awarded one-time rewards; pending rewards; swap cooldowns; proficiencies and skills | Copies of Path definitions |
@@ -84,6 +84,8 @@ Sources: [RimWorld Save file](https://rimworldwiki.com/wiki/Save_file), [Kenshi 
 | Randomness and events | State of each named seeded RNG stream, scheduled persistent events, event cooldowns | Presentation-only random effects |
 
 Save every committed item transfer as part of one consistent snapshot. Store positions as region, local cell, tile, and plain numeric offsets. Use stable string IDs throughout ([02 §1.1](02-portability-architecture.md#11-inherited-system-lands-invariants)).
+
+**World setup settings (decision 42).** Save the setup settings with the world, not with user preferences. Rule settings changed mid-game are written in the next consistent snapshot. Structural settings are locked at creation and are not changed by later loads or migrations. Settings that scale NPC count, creature density or settlement limits are clamped to hard caps sized for phone, Xbox and the save budget, both when the world is created and when a save is loaded.
 
 Keep a root envelope from the first version: it contains either an inline world payload or a manifest listing section keys. Later sections can be added as empty collections through migration.
 

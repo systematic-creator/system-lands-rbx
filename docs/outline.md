@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–41 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–42 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -67,6 +67,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
 - **Sessions.** Solo / private-server only at first (decision 1). Three world save slots per player; characters and items never move between worlds (decision 13).
+- **World setup.** Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders (decision 42). Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41) and permadeath. Structural settings are locked at creation: world seed, region count, NPC population scale and starting region. Scales that affect performance or save size, such as NPC count, creature density and settlement limits, have hard caps sized for phone, Xbox and the save budget. The game starts with a small set of settings and adds more over time.
 - **Player aging.** The player character ages at half the NPC rate, 1 life-year every 14 in-game days, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off (decision 41).
 
 ## 4. The living world
@@ -161,5 +162,6 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 39 | One fine unit equals 5 tallies | §4 |
 | 40 | Build order after the first loop stays open | §6 |
 | 41 | Player ages at half the NPC rate; heir continues; world setting | §3 |
+| 42 | World setup screen with presets and an Advanced tab | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).
