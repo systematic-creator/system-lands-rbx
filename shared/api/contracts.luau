@@ -40,7 +40,7 @@ function contracts.of(st: any): any
 	return c
 end
 
--- name: "progress" (M1), "survival" (M2) or "society" (M4).
+-- name: "progress" (M1), "survival" (M2) "society" (M4) or "jobs" (B141).
 function contracts.provide(st: any, name: string, impl: any)
 	contracts.of(st).providers[name] = impl
 end

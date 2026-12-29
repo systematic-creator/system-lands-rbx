@@ -465,6 +465,9 @@ function combat.install(st: any, shelterX: number, shelterZ: number)
 			end
 			return false
 		end
+		if a.behave then
+			return a.behave(f, leader, dt)
+		end
 		return companion.step(a, f, leader, dt)
 	end
 

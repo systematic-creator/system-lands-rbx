@@ -225,4 +225,36 @@ t.test("hud text and cones", function()
 	t.eq(bindings.action("top", "ButtonR3"), "sneak")
 end)
 
+t.test("companion behavior screen", function()
+	local behavior = require("../../roblox/client/ui/behavior")
+	local d = require("../../shared/data/autonomy")
+	local commands = require("../../shared/api/commands")
+	local c, e = ctx(), entry()
+	c.sheets.behavior = {
+		id = "m2",
+		name = "B",
+		preset = "Support",
+		rules = { "focus" },
+		work = { cook = 2 },
+		day = d.schedules[1].day,
+		on = false,
+		live = false,
+	}
+	local rows = behavior.screen(c, e, d).rows
+	press(rows, "[ ] Cautious")
+	press(rows, "Rule 2: None")
+	press((nav.top(c.nav) :: any).build().rows, "weakest")
+	t.ok(not nav.isOpen(c.nav))
+	e.tab = 2
+	rows = behavior.screen(c, e, d).rows
+	press(rows, "Settlement work: Off")
+	press(rows, "Cook: 2")
+	press(rows, "08:00-12:00  Work")
+	press(rows, "Night watch")
+	t.eq(#c.sent, 6)
+	for _, cmd in c.sent do
+		t.ok(commands.validate(cmd))
+	end
+end)
+
 t.finish("ui_spec")

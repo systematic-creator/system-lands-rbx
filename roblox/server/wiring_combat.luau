@@ -7,6 +7,7 @@ local overworld = require(Shared.api.overworld)
 local combat = require(Shared.api.combat)
 local sheets = require(Shared.api.sheets)
 local stealth = require(Shared.api.stealth)
+local autonomy = require(Shared.api.autonomy)
 local worldScenario = require(script.Parent.wiring_world)
 
 local scenario = {}
@@ -20,6 +21,7 @@ function scenario.setup(st: any, isNew: boolean)
 	combat.install(st, overworld.start())
 	sheets.install(st, overworld.start())
 	stealth.install(st).now = os.clock
+	autonomy.install(st)
 end
 
 return scenario

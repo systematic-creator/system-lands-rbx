@@ -182,6 +182,27 @@ function schema.validate(p: any, index: any): (boolean, string?)
 			"controlled character not in party"
 		)
 		need(type(party.orders) == "table", "bad party orders")
+		if party.auto ~= nil and need(type(party.auto) == "table", "bad autonomy") then
+			for _, c in party.auto do
+				if
+					need(
+						type(c) == "table"
+							and type(c.preset) == "string"
+							and type(c.rules) == "table"
+							and #c.rules <= 2,
+						"bad autonomy"
+					)
+				then
+					need(c.on == nil or type(c.on) == "boolean", "bad autonomy")
+					need(c.day == nil or (type(c.day) == "string" and #c.day == 24), "bad schedule")
+					if c.work ~= nil and need(type(c.work) == "table", "bad work") then
+						for _, r in c.work do
+							need(int(r, 1) and r <= 4, "bad work rank")
+						end
+					end
+				end
+			end
+		end
 		need(party.stances == nil or type(party.stances) == "table", "bad stances")
 		local function pair(v: any): boolean
 			return type(v) == "table" and num(v[1]) and num(v[2])
