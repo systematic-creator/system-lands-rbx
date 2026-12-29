@@ -69,10 +69,10 @@ Every Roblox asset ID below is intentionally **blank** for the lead to fill afte
 | `aud.combat.melee` | Cloth swing, wooden impact, shield block, dodge | First | |
 | `aud.combat.ranged` | Bow release, arrow impact | First | |
 | `aud.combat.down` | Soft fall and restrained effort; no graphic injury sounds | First | |
-| `aud.magic.cinderwake` | Brief gentle flare of fire | First | |
-| `aud.magic.merewake` | Short flowing water and droplets | First | |
-| `aud.magic.loamwake` | Soft shifting stone and earth | First | |
-| `aud.magic.galevane` | Short focused gust of air | First | |
+| `aud.magic.fire` | Brief gentle flare of fire | First | |
+| `aud.magic.water` | Short flowing water and droplets | First | |
+| `aud.magic.earth` | Soft shifting stone and earth | First | |
+| `aud.magic.air` | Short focused gust of air | First | |
 | `aud.magic.rune`, `aud.magic.ritual` | Clear stone chime when casting a Rune; sustained tones during a Ritual | First | |
 | `aud.creature.fernback` | Soft snort and quick rustle when fleeing | First | |
 | `aud.creature.burrtail` | Sniffing and short chitter | First | |
