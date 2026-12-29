@@ -75,4 +75,4 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 
 ## Background
 
-The design builds on the earlier *System Lands: New Frontier* design (the Great System, 11 stats, action-based proficiencies, classes and professions, Valewood, cell-based world structure).
+The design builds on the earlier *System Lands: New Frontier* design (the Great System, 11 stats, action-based proficiencies, classes and professions, Valewood, cell-based world structure). Decision 62 adds Perception as the 12th core stat.

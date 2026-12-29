@@ -11,7 +11,7 @@ A short summary for reading on a phone. This spec still needs your sign-off; not
 
 **The systems.**
 - **World and saves:** play solo, choose presets and rules before creating a world, and keep up to 3 separate worlds. [World setup](#31-session-mode-and-world-setup), [time and weather](#32-time-seasons-and-weather), [exploration](#33-world-movement-and-discovery), [saves](#317-saves).
-- **Growth:** practice actions to grow Paths; there is no generic character level. [Character](#34-character-stats-proficiencies-and-skills), [Paths](#35-paths-and-classes), [quests](#36-titles-notices-and-quests).
+- **Growth:** practice actions to grow Paths; there is no generic character level. There are 12 core stats, including Perception, which decides how well you and others notice things. [Character](#34-character-stats-proficiencies-and-skills), [Paths](#35-paths-and-classes), [quests](#36-titles-notices-and-quests).
 - **Party and combat:** up to 3 people and 1 creature. Fight in first or third person, or command from above and pause to plan. [Party and cameras](#38-party-cameras-and-commands), [combat](#310-on-foot-combat), [creatures](#316-creatures).
 - **Stealth:** watch enemy vision cones from above and keep their notice meter low. Pause to plan an ambush, watch for Barkcutter ambushes on the road, and knock hostile people out instead of fighting, and carry a knocked-out person away. Quiet movement grows a new Stealth proficiency and the first two tiers of a stealth Profession Path. [Stealth](#322-stealth-ambushes-and-knockouts).
 - **Magic:** you are born with one element. This loop has Fire, Water, Earth and Air, with four simple interactions, plus Runes and Rituals. [Magic](#311-magic).
@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–61 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–62 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -79,7 +79,7 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 9. A player can sneak past, knock out, carry or ambush a hostile person and can spot or withstand a road ambush, using only touch or only a controller (§3.22).
 
 ### 1.5 Scope
-**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); core stealth with sightlines, a notice meter, ambushes both ways and knockouts (D56), a Stealth proficiency and the entry tiers of a stealth Profession Path (D57), carrying knocked-out hostile adults (D60), and sight range scaled by each observer's Perception (D61); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air only (D48–D51), and four element interactions (D52); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
+**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); core stealth with sightlines, a notice meter, ambushes both ways and knockouts (D56), a Stealth proficiency and the entry tiers of a stealth Profession Path (D57), carrying knocked-out hostile adults (D60), and sight range scaled by each observer's Perception (D61), which is the 12th core stat, PERCEPTION (D62); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air only (D48–D51), and four element interactions (D52); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
 
 **Immediately next:** F1, the mounted phase, built after the first loop is finished (D16, D45, A33, A34) and described in §6.
 
@@ -204,7 +204,7 @@ At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). Th
 - Every fallen tree across a road is clearable (C04), takes 4 actions and gives 4 wood.
 - Discovery states per cell: Undiscovered, Rumored, Seen from afar, Explored. Entering a cell explores it. Cleared sites change their icon. The party shares one map. Panning never reveals cells. A lookout marks cells within 2 cells as Seen from afar (new).
 - Site loot is created once and persists. Solved mechanisms stay solved.
-- Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. Results are deterministic. No required step depends on a check.
+- Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. Observation checks, including spotting hidden things and road-ambush warning signs, use PERCEPTION (D62): K(PERCEPTION) + Observation − 1. Tracking checks for reading tracks keep WIS. Results are deterministic. No required step depends on a check.
 - Load (R26, R35): C = 30. Capacity = max(20, 30 + 2 × K(STR)). Light ≤ 75% (100% speed); Heavy ≤ 100% (85%, +50% travel Fatigue); Overloaded ≤ 125% (60%, no sprint); above 125% refuse the pickup. Equipped gear counts. Stacks hold 20, arrows 50, durable gear 1. Ground piles hold 4 stacks [fixed]. Tallies weigh nothing.
 - Each cell has one biome. Creature and node definitions list where generation may place them in `spawn_biomes`; hand-placed ones keep their authored spots. A placed creature or object carries only the biome of the cell it is in (R45 §2, R49 §1).
 
@@ -213,11 +213,20 @@ Obstacle definitions carry `blocks_sight` and brush patches `soft_cover` (§3.22
 **Data:** region discovery array, cell deltas (nodes, removed objects, site state, structures, ground piles). **UI:** Map tab, carry bar. **Depends on:** core, saves.
 
 ### 3.4 Character, stats, proficiencies and skills
-*Sources: D23, D32, D38, D46, D57; R01 §7–9 [canon], R05, R34 §2.*
+*Sources: D23, D32, D38, D46, D57, D62; R01 §7–9 [canon], R05, R34 §2.*
 
-**Stats.** IDs in order, prefixed `stat.`: `STR`, `DEX`, `CON`, `WIS`, `INT`, `END`, `CHA`, `VITALITY`, `AGILITY`, `REFLEX`, `WILLPOWER` [fixed]. Effective = Base + Allocated + Path bonus + modifiers. Path bonus is capped at +5 per stat; overflow becomes 1 USP. Modifiers for one stat are clamped to −3..+3. K(x) = x − 5 up to 15, then 10 + (x − 15) / 2, with x at least 1.
+**Stats.** IDs in order, prefixed `stat.`: `STR`, `DEX`, `CON`, `WIS`, `INT`, `END`, `CHA`, `VITALITY`, `AGILITY`, `REFLEX`, `WILLPOWER`, `PERCEPTION` [fixed]. There are 12 core stats (D62) [fixed]; PERCEPTION is appended after the 11 canon stats so their order and IDs stay as they are. Effective = Base + Allocated + Path bonus + modifiers. Path bonus is capped at +5 per stat; overflow becomes 1 USP. Modifiers for one stat are clamped to −3..+3. K(x) = x − 5 up to 15, then 10 + (x − 15) / 2, with x at least 1.
 
-**Creation.** Simple appearance choices; all stats 5 plus 10 free points, with at most 5 in one stat (new cap); one innate trait with 3 rerolls; one innate Magical Aptitude (§3.11). Three one-tap spreads are offered: Fighter (+3 STR, +3 DEX, +2 VIT, +2 CON), Caster (+5 INT, +5 WIS), Scout (+3 AGI, +3 DEX, +2 REF, +2 WIS). Unspent free points stay as free points.
+**Creation.** Simple appearance choices; all 12 stats start at 5, plus 10 free points, with at most 5 in one stat (new cap); one innate trait with 3 rerolls; one innate Magical Aptitude (§3.11). Three one-tap spreads are offered: Fighter (+3 STR, +3 DEX, +2 VIT, +2 CON), Caster (+5 INT, +5 WIS), Scout (+3 AGI, +3 DEX, +2 REF, +2 PER). Unspent free points stay as free points.
+
+**Point budget (D62).** The free points stay at 10 and the per-stat cap at 5, so adding PERCEPTION adds no points to spend. A new character's starting total rises from 65 to 70 only because the new stat starts at 5 like the others (12 × 5 + 10). Named people likewise start at 5 in PERCEPTION and keep their 6 allocated points (§4.3). No innate trait, Magical Aptitude or Race Level changes a stat, and this loop has no race choice or stat growth from use, so none of them touches PERCEPTION. USP and Path stat rewards may go to PERCEPTION like any other stat, within the +5 Path-bonus cap per stat.
+
+**What each stat does.** STR, DEX, CON, INT, END, CHA, VITALITY, AGILITY, REFLEX and WILLPOWER keep the roles in R34 §2. **PERCEPTION (D62)** governs noticing:
+- an observer's sight range and seen-fill rate, through Perception = K(PERCEPTION) + Observation − 1 (§3.22);
+- noticing road-ambush warning signs and every other Observation check: K(PERCEPTION) + Observation − 1 ≥ difficulty (§3.3);
+- spotting hidden things: hidden enemies, through the party's notice meter, and less obvious properties such as `trait.mana_dense`, through Observation (§3.21, §3.22).
+
+**WIS after D62.** Wisdom no longer feeds awareness, Observation checks or road-ambush checks. It keeps the strength of healing (for example Dawn Thread, §4.8), the start of Mana regeneration (§3.11), resistance to burning and poison, and reading tracks with Tracking. The Caster spread keeps its +5 WIS; the Scout spread's +2 WIS moves to +2 PERCEPTION, because the Scout is the noticing build.
 
 Innate traits (new; social only, no stat effect; the `persona.` prefix keeps them apart from `trait.` tags): `persona.patient`, `persona.bold`, `persona.observant`, `persona.genial`. Each unlocks one optional dialogue line in some conversations.
 
@@ -316,7 +325,7 @@ Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of on
 | Seen | Looking | Description or name, visible job or insignia, visible gear, condition word, one public Path |
 | Met | First conversation | Name, job, home, basic Paths, personality, public family |
 | Familiar | 2 familiarity points | Path history, proficiencies, traits, concerns, recruitment reasons |
-| Trusted | 6 points, or joining the party | Full Paths, stats, skills, ties |
+| Trusted | 6 points, or joining the party | Full Paths, stats (all 12, including PERCEPTION), skills, ties |
 
 Familiarity points (new): one meaningful conversation per day +1, finishing their request +2, a trade of 20+ tallies once per day +1. Hostile people show only Seen.
 
@@ -545,7 +554,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 *Sources: D16, D24, D37, D43, D46; R28; A14, A30, A34.*
 
 - Four habitats (§4.2) hold counts and update daily. Generated creatures are placed only in cells whose biome is in their species' `spawn_biomes` list; placed authored creatures keep their authored spots. +1 per species per day below capacity. At most 8 wild creatures are visible. A touched creature gets its own ID. Drops appear once.
-- Compact card for every creature: species, role, state, condition word, observed behavior, food if known, and Perception as a word with its value: **Dull** (−4), **Ordinary** (0), **Sharp** (+2) or **Keen** (+4) (D61, §4.4).
+- Compact card for every creature: species, role, state, condition word, observed behavior, food if known, and Perception as a word with its PERCEPTION stat value: **Dull** (1), **Ordinary** (5), **Sharp** (7) or **Keen** (9) (D61, D62, §4.4).
 - One shared slot for a travelling tamed creature or, from F1, a bought mount (D37) [fixed]. It is separate from the Leadership cap (D46).
 - Taming here covers `bond.tameable` creatures, the Fernback deer and the Greyroot hound. Diet is a query: `mat.produce` for deer, `mat.meat` for hounds, never `use.meal`. Approach by walking slowly, not sprinting. Offer food from the inventory: 2 successes for a deer and 3 for a hound, at least 60 s apart. A hound accepts only when it is alone, has not attacked, and the offering is placed from 4 tiles away. Sprint or combat ends the attempt. Other species show "Cannot be tamed".
 - Orders: Follow, Hold, Retreat, Sneak. Greyroot hounds hear twice as far. Hound (`bond.brawler`) also Guard and an Ambush attack. Deer (`bond.carrier`) also Carry (15 weight, new). Bond 0–3 shown as Wary, Trusting, Loyal, Devoted; +1 per day fed (new). Eats 40 Food Value a day; unfed, it will not Carry or Guard.
@@ -626,7 +635,7 @@ Every kind of content in §4 carries tags from one master registry (D43) [fixed]
 - **Stored instance tags** are limited to 2 per record. In this loop only `trait.mana_dense` on wood is ever stored. `errand.threat` on a robbed cargo is derived from the event's saved cause.
 - **Consumers:** Class scoring and step sources (§3.5), damage types and status limits (§3.10), Rune targets, affinity gating and element interactions (§3.11), recipe inputs, tools, stations and trees (§3.13), prices and merchants (§3.14), event weights (§3.15), diets, taming and orders (§3.16), light, cover and ambush sites (§3.22), stat spreads and understudies (§4.3), and filters (§3.18).
 - **Visibility.** Every tag is `public`, `discoverable` or `internal`, and each visible tag has a player description (R45 §3).
-- **Gradual discovery.** Clients receive only tags for facts the player knows (R45 §4.5). A tree's trait appears on Observation or gathering. An NPC's job tags follow the inspection levels in §3.9, and their element stays hidden until their affinity is known. Each inspected entry with learnable hidden tags shows one **Unknown** marker with the hint "There is more to learn about this.", never a hidden name or count (D55) [fixed]. It disappears when every learnable tag is known; internal tags and secrets never trigger it. Filters, sorting and counts use the same view.
+- **Gradual discovery.** Clients receive only tags for facts the player knows (R45 §4.5). A tree's trait appears on Observation or gathering; an Observation check for a less obvious property uses K(PERCEPTION) + Observation − 1 (D62). An NPC's job tags follow the inspection levels in §3.9, and their element stays hidden until their affinity is known. Each inspected entry with learnable hidden tags shows one **Unknown** marker with the hint "There is more to learn about this.", never a hidden name or count (D55) [fixed]. It disappears when every learnable tag is known; internal tags and secrets never trigger it. Filters, sorting and counts use the same view.
 - **Excluded subjects.** No tag describes morality, ancestry or the nature of the Great System.
 - **Limits.** Tags add no progression by themselves. No required quest step or first-loop Path depends on an element or a rare trait.
 - Proficiencies, factions, groups, Runes, Rituals, stations and statuses carry the tags listed in R45 §8.
@@ -635,17 +644,17 @@ Every kind of content in §4 carries tags from one master registry (D43) [fixed]
 **Data:** registry, alias table, per-definition `tags` and `spawn_biomes`, optional saved `tg`. **UI:** filter chips and labelled chips with descriptions on details. **Depends on:** core.
 
 ### 3.22 Stealth, ambushes and knockouts
-*Sources: D4, D5, D14, D20, D21, D44, D46, D47, D50, D52, D55, D56, D57, D58, D59, D60, D61; R13, R17, R20, R23, R27, R29, R34, R43, R51.*
+*Sources: D4, D5, D14, D20, D21, D44, D46, D47, D50, D52, D55, D56, D57, D58, D59, D60, D61, D62; R13, R17, R20, R23, R27, R29, R34, R43, R51.*
 
-D56 [fixed] puts stealth in the game: sightlines, ambushing and being ambushed, a notice meter, and non-lethal takedowns. D57–D61 [fixed] add a Stealth proficiency and the entry tiers of a stealth Profession Path, confirm the S7 stealth scope and the Calm road-ambush warning, add carrying knocked-out adults, and scale each observer's sight range by its Perception. This section is the first-loop core from R51, changed where D57, D60 and D61 differ from it (§8). Deferred parts are in §1.5. Every number is tunable. No stealth encounter needs an element, a check, or a companion, and no world setting is added.
+D56 [fixed] puts stealth in the game: sightlines, ambushing and being ambushed, a notice meter, and non-lethal takedowns. D57–D62 [fixed] add a Stealth proficiency and the entry tiers of a stealth Profession Path, confirm the S7 stealth scope and the Calm road-ambush warning, add carrying knocked-out adults, scale each observer's sight range by its Perception, and make Perception the 12th core stat. This section is the first-loop core from R51, changed where D57, D60, D61 and D62 differ from it (§8). Deferred parts are in §1.5. Every number is tunable. No stealth encounter needs an element, a check, or a companion, and no world setting is added.
 
 **Detection.** The server applies the same rules to the party, enemies and other NPCs.
 - **Sight:** a **120°** cone in front of the character's facing, never the camera's. At average Perception, range is **8 tiles** by day, dawn and dusk, and **6 tiles** at night or in fog. Each observer's range scales with its Perception (D61, below). Alerted or Searching observers add 2 tiles after that scaling (10, or 7.5, at average Perception), within the 12-tile cap.
-- **Perception (D61).** The game has no Perception stat: the 11 stats are STR, DEX, CON, WIS, INT, END, CHA, VITALITY, AGILITY, REFLEX and WILLPOWER. An observer's Perception is its existing awareness value, **Perception = K(WIS) + Observation − 1**; an unlearned Observation counts as 1, so WIS 5 with Observation 1 gives 0, the average. Creatures have no stats or proficiencies for this and use the typed `perception` value on their definition (§4.4).
+- **Perception (D61, D62).** Perception is the 12th core stat, `stat.PERCEPTION` (§3.4). A person's Perception is **Perception = K(PERCEPTION) + Observation − 1**; an unlearned Observation counts as 1, so PERCEPTION 5 with Observation 1 gives 0, the average. This replaces the D61 reading from WIS. A creature uses its PERCEPTION stat from its definition (§4.4), with no Observation added: Perception = K(PERCEPTION), so Dull 1 gives −4, Ordinary 5 gives 0, Sharp 7 gives +2 and Keen 9 gives +4, the same values as before.
   - Perception factor = clamp(0.75, 1.25, 1 + 0.025 × Perception). Each point changes range by 2.5%, so ±10 reaches the ±25% bounds.
   - Range = min(**12**, base × Perception factor + alert bonus). Base is 8 by day, dawn and dusk, or 6 at night or in fog unless the target is lit. Alert bonus is 2 for an Alerted or Searching observer, otherwise 0.
   - Examples: Perception 0 gives 8 by day and 6 at night; +4 gives 8.8 and 6.6; +10 or more gives 10 and 7.5; −4 gives 7.2 and 5.4; −10 or less gives 6 and 4.5. An Alerted observer at +10 reaches 12 by day, the cap, and 9.5 at night.
-  - Perception scales cone reach and, through the existing skill multiplier below, the seen fill rate. It does not change the 120° angle, close awareness (1.5 tiles), soft cover (2 tiles), hearing, or the road-ambush Observation checks.
+  - Perception scales cone reach and, through the existing skill multiplier below, the seen fill rate. It does not change the 120° angle, close awareness (1.5 tiles), soft cover (2 tiles), hearing, or the road-ambush Observation checks, which use the checker's own Perception separately (below).
 - Characters more than 2 tiles apart vertically cannot see each other.
 - **Close awareness:** within 1.5 tiles, an observer notices a target in any direction with a clear line. A sneaking or still target inside the rear 120° is exempt, which allows an approach from behind.
 - **Solid blockers:** standing trees, rocks, walls, closed doors and other obstacles whose definition sets `blocks_sight`. Low fences and fallen road trees do not block sight; nor do water, fords or characters. A line through the shared corner of two blocking tiles is blocked.
@@ -670,7 +679,7 @@ D56 [fixed] puts stealth in the game: sightlines, ambushing and being ambushed, 
 
 **Notice meter.** Each observer keeps a 0–100 meter for up to 4 opposing targets.
 - Seen fill per second = (20 + 60 × (1 − distance ÷ range)) × movement × skill.
-- Skill = clamp(0.70, 1.30, 1 + 0.03 × (awareness − concealment)). Awareness = K(WIS) + Observation − 1, the observer's Perception (D61); a creature uses its `perception` value instead. Concealment = **0.7 × K(AGILITY) + 0.3 × K(DEX)** + Stealth − 1 while sneaking or still, otherwise 0 (D57). An unlearned proficiency counts as 1. Agility therefore counts for 70% of the stat part and Dexterity for 30%.
+- Skill = clamp(0.70, 1.30, 1 + 0.03 × (awareness − concealment)). Awareness is the observer's Perception (D61, D62): K(PERCEPTION) + Observation − 1 for a person, or K(PERCEPTION) for a creature. Concealment = **0.7 × K(AGILITY) + 0.3 × K(DEX)** + Stealth − 1 while sneaking or still, otherwise 0 (D57). An unlearned proficiency counts as 1. Agility therefore counts for 70% of the stat part and Dexterity for 30%.
 - **Net detection (D57, D61).** Seen fill per second = (20 + 60 × (1 − distance ÷ range)) × movement × skill, with range and skill as above. Both multipliers are clamped, so neither side runs away: range stays between 75% and 125% of base and at most 12 tiles, and skill stays between ×0.70 and ×1.30. Stealth never shrinks the observer's range; it only slows the fill and, while sneaking, the noise.
 - Examples at 4 tiles by day, with Perception 0 and Stealth 1 unless stated: walking fills in 2 s and sneaking in about 3.3 s. Against a Perception +10 observer, range is 10, so the same 4 tiles fills faster: walking about 1.8 s and sneaking about 3.0 s. A sneaking target with Stealth 5 and AGILITY 8, DEX 6 (concealment 0.7 × 3 + 0.3 × 1 + 4 = 6.4) against Perception 0 gives skill 0.81, so sneaking fills in about 4.1 s. The best case for the target, skill 0.70, takes about 4.8 s; the worst, skill 1.30, about 2.6 s.
 - Sight and sound in one tick use only the larger increase. Sound alone stops at 80 unless it is an attack.
@@ -720,7 +729,7 @@ D56 [fixed] puts stealth in the game: sightlines, ambushing and being ambushed, 
 
 **Barkcutter road ambushes.** `event.vw.road_ambush` (§4.6) places existing generated outlaws (§4.3) at one of the ambush sites in §4.2, at least 20 tiles from the party and out of sight.
 - Two physical signs lie 16 and 8 tiles before the site on each approach: scattered cart goods and a split-axe marker or cut branches. Any player can examine them. They never appear without an ambush.
-- The first time the nearest member comes within each distance, every conscious person checks K(WIS) + Observation − 1. At night or in fog, a member needs a clear line to a sign.
+- The first time the nearest member comes within each distance, every conscious person checks K(PERCEPTION) + Observation − 1 (D62). At night or in fog, a member needs a clear line to a sign.
 
 | Distance | Difficulty | Success |
 | --- | --- | --- |
@@ -799,7 +808,7 @@ While paused in direct control, X opens Orders. Each character keeps their own s
 - Test distance and height, then cone, then walk the tile grid. Raycasts are only for blockers the grid cannot hold. Footsteps merge into one noise per mover every 0.2 s. Two non-party NPCs check each other only during an event within 16 tiles of the party. Attacks always test sight at impact.
 - Client cones ≤ 0.3 ms per frame, 12 rays each, rebuilt at up to 5 Hz on phone and 10 Hz on Xbox, at most 2 rebuilds per frame, with no added lights. Meters are sent at up to 5 Hz for known watchers only.
 - **Downgrade:** after 1 s over budget, show 2 cones and drop distant observers to 1 Hz; after 2 s more, drop idle peaceful observers to 2.5 Hz. Restore a level after 5 s under 2.5 ms of AI. Ranges, fill rates and witness rules never change, and both sides of an encounter keep equal rates. Perception scaling (D61) is part of the rules, not a downgrade step.
-- **Per-observer values (D61)** are cheap: each observer's Perception factor is computed once and recomputed only when its WIS, Observation or creature definition changes, and each sneaking target's concealment is cached the same way. Each pair then costs one multiply for range, the same as a fixed range. The §3.1 population and creature caps stay as they are.
+- **Per-observer values (D61)** are cheap: each observer's Perception factor is computed once and recomputed only when its PERCEPTION, Observation or creature definition changes, and each sneaking target's concealment is cached the same way. Each pair then costs one multiply for range, the same as a fixed range. The §3.1 population and creature caps stay as they are.
 
 **Data:** active meters, pending calls, ambush plans, knockout timers, who carries whom, encounter memory, ambush cooldown, paid practice (§5.3). **UI:** exposure label, meters, cones, ambush planner, Pick up and Set down, carrying label. **Depends on:** world, time, party, combat, crime.
 
@@ -867,7 +876,7 @@ Ages and kits are new. Every recruit has Health and stats from the same formulas
 | `npc.brenna_hollis` | Brenna Hollis | 35 | General trader (new) | Hollis household | −2 anchor | `job.merchant`: `role: social`; `civic: vendor`; `form: trade` |
 | `npc.corin_osk` | Corin Osk | 41 | Healer (new) | Osk household | −2 anchor | `job.healer`: `role: support`; `form: treat`; `civic: healer, vendor` |
 
-Named people start at 5 in every stat plus 6 allocated points: +3 in two stats that fit their work. Check job tags in this order: `role.combat` or `role.defense` gives STR or DEX and VIT; `form.trade` gives CHA and WIS; otherwise WIS and END. Every person also has `kind.person` and the Age tag for their life stage. Anyone without a listed Path has one matching Path at Tier I, or Tier II if over 35. Those without a listed weapon carry a stone knife.
+Named people start at 5 in every stat, PERCEPTION included, plus 6 allocated points: +3 in two stats that fit their work. Check job tags in this order: `role.combat` or `role.defense` gives STR or DEX and VIT; `form.trade` gives CHA and WIS; otherwise WIS and END. Every person also has `kind.person` and the Age tag for their life stage. Anyone without a listed Path has one matching Path at Tier I, or Tier II if over 35. Those without a listed weapon carry a stone knife.
 
 Generated: the captor and the second scavenger use `tpl.npc.barkcutter` (`job.outlaw`: `disc: martial`; `role: combat`; `civic: outlaw`), and `tpl.npc.hire` is a generated hire at Asterisk (`job.hire`: `disc: martial`; `role: combat`). The travelling trader uses `job.merchant`. Other generated adults use `job.villager` (`role: noncombat, production`) or one of farmer, builder, herbalist, collector and trader. Seven generated adults fill fixed roles: four outlaws (one is the captor, one the scavenger; once freed from a quest or event, any of the four can join a road ambush), two hires and the travelling trader. The rest form households in Asterisk (40%) and Mossel Rest (60%), about three adults aged 20–50 for each child aged 2–15. Names come from the Eldenrow, Tamsen and Orrin rows of R37 §7, skipping authored full names.
 
@@ -889,7 +898,7 @@ Values not in R34 §8 are new. Other stats are 5. A tamed hound fights with the 
 
 Stealth fields (typed, not tags): both hound definitions set `hearing = 2`; all others 1. Only `tpl.npc.barkcutter` sets `can_knock_out`. Creatures cannot be knocked out.
 
-Perception (typed, D61), shown on the compact card: Fernback deer `perception = 4` (Keen); Greyroot hound `2` (Sharp); lone hound, Mossbell and Barkcutter `0` (Ordinary); Hearth sheep `−4` (Dull). People do not use this field; their Perception is K(WIS) + Observation − 1 (§3.22).
+PERCEPTION (the stat, D62), shown on the compact card as a band word with its stat value: Fernback deer PERCEPTION 9 (Keen); Greyroot hound 7 (Sharp); lone hound and Mossbell 5 (Ordinary); Hearth sheep 1 (Dull). A creature's Perception for detection is K(PERCEPTION), which gives +4, +2, 0, 0 and −4 as under D61. Barkcutters and other people use their own PERCEPTION stat and Observation: Perception = K(PERCEPTION) + Observation − 1 (§3.22).
 ### 4.5 Items, nodes and recipes
 Item IDs are `item.<key>` and recipe IDs `recipe.<key>`. One output unless noted. Self repair uses 1 unit of raw material matching the gear's Material tag: stone for the knife, axe and pick; fiber for the fiber wrap and rain cape; hide for the bedroll; otherwise wood, including the hide vest.
 
@@ -1166,7 +1175,7 @@ root: { schema=1, content, gen_world, gen_npc, topology, world_id, owner, lock, 
 header:   { seed, sim_seconds, next_id, settings }
 rng:      { combat, storyteller, weather, life, loot }
 player:   { controlled_id, leadership_granted, aging_anchor, guidance, lessons, flags }
-characters: { [id] = { kind, pos, cell, state, cond{hp,fat,mana,sat}, stats, usp,
+characters: { [id] = { kind, pos, cell, state, cond{hp,fat,mana,sat}, stats /* 12 incl. PERCEPTION */, usp,
               prof, skills, paths, titles, wound, injury, affinity, runes,
               job, home, recruit, loyalty, know, trait, tg? } }
 lineages: { [id] = { p1, p2, adopt, age0, day0, died } }
@@ -1180,13 +1189,13 @@ stealth{ watchers[]{obs, tgt, meter, st, last, t}, calls[], plan?, sneak[], ko{ 
          carry{ [carrier]=carried }, met[], spared[], paid[], ambush{cooldown, known} }   // omitted when empty
 businesses={}, colonies={}, migration_recovery={}
 ```
-Player age uses a stored accumulated age plus the day counting resumed. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
+Player age uses a stored accumulated age plus the day counting resumed. `stats` holds the 12 core stats (D62). A record with no PERCEPTION entry loads it at 5, the starting value, so saves written before D62 still load. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
 
 `tg` is an optional sorted list of at most 2 instance tag IDs, omitted when empty (R45 §5). The schema also allows it on cell deltas, though this loop writes it only on item stacks. `affinity` holds one of the IDs in §3.11. Type, derived and seed-generated tags are never written. The load step applies registry aliases before validation. Stacks with different `tg` stay apart.
 
 `stealth` holds only active records and at most 4 KB. When full, the oldest one-day encounter memories go first and no new idle watchers are added; knockouts, plans and cooldowns stay. `met` keeps at most 8 memories and `paid` the last 32 rewarded stealth events. `carry` holds at most one entry per carrier, a few dozen bytes in all, inside the same 4 KB. The road ambush itself is an entry in `events`. Missing means empty, so older test saves still load. Visibility, cones, noises and Steam are not saved. After loading, restored enemies wait 2 s before a new attack.
 
-**Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, 200 tagged records × 0.06 = 12, stealth 4, total 175 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe below 400 KB. The real mana-dense entry is 26 bytes, so 200 separate stacks add 5.2 KB (168.2 KB total); the 12 KB allowance is the planning figure from R49 §4.
+**Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, 200 tagged records × 0.06 = 12, stealth 4, PERCEPTION about 1.5 (D62: one more stat entry of about 18 bytes on each of up to about 80 character records), total 176.5 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe below 400 KB. The real mana-dense entry is 26 bytes, so 200 separate stacks add 5.2 KB (168.2 KB total); the 12 KB allowance is the planning figure from R49 §4.
 
 **Later save sizes (R41 §5, R49 §4).** Adding the same 12 KB takes R41's middle stage, a larger Valewood with neighboring regions, from 389.5 KB to **401.5 KB**, over the 400 KB inline limit. That stage therefore writes in R41's split layout instead of trimming history: core state 51 KB (party 9, global 20, events 10, tags 12), lineage and population 250.5 KB (NPCs 170, lineage 62.5, groups 18), and regional cells 100 KB, each under the 500 KB section target and published through one root commit. The build that first allows worlds of that size must add split writes and measure them. This loop stays under 200 KB and needs only the existing reader for split envelopes.
 
@@ -1266,7 +1275,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B027 | S3 | Terrain and prop rendering | `srv/terrain`, `srv/props`, `cli/render/occlusion` |
 | B028 | S3 | Discovery and deltas | `sim/discovery`, `sim/deltas`, `t/discovery_spec` |
 | B029 | S3 | Interior test and wiring | `data/cells/test_interior`, `srv/wiring_world` |
-| B030 | S4 | Stats and derived values | `sys/stats`, `data/stats`, `t/stats_spec` |
+| B030 | S4 | Stats and derived values, including PERCEPTION as the 12th stat (D62) | `sys/stats`, `data/stats`, `t/stats_spec` |
 | B031 | S4 | Damage, direct-hit and rolled-hit formulas | `sim/combat/formula`, `sim/combat/status`, `t/formula_spec` |
 | B032 | S4 | Actions, encounters, downing | `sim/combat/actions`, `sim/combat/encounter`, `t/encounter_spec` |
 | B033 | S4 | Stances and companion AI | `sim/ai/companion`, `sim/ai/targeting`, `t/companion_spec` |
@@ -1326,10 +1335,12 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B130 | M1 | Stealth proficiency, practice events and noise scaling | `sys/proficiencies`, `data/proficiencies`, `t/stealth_prof_spec` |
 | B131 | M1 | Path of the Quiet Step, Tiers I–II, with the Tier III hold | `data/paths/profession`, `sys/paths`, `t/quiet_step_spec` |
 | B077 | M3 | Character creation | `sys/creation`, `ui/creation`, `srv/wiring_opening` |
-| B132 | M3 | Perception-scaled sight range and creature Perception on the compact card | `sim/stealth/sight`, `data/creatures`, `ui/creaturecard` |
+| B132 | M3 | Perception-scaled sight range and creature PERCEPTION band on the compact card | `sim/stealth/sight`, `data/creatures`, `ui/creaturecard` |
 | B133 | M3 | Carrying and setting down knocked-out people | `sim/stealth/carry`, `sim/movement`, `t/carry_spec` |
 | B134 | M3 | Carry controls, prompts and carrying label | `ui/stealth`, `cli/input/bindings` |
 | B135 | M3 | Carry save field and reload while carrying | `sim/stealth/save`, `shared/schema/save`, `t/stealth_save_spec` |
+| B136 | S4 | PERCEPTION as the 12th stat: creation with 10 free points, Scout spread +2 PERCEPTION, Status and Trusted inspect showing 12 stats, save default of 5 for a missing PERCEPTION (D62) | `sys/stats`, `ui/status`, `shared/save/migrate` |
+| B137 | M3 | Observation and road-ambush checks read PERCEPTION instead of WIS; creature PERCEPTION stat values (D62) | `sim/stealth/road_ambush`, `data/creatures`, `t/road_ambush_spec` |
 | B078 | S7 | Slice scenario and checks | `t/slice_spec`, `srv/perf_probe` |
 | B127 | S7 | S7 stealth scenarios | `data/test_stealth`, `srv/test_stealth` |
 | B079 | M4 | Prices and trade | `sim/economy/price`, `sim/economy/trade`, `t/trade_spec` |
@@ -1373,7 +1384,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B113 | M9 | Full-loop and balance runs | `t/loop_spec`, `tools/sim-runner/balance` |
 | B114 | M9 | Cross-check suite | `t/decisions_spec`, `tools/sim-runner/main` |
 
-Total: 135 items, 7 of them for tags and 19 for stealth. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
+Total: 137 items, 7 of them for tags and 21 for stealth or Perception. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ## 7. Risks and open questions
 
@@ -1406,12 +1417,13 @@ Total: 135 items, 7 of them for tags and 19 for stealth. B115 onward keep their 
 ### 7.2 Open questions and testing defaults
 No open questions remain from the previous list. The earlier answers are decisions 49–55, and core stealth is decision 56, in [vision §5](../vision.md#5-decisions--owner-2026-12-28). This spec as a whole still awaits the owner's sign-off.
 
-The owner answered the four questions from R51 §10 on 2026-12-28, recorded as decisions 57–60, and added decision 61:
+The owner answered the four questions from R51 §10 on 2026-12-28, recorded as decisions 57–60, and added decisions 61 and 62:
 - Quiet movement grows a new Stealth proficiency and the entry tiers (I and II) of a dedicated stealth Profession Path, with Agility primary and Dexterity secondary (D57).
 - S7 holds the stealth rescue and an optional road-ambush test (D58).
 - Calm replaces road ambushes with a minor roadside warning with one Barkcutter (D59).
 - Carrying knocked-out people is in the first loop, for any adult the player can knock out (D60).
 - Each observer's sight range scales with its Perception (D61).
+- Perception is the 12th core stat, PERCEPTION (D62).
 
 Still open for later phases: whether lethal takedowns and knockouts of peaceful NPCs are ever added. Nothing in this loop depends on the answer.
 
@@ -1427,6 +1439,7 @@ The following defaults were taken and will be checked and tuned in testing. They
 | Stealth tuning | Sight, meter rates, +20% opener, ambush checks of 10/5/0 and a 60 s knockout | §3.22; S4, S7, M9 |
 | Stealth growth and carrying | 70/30 Agility/Dexterity weighting, −0.05 tile sneak noise per Stealth level, 0.75-tile floor, and carrying at 1.5 tiles/s | §3.22; M1, M3, S7 |
 | Perception scaling | 2.5% range per Perception point, ±25% bounds and a 12-tile cap | §3.22; S4, S7, M9 |
+| Perception stat values | Creature bands Dull 1, Ordinary 5, Sharp 7, Keen 9; 10 free points at creation unchanged | §3.4, §4.4; S4, M3 |
 
 ## 8. Decision cross-check
 | D | Where | D | Where |
@@ -1461,7 +1474,7 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 52 | §1.5, §3.11, §4.8, §6, §3.22 | 56 | §1.5, §3.22, §4.6, §4.10, §6 |
 | 57 | §1.5, §3.4, §3.5, §3.21, §3.22, §4.7, §6.1 M1 | 60 | §1.5, §3.22, §5.3, §6.1 M3 |
 | 58 | §4.10, §6.1 S7 | 61 | §3.2, §3.15, §3.16, §3.22, §4.4, §5.4 |
-| 59 | §3.22, §4.6 | | |
+| 59 | §3.22, §4.6 | 62 | §1.5, §3.3, §3.4, §3.9, §3.16, §3.21, §3.22, §4.3, §4.4, §5.3, §6.2 |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1492,6 +1505,7 @@ Conflicts found while writing and how they were settled:
 - **Quiet movement and Tracking.** R51 reused Tracking and added no Path. D57 adds the Stealth proficiency and the Path of the Quiet Step, so Tracking returns to reading tracks only.
 - **Partial Path.** D57 limits the first loop to the Path's entry tiers. Tiers I and II follow the Basic reward curve, and progress holds at the Tier III threshold, as gated Tiers already do (§3.5). The Path cannot reach Tier III here, so it cannot unlock the dedicated Profession slot in this loop.
 - **Carrying.** R51 deferred carrying. D60 adds it for any adult the player can knock out, which in this loop means hostile adults. Dedicated hide spots stay deferred; existing soft cover still hides a person set down in it.
-- **Perception.** D61 asks for each observer's Perception. No Perception stat exists among the 11 stats, so Perception is the existing awareness value, K(WIS) + Observation − 1, and creatures get a typed `perception` value. Range and fill are both clamped, so Perception and Stealth cannot stack without limit.
+- **Perception.** D61 asks for each observer's Perception. It was first read from the awareness value, K(WIS) + Observation − 1, with a typed `perception` value for creatures. Range and fill are both clamped, so Perception and Stealth cannot stack without limit.
+- **Perception stat.** D62 makes Perception the 12th core stat and replaces that derived value with K(PERCEPTION) + Observation − 1. This adds a stat to the 11 stats of the signed-off Path canon (R01 §7.1, "No new stats") and of the original audit; the owner decision wins, and the canon stat order and IDs are kept, with PERCEPTION appended. The research reports still say 11 stats and are read as superseded on this point. Creature bands keep their detection values by mapping Dull, Ordinary, Sharp and Keen to PERCEPTION 1, 5, 7 and 9, since a creature adds no Observation. Moving Observation checks from WIS to PERCEPTION leaves WIS with healing, Mana regeneration, burning and poison resistance, and Tracking. The free-point budget stays at 10, so no character gains points to spend.
 
-Rechecked against D1–D61 after adding decisions 57–61. No remaining conflict was found.
+Rechecked against D1–D62 after adding decision 62. No remaining conflict was found.

@@ -1,5 +1,7 @@
 # 51 — Stealth, sightlines, ambushes, detection and non-lethal takedowns
 
+> **Decisions 61 and 62 (owner, 2026-12-28):** each observer's sight range scales with its Perception, and Perception is the 12th core stat, `PERCEPTION`. Where this report reads observer awareness or the road-ambush Observation checks as K(WIS) + Observation − 1, the [first-loop spec §3.22](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts) now uses K(PERCEPTION) + Observation − 1.
+
 **Target file:** `docs/research/51-stealth-ambush-detection.md`
 **Scope:** System Lands (RBX) only.
 **Status:** **Adopted in part (2026-12-28).** Decision 56 in [vision §5](../vision.md#5-decisions--owner-2026-12-28) puts stealth in the game and core stealth from this report in the first loop. The details remain proposals pending owner sign-off of the [first-loop spec](../design/first-loop-spec.md#322-stealth-ambushes-and-knockouts), whose §3.22 and §8 win where they differ.

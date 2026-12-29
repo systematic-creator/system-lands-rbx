@@ -1,5 +1,7 @@
 # 01 — Unified Path + Class + Profession System (v1 Canon)
 
+> **Decision 62 (owner, 2026-12-28):** Perception (stat ID `PERCEPTION`) is the 12th core stat. Where this document lists 11 stats or derives awareness or Observation checks from WIS, [vision §5](../vision.md#5-decisions--owner-2026-12-28) and the [first-loop spec §3.4](../design/first-loop-spec.md#34-character-stats-proficiencies-and-skills) now govern: the 12 stats are STR, DEX, CON, WIS, INT, END, CHA, VITALITY, AGILITY, REFLEX, WILLPOWER and PERCEPTION, and a person's Perception = K(PERCEPTION) + Observation − 1.
+
 **Status:** **v1 Canon (Owner Signed Off 2026-12-28).** The owner signed off the decisions recorded in section 13, which are locked canon for System Lands (RBX). Values marked **tunable default** remain open for balancing, especially proficiency caps and milestone levels, step thresholds, Insight amounts, and individual reward magnitudes. No game code exists yet.
 
 **Related signed-off canon (2026-12-28):** Combat is **real-time with tactical pause**, matching 3D overhead command that zooms into first- or third-person direct control. Gareth Ashwood joins as a **temporary teammate in the tutorial** and does **not** permanently join until his **personal quest** is fulfilled. See [05 — Original System Lands audit](05-original-system-lands-audit.md).

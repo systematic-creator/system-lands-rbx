@@ -1,5 +1,7 @@
 # 44 — Cross-document consistency audit
 
+> **Decision 62 (owner, 2026-12-28):** Perception (stat ID `PERCEPTION`) is the 12th core stat. Where this document lists 11 stats or derives awareness or Observation checks from WIS, [vision §5](../vision.md#5-decisions--owner-2026-12-28) and the [first-loop spec §3.4](../design/first-loop-spec.md#34-character-stats-proficiencies-and-skills) now govern: the 12 stats are STR, DEX, CON, WIS, INT, END, CHA, VITALITY, AGILITY, REFLEX, WILLPOWER and PERCEPTION, and a person's Perception = K(PERCEPTION) + Observation − 1.
+
 **Target file:** `docs/research/44-cross-document-consistency-audit.md`
 **Scope:** System Lands (RBX) only.
 **Status:** **This entire report is a proposal pending owner sign-off.** Every new name, rule, value, classification, resolution, and glossary entry below is a **proposal** pending owner sign-off. Owner decisions in [docs/vision.md §5](../vision.md#5-decisions--owner-2026-12-28) remain the authority.
