@@ -63,6 +63,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 7 | Offline businesses | **Businesses stop while the player is offline.** There is no offline progress. |
 | 8 | Quest delivery | **Authored stories are mixed with quests generated from real world events.** |
 | 9 | Region gating | **Regions use soft gates** (danger and terrain), not hard locks. |
+| 10 | NPC lives and recruitment | **Every NPC and character has its own LitRPG status menu and a simulated life**, which can be outlined by the Paths they have taken and completed. **In most cases where it is viable, NPCs can be recruited in varying ways.** Recruitment depends on the NPC's circumstances. For example, a farmer will not leave his wife, house, and steady job to become an adventurer, but if his wife is killed or his situation changes, he may become interested in being recruited. |
 
 ## 6. Relationship to existing canon
 
@@ -77,6 +78,7 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | Risk | Concern | Planned response |
 | --- | --- | --- |
 | **NPC count and pathfinding on Roblox servers** | A kingdom with several settlements, full of scheduled NPCs, can exceed what Roblox server NPC counts and pathfinding can support. | Plan for **off-screen / abstract simulation** of distant NPCs and settlements, showing full detail only near the player. This extends the off-chunk abstract simulation described in [04 — Roblox technical research](research/04-roblox-camera-controls-streaming.md) and must still preserve physical material accounting. |
+| **Cost of simulating every NPC life** | Fully simulating every NPC's life is too heavy for Roblox phones and exceeds DataStore limits. | Generate each NPC's history and Paths from a seed when the player first meets or inspects that NPC. Keep detailed updates only for NPCs near the player or relevant to the player. Give distant NPCs occasional abstract life events (death, job loss, marriage, raids) that can change whether they can be recruited. Use the tiered simulation in [12 — NPC and party AI off-screen simulation](research/12-npc-party-ai-offscreen-simulation.md), building on [15 — Companions, recruitment, and relationships](research/15-companions-recruitment-relationships.md). This is a technical proposal, not a separate owner decision. |
 | **Phone and Xbox performance** | A large open world, three camera views, top-down troop controls, and busy settlements put pressure on memory, frame rate, and readability, especially on phones. | Design and verify the controls and performance on real phones and Xbox, not only in headless tests. |
 | **Overall scope** | The full vision combines adventuring, crime, businesses, and colonies growing into kingdoms, which is far more than one first release can deliver. | **Ship one loop first:** adventuring with a small party. Add the other play styles afterward. |
 
