@@ -48,6 +48,19 @@ The campfire at the first camp calls these with the acting member's ID. Return `
 | `treat(who)` | Uses a bandage to heal, or turns 2 fiber into a bandage |
 | `rest(who)` | Restores Health and clears Fatigue |
 
+`fieldHeal(healer, target, apply)` is optional. Return whether `healer` can heal `target` in a fight, and do it when `apply` is true. The default uses one bandage from the healer for 25% of maximum Health.
+
+## `jobs` (B141, settlement work)
+
+`st.extra.autonomy` (from `shared/api/autonomy.luau`) holds each member's settings. The pure model is `shared/sim/work/routine.luau`: `order(work)`, `slot(day, hour)` and `choose(work, day, hour, available)`. Jobs are `gather`, `craft`, `cook`, `guard`, `train` and `rest`.
+
+| Function | Meaning |
+| --- | --- |
+| `available(who, job) -> boolean` | Whether that job has work for this member now. Default false |
+| `run(who, mode, job?)` | Called twice a second for every party member. `mode` is `"work"` (with `job`), `"free"`, `"sleep"`, or nil when the member should not be doing settlement work |
+
+`run` is repeated, so the provider keeps its own state and starts or stops only on a change. On nil it must release the member. `st.extra.autonomy.plan(who)` returns the same mode and job on demand, and `inSettlement(member)` may be replaced. Once a `jobs` provider exists, the screen drops its "later version" note. Direct orders must still win, and a member at work needs to stop following the leader.
+
 ## `society` (M4)
 
 | Function | Default |

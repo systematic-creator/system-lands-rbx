@@ -141,7 +141,7 @@ Open **Orders → Test fights** to start a fight. The first fight hands out test
 4. Start **Hound pack** or **Barkcutters** (3 against 4) and win. Barkcutters surrender instead of falling.
 5. In a fight, choose **Test fights → Down an ally**. Walk next to them and tap **Interact** to revive, or let the other ally do it.
 6. Harvest a tree, then choose **Test fights → Wipe party**. You should wake at the start with 30% health. Walk back and recover your pack.
-7. In top-down, pause, tap an enemy to order an attack, then resume. Ordered attacks can miss. Try **Orders → Stance**, **Retreat** and **Revive**.
+7. In top-down, pause, tap an enemy to order an attack, then resume. Ordered attacks can miss. Try **Orders → Companion behavior**, **Retreat** and **Revive**.
 8. Save and quit during a fight. After continuing, the fight is still on and enemies wait 2 seconds.
 9. Turn on **Test fights → Stress crowd**, fight a pack, and record FPS and memory. The banner outside combat shows full + reduced rigs (at most 24 + 24).
 
@@ -278,3 +278,22 @@ Start a **new world**. Older saves keep the test world. The tracked goal and its
 
 1. Repeat the steps above. A interacts and chooses, B goes back.
 2. Tap D-pad up for the System menu and use LB/RB to reach the Journal.
+
+# M3 companion behavior (B138–B140)
+
+Presets replace the old stances. Use a world with at least two party members. Settlement work can be set up and saved, but companions do not carry it out yet (B141).
+
+## Android phone (touch)
+
+1. Tap **Orders → Companion behavior**. The same screen is in **Menu**. Tap the name row to switch member.
+2. Choose **Defensive**, then **Rule 1 → Attack the leader's target** and **Rule 2 → Fall back under 25%**.
+3. Start **Orders → Test fights → Hound pack**. The companion should stay close until you attack, then go for your target.
+4. Give a companion two bandages and choose **Support**. In a fight, "bandages" shows when someone drops below half Health.
+5. Choose **Stealthy** and walk near an unaware enemy. The companion should sneak, and stand up again when you leave.
+6. Open the **Settlement** tab. Turn work on, tap a job to cycle its priority, tap a time block and try a ready-made schedule.
+7. **Save and quit** and continue. All choices remain.
+
+## Xbox (controller)
+
+1. Open the screen with RT → **Companion behavior**, or hold D-pad up for the game menu.
+2. D-pad moves, A chooses, B goes back, LB/RB change tab and LT/RT change member. Repeat the steps above.

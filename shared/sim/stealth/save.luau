@@ -64,7 +64,7 @@ function save.write(arena: any, out: any): any
 		if f.carrying then
 			held[f.id] = f.carrying
 		end
-		if f.side == "party" and f.mover.sneaking then
+		if f.side == "party" and f.mover.sneaking and not f.autoSneak then
 			table.insert(sneak, f.id)
 		end
 		if f.spared then

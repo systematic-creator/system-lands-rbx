@@ -24,11 +24,11 @@ local function engaged(_arena: any): (any) -> boolean
 end
 
 -- Closes in and attacks with a rolled strike.
-function companion.engage(arena: any, f: any, t: any, dt: number, mayMove: boolean)
+function companion.engage(arena: any, f: any, t: any, dt: number, mayMove: boolean, guard: boolean?)
 	if targeting.inReach(arena, f, t) then
 		movement.stop(f.mover)
 		actions.face(f, t.mover.x, t.mover.z)
-		if f.stance == "Guard" and t.act and t.act.target == f.id and not f.act then
+		if (guard or f.stance == "Guard") and t.act and t.act.target == f.id and not f.act then
 			f.blocking = true
 			return
 		end
@@ -71,6 +71,8 @@ local function downedAlly(arena: any, f: any): any
 	end
 	return nil
 end
+
+companion.downedAlly = downedAlly
 
 -- Automatic behaviour in combat. Returns false when the fighter has nothing to do.
 function companion.step(arena: any, f: any, leader: any, dt: number): boolean

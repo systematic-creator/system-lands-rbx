@@ -20,6 +20,8 @@ local dialogue = require(ui.dialogue)
 local map = require(ui.map)
 local stealth = require(ui.stealth)
 local ambush = require(ui.ambush)
+local behavior = require(ui.behavior)
+local autonomyData = require(Shared.data.autonomy)
 local cones = require(script.Parent.render.cones)
 
 local wiring = {}
@@ -62,6 +64,7 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	local askedAt = 0
 	local wantInspect = false
 	local wantPick = false
+	local wantBehavior = false
 
 	ctx.request = function(kind: string, id: string?)
 		if kind == "inspect" then
@@ -130,6 +133,10 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	api.move, api.confirm, api.tab = w.move, w.confirm, w.tab
 	function api.member(d: number)
 		local e = nav.top(n)
+		if e and e.kind == "behavior" and ctx.sheets.behavior then
+			cycle("behavior", ctx.sheets.behavior.id, d)
+			return
+		end
 		if not e or e.kind ~= "system" then
 			return
 		end
@@ -192,6 +199,10 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 	function api.ambush()
 		ctx.sheets.ambush = nil
 		ctx.request("ambush")
+	end
+	function api.behavior(id: string?)
+		wantBehavior = true
+		ctx.request("behavior", id)
 	end
 	function api.inspect()
 		ctx.request("nearby")
@@ -260,7 +271,7 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		end
 	end
 	function api.failed(reason: string)
-		wantInspect, wantPick = false, false
+		wantInspect, wantPick, wantBehavior = false, false, false
 		if nav.isOpen(n) then
 			w.flash(reason)
 		end
@@ -312,6 +323,13 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 			return
 		end
 		ctx.sheets[kind] = body
+		if kind == "behavior" and wantBehavior then
+			wantBehavior = false
+			nav.push(n, "behavior", function(entry)
+				return behavior.screen(ctx, entry, autonomyData)
+			end)
+			return
+		end
 		if kind == "dialogue" then
 			if body.closed then
 				nav.drop(n, "dialogue")
@@ -365,7 +383,7 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		table.clear(ctx.filters)
 		table.clear(log)
 		ctx.goods, asked, view.selected = nil, nil, nil
-		wantInspect, wantPick = false, false
+		wantInspect, wantPick, wantBehavior = false, false, false
 		cones.apply(view, {}, "third", "")
 		n.changed()
 	end

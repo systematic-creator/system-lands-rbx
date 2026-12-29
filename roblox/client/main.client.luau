@@ -122,6 +122,9 @@ local function entry(label: string, fn: () -> ()): any
 end
 panel.extra = function()
 	return {
+		entry("Companion behavior", function()
+			menus.behavior()
+		end),
 		entry("World rules", menus.rules),
 		entry("Settings", menus.settings),
 		entry("Field Guide", menus.guide),
@@ -405,18 +408,8 @@ router.on(r, "blockUp", function()
 	end
 end)
 
-local STANCES = { "Balanced", "Guard", "Keep distance", "Hold", "Passive" }
-on("stances", function()
-	local list: { any } = {}
-	for _, s in STANCES do
-		table.insert(list, { label = s, action = "stance", arg = s })
-	end
-	table.insert(list, { label = "Close", action = "noop" })
-	hud.openMenu(list)
-end)
-on("stance", function(s)
-	send({ type = "SetStance", member = if cam.view == "top" then selected else "all", stance = s })
-	hud.notify("Stance: " .. tostring(s))
+on("behavior", function()
+	menus.behavior(if cam.view == "top" then selected else nil)
 end)
 on("tests", function()
 	local list: { any } = {}
@@ -484,16 +477,10 @@ on("openOrders", function()
 	end
 	if snap.combat then
 		local who = if cam.view == "top" then "" else "All "
-		local now = ""
-		for _, m in snap.combat.party do
-			if m.id == focusId then
-				now = m.stance
-			end
-		end
 		table.insert(list, 1, { label = who .. "Attack", action = "fightOrder", arg = "Attack" })
 		table.insert(list, 2, { label = who .. "Revive", action = "fightOrder", arg = "Revive" })
 		table.insert(list, 3, { label = who .. "Retreat", action = "fightOrder", arg = "Retreat" })
-		table.insert(list, { label = "Stance: " .. now, action = "stances" })
+		table.insert(list, { label = "Companion behavior", action = "behavior" })
 		table.insert(list, { label = "Test fights", action = "tests" })
 	end
 	local extra = stealthUi.orders(snap.stealth, snap.controlled or focusId)

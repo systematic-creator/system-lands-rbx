@@ -19,7 +19,7 @@ function status.rows(rows: { nav.Row }, ctx: any, e: nav.Entry)
 	end
 	ctx.memberSwitch(rows, "status", s)
 	nav.bar(rows, string.format("Health %d / %d", s.hp, s.max), s.hp, s.max)
-	nav.text(rows, string.format("Fatigue %d   Armor %d   Stance: %s", s.fatigue, s.armor, s.stance))
+	nav.text(rows, string.format("Fatigue %d   Armor %d   Behavior: %s", s.fatigue, s.armor, s.stance))
 	nav.text(rows, string.format("%d tallies%s", s.tallies, if s.wounded then "   Wounded" else ""))
 	local growth = e.state.growth == true
 	nav.button(rows, if growth then "Show stats" else "Show growth", function()

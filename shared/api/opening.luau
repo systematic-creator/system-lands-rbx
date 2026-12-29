@@ -8,6 +8,7 @@ local overworld = require("./overworld")
 local combat = require("./combat")
 local sheets = require("./sheets")
 local stealth = require("./stealth")
+local autonomy = require("./autonomy")
 
 local opening = {}
 opening.FLAG = "valewood"
@@ -58,6 +59,7 @@ function opening.setup(st: any): any
 	sheets.install(st, ow.startX, ow.startZ)
 	local s = stealth.install(st)
 	bind.install(st)
+	autonomy.install(st)
 	return s
 end
 
