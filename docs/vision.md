@@ -1,0 +1,83 @@
+# System Lands (RBX) — Game Vision
+
+**Status:** Owner vision and decisions recorded 2026-12-28. This document describes the long-term direction for System Lands (RBX) only. It extends the signed-off [v1 Path System canon](research/01-unified-path-system.md) without changing it. Items marked as proposals, risks, or open questions are not new canon and need owner sign-off before they become canon.
+
+## 1. Overview
+
+**System Lands (RBX)** is a region-based, open-world, 3D LitRPG fantasy game built on a freedom-first design. Players can choose how they want to live in the world: as adventurers, bandits, craftspeople, merchants, or leaders who grow a settlement into a kingdom. These are examples; the player's freedom is not limited to them.
+
+The game is built on Roblox for mobile and Xbox first, with PC later. Its System data and rules remain engine-agnostic for a possible later port ([02 — Portability architecture](research/02-portability-architecture.md)). Its world follows the existing World → Region → Local Cell → Tile structure, starting in Valewood ([05 — Original System Lands audit](research/05-original-system-lands-audit.md)).
+
+## 2. References
+
+Main references for this vision: *Wartales*, *Romestead*, *Kenshi*, and *RuneScape: Dragonwilds*, with *RimWorld* as the reference for automating work through scheduling.
+
+These join the references already recorded in this repository ([03 — External research agent briefs](research/03-external-agent-briefs.md)):
+
+- **Camera, command, and control:** *SpellForce 3*, *Mount & Blade II: Bannerlord*, *Dragon Age: Origins / Inquisition*, *Pillars of Eternity*, and *Black & White*.
+- **LitRPG and progression:** *Gifted*, *Path of the Weaponmaster*, *Randidly Ghosthound*, *Infinite Realm*, *The New World*, *Path to Transcendence*, *Unlimited Power: The Arcane Path*, *Defiance of the Fall*, *He Who Fights with Monsters*, and *Path of Exile*.
+- **Art readability:** *Monument Valley* and *The Legend of Zelda*.
+
+All references are inspiration only. System Lands uses its own world, characters, and rules.
+
+## 3. Camera views
+
+The game offers **first-person**, **third-person**, and **top-down** views of the same 3D world.
+
+| View | Gameplay |
+| --- | --- |
+| First-person | Direct control of one character. |
+| Third-person | Direct control of one character. |
+| Top-down | A different style of gameplay: commanding troops. |
+
+In the top-down view:
+
+- **Paused:** the player plans troop movement, similar to *Wartales*.
+- **Unpaused, with no plan:** troops act automatically.
+
+This builds on the signed-off combat model: real-time with tactical pause, where 3D overhead command zooms into first- or third-person direct control. World positions carry into combat, with no free repositioning at the start of a fight.
+
+## 4. Ways to play
+
+| Play style | What the player can do |
+| --- | --- |
+| **Adventuring** | Adventure solo with one character, manage a party of various sizes, or build a guild in the mid-to-late game. |
+| **Banditry** | Commit crimes and raid caravans or settlements. Notoriety grows when, and only if, word of the crime spreads. The player then faces consequences from the applicable factions or forces. |
+| **Non-combat** | Build, manage, and operate craft houses or merchant guilds in NPC settlements or in the player's own settlements. The player can run them directly or automate them with *RimWorld*-like scheduling. |
+| **Colony management** | Build, manage, and grow the player's own settlement, starting from a campsite and growing into a kingdom with multiple settlements under the player. |
+
+These play styles correspond to the existing perspectives of Direct Control, Party Command, and Settlement Management. Progression adds options rather than replacing earlier play styles, and founding a settlement remains optional.
+
+## 5. Decisions — Owner (2026-12-28)
+
+| # | Topic | Decision |
+| --- | --- | --- |
+| 1 | Session mode | **The whole game is solo / private-server only at first.** This allows top-down planning to truly pause the game. |
+| 2 | First loop | **The first loop to build is adventuring with a small party.** |
+
+## 6. Relationship to existing canon
+
+- Character progression stays on the [v1 Path System](research/01-unified-path-system.md). Paths cover Class, Profession, General, Solo, and Party progression, with proficiencies as the underlying action-growth tracks. There is no generic character level.
+- **Rare Elite Class Paths have 5 Tiers; standard Elite Paths have 3 Tiers.** The dedicated Profession Path slot unlocks on completing, or reaching Tier 3 on, a Profession Path in a shared slot.
+- Gareth Ashwood remains a temporary teammate in the tutorial and permanently joins only after his personal quest is fulfilled. The first adventuring loop should respect this rule.
+- Construction, crafting, scheduling, and settlement growth must preserve the inherited invariants in [02 §1.1](research/02-portability-architecture.md#11-inherited-system-lands-invariants), including physical material accounting, individual inventories, stable string IDs, and seed-plus-delta saves.
+- Leadership limits party size in the inherited design. The Leadership caps listed in [05 §3](research/05-original-system-lands-audit.md#3-runtime-registry-prototype-baselines) are prototype baselines, not final values.
+
+## 7. Known risks
+
+| Risk | Concern | Planned response |
+| --- | --- | --- |
+| **NPC count and pathfinding on Roblox servers** | A kingdom with several settlements, full of scheduled NPCs, can exceed what Roblox server NPC counts and pathfinding can support. | Plan for **off-screen / abstract simulation** of distant NPCs and settlements, showing full detail only near the player. This extends the off-chunk abstract simulation described in [04 — Roblox technical research](research/04-roblox-camera-controls-streaming.md) and must still preserve physical material accounting. |
+| **Phone and Xbox performance** | A large open world, three camera views, top-down troop controls, and busy settlements put pressure on memory, frame rate, and readability, especially on phones. | Design and verify the controls and performance on real phones and Xbox, not only in headless tests. |
+| **Overall scope** | The full vision combines adventuring, crime, businesses, and colonies growing into kingdoms, which is far more than one first release can deliver. | **Ship one loop first:** adventuring with a small party. Add the other play styles afterward. |
+
+## 8. Open questions
+
+These have not been decided by the owner:
+
+- The initial size of the small party, and how party size grows toward larger parties and a guild.
+- How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
+- Who controls the pause if a private server has more than one human player.
+- How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
+- The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
+- The order in which banditry, non-combat businesses, and colony management are added after the first loop.
