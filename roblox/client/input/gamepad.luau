@@ -1,0 +1,89 @@
+--!strict
+-- Controller and developer keyboard input (B013).
+
+local UserInputService = game:GetService("UserInputService")
+local GuiService = game:GetService("GuiService")
+local bindings = require(script.Parent.bindings)
+local router = require(script.Parent.router)
+
+export type Pad = { left: Vector2, right: Vector2, zoom: number, using: boolean, keys: { [string]: boolean } }
+
+local gamepad = {}
+
+local function dead(v: Vector3): Vector2
+	local s = Vector2.new(v.X, v.Y)
+	return if s.Magnitude < 0.15 then Vector2.zero else s
+end
+
+function gamepad.start(r: router.Router): Pad
+	-- The View button switches cameras here, so it must not start Roblox UI selection.
+	GuiService.AutoSelectGuiEnabled = false
+	local pad: Pad = {
+		left = Vector2.zero,
+		right = Vector2.zero,
+		zoom = 0,
+		using = UserInputService.GamepadEnabled and not UserInputService.TouchEnabled,
+		keys = {},
+	}
+	local triggers: { [string]: number } = {}
+
+	UserInputService.InputBegan:Connect(function(input, processed)
+		local key = input.KeyCode.Name
+		if input.UserInputType == Enum.UserInputType.Gamepad1 then
+			pad.using = true
+			pad.keys[key] = true
+			local mode = r.mode()
+			if
+				mode == "top"
+				and pad.keys.ButtonL1
+				and pad.keys.ButtonR1
+				and (key == "ButtonL1" or key == "ButtonR1")
+			then
+				router.fire(r, "all")
+				return
+			end
+			local action = bindings.action(mode, key)
+			if action then
+				router.fire(r, action)
+			end
+		elseif input.UserInputType == Enum.UserInputType.Keyboard and not processed then
+			pad.keys[key] = true
+			local action = bindings.keyboard[key]
+			if action then
+				router.fire(r, action)
+			end
+		elseif input.UserInputType == Enum.UserInputType.Touch then
+			pad.using = false
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(input)
+		if input.UserInputType ~= Enum.UserInputType.Gamepad1 then
+			return
+		end
+		if input.KeyCode == Enum.KeyCode.Thumbstick1 then
+			pad.left = dead(input.Position)
+		elseif input.KeyCode == Enum.KeyCode.Thumbstick2 then
+			pad.right = dead(input.Position)
+		elseif input.KeyCode == Enum.KeyCode.ButtonL2 or input.KeyCode == Enum.KeyCode.ButtonR2 then
+			triggers[input.KeyCode.Name] = input.Position.Z
+			pad.zoom = (triggers.ButtonL2 or 0) - (triggers.ButtonR2 or 0)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(input)
+		pad.keys[input.KeyCode.Name] = nil
+	end)
+	return pad
+end
+
+-- Combined move input from the left stick or WASD.
+function gamepad.move(pad: Pad): Vector2
+	local k = pad.keys
+	local x = (if k.D then 1 else 0) - (if k.A then 1 else 0)
+	local y = (if k.W then 1 else 0) - (if k.S then 1 else 0)
+	if x ~= 0 or y ~= 0 then
+		return Vector2.new(x, y).Unit
+	end
+	return pad.left
+end
+
+return gamepad

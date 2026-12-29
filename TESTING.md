@@ -1,4 +1,8 @@
-# Testing the S0 foundation spike
+# Testing System Lands
+
+The current build always contains the latest milestone. Sections for later milestones are at the end of this file; where they replace earlier behaviour, the later section applies. The build label, performance readout and recording rules below apply to every milestone.
+
+# S0 foundation
 
 This is the S0 milestone from `docs/design/first-loop-spec.md` section 6.1: a project skeleton and an empty place. Nothing here is gameplay.
 
@@ -32,7 +36,7 @@ In Studio you can also use the device emulator (Test tab) to preview phone scree
 - A tan cube beside the spawn, one tile wide and one tile tall (4 x 4 x 4 studs), with a sign: "1 tile = 4 studs".
 - Top left: the build label, for example `S0 foundation | tags: 188 (149 active, 39 reserved)`.
 - Top right: a performance readout that updates every 5 seconds: FPS, p95 frame time, worst frame, frames over 100 ms, client memory, and session average FPS.
-- The default Roblox character can walk on the tiles. Custom cameras and controls come in S1.
+- From S1 on, the default Roblox character is replaced by three party members with custom cameras and controls (see S1 below).
 
 ## 4. Android phone (touch)
 
@@ -61,3 +65,28 @@ For each run note: build label, device model, OS, network type, graphics setting
 - No gameplay, NPCs, saves, custom camera or custom controls yet.
 - The tile patch is a scale reference only, not generated world content.
 - The performance readout is a helper for recording baselines. It does not replace Roblox's own MicroProfiler or Developer Console memory view.
+
+# S1 cameras, orders and pause (B008–B015)
+
+You start in third person with three party members on a 32 x 32 tile area with a crossroads and a grey wall. The counter under the clock shows the view and how many switches you have made. Orders given while paused queue up (up to 4 per member) and show as numbered dashed lines. Only Move, Follow and Hold work in S1; other orders arrive with combat and stealth. Until S3 adds pathfinding, a move order that crosses the wall is skipped with a notice.
+
+## Android phone (touch)
+
+1. Walk with the left stick and drag elsewhere to turn the camera. Check that walking on the road is faster than on grass and that the two allies follow.
+2. Tap **1st / 3rd**, then **View**, then **View** again. Repeat until the counter reaches 20. Nobody should jump to a new place and each switch should finish within half a second.
+3. In top-down, tap the ground to move the selected member. Check the clock keeps running. Drag to pan, pinch or use **Zoom + / -**, and tap **Rotate**.
+4. Tap **Pause**. Confirm the clock and all members stay frozen for 60 seconds.
+5. While paused, tap two or three ground spots for one member, tap **Undo** once, then tap **Resume**. The member should follow the remaining plan.
+6. Pause again, give an order, then tap **View**. Time should resume in direct control.
+7. Use **Orders** to try Follow, Hold, Change speed and Reset camera. Tap **All** in top-down to order the whole party.
+8. Compare a member with the tan 4-stud block and note whether 4 studs per tile feels right. Record FPS and memory.
+
+## Xbox (controller)
+
+1. Left stick moves, right stick turns the camera. D-pad left toggles sprint and D-pad right changes speed.
+2. Alternate the View button and clicking the right stick until the counter reaches 20. Positions must not change.
+3. In top-down, move the white cursor with the left stick and press A to order a move. Pan with the right stick, zoom with LT/RT and rotate with D-pad left/right.
+4. Press D-pad down to pause and confirm everything stays frozen for 60 seconds.
+5. While paused, place several moves with A, undo one with B, switch members with LB/RB (both together selects all), then resume with D-pad down.
+6. Open Orders with X in top-down or RT in direct control. Choose with D-pad up/down and A.
+7. Check the 4-stud scale from the couch and record FPS and memory.

@@ -11,6 +11,7 @@ local scheduler = require("../core/scheduler")
 local tags = require("../core/tags")
 local tune = require("../core/tune")
 local tagSchema = require("../schema/tags")
+local play = require("./play")
 
 export type Content = {
 	registry: any,
@@ -34,6 +35,7 @@ export type Session = {
 	tagIndex: tags.Index,
 	tagFamilies: number,
 	tuning: tune.TuneTable,
+	play: play.Play?,
 }
 
 local session = {}
@@ -61,6 +63,7 @@ function session.new(content: Content, options: Options?): Session
 		tagIndex = index,
 		tagFamilies = report.families,
 		tuning = content.tuning,
+		play = nil,
 	}
 end
 
@@ -86,7 +89,15 @@ end
 -- Runs a number of fixed steps. Later milestones run movement, combat and detection here.
 local function runSteps(s: Session, count: number, out: { events.Event })
 	local dt = 1 / tune.number(s.tuning, "fixed_step_hz")
+	local st = s.play
+	if st then
+		-- Pause runs no steps; faster speeds run several fixed steps per tick.
+		count *= st.clock.speed
+	end
 	for _ = 1, count do
+		if st then
+			play.step(st, dt, out :: any)
+		end
 		s.steps += 1
 		s.simSeconds = s.steps * dt
 		local due = scheduler.popDue(s.scheduler, s.simSeconds)
@@ -113,6 +124,16 @@ function session.apply(s: Session, list: { any }): { events.Event }
 		elseif command.type == "AdvanceSteps" then
 			runSteps(s, command.steps, out)
 			table.insert(out, events.stepsAdvanced(s.simSeconds, command.steps))
+		else
+			local handler = if s.play then s.play.commands[command.type] else nil
+			if not handler then
+				table.insert(out, events.commandRejected(command.type, "Not available right now"))
+			else
+				local done, why = handler(command, out :: any)
+				if not done then
+					table.insert(out, events.commandRejected(command.type, why or "rejected"))
+				end
+			end
 		end
 	end
 	return out
