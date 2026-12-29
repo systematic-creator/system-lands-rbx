@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–48 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–55 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -65,7 +65,8 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Leadership.** The player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source (decision 32).
 - **Party size.** In the first loop the party holds up to 3 people plus 1 creature in the shared slot (decision 46).
 - **Tags.** Everything in the game, from Paths and items to creatures, quests and individual trees, is categorized with tags from one shared registry. Tags drive rules or filters, and type tags are stored once per definition (decision 43). See [45 — Universal tag registry](research/45-universal-tag-registry.md).
-- **Elements.** Elements use plain names such as Fire, Water, Earth and Air. The invented affinity names from the earlier magic research are rejected, and the element list and its tiers come from [50 — Elemental taxonomy](research/50-elemental-taxonomy.md), pending owner sign-off of the chart (decision 48).
+- **Elements.** Elements use plain names. The invented affinity names from the earlier magic research are rejected (decision 48). The owner approved the 19 elements in [50 — Elemental taxonomy](research/50-elemental-taxonomy.md): 5 base, 8 advanced and 6 rare, with no separate Concord element and with that document's safety limits (decision 49). The first loop uses only Fire, Water, Earth and Air (decision 50) and four element interactions (decision 52). Each character with a Magical Aptitude has one specific innate element; later, a character may gain one specialization after Runecaster and learn one additional element (decision 51).
+- **Tag discovery and mana-dense wood.** Where tags can still be learned, one "Unknown" marker hints that there is more to learn (decision 55). Rare mana-dense wood is in the first loop: it is worth 1.5× and extends Camp Ward to 8 minutes (decision 54).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
@@ -83,7 +84,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
   - Reformed bandits can be recruited (decision 20).
   - Harm the player secretly causes can make an NPC easier to recruit, as long as the NPC never finds out. There is always a chance of discovery, and discovery has lasting consequences (hostility, notoriety, a broken relationship), with no graphic depiction (decision 21).
   - See [15 — Companions and recruitment](research/15-companions-recruitment-relationships.md) and [27 — NPC lives, status and recruitment](research/27-npc-lives-status-recruitment.md).
-- **Defeat and injuries.** Companion defeat is recoverable by default (decision 4). Lasting injuries always exist, but medicine can heal them (decision 12). Lasting injuries can be fully healed by medicine; repeated healer visits also reduce them, and braces lessen their penalty (decision 31).
+- **Defeat and injuries.** Companion defeat is recoverable by default (decision 4). Lasting injuries always exist, but medicine can heal them (decision 12). Lasting injuries can be fully healed by medicine; four healer visits fully clear them, medicine clears them faster, and braces lessen their penalty (decisions 31 and 53).
 - **Money and crafting.** The currency is tallies, alongside barter, with a steady capped inflow of new tallies (up to 20 per settlement per day) balanced by tally sinks such as upkeep, fees and repairs (decision 34). One fine unit equals 5 tallies, and non-money penalties stay (decision 39). The Asterisk workbench is free for basic personal crafting in the first loop; the rental business comes later (decision 33). Ritual materials are consumed once a Ritual starts, with no refund if it is interrupted; cancelling before the start keeps them (decision 30). See [36 — Economy and trade](research/36-economy-and-trade.md) and [33 — Runes, Rituals and magic](research/33-runes-rituals-magic-system.md).
 - **Factions** remember what the player does and respond through standing. See [22 — Factions, diplomacy and territory](research/22-factions-diplomacy-territory.md).
 - **Storyteller.** Patterned event pacing with Calm, Standard and Eventful settings (decision 14). Authored stories are mixed with quests generated from real world events (decision 8). See [23 — Living world and storyteller](research/23-living-world-storyteller-events.md).
@@ -175,6 +176,13 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 45 | Mounted combat after the first loop | §5, §6 |
 | 46 | First-loop party: 3 people plus 1 creature | §3, §6 |
 | 47 | Owner review checkpoint at the S7 slice | §6 |
-| 48 | Plain element names; chart from doc 50 awaiting sign-off | §3 |
+| 48 | Plain element names | §3 |
+| 49 | Approved 19-element chart and safety limits | §3 |
+| 50 | First-loop elements: Fire, Water, Earth, Air | §3 |
+| 51 | One specific innate element; later specialization and learning | §3 |
+| 52 | Four element interactions in the first loop | §3 |
+| 53 | Four healer visits clear a lasting injury | §4 |
+| 54 | Rare mana-dense wood in the first loop | §3 |
+| 55 | One Unknown marker for undiscovered tags | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).

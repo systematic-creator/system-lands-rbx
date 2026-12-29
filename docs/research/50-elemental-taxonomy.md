@@ -2,11 +2,11 @@
 
 **Target file:** `docs/research/50-elemental-taxonomy.md`
 **Scope:** System Lands (RBX) only.
-**Status:** **This entire report is a proposal pending owner sign-off.** Every new name, tag, rule, probability, and number in it is a **proposal** pending owner sign-off.
+**Status:** **Owner-approved in part (2026-12-28).** Decisions 49–55 in [vision §5](../vision.md#5-decisions--owner-2026-12-28) approve the 19-element chart and its safety limits, the four first-loop elements, the Magical Aptitude rules, the element tags and four first-loop interactions. Remaining implementation details, the optional family tendency in §4 and other unmarked proposals still await owner sign-off of the [first-loop spec](../design/first-loop-spec.md) or later content. Where this document differs from those decisions, the decisions win.
 
-**Versions read.** Main of system-lands-rbx at `efc353d`, including audit 44 and resolution log 44a. The open PR #14 branch `design/first-loop-spec` at `b35fb4c` supplied the vision with decisions 1–47, outline, [first-loop spec](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/design/first-loop-spec.md), and draft [45](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/research/45-universal-tag-registry.md). The companion reports 46–48 were read as context. Sections marked **verified** summarize external sources; all other design statements are **proposals**.
+**Versions read.** Main of system-lands-rbx at `efc353d`, including audit 44 and resolution log 44a. The open PR #14 branch `design/first-loop-spec` at `b35fb4c` supplied the vision with decisions 1–47, outline, [first-loop spec](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/design/first-loop-spec.md), and draft [45](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/research/45-universal-tag-registry.md). The companion reports 46–48 were read as context. Sections marked **verified** summarize external sources; all other design statements were proposals when this report was written and are approved only where marked below.
 
-**Recommendation.** Use **19** plain-named elements in one Element family: **5 base**, **8 advanced**, and **6 rare**. A character's single innate Magical Aptitude is one specific element. The first loop keeps four starting elements: Fire, Water, Earth, and Air.
+**Approved chart (decisions 49–51).** Use **19** plain-named elements in one Element family: **5 base**, **8 advanced**, and **6 rare**. A character's single innate Magical Aptitude is one specific element. The first loop keeps four starting elements: Fire, Water, Earth, and Air.
 
 ## 1. Research survey — verified facts
 
@@ -34,11 +34,11 @@ The last sentence or paragraph of each entry marked *Opinion* is an assessment f
 
 **LitRPG and progression fantasy.** In *He Who Fights with Monsters*, characters bond essences and awaken abilities; three essences lead to a confluence essence, with specialties depending on the combination ([wiki](https://he-who-fights-with-monsters.fandom.com/wiki/Essences)). In *Cradle*, the environment contains vital aura with aspects such as fire, water, and sword edges, which practitioners can absorb and refine ([Books of Brilliance](https://booksofbrilliance.com/2026/12/08/cradle-sacred-arts-explained/)). In *Defiance of the Fall*, understanding Dao depends heavily on affinity ([wiki](https://defiance-of-the-fall.fandom.com/wiki/Dao)). *Opinion:* elemental locations are a good way to introduce elements through exploration. Do not add essences, cultivation, or other parallel progression tracks to the signed-off Paths.
 
-## 2. Full element list — proposal
+## 2. Full element list — owner-approved
 
 The Great System displays these common names to everyone. Whether different histories influenced the list, or why the System uses it, remains unexplained. Cultural scholars and Concord records may describe elements differently without changing the names on the player's interface.
 
-| Tier | Element and proposed tag | Identity |
+| Tier | Element and tag | Identity |
 | --- | --- | --- |
 | Base | Fire — `elem.fire` | Warmth, flame, and burning |
 | Base | Water — `elem.water` | Flowing water, wetting, and soothing |
@@ -66,11 +66,11 @@ Light and Darkness carry no moral meaning. Mind cannot control NPCs or change re
 
 **Relation to physical actions.** Ordinary knife cuts, arrows, and hammer blows keep their existing damage tags and have no element. Kinetic applies only to magical force.
 
-## 3. Interaction chart — proposal
+## 3. Interaction chart — owner-approved
 
 ### Strengths and weaknesses
 
-Proposed damage effects: a **strong** attack deals **+20%** damage; an attack against a **resistant** target uses a **20%** defensive bonus; everything else is neutral. These fit [34 §3](34-stats-combat-formulas-balance.md): a weakness increases damage by at most 20%, and a target cannot have both a weakness and a defensive bonus against the same attack. No element is completely immune. A connected direct-control strike always hits (decision 44); elements change only the resulting damage or effect.
+Owner-approved damage effects (decision 49): a **strong** attack deals **+20%** damage; an attack against a **resistant** target uses a **20%** defensive bonus; everything else is neutral. The full chart applies after the first loop; decision 52 enables only the small pair in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). These fit [34 §3](34-stats-combat-formulas-balance.md): a weakness increases damage by at most 20%, and a target cannot have both a weakness and a defensive bonus against the same attack. No element is completely immune. A connected direct-control strike always hits (decision 44); elements change only the resulting damage or effect.
 
 | Attacking element | Strong against | Resisted by defenders with |
 | --- | --- | --- |
@@ -114,21 +114,21 @@ Show one selected target's result beside the skill: **Strong ↑**, **Resisted �
 
 Party members may create an advanced effect together through the surface table below. Creating a surface effect does not teach either character the advanced element.
 
-| Incoming element | Existing surface or weather | Later result |
+| Incoming element | Existing surface or weather | Result |
 | --- | --- | --- |
-| Fire | Wet | Steam for 3 seconds, blocking line of sight through that tile, as in 33 §4 |
-| Water | Burning | Removes Burning |
-| Air or Kinetic | Steam | Clears Steam |
-| Ice | Wet | Frozen patch for 3 seconds; applies Slowed to a creature entering it |
-| Fire | Frozen patch | Melts into Wet |
-| Lightning | Wet | Interrupts a normal wind-up of at most 2 creatures on adjacent wet tiles; adds no damage |
-| Earth | Wet | Mud for 3 seconds; slows movement |
-| Nature | Wet | A brief barrier; no permanent terrain change |
-| Light | Darkness area effect | Removes the magical Darkness effect |
+| Fire | Wet | **First loop (decision 52):** Steam for 3 seconds, blocking line of sight through that tile, as in 33 §4 |
+| Water | Burning | **First loop (decision 52):** Removes Burning immediately |
+| Air or Kinetic | Steam | **Air: first loop (decision 52):** Clears Steam immediately. Kinetic clearing Steam is deferred |
+| Ice | Wet | Deferred: Frozen patch for 3 seconds; applies Slowed to a creature entering it |
+| Fire | Frozen patch | Deferred: Melts into Wet |
+| Lightning | Wet | Deferred: Interrupts a normal wind-up of at most 2 creatures on adjacent wet tiles; adds no damage |
+| Earth | Wet | Deferred: Mud for 3 seconds; slows movement |
+| Nature | Wet | Deferred: A brief barrier; no permanent terrain change |
+| Light | Darkness area effect | Deferred: Removes the magical Darkness effect |
 
-Limit each tile to one surface effect. Apply only one reaction per cast, and never chain reactions automatically. A reaction replaces the existing surface. Keep 33 §8's limit of **12** active surface or land effects in the active area. Later, rain may create Wet on outdoor tiles and remove Burning; night or fog may allow Darkness magic to provide concealment, without changing the existing detection rules more than the strongest existing modifier. Magic never changes regional weather. The current first-loop spec defers surface reactions, so all of this table is deferred.
+Limit each tile to one surface effect. Apply only one reaction per cast, and never chain reactions automatically. A reaction replaces the existing surface. Keep 33 §8's limit of **12** active surface or land effects in the active area. Later, rain may create Wet on outdoor tiles and remove Burning; night or fog may allow Darkness magic to provide concealment, without changing the existing detection rules more than the strongest existing modifier. Magic never changes regional weather. By decision 52, the first loop uses only the three Fire, Air and Water surface reactions marked above, plus one small damage pair; see the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). All other rows and all weather reactions are deferred.
 
-## 4. Magical Aptitude — proposal
+## 4. Magical Aptitude — owner-approved
 
 | Option | Benefits | Costs |
 | --- | --- | --- |
@@ -136,11 +136,11 @@ Limit each tile to one surface effect. Apply only one reaction per cast, and nev
 | B. One element family | Broader starting choices | A family would grant several elements at once; families would overlap, such as Ice belonging to both Water and Air |
 | C. One base element plus every advanced element derived from it | Deep specialization | Makes base aptitudes much stronger and gives too many skills early |
 
-**Recommend A.** Keep the existing discovery process in [33 §2](33-runes-rituals-magic-system.md). Keep Magical Aptitude separate from the Class-scoring meaning of "affinity" in [01 §4.3](01-unified-path-system.md). Trait rerolls never change the innate aptitude.
+**Owner-approved: A (decision 51).** Keep the existing discovery process in [33 §2](33-runes-rituals-magic-system.md). Keep Magical Aptitude separate from the Class-scoring meaning of "affinity" in [01 §4.3](01-unified-path-system.md). Trait rerolls never change the innate aptitude.
 
-**Distribution.** In the first loop, assign Fire, Water, Earth, or Air equally, **25%** each, as the current four are assigned. Optional choice at creation remains optional. In a later world with the full list, propose **80%** base, **15%** advanced, and **5%** rare. Choose equally within the tier: each of 5 base elements is **16%**, each of 8 advanced elements is **1.875%**, and each of 6 rare elements is about **0.83%**. Do not reroll an existing character when new content is added.
+**Distribution.** In the first loop, assign Fire, Water, Earth, or Air equally, **25%** each, as the current four are assigned. Optional choice at creation remains optional. In a later world with the full list, use **80%** base, **15%** advanced, and **5%** rare. Choose equally within the tier: each of 5 base elements is **16%**, each of 8 advanced elements is **1.875%**, and each of 6 rare elements is about **0.83%**. Do not reroll an existing character when new content is added.
 
-**Learning more, deferred.** Keep 33's proposal of at most **one** additional learned element. Study with a teacher or two physical teaching tablets, and complete one optional practical task. The learned element grants only its basic skill and basic Rune. Any element may be learned this way, including a rare one whose teacher or source the player finds; this lets every player eventually encounter rare magic without rerolling. Also allow a character to study **one specialization**: an advanced element that contains the character's innate element, after completing Runecaster. For example, innate Water can specialize in Ice, Steam, or Nature. The specialization is part of developing the same innate aptitude. A character therefore has at most one innate element, one specialization, and one independently learned element. Never grant two innate aptitudes.
+**Learning more, approved for later (decision 51).** Keep at most **one** additional learned element. Study with a teacher or two physical teaching tablets, and complete one optional practical task. The learned element grants only its basic skill and basic Rune. Any element may be learned this way, including a rare one whose teacher or source the player finds; this lets every player eventually encounter rare magic without rerolling. Also allow a character to study **one specialization**: an advanced element that contains the character's innate element, after completing Runecaster. For example, innate Water can specialize in Ice, Steam, or Nature. The specialization is part of developing the same innate aptitude. A character therefore has at most one innate element, one specialization, and one independently learned element. Never grant two innate aptitudes.
 
 **NPCs and families.** Keep 20% of NPCs with a Magical Aptitude, using the distribution available to that world. Reveal it gradually under decision 19. Families and houses pass down lessons, tools, and Rune knowledge, but no element is guaranteed or tied to ancestry (decisions 27 and 29). Propose that a child who has an aptitude has a **25%** chance to share an aptitude of a parent who also has one, choosing equally if both parents qualify; otherwise use the normal distribution. This small tendency is optional and never applies to an entire culture.
 
@@ -148,20 +148,21 @@ Limit each tile to one surface effect. Apply only one reaction per cast, and nev
 
 **Runes, Rituals, and Inscription.** Universal Runes, including Mark of Keeping and Mark of Reading, stay universal. An elemental Rune can be inscribed by a character who has that element innately, through specialization, or through learning. Anyone can use a finished inscribed item. Rituals remain universal unless a later Ritual explicitly requires one element's lead. Helpers need no aptitude. A later cooperative Ritual may accept two helpers of the components of an advanced element to supply that advanced element, without granting anyone a new aptitude. Interrupting a started Ritual still gives no refund (decision 30). Inscription stays one proficiency for all elements.
 
-## 5. Element tags — proposal
+## 5. Element tags — owner-approved
 
 Keep one master registry and one Element family, `elem.*`. Use the 19 IDs in section 2. Add registry metadata `element_tier` with values `base`, `advanced`, or `rare`, and an optional `components` list. These fields describe an element; they do not create separate registries or make tags automatically match their components.
 
-| Use | Proposed behavior | Storage |
+| Use | Behavior | Storage |
 | --- | --- | --- |
 | Character aptitude | Derive the elemental tag from the saved innate affinity. Derive up to two additional character elements later from saved specialization and learned-element fields | Saved affinity only; no copied tag |
 | Skills, Paths, Runes, Rituals, status effects | One element on elemental content; universal magic has none. Filter by element and check casting permission | Type |
 | Damage | Fire maps to `dmg.heat`. Other harmful magic maps to `dmg.flow`, preserving the two existing magical damage types. The element tag selects the interaction row | Type, derived |
 | Resistances | Read the defender's element and apply section 3. Do not create a separate resistance tag for every pair | Derived |
 | Creatures | At most one elemental type tag on a magical creature. Reveal it through Observation or a compact card when visible, following decisions 19 and 24 | Type; a later individual variant could save one element only if no existing field holds it |
+| Temporary surfaces | First-loop Wet, Steam and Burning surfaces use `cond.wet`, `cond.steam` and `cond.burning` ([45 §3.22](45-universal-tag-registry.md#322-condition)). The Steam surface does not use the deferred `elem.steam` element | Derived from runtime state |
 | Materials | Only magical materials, such as a later ember crystal, carry an element. Ordinary wood, stone, and water materials need no element | Type |
 | Biomes and regions | No element required. A later optional habitat may define one prevailing element once, used for spawning magical creatures | Type |
-| Mana-dense spots | Keep `trait.mana_dense` neutral. A later mana-dense location may store one prevailing element on the location itself, generated from the seed. Observation reveals it | Location field if it differs from the seed; otherwise derived |
+| Mana-dense spots | Keep `trait.mana_dense` neutral. Mana-dense wood stays in the first loop at 1.5× value and extends Camp Ward to 8 minutes (decision 54). A later mana-dense location may store one prevailing element on the location itself, generated from the seed. Observation reveals it | Location field if it differs from the seed; otherwise derived |
 
 All 19 tags drive aptitude or casting rules and element filters. Defend against leaks by sending the client only known elements, as spec §3.21 already requires.
 
@@ -178,9 +179,9 @@ All 19 tags drive aptitude or casting rules and element filters. Defend against 
 
 Before release, replace the old IDs everywhere in content, including `affinity.*` values and audio cue names. If any saved test world contains old IDs, use a one-to-one migration under [41 §6](41-data-schemas-save-format.md): convert the saved affinity, preserve the character, and discard only the retired vocabulary. Retain retired IDs as nonassignable tombstones if the registry keeps every retired ID, or remove them before the first release. Never reuse an old ID for a different meaning. Do not automatically move existing Fire characters to Light, or Earth characters to Nature; specialization and learning cover those later.
 
-**Counts.** If the four old tags are removed before release, 45 changes from 170 tags to **185**: 170 − 4 + 19. The first loop remains at **146**: 146 − 4 + 4. Later tags become **39**: 24 + 15. If retired rows remain as tombstones, list those four separately and do not count them as usable tags.
+**Counts.** If the four old tags are removed before release, 45 changes from 170 tags to **185**: 170 − 4 + 19. The first loop remains at **146**: 146 − 4 + 4. Later tags become **39**: 24 + 15. If retired rows remain as tombstones, list those four separately and do not count them as usable tags. Decision 52 then adds three active Condition tags for temporary surfaces, bringing the current 45 to **188** tags: **149** in the first loop and **39** later.
 
-## 6. First loop and later — proposal
+## 6. First loop and later — owner-approved
 
 | Element | First loop | Play in Valewood |
 | --- | --- | --- |
@@ -190,50 +191,28 @@ Before release, replace the old IDs everywhere in content, including `affinity.*
 | Air | Yes | Side Gust pushes an enemy or interrupts a normal wind-up |
 | All other 15 | Deferred | None required |
 
-Preserve the existing costs and effects of these four skills. The first loop adds no elemental weaknesses or resistances, consistent with 45. Follow spec §1.5 and defer all surface reactions; update 33 §4, which currently puts two surface reactions in the first loop.
+Preserve the existing costs and basic effects of these four skills. By decision 52, the first loop adds four interactions, defined exactly in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic): Fire makes Steam on Wet for 3 seconds; Air clears Steam; Water douses Burning; and Water does +20% damage to a target on Burning ground while Fire does 20% less to a target on Wet ground. Defer every other weakness, resistance and surface reaction, and align 33 §4 with this list.
 
 Every allowed starting aptitude can complete Valewood's required routes, use universal Runes, inscribe universal items, and help with Camp Ward and Settling Circle. Companions and ordinary weapons remain available regardless of element. A Fire player has the most direct damage option; Water can heal; Earth defends; Air controls movement. This keeps the starting choices distinct without making any of them necessary.
 
 Later, introduce other elements through teachers, optional creatures, and places, showing only elements the player has encountered. Advanced and rare elements are all deferred. Their order remains open under decision 40. Later businesses and colonies can filter workers or materials by element, but neither needs a separate element system.
 
-## 7. Required changes — proposal
+## 7. Required changes
 
-- **[33 — Runes, Rituals, and magic system](33-runes-rituals-magic-system.md):** replace the four affinities in §2 with the plain-named list and tiers; update distribution and learning rules. Keep the four starting Rune and skill functions in §4 and assign them to the new names. Move §4 surface reactions to later content and add section 3's reactions. Rename the advanced Class example in §6 to **Water Mender**. Update §8 limits, §10 cut list, and §11 open questions.
+- **[33 — Runes, Rituals, and magic system](33-runes-rituals-magic-system.md):** replace the four affinities in §2 with the plain-named list and tiers; update distribution and learning rules. Keep the four starting Rune and skill functions in §4 and assign them to the new names. Keep in §4 only the four first-loop interactions of decision 52, and add section 3's other reactions as later content. Rename the advanced Class example in §6 to **Water Mender**. Update §8 limits, §10 cut list, and §11 open questions.
 - **[34 — Stats, combat formulas, and balance math](34-stats-combat-formulas-balance.md):** update §3 damage examples to Fire as Heat and other harmful elements as Flow. Add the later elemental weakness and resistance calculation within existing caps. In §5, change the element names attached to Slowed and Burning. Preserve decision 44.
 - **[35 — Items, crafting, and recipe catalog](35-items-crafting-recipe-catalog.md):** no direct use of the rejected names was found. Keep its rule that staves grant no new affinity. Add a short rule that ordinary materials are neutral, later magical materials may carry one element, and inscribed items derive their element from the inscribed Rune rather than storing it again.
 - **[45 — Universal tag registry](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/research/45-universal-tag-registry.md):** replace §3.4, the element notes and legacy aliases in §3, and the family counts in §3. Change the legacy aliases so `fire` and `earth` point to `elem.fire` and `elem.earth`. Update §2 and §4 examples, and §7 and §8 assignments, including `status.shielded`. Update Registry totals as in section 5.
 - **[First-loop spec](https://github.com/systematic-creator/system-lands-rbx/blob/b35fb4ca92c24d86470802dea160c8f027613e50/docs/design/first-loop-spec.md):** replace affinity IDs in §3.11 and element tags of the four skills in §4.8. Save the new affinity IDs under §5.3. Keep §3.21's rule that no required quest step depends on an element. Add later learned-element fields only when those features are built.
 - **Other documents:** [40 — Audio and music direction](40-audio-music-direction.md) has four audio cue names using the rejected names; rename them to `aud.magic.fire`, `aud.magic.water`, `aud.magic.earth`, and `aud.magic.air`. A text search of main and the PR #14 branch found the rejected names in docs 33, 34, 40, and 45 and in the first-loop spec only.
 
-## 8. Open questions for the owner
+## 8. Owner answers
 
-1. **How many starting elements should the first loop have?**
-   - A. Fire, Water, Earth, and Air (recommended).
-   - B. Those four plus Kinetic.
-   - C. All five base elements plus Lightning and Ice.
-   - D. All 19 elements.
-2. **What does one innate Magical Aptitude grant?**
-   - A. One specific element (recommended).
-   - B. One family of related elements.
-   - C. One base element and every advanced element derived from it.
-   - D. One specific element, with no possibility of learning another.
-3. **How should additional elements be learned later?**
-   - A. One specialization within the innate element and one independently learned element (recommended).
-   - B. Only one specialization.
-   - C. Only one independently learned element.
-   - D. Unlimited learning.
-4. **Should rare elements ever be innate?**
-   - A. Yes, rarely, only after the first loop (recommended).
-   - B. No; rare elements can only be learned later.
-   - C. Yes, including in the first loop.
-   - D. Rare elements are found only in items and places.
-5. **Should the Concord have its own element?**
-   - A. No; use existing Concord and anomaly tags (recommended).
-   - B. Add a plain-named Void element.
-   - C. Add a plain-named Rune element.
-   - D. Add both Void and Rune.
-6. **When should elemental strengths and surface reactions begin?**
-   - A. After the first loop (recommended).
-   - B. Show element names and simple strengths in the first loop, with surfaces later.
-   - C. Include strengths and two surface reactions in the first loop.
-   - D. Include the full interaction chart and surfaces in the first loop.
+All questions previously listed here are answered (2026-12-28):
+
+1. **Starting elements:** Fire, Water, Earth, and Air only (decision 50).
+2. **Innate Magical Aptitude:** one specific element (decision 51).
+3. **Learning more later:** one specialization after completing Runecaster and one independently learned element (decision 51).
+4. **Innate rare elements:** only in later worlds, at 5%, with 80% base and 15% advanced (decision 51).
+5. **Concord element:** none (decision 49).
+6. **Strengths and surface reactions:** four interactions in the first loop; everything else later (decision 52).

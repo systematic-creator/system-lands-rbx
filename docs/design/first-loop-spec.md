@@ -3,9 +3,34 @@
 **Status:** Draft for owner sign-off. No game code is written until the owner signs this off.
 **Scope:** The first playable loop of System Lands (RBX): the Valewood opening and small-party adventuring on foot.
 
+## Reading guide
+
+A short summary for reading on a phone. This spec still needs your sign-off; nothing is built before then.
+
+**The loop.** You wake in Valewood as the Lost Wanderer, with no memory. A skippable 15–20 minute opening takes you from rescuing Gareth, through Fenrahollow, to the Asterisk outpost. After that, each outing is: prepare, travel, explore, gather, fight or avoid, haul your goods home, rest, then trade, craft and turn in quests. See [goals and scope](#1-goals-and-scope), [the loops](#2-the-loops) and [the opening](#37-opening-and-guidance).
+
+**The systems.**
+- **World and saves:** play solo, choose presets and rules before creating a world, and keep up to 3 separate worlds. [World setup](#31-session-mode-and-world-setup), [time and weather](#32-time-seasons-and-weather), [exploration](#33-world-movement-and-discovery), [saves](#317-saves).
+- **Growth:** practice actions to grow Paths; there is no generic character level. [Character](#34-character-stats-proficiencies-and-skills), [Paths](#35-paths-and-classes), [quests](#36-titles-notices-and-quests).
+- **Party and combat:** up to 3 people and 1 creature. Fight in first or third person, or command from above and pause to plan. [Party and cameras](#38-party-cameras-and-commands), [combat](#310-on-foot-combat), [creatures](#316-creatures).
+- **Magic:** you are born with one element. This loop has Fire, Water, Earth and Air, with four simple interactions, plus Runes and Rituals. [Magic](#311-magic).
+- **Survival and trade:** manage hunger, fatigue and injuries; gather, craft, and trade with tallies or barter. [Survival](#312-survival-camp-and-injuries), [crafting](#313-gathering-crafting-and-building), [economy](#314-economy).
+- **Living world:** NPCs have jobs, families and ages; you can recruit them, form a family and, much later, continue as an heir. [NPCs and families](#39-npc-lives-recruitment-and-families), [factions and crime](#315-factions-storyteller-and-basic-crime).
+- **Tags and interface:** everything has tags from one shared list, discovered gradually. Controls are built for phone and Xbox. [Tags](#321-tags), [controls](#318-controls-and-ui), [accessibility](#319-accessibility), [presentation](#320-presentation-and-audio).
+- **More detail:** [content list](#4-content) and [technical setup](#5-technical-architecture).
+
+**The milestones.**
+- **S0–S6:** small tests of setup, cameras, saves, world streaming, combat, interface and off-screen NPC lives.
+- **M1–M3:** progression, survival and crafting, then the opening.
+- **S7:** a playable slice. The build stops here so you can playtest on Android and Xbox.
+- **M4–M9:** trade and factions, families, creatures and magic, the rest of the content, polish, and the finished loop.
+- **F1:** mounted combat, after the first loop.
+
+See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#71-risks), [testing defaults](#72-open-questions-and-testing-defaults) and [decision cross-check](#8-decision-cross-check).
+
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–48 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–55 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **A11** or **C06** means an audit entry.
@@ -52,7 +77,7 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 8. Every content definition passes tag validation, and every requirement in the decision cross-check (§8) passes.
 
 ### 1.5 Scope
-**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air (D48); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
+**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air only (D48–D51), and four element interactions (D52); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
 
 **Immediately next:** F1, the mounted phase, built after the first loop is finished (D16, D45, A33, A34) and described in §6.
 
@@ -65,8 +90,8 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 - Permadeath (D4 calls it later) and the raid-frequency setting. Their slots are reserved in world settings.
 - Advanced, Adept, Elite and rare Paths; gear tiers 2–4, forging and quality grades; salvage; preserved food; Poisoned and Shaken.
 - Generated quests other than The Missing Cart; the events and sites marked deferred in §4.
-- Modifier Runes, land and structure Runes, surface reactions, advanced magic, the Runecaster, Waymarker and Runewright Paths.
-- The other 15 elements, elemental strengths and weaknesses, specializations and learned elements (R50); nested and weighted tag queries, removal of seeded traits and later traits (R47–R49).
+- Modifier Runes, land and structure Runes, surface reactions other than the three in §3.11, advanced magic, the Runecaster, Waymarker and Runewright Paths.
+- The other 15 elements and every elemental strength, weakness and reaction not listed in §3.11; specializations and learned elements (D49–D52, R50); nested and weighted tag queries, removal of seeded traits and later traits (R47–R49).
 - Visitor play, co-op and a PC-specific control pass; crossbows; jumping and fall damage; weather-based travel penalties, storms, snow, seasonal crop effects and festivals.
 - Noble houses, succession disputes, diplomacy, wars, indirect standing and faction recruitment.
 - Skill merges and evolutions beyond the two canon examples; custom controller profile lists and narration.
@@ -167,7 +192,7 @@ At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). Th
 *Sources: D9, D15; R05, R11, R17, R26, R31; C01, C04, C08–C10.*
 
 **Rules and numbers.**
-- World → Region → Local Cell → Tile. Cells are 32×32 tiles [fixed]. 1 tile = 4 studs, to be confirmed in S1.
+- World → Region → Local Cell → Tile. Cells are 32×32 tiles [fixed]. 1 tile = 4 studs, a default to check in S1 and S3 (§7.2).
 - Macro geography and authored sites are fixed. The seed varies decorative scatter, minor node placement and generated people.
 - Terrain: `OPEN_GROUND`, `BLOCKED_OBSTACLE`, `ROAD_OPEN`, `WATER_BLOCKED`, `FORD_OPEN`. Walk speed is 3 tiles/s (new); sprint is 1.4× and adds 1 Fatigue per 10 s (new). Off-road and ford costs are 1.35, so speed there is 1/1.35. A* allows diagonals without corner cutting. Fords use the 24-tile slab.
 - Every walkable tile connects orthogonally to its cell's main area. Movement checks `is_traversable`. Tasks target a free tile next to a blocked object.
@@ -196,7 +221,7 @@ Innate traits (new; social only, no stat effect; the `persona.` prefix keeps the
 **Proficiencies.** Levels 1–10. Learned by first successful use, except Leadership (grant-only). Practice to the next level from level L = 15 × L (new), so level 3 needs 45 total and level 4 needs 90, before the Bushcraft and Construction Tier IV gates at 100 steps. Each successful event gives 1 practice, using the same throttle and Trivial rule as Paths. Ranks: Novice 1–2, Apprentice 3–5, Journeyman 6–8, Expert 9–10.
 IDs use `prof.*`: `swords`, `daggers`, `axes`, `spears`, `hammers`, `bows`, `staves`, `shields`, `tracking`, `beast_dismantle`, `loot` (opening an unowned cache or site container, once), `leadership`, `observation`, `bushcraft`, `carpentry`, `construction`, `leatherworking`, `stoneworking`, `herbalism`, `cooking`, `tailoring`, `smithing` (registered, unused here), `inscription`, `mining`, `fishing`.
 
-**Race Level (provisional, new).** Essence stays folded into Race Level [fixed]. Race Level = 1 + floor(sum of proficiency levels gained above 1 ÷ 10). It is displayed only and gives no rewards in this loop.
+**Race Level (default to check in testing, §7.2).** Essence stays folded into Race Level [fixed]. Race Level = 1 + floor(sum of proficiency levels gained above 1 ÷ 10). It is displayed only and gives no rewards in this loop.
 
 **Leadership.** Leadership 1 is granted exactly once, at the earlier of Gareth joining temporarily or the first permanent recruit (D32) [fixed]. The grant is applied in the same transaction as that recruitment. No further Leadership is gained here. The first-loop party cap is 3 people including the leader, plus 1 creature in the shared slot (D46) [fixed]. The schema keeps later caps (4 at 3–4, 5 at 5–7, 6 at 8+) and the Outpost appointment source.
 
@@ -298,7 +323,7 @@ Familiarity points (new): one meaningful conversation per day +1, finishing thei
 **Aging (D22, D35, D41).**
 - NPCs: +1 life-year per 7 days [fixed]. Player character: +1 per 14 days [fixed]. Age is computed from a stored age and anchor day, and stages update on the 7-day tick.
 - Stages: Child 0–17, Adult 18–49, Elder 50+. Children cannot fight, be recruited, be targeted, or form partnerships.
-- The Lost Wanderer begins at 24 (new). For the controlled character, peaceful passing from old age comes at 60, after 168 hours, which matches the "about 170 hours" in D41. NPCs pass at a seeded age of 60–72 (new). Warnings appear for the player at 56 and 59.
+- The Lost Wanderer begins at 24. For the controlled character, peaceful passing from old age comes at 60, after 168 hours, which matches the "about 170 hours" in D41; these ages are defaults to check in testing (§7.2). NPCs pass at a seeded age of 60–72 (new). Warnings appear for the player at 56 and 59.
 - Turning player aging off freezes the age. Turning it back on resumes from that age.
 - NPCs pass only after their authored role has an understudy (§4.3). Ordinary NPC death happens only by old age in this loop, shown as a notice.
 - Elder stage gives no stat penalty.
@@ -355,16 +380,51 @@ Ranges and the bow Fatigue are new. Unarmed base 4 Blunt. STR governs stake, axe
 **Data:** encounter state, cooldowns, statuses, pack location. **UI:** health bars, telegraphs, edge indicators, skill buttons. **Depends on:** character, party, world.
 
 ### 3.11 Magic
-*Sources: D30, D38, D43, D48; R33, R34 §3, R50.*
+*Sources: D30, D38, D43, D48–D52, D54; R33, R34 §3, R50.*
 
-- Elements have plain names (D48) [fixed]. One innate affinity grants one specific element and is equally likely (25% each): `affinity.fire` (Fire), `affinity.water` (Water), `affinity.earth` (Earth), `affinity.air` (Air). Trait rerolls never change it. The player may pick one at creation instead. NPCs have a 20% chance. It is revealed on examining the practice stone, on the first fight, or on reaching Fenrahollow.
+- Elements have plain names (D48) [fixed]. The approved chart has 19 elements: 5 base, 8 advanced and 6 rare, with no Concord element and with the safety limits in R50 §2 (D49) [fixed]. Only Fire, Water, Earth and Air are available in this loop (D50) [fixed]. Under D51 [fixed], one innate affinity grants one specific element and is equally likely (25% each): `affinity.fire` (Fire), `affinity.water` (Water), `affinity.earth` (Earth), `affinity.air` (Air). Trait rerolls never change it. The player may pick one at creation instead. NPCs have a 20% chance. It is revealed on examining the practice stone, on the first fight, or on reaching Fenrahollow.
 - Mana = min(120, 30 + 3 × INT), or 15 without an aptitude. Regeneration starts after max(1.5, 3 − 0.1 × (WIS − 5)) s: 0.5/s in combat, 1.5/s outside, 3/s resting; halved at Fatigue ≥ 90. Companions hold 12 Mana in reserve.
 - Minor cast: 8 Mana, 1 Fatigue, 0.6 s, 4 s cooldown. Effects are in §4.8. Healing magic never removes wounds.
-- Each affinity gives the character the matching `elem.*` tag, derived and never saved separately. Harmful Fire deals Heat and harmful Water, Earth or Air deals Flow. This loop has no elemental strengths, weaknesses or surface reactions, and ordinary creatures and materials carry no element. Kinetic and all advanced and rare elements stay reserved in R45 §3.4. Families pass on no guaranteed element.
+- Each affinity gives the character the matching `elem.*` tag, derived and never saved separately. Harmful Fire deals Heat and harmful Water, Earth or Air deals Flow. Only the four interactions below exist in this loop (D52). Ordinary creatures and materials carry no element. Kinetic and all advanced and rare elements stay reserved in R45 §3.4. Families pass on no guaranteed element.
+- Later worlds, after this loop (D51) [fixed]: a new character's innate element is 80% base, 15% advanced and 5% rare, equal within each tier. After completing Runecaster, a character may choose one specialization, an advanced element that contains its innate element, and may also learn one other element (R50 §4). Existing characters keep their innate element when new content arrives.
+**Element interactions (D52).** This loop has exactly four. No required quest depends on them, and every starting element can still finish Valewood. Values marked (new) are additions of this spec.
+
+- **Preparing a tile (new).** During combat, a connected Fire cast on a dry walkable tile leaves that tile **Burning** for **3 s**. A connected Water cast, damaging or healing, on a dry walkable tile leaves it **Wet** for **6 s**. Every `FORD_OPEN` tile is naturally Wet. Rain stays visual (§3.2).
+- **Burning (new).** Burning deals **1 Heat damage per second**, 3 ticks, to every character or creature standing on that tile, on either side. Ticks ignore armor and cannot lower Health below 1. Burning does not spread.
+- **Casting at a tile (new).** Fire, Water and Air casts at a character affect that character as before and then the tile under it. A missed, dodged or blocked cast changes no tile. The same three skills may instead be cast directly at a walkable tile within **8 tiles**, at the normal cost of **8 Mana, 1 Fatigue, 0.6 s and a 4 s cooldown**; a tile cast deals no direct damage, healing or push. Earth remains defensive here and does not trigger these four interactions.
+
+| # | Interaction | Exact effect | Tags |
+| --- | --- | --- | --- |
+| 1 | **Fire + Wet → Steam** | Steam covers **1 tile** for **3 s**, replacing Wet. It blocks line of sight for enemy detection and for bows and harmful spells, on both sides, if the line enters or crosses that tile; this includes an attacker or target standing in it. Movement, melee, healing and protective spells still work. Steam deals **0** damage. When it ends, the tile is dry, or Wet again if it is a ford | Incoming `elem.fire`; existing `cond.wet` with `elem.water`; result `cond.steam` |
+| 2 | **Air clears Steam** | Air removes the Steam from **1 tile immediately (0 s)**. Sight returns at once | Incoming `elem.air`; existing `cond.steam` |
+| 3 | **Water douses fire** | Water puts out Burning on **1 tile immediately (0 s)**, before any remaining Burning ticks. The tile becomes dry, or Wet if it is a ford | Incoming `elem.water`; existing `cond.burning` with `elem.fire` |
+| 4 | **Strength and resistance** | **Strong:** damaging Water against a target standing on Burning deals **+20%** damage. **Resisted:** damaging Fire against a target standing on Wet deals **20% less** damage. Use the tile as it was just before this cast changes it. Every other damage stays neutral | `elem.water` + `dmg.flow` against `cond.burning` + `elem.fire`; `elem.fire` + `dmg.heat` against `cond.wet` + `elem.water` |
+
+- **Damage calculation.** For a strong hit, multiply raw damage by **1.20**; as in R34 §3, the weakness replaces any defensive bonus for that attack, while armor still applies. For a resisted hit, combine a **20%** defensive bonus with the existing reduction: `1 − (1 − reduction) × (1 − 0.20)`, capped at **75%**. Then finish the normal §3.10 calculation. Healing, Root Shield absorption and Burning ticks are unchanged.
+- **Resolution order.** Resolve the hit and its direct damage first, then change the tile. At most **one** surface reaction occurs per cast, and no reaction chains into another. Recasting Water on temporary Wet refreshes 6 s; recasting Fire on Burning refreshes 3 s. Any combination not listed leaves the surface unchanged.
+- **Aiming through Steam.** Air may be aimed directly at a Steam tile to clear it, or at a character standing in that tile; in the latter case Air clears the Steam and does not push or interrupt that character. Air cannot pass through a different Steam tile to reach it.
+- **Limits.** One surface effect per tile. At most **12** temporary surface effects in the active area; creating a 13th removes the oldest with a visible fade. Surfaces never change terrain or movement paths. Existing campfires, torches and lamps are unchanged. AI uses the same rules when its normal casts land, but only player orders cast directly at a tile.
+- **Lifetime.** Pause freezes all timers. Clear every temporary surface when combat ends, when its cell unloads, and on saving or loading; nothing about them is saved. Surface tags are derived from the surface record (R45 §8.12), never stored in `tg` and never copied to the character standing there.
+- **Direct control (D44)** [fixed]. If the line of sight is clear and the strike connects, it hits. Steam only removes line of sight before impact; interaction 4 changes damage only.
+
+**Telegraphs for element interactions (new).** Before casting, the skill button or selected order shows the preview below for the current target. The tile also gets an outline for the full **0.6 s** cast. After impact, a label shows for **2 s** with a matching caption. Each active surface shows its own icon and name in all three camera views; the selected one also shows the seconds left. Never use color alone. With Reduce motion, use still patterns and a steady outline; nothing flashes rapidly.
+
+| # | Phone (touch) | Xbox (controller) |
+| --- | --- | --- |
+| 1 | Wet tile: ripple pattern and droplet **Wet** label. When Fire targets it, the Fire skill shows **Fire → Steam, 3 s**, and a dashed outline marks the tile. Steam is a white cloud labelled **Steam — blocks sight** with a crossed-eye icon; a blocked bow or spell shows **Blocked by Steam**. Open Pause and tap the tile to read its description | Same tile patterns, labels and outline in all views. When Fire targets Wet, the skill prompt and target card show **Fire → Steam, 3 s**; a blocked bow or spell shows **Blocked by Steam**. Use tile aiming and press **Y** to inspect a tile |
+| 2 | When Air targets Steam, the Air skill shows **Air → Clear Steam** with a wind arrow across the outlined tile. The cloud then splits apart, leaving **Cleared** | The skill prompt and target card show **Air → Clear Steam**, with the same wind arrow, outline and **Cleared** result |
+| 3 | Burning tile: small flames inside a jagged outline, labelled **Burning — 1/s**. When Water targets it, the Water skill shows **Water → Douse**. It ends in a splash labelled **Doused** | Same flames, jagged outline and **Burning — 1/s** label. The skill prompt and target card show **Water → Douse**; the result reads **Doused** |
+| 4 | Beside the elemental skill: **Strong ↑ +20%** or **Resisted ↓ −20%**. After the hit, the same words and symbol appear with the damage number | Beside the skill prompt and on the target card: **Strong ↑ +20%** or **Resisted ↓ −20%**. After the hit, the same words and symbol appear with the damage number |
+
+**Tile aiming (new controls).** Normal targeted casts need no new control.
+- **Phone:** during combat, tap **Tile aim**, a button of at least 48 dp beside the skill buttons, then tap a tile to preview it. Tap a Fire, Water or Air skill to cast there. Tap **Tile aim** again to cancel.
+- **Xbox, direct:** click the left stick to turn on tile aiming; the left stick moves a tile cursor. Hold **LT** and press the skill button to cast. **Y** inspects the tile. **B** or another left-stick click cancels. The binding is remappable.
+- **Xbox, top-down:** move the cursor to the tile and choose **X** → **Skill**. This also queues the cast during a tactical pause.
+
 - Runes: learn by studying 3 s or reading a tablet. `rune.keeping` (universal): inscribed on armor or a shield (`use.armor`, `use.shield`), blocks 4 damage of the next hit taken (new). `rune.reading` (universal): inscribed on a tool (`use.tool`), shows magical traces within 6 tiles for 10 s (new). Learning either also teaches both Rituals (new). Sources: Alderwen Teaching Court, Bellroot Cistern and Tavi's lessons.
 - Inscription: outside combat, 6 s, 6 Mana, 2 Fatigue, 1 stone; one Rune per item; 5 activations; 5 s cooldown. Earns Inscription practice.
 - Rituals, outside combat, 1 lead and up to 2 helpers within 3 tiles; 3 Fatigue each; Mana split evenly, remainder on the lead; two helpers give −25% time.
-  - `ritual.camp_ward`: 15 s, 10 Mana, 1 wood, 1 fiber. For 5 minutes warns of hostiles within 4 tiles and prevents one camp interruption. If the player chooses one `trait.mana_dense` wood for it, the ward lasts 8 minutes (new).
+  - `ritual.camp_ward`: 15 s, 10 Mana, 1 wood, 1 fiber. For 5 minutes warns of hostiles within 4 tiles and prevents one camp interruption. If the player chooses one `trait.mana_dense` wood for it, the ward lasts 8 minutes (D54) [fixed].
   - `ritual.settling_circle`: 20 s, 12 Mana, 2 stone. Calms the Repeating Glade.
   - Ordinary materials for Runes, Rituals and campfires are chosen as in §3.13.
   - Materials, Mana and Fatigue are spent when it starts with no refund; cancelling before the start keeps them (D30) [fixed].
@@ -372,7 +432,7 @@ Ranges and the bow Fatigue are new. Unarmed base 4 Blunt. STR governs stake, axe
 **Data:** affinity, revealed flag, Mana, known Runes and Rituals, per-item Rune and charges, active ward. **UI:** Mana bar, Journal → Runes, ritual preview. **Depends on:** combat, crafting.
 
 ### 3.12 Survival, camp and injuries
-*Sources: D4, D12, D31; R18, R34 §6; A11, A12, C13.*
+*Sources: D4, D12, D31, D53; R18, R34 §6; A11, A12, C13.*
 
 **Hunger.** Satiety 0–100, falling 100 per day. Auto-eat below 60 outside combat, using own food, then a handover from an ally within 6 tiles, then camp food. Hungry < 50: travel Fatigue +25%. Starving < 15: no natural healing, sleep leaves at least 25 Fatigue. Nobody dies of hunger. No thirst [fixed]. A cooked meal gives Well Fed (−15% travel Fatigue) until the next sleep. Food is Stale after 3 days (75% value, rounded down) and Spoiled after 5.
 
@@ -393,7 +453,7 @@ Short rest: 20 s, −10 Fatigue, +10% Health, once per 2 minutes. Sleep with bed
 - Lasting chance % = clamp(10, 25, 20 − K(CON)) × severity scale (0.5, 1, 1.5). One roll per character per encounter, 50/50 arm or leg. Never in the first fight.
 - A lasting injury has 4 points (new model that keeps R34's numbers). Penalty per stat = −0.5 × points. Relaxed halves that.
   - Medicine: 1 bandage + 1 poultice sets points to at most 2 and marks it treated. Each later sleep removes 1, fully healed after 2 sleeps.
-  - Healer visit: 10 tallies, removes 1 point, once per character per day. Four visits can clear it, which is how "repeated healer visits" reduce it (D31).
+  - Healer visit: 10 tallies, removes 1 point, once per character per day. Four visits fully clear it (D31, D53) [fixed]: 40 tallies over at least 4 different days. Medicine is faster, healing it after 2 sleeps.
   - Brace: while worn, halves the current penalty. It removes no points. One brace per character, worn outside the gear slots.
 - K accepts fractional stats. Treatment takes 3 s and consumes items on completion.
 
@@ -403,10 +463,10 @@ Short rest: 20 s, −10 Fatigue, +10% Health, once per 2 minutes. Sleep with bed
 *Sources: D33, D38, D43; R05, R35, R45 §4.2; A17, A18, A21.*
 
 - One gather action yields 1 item and uses 1 charge: 4 s by hand, 3 s with the right tier 1 tool. Contents in §4.5.
-- Plants regain 2 charges per day while no party member is in that cell. A felled tree returns after 7 days with the same seeded age and trait. Trees do not age during play in this loop (R49 §9). Stone deposits do not regrow (R35); renewable shore stones and merchants keep stone available. Fallen roadside trees from events do not return by themselves.
+- Plants regain 2 charges per day while no party member is in that cell. A felled tree returns after 7 days with the same seeded age and trait. Trees do not age during play in this loop and keep their seeded age after regrowth (R49 §9; default to check in testing, §7.2). Stone deposits do not regrow (R35); renewable shore stones and merchants keep stone available. Fallen roadside trees from events do not return by themselves.
 - Recipe inputs for raw materials and components are tag queries (R45 §4.2), so "any wood" means `all: [mat.wood, use.raw]`. Lists of tools and stations work the same way. With today's items this accepts exactly what the named inputs in §4.5 accept. Units come from the lowest value first. Each physical unit is still reserved and consumed once. Thick hide supplies 2 hide units, and surplus from that item is lost after a warning.
 - Standing trees have one age each, chosen from the world seed (new): `age.old` on 20% of ordinary trees and 80% in and beside the Old Grove, `age.ancient` on half the trees in the Ancient Forest pocket, otherwise `age.young`. Trees on the opening route are all young and none is mana-dense. Old trees hold 8 charges and their actions take 1 s longer. Ancient trees cannot be gathered; each can be observed once for Observation practice and Trailwise steps.
-- 2% of trees off the opening route are `trait.mana_dense`, 15% in the Ancient Forest pocket (new). Observing or gathering reveals the age and trait. The first unit taken in each growth cycle keeps `trait.mana_dense` and has 1.5× base value. If the tree is ancient, one fallen branch with the trait can be picked up every 7 days. No trait wood appears while 200 such units exist in the world, whatever the gathering setting. Normal recipes, fuel and Rituals skip trait wood unless the player selects it. It stacks separately.
+- Rare mana-dense wood stays in this loop (D54). 2% of trees off the opening route are `trait.mana_dense`, 15% in the Ancient Forest pocket (new). Observing or gathering reveals the age and trait. The first unit taken in each growth cycle keeps `trait.mana_dense` and has 1.5× base value (D54). If the tree is ancient, one fallen branch with the trait can be picked up every 7 days. No trait wood appears while 200 such units exist in the world, whatever the gathering setting. Normal recipes, fuel and Rituals skip trait wood unless the player selects it. It stacks separately.
 - Stations: hands, campfire, camp workbench, and the Asterisk workbench free of charge (D33) [fixed]. Work time 3 s by hand, 5 s at a station, 20 s for a structure (new). The hammer cuts structure and repair building time by 25% (new).
 - Reserve inputs, station and output space before starting. Consume and produce once on completion. Cancelling earlier releases everything. Weight lost in crafting is logged as waste.
 - Known from the start: sharpened stone, lashings, stone knife, bandage. Others appear when the character first carries an input, except recipes taught by Paths. Fishing nets 1 raw fish per 6 s at marked spots holding 6 charges.
@@ -500,7 +560,7 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 
 The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips. Selecting a chip shows its player description. Compact cards show up to three tags and hide `rarity.common`; other rarities are labelled by context, such as **Item rarity**. Filters, sorting, search and counts use only known tags (R45 §4.4–§4.5).
 
-Default bindings (new where R06 and R39 leave them open). Buttons reserved by the platform are never bound. Because Class rewards can add slots beyond 4, LT + D-pad left/right pages to a second set of skills.
+Tile aiming for element interactions is described in §3.11. Default bindings (new where R06 and R39 leave them open). Buttons reserved by the platform are never bound. Because Class rewards can add slots beyond 4, LT + D-pad left/right pages to a second set of skills.
 | Action | Touch | Controller, direct | Controller, top-down |
 | --- | --- | --- | --- |
 | Move / cursor | Left stick / tap | Left stick | Left stick |
@@ -542,9 +602,9 @@ Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change charac
 Priority: characters, interactions, nodes and structures, routes, terrain, decoration. Decorations never imitate usable objects. Road, bridge, ford and deep water look distinct. Audio cues are named by stable keys from R40, such as `aud.magic.fire`, with blank asset IDs; a missing sound is silent and its caption still shows. Limits: 16 sounds on phone, 32 on Xbox. Separate music, effects and ambience volume.
 
 ### 3.21 Tags
-*Sources: D19, D29, D43, D48; R01 §8.3 and §11, R07, R41, R45, R46–R50.*
+*Sources: D19, D29, D43, D48–D52, D54, D55; R01 §8.3 and §11, R07, R41, R45, R46–R50.*
 
-Every kind of content in §4 carries tags from one master registry (D43) [fixed]. R45 holds the full list, the matching rules and governance. Of its 185 tags in 22 families, 146 are active here and 39 are reserved for later, 15 of them elements.
+Every kind of content in §4 carries tags from one master registry (D43) [fixed]. R45 holds the full list, the matching rules and governance. Of its 188 tags in 22 families, 149 are active here and 39 are reserved for later, 15 of them elements.
 
 - **One registry.** Every tag ID used anywhere must exist in `shared/data/tags`. No rule or definition invents its own. IDs are never renamed or reused.
 - **Purpose.** Each tag drives a rule or a named filter. Purely decorative scenery is not tagged.
@@ -553,9 +613,9 @@ Every kind of content in §4 carries tags from one master registry (D43) [fixed]
 - **Biomes.** `spawn_biomes` says where a creature or object may spawn. Its Biome tag is the biome where it actually is.
 - **Queries** are `{all, any, none}` with at most one level of `oneOf`. An entity counts once, and results come back in stable ID order. An invalid query matches nothing.
 - **Stored instance tags** are limited to 2 per record. In this loop only `trait.mana_dense` on wood is ever stored. `errand.threat` on a robbed cargo is derived from the event's saved cause.
-- **Consumers:** Class scoring and step sources (§3.5), damage types and status limits (§3.10), Rune targets and affinity gating (§3.11), recipe inputs, tools, stations and trees (§3.13), prices and merchants (§3.14), event weights (§3.15), diets, taming and orders (§3.16), stat spreads and understudies (§4.3), and filters (§3.18).
+- **Consumers:** Class scoring and step sources (§3.5), damage types and status limits (§3.10), Rune targets, affinity gating and element interactions (§3.11), recipe inputs, tools, stations and trees (§3.13), prices and merchants (§3.14), event weights (§3.15), diets, taming and orders (§3.16), stat spreads and understudies (§4.3), and filters (§3.18).
 - **Visibility.** Every tag is `public`, `discoverable` or `internal`, and each visible tag has a player description (R45 §3).
-- **Gradual discovery.** Clients receive only tags for facts the player knows (R45 §4.5). A tree's trait appears on Observation or gathering. An NPC's job tags follow the inspection levels in §3.9, and their element stays hidden until their affinity is known. A learnable hidden category shows one **Unknown** marker, never a count. Filters, sorting and counts use the same view.
+- **Gradual discovery.** Clients receive only tags for facts the player knows (R45 §4.5). A tree's trait appears on Observation or gathering. An NPC's job tags follow the inspection levels in §3.9, and their element stays hidden until their affinity is known. Each inspected entry with learnable hidden tags shows one **Unknown** marker with the hint "There is more to learn about this.", never a hidden name or count (D55) [fixed]. It disappears when every learnable tag is known; internal tags and secrets never trigger it. Filters, sorting and counts use the same view.
 - **Excluded subjects.** No tag describes morality, ancestry or the nature of the Great System.
 - **Limits.** Tags add no progression by themselves. No required quest step or first-loop Path depends on an element or a rare trait.
 - Proficiencies, factions, groups, Runes, Rituals, stations and statuses carry the tags listed in R45 §8.
@@ -570,7 +630,7 @@ IDs are lowercase (stat IDs keep the R02 form), stable and never reused. Save re
 **Tag notation.** `role: combat, defense` means the registry IDs `role.combat` and `role.defense`. Anything without a Rarity tag here is `rarity.common`. R45 §8 repeats these assignments, and this spec wins if the two differ. `spawn_biomes: forest, gully` lists where a creature or world object may spawn (`biome.forest`, `biome.gully`). It is not a tag on the individual, which takes the biome of its current cell.
 
 ### 4.2 Locations
-`region.valewood` is 20 × 12 cells (new), x east from 0 to 19, y south from 0 to 11. The sea lies along x = 0. Crossing the map east–west on road takes about 3.5 minutes. The main track runs west to east near y = 6. Region tags: `climate: temperate`; `biome: forest, coast`; `danger: low`. Each cell has one Biome tag, which is `biome.forest` except where the coast, waterways, farmland, gullies, clearings and the sites below say otherwise.
+`region.valewood` is 20 × 12 cells (default to check in testing, §7.2), x east from 0 to 19, y south from 0 to 11. The sea lies along x = 0. Crossing the map east–west on road takes about 3.5 minutes. The main track runs west to east near y = 6. Region tags: `climate: temperate`; `biome: forest, coast`; `danger: low`. Each cell has one Biome tag, which is `biome.forest` except where the coast, waterways, farmland, gullies, clearings and the sites below say otherwise.
 
 | ID | Name | Cell | Notes | Tags |
 | --- | --- | --- | --- | --- |
@@ -834,7 +894,7 @@ Cooldown and numeric effects not given in R01 or R34 are new. Hit bonuses follow
 | `skill.root_shield` | Root Shield | Minor | Absorb 12 + K(INT) for 6 s on self or adjacent ally | `disc: arcane`; `role: defense, support`; `form: ward`; `elem: earth` |
 | `skill.side_gust` | Side Gust | Minor | Push one enemy 1 tile and interrupt a normal wind-up; not Mossbell | `disc: arcane`; `role: combat`; `form: ranged, control`; `elem: air` |
 
-Canon examples: `skill.longshot` (range 14), `skill.snap_shot` (0.7 s cycle), `skill.covering_shot` (also interrupts an enemy attacking an ally) evolve from Aimed Shot. Merge `skill.keen_quarry` combines both inputs and gives +10 hit against `kind.beast`. `skill.hunters_mark_deep` lasts 15 s; `skill.brace_deep` gives 25%. These are Deepened Mark and Deepened Brace. Skill levels scale damage, healing and absorption only. Evolved and deepened skills inherit their source's tags one step and show them before confirmation, except Covering Shot (`disc: martial`; `role: combat, support`; `form: bow, ranged, control`; `dmg: pierce`) and Keen Quarry (`disc: martial`; `role: combat, exploration`; `form: bow, observe`; `dmg: pierce`).
+Canon examples: `skill.longshot` (range 14), `skill.snap_shot` (0.7 s cycle), `skill.covering_shot` (also interrupts an enemy attacking an ally) evolve from Aimed Shot. Merge `skill.keen_quarry` combines both inputs and gives +10 hit against `kind.beast`. `skill.hunters_mark_deep` lasts 15 s; `skill.brace_deep` gives 25%. These are Deepened Mark and Deepened Brace. The four elemental skills also create and trigger the element interactions in §3.11 (D52). Skill levels scale damage, healing and absorption only. Evolved and deepened skills inherit their source's tags one step and show them before confirmation, except Covering Shot (`disc: martial`; `role: combat, support`; `form: bow, ranged, control`; `dmg: pierce`) and Keen Quarry (`disc: martial`; `role: combat, exploration`; `form: bow, observe`; `dmg: pierce`).
 
 ### 4.9 Titles
 | ID | Title | Earned by | Bonus | Tags |
@@ -913,6 +973,8 @@ Player age uses a stored accumulated age plus the day counting resumed. Committe
 **Later save sizes (R41 §5, R49 §4).** Adding the same 12 KB takes R41's middle stage, a larger Valewood with neighboring regions, from 389.5 KB to **401.5 KB**, over the 400 KB inline limit. That stage therefore writes in R41's split layout instead of trimming history: core state 51 KB (party 9, global 20, events 10, tags 12), lineage and population 250.5 KB (NPCs 170, lineage 62.5, groups 18), and regional cells 100 KB, each under the 500 KB section target and published through one root commit. The build that first allows worlds of that size must add split writes and measure them. This loop stays under 200 KB and needs only the existing reader for split envelopes.
 
 ### 5.4 Performance budget (R42)
+The default targets are a low-end Android phone (2–3 GB) at 30 FPS and Xbox at 60 FPS, to check in testing (§7.2).
+
 | Measure | Low-end Android (2–3 GB) | Xbox |
 | --- | --- | --- |
 | Frame rate | ≥ 30 FPS, p95 ≤ 33.33 ms | ≥ 60 FPS, p95 ≤ 16.67 ms |
@@ -933,19 +995,19 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | # | Milestone | After | Acceptance on phone and Xbox |
 | --- | --- | --- | --- |
 | S0 | Project skeleton and empty place | Sign-off | Join the place and see a build label that includes the tag count; record baseline memory and FPS. |
-| S1 | Cameras, orders, pause (R42 S1) | S0 | 20 view switches keep positions; top-down keeps running; 60 s pause freezes all; plans start on resume. Confirm 4-stud tiles. |
+| S1 | Cameras, orders, pause (R42 S1) | S0 | 20 view switches keep positions; top-down keeps running; 60 s pause freezes all; plans start on resume. Check 4-stud tiles. |
 | S2 | Saves and items (R42 S2) | S0 | 3 worlds, 20 save/load cycles, 10 interrupted saves, no cross-world transfer; an item with an instance tag survives and stacks apart. |
 | S3 | Streaming (R42 S3) | S1, S2 | Cross boundaries 10 times per view; harvested node persists; tree age matches after reload; enter an interior. |
 | S4 | On-foot combat and AI (R42 S4) | S3 | Win a 3-on-4 fight within budget at 24 + 24 rigs; revive and recover from a wipe. A connected direct strike always hits and ordered attacks roll. |
 | S5 | UI shell (R42 S5) | S4 | Testers inspect, view a Path, transfer, order while paused, filter by tag and trade; 5 of 6 unaided. |
 | S6 | Off-screen life (R42 S6) | S2, S4 | Run 100–1,000 abstract people at 5× within budget; a birth and an inheritance happen once across reload; nothing moves offline. At 80 people the save fits 200 KB. |
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. |
-| M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by a healer. |
+| M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by four healer visits. |
 | M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. |
-| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag; 15 minutes within budget. **Owner checkpoint (D47).** |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; 15 minutes within budget. **Owner checkpoint (D47).** |
 | M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. |
 | M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. |
-| M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cast with each of the four elements, cancel and interrupt a Ritual, watch weather and a season change. |
+| M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cast with each of the four elements, trigger all four element interactions with readable previews, cancel and interrupt a Ritual, create an 8-minute Camp Ward with mana-dense wood, watch weather and a season change. |
 | M7 | Content complete | M4–M6 | Finish Home Again both ways, all side quests and the cistern. |
 | M8 | Setup, accessibility, polish | M7 | Create all three presets, change a rule mid-game, play at 200% text with remapped controls. |
 | M9 | Loop complete | M8 | All of §1.4 passes in the R24 playtest with 3 new players per device. |
@@ -1055,7 +1117,9 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B096 | M6 | Mana, elements and casting | `sim/magic/mana`, `sim/magic/cast`, `data/magic` |
 | B097 | M6 | Runes and Rituals | `sim/magic/runes`, `sim/magic/ritual`, `t/magic_spec` |
 | B098 | M6 | Weather and lighting | `sim/weather`, `cli/render/sky`, `t/weather_spec` |
-| B099 | M6 | Season visuals and wiring | `cli/render/seasons`, `ui/clock`, `srv/wiring_wild` |
+| B115 | M6 | Element reactions and surface limits (§3.11) | `sim/magic/reactions`, `data/reactions`, `t/reactions_spec` |
+| B116 | M6 | Reaction previews, surface rendering and tile aiming | `ui/reactions`, `cli/render/surfaces` |
+| B099 | M6 | Season visuals, reactions and wildlife wiring | `cli/render/seasons`, `ui/clock`, `srv/wiring_wild` |
 | B100 | M7 | Home Again content | `data/quests/home`, `data/dialogue/home`, `t/home_spec` |
 | B101 | M7 | Side quests part 1 | `data/quests/side_a`, `data/dialogue/side_a` |
 | B102 | M7 | Side quests part 2 | `data/quests/side_b`, `data/dialogue/side_b`, `t/side_spec` |
@@ -1072,14 +1136,14 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B113 | M9 | Full-loop and balance runs | `t/loop_spec`, `tools/sim-runner/balance` |
 | B114 | M9 | Cross-check suite | `t/decisions_spec`, `tools/sim-runner/main` |
 
-Total: 114 items, 7 of them for tags. F1 is split later in its own spec.
+Total: 116 items, 7 of them for tags. F1 is split later in its own spec.
 
 ## 7. Risks and open questions
 
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 114 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 116 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1094,23 +1158,21 @@ Total: 114 items, 7 of them for tags. F1 is split later in its own spec.
 | Missing audio | Blank keys are silent; captions and visuals carry the information. |
 | Tag sprawl or surprise substitutions | Registry governance in R45 §6, CI checks, a preview of chosen inputs. |
 | A hidden tag leaks through a filter or an engine tag | Gameplay tags stay in server data; only known tags are sent. Tested with B087. |
-| Element list changes at sign-off | Only four elements are active; the other 15 are data rows that first-loop content cannot use. |
+| Element reactions clutter a phone screen | Only four interactions and at most 12 temporary surfaces; check readability and frame rate at M6. |
 | Direct control outclasses ordered fighting | Compare clear times and damage taken between modes in S4 and M9, and bring any large gap to the owner. D44 itself is fixed. |
 
-### 7.2 Open questions
-The defaults below let building start. Question 7 is the chart sign-off that D48 leaves open.
-1. **World scale.** 4 studs per tile and a 20 × 12 cell Valewood, confirmed in S1 and S3.
-2. **Ages for D41.** Starting at 24 and passing at 60 gives 168 hours. A longer life span would need either a slower clock or more than about 170 hours.
-3. **Race Level.** Shown with no rewards.
-4. **Healer visits.** Four visits can clear a lasting injury, or stop at 1 point so medicine must finish it.
-5. **Devices and targets.** Which exact phones and console, and whether 30/60 FPS stands.
-6. **Rare trait in the first loop.** Mana-dense wood is worth 1.5× and lengthens Camp Ward to 8 minutes. Keep that, or hold the trait back until later content uses it.
-7. **Element chart (D48).** Approve the 19 plain-named elements in R50 and R45 §3.4 (5 base, 8 advanced, 6 rare), with no separate Concord element.
-8. **Starting elements.** Fire, Water, Earth and Air only, or add Kinetic, or Kinetic, Lightning and Ice.
-9. **Magical Aptitude.** One specific innate element. Later, allow one specialization and one learned element, and let rare elements be innate 5% of the time.
-10. **Element interactions.** Strengths, weaknesses and surface reactions all start after the first loop.
-11. **Undiscovered tags.** Show one Unknown marker where more can be learned, or hide the category completely.
-12. **Tree ages.** Trees keep their seeded age, including after regrowth, rather than aging in play.
+### 7.2 Open questions and testing defaults
+No open questions remain from the previous list. The owner's answers are decisions 49–55 in [vision §5](../vision.md#5-decisions--owner-2026-12-28). This spec as a whole still awaits the owner's sign-off.
+
+The following defaults were taken and will be checked and tuned in testing. They are not separate owner decisions.
+
+| Default | Value | Where checked |
+| --- | --- | --- |
+| World scale | 4 studs per tile; Valewood is 20 × 12 cells | §3.3, §4.2; S1, S3 |
+| Player lifespan | Starts at 24 and passes at 60, after 168 hours of play | §3.9; M5, M9 |
+| Race Level | Shown, with no rewards | §3.4; M1, S7 |
+| Devices and frame rate | Android phone at 30 FPS and Xbox at 60 FPS | §5.4; every milestone |
+| Tree ages | Trees keep their seeded age, including after regrowth | §3.13; S3 |
 
 ## 8. Decision cross-check
 | D | Where | D | Where |
@@ -1138,7 +1200,11 @@ The defaults below let building start. Question 7 is the chart sign-off that D48
 | 21 | §3.9 | 45 | §1.5, §6.1 F1 |
 | 22 | §3.9 | 46 | §3.4, §3.8, §3.16 |
 | 23 | §4.7 | 47 | §6.1, §7.1 |
-| 24 | §3.16 | 48 | §1.5, §3.11, §3.21, §4.8, §7.2 |
+| 24 | §3.16 | 48 | §1.5, §3.11, §3.21, §4.8 |
+| 49 | §3.11, §3.21 | 53 | §3.12 |
+| 50 | §1.5, §3.11, §4.8 | 54 | §3.11, §3.13, §3.14 |
+| 51 | §1.5, §3.11 | 55 | §3.21, §6.1 S7 |
+| 52 | §1.5, §3.11, §4.8, §6 | — | — |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1153,9 +1219,12 @@ Conflicts found while writing and how they were settled:
 - **Mounted timing.** R42 S8 allowed F1 straight after S7. D45 places it after M9.
 - **Ancient Forest.** §3.3 referred to a pocket that §4.2 did not place, so Deepbough Hollow now places it.
 - **Three riders in F1.** Whether companions can ride while D37 gives one shared slot stays with the F1 spec. D46 sets only the first-loop cap.
-- **Elements.** D48 rejects the invented affinity names. The four starting elements map one to one onto the existing skills' roles: Fire, Water, Earth and Air. R33 originally kept two surface reactions in the first loop; following R50 they are deferred.
+- **Elements.** D48 rejects the invented affinity names. The four starting elements map one to one onto the existing skills' roles: Fire, Water, Earth and Air. D49–D51 approve R50's chart, the four starting elements and Magical Aptitude. D52 adds four element interactions; the Steam surface uses `cond.steam`, so the deferred Steam element stays unused.
 - **Tag storage.** R45 once stored `errand.threat` on one kind of event, against the rule that only mana-dense wood stores a tag. It is now derived (R49).
 - **Per-object tags.** D43 keeps per-instance tags such as a tree's age or mana-dense per object. They are held per object at runtime; while they equal what the seed generates, leaving them out of the save loses nothing.
 - **Mid-stage save.** R41's middle stage reaches 401.5 KB with tags and moves to the split layout (§5.3).
 
-Rechecked against D1–D48 after applying R46–R50. No remaining conflict was found.
+- **Healing and magic.** D53 lets four healer visits clear a lasting injury, extending D12 and D31. Healing magic still removes no wounds or injuries.
+- **Steam and sight.** Steam blocks line of sight for ranged attacks only. A directly controlled strike that still connects always hits (D44).
+
+Rechecked against D1–D55 after applying the owner's element and design answers. No remaining conflict was found.

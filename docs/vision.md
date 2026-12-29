@@ -101,7 +101,23 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 45 | Mounted combat timing | **Mounted combat (phase F1) is built after the first loop is finished.** This sets the timing left open by decision 16. |
 | 46 | First-loop party cap | **In the first loop the party holds at most 3 people plus 1 creature in the shared slot** (decision 37). |
 | 47 | S7 review checkpoint | **The build pauses for a review checkpoint at the integrated playable slice (S7).** The owner playtests it on Android and Xbox before milestones M4–M9 proceed. |
-| 48 | Plain element names | **Elements use plain names; the invented [doc 33](research/33-runes-rituals-magic-system.md) affinity names are rejected (2026-12-28).** The element list and its tiers come from [doc 50](research/50-elemental-taxonomy.md), pending owner sign-off of the chart. |
+| 48 | Plain element names | **Elements use plain names; the invented [doc 33](research/33-runes-rituals-magic-system.md) affinity names are rejected (2026-12-28).** The element list and its tiers come from [doc 50](research/50-elemental-taxonomy.md); the chart was approved in decision 49. |
+| 49 | Element chart | **The element chart in [doc 50](research/50-elemental-taxonomy.md) is approved as proposed: 19 plain-named elements, 5 base (Fire, Water, Earth, Air, Kinetic), 8 advanced (Ice, Lightning, Steam, Nature, Metal, Sound, Light, Darkness) and 6 rare (Mind, Space, Time, Life, Death, Gravity).** There is no separate Concord element. The safety limits hold: Light and Darkness carry no moral meaning; Mind cannot control people or change recruitment; Space creates no long-distance teleport or fast travel; Time affects only a local action and cannot rewind saves, pause the game or change the calendar; Life follows the injury rules; Death is non-graphic. No element grants complete immunity. |
+| 50 | First-loop elements | **The first loop uses only Fire, Water, Earth and Air.** The other 15 elements come later. |
+| 51 | Magical Aptitude | **Magical Aptitude follows [doc 50 §4](research/50-elemental-taxonomy.md): each character with an aptitude has one specific innate element.** In the first loop Fire, Water, Earth and Air are 25% each, and the player may optionally choose one at creation. Later worlds with the full list use 80% base, 15% advanced and 5% rare, equally within each tier. Later, a character may gain one specialization into an advanced element containing its innate element after completing Runecaster, and may learn one additional element. Existing characters are never rerolled. |
+| 52 | First-loop element interactions | **A few element interactions are in the first loop (2026-12-28).** The [first-loop spec §3.11](design/first-loop-spec.md#311-magic) defines four, using only the first-loop elements: Fire on a wet tile makes steam for 3 seconds that blocks sight; Air clears steam immediately; Water douses burning immediately; and one small strength and resistance pair changes Water and Fire damage by at most ±20%. All other strengths, resistances and surface reactions stay deferred. |
+| 53 | Healer visits and lasting injuries | **Four healer visits fully clear a lasting injury.** Medicine still clears it faster. This settles the question left by decision 31. |
+| 54 | Mana-dense wood | **Rare mana-dense wood stays in the first loop.** It is worth 1.5× the base value of ordinary wood and extends Camp Ward from 5 to 8 minutes. |
+| 55 | Undiscovered tags | **Where tags can still be learned, show one "Unknown" marker hinting that there is more to learn.** It reveals no hidden tag name or count. |
+
+### Defaults to check in testing
+
+These first-loop defaults were taken for the design; they are not separate owner decisions. Check and tune them in testing:
+- **World scale:** 4 studs per tile, and Valewood is 20 × 12 cells.
+- **Player lifespan:** the player starts at 24 and passes at 60, after 168 hours of play.
+- **Race Level:** shown, with no rewards.
+- **Devices and frame rate:** Android phone at 30 FPS and Xbox at 60 FPS.
+- **Tree ages:** trees keep their seeded age, including after regrowth.
 
 ## 6. Relationship to existing canon
 

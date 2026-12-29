@@ -1,7 +1,7 @@
 # 45 — Universal tag registry
 
 **Scope:** System Lands (RBX) only.
-**Status:** Owner decision 43 ([vision §5](../vision.md#5-decisions--owner-2026-12-28)) establishes a universal tag system. The particular families, tags, rules and numbers here are proposals. Those used by the [first-loop spec](../design/first-loop-spec.md) are adopted when the owner signs that spec off. Owner decisions, the [v1 Path canon](01-unified-path-system.md) and the invariants in [02](02-portability-architecture.md) take precedence.
+**Status:** Owner decision 43 ([vision §5](../vision.md#5-decisions--owner-2026-12-28)) establishes a universal tag system. Decisions 49–55 approve the Element family, the four first-loop element interactions, mana-dense wood in the first loop and the Unknown marker for undiscovered tags. The other particular families, tags, rules and numbers here are proposals. Those used by the [first-loop spec](../design/first-loop-spec.md) are adopted when the owner signs that spec off. Owner decisions, the [v1 Path canon](01-unified-path-system.md) and the invariants in [02](02-portability-architecture.md) take precedence.
 
 **Revision.** This version applies the tag and element research in [46](46-tag-systems-in-games.md), [47](47-tag-mechanics-in-litrpg.md), [48](48-tag-coverage-and-usage-patterns.md), [49](49-tag-system-technical-design-roblox.md), [50](50-elemental-taxonomy.md). Where those reports differ, it follows the resolutions in [49 §9](49-tag-system-technical-design-roblox.md).
 
@@ -29,7 +29,7 @@ A tag is a yes-or-no label that several kinds of content share, so that one rule
 | Structure | Built structures, stations and fixtures | Origin, Use |
 | Place | Biomes, regions, cells, habitats, locations and sites | Biome for cells; Climate and Danger for regions; Place for locations |
 | Quest | Quests, templates, world events | Errand |
-| Status | Combat statuses, needs, wounds, injuries | Condition |
+| Status | Combat statuses, needs, wounds, injuries, temporary surface effects | Condition |
 
 Every definition of these types carries at least one tag. Records with no gameplay interaction, such as decorative scenery, achievement badges, settings and stats, are exempt, because a tag on them would be decorative. Biomes are themselves defined by tags plus spawn weights.
 
@@ -64,7 +64,7 @@ The result is deduplicated. When the field behind a derived tag changes, the new
 
 ## 3. Registry
 
-Family count: 22. Tag count: 185, of which 146 are used in the first loop and 39 are reserved for later content (49 §9, 50 §5). A reserved tag is defined now so later work reuses it. First-loop content may not reference one except in an example.
+Family count: 22. Tag count: 188, of which 149 are used in the first loop and 39 are reserved for later content (49 §9, 50 §5, plus the three surface conditions added for D52). A reserved tag is defined now so later work reuses it. First-loop content may not reference one except in an example.
 
 | Family | Prefix | Tags | Of which later | Storage |
 | --- | --- | --- | --- | --- |
@@ -89,8 +89,8 @@ Family count: 22. Tag count: 185, of which 146 are used in the first loop and 39
 | Bond | `bond.` | 4 | 1 | Type |
 | Civic | `civic.` | 5 | 0 | Type |
 | Errand | `errand.` | 9 | 0 | Type |
-| Condition | `cond.` | 11 | 2 | Type |
-| **Total** | 22 families | 185 | 39 | |
+| Condition | `cond.` | 14 | 2 | Type |
+| **Total** | 22 families | 188 | 39 | |
 
 ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and single underscores, at most 32 characters. The name starts with a letter and does not end in an underscore. Family prefixes never overlap content ID prefixes such as `item.`, `site.`, `habitat.` or `status.`. The four innate social traits in the spec therefore use `persona.*`; they are personality choices with their own effects, not tags.
 
@@ -161,24 +161,24 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 
 ### 3.4 Element
 
-- **Purpose:** The kind of magic something uses or holds. Elements have plain names (D48). The list, tiers and components come from [50 — Elemental taxonomy](50-elemental-taxonomy.md) §2 and §5 and are pending owner sign-off of that chart: 5 base, 8 advanced and 6 rare elements.
+- **Purpose:** The kind of magic something uses or holds. Elements have plain names (D48). The list, tiers and components come from [50 — Elemental taxonomy](50-elemental-taxonomy.md) §2 and §5 and are **owner-approved** (D49): 5 base, 8 advanced and 6 rare elements. Only Fire, Water, Earth and Air are in the first loop (D50).
 - **ID format:** `elem.<name>`, for example `elem.fire`.
-- **Carried by:** Skills, Runes, Rituals, Paths, items, creatures, NPCs and characters, world objects, locations, status effects.
+- **Carried by:** Skills, Runes, Rituals, Paths, items, creatures, NPCs and characters, world objects, locations, status effects and temporary surface effects.
 - **Storage:** Type. On a character, derived from the saved `affinity`. **How many:** 0 or 1. Later, a character may show up to 3: its one innate element, one specialization and one learned element, each derived from its own saved field and labelled as such. Untagged means no element.
 - **Visibility:** `discoverable`. The player's own element appears when their aptitude is revealed; an NPC's appears through familiarity or after seeing it used; a creature's or object's appears through Observation. An element on a skill, Rune or item the player already knows is shown with it.
-- **Consumed by:** Aptitude and casting permission; mapping to damage type; element filters; later strengths, resistances and surface reactions.
-- **Tiers and components:** each row also stores `element_tier` and, for composite advanced elements, `components`. Components feed only the later interaction chart. They add no tags, and a query for `elem.water` does not match `elem.ice`.
+- **Consumed by:** Aptitude and casting permission (D51); mapping to damage type; element filters; the four first-loop interactions (D52); later strengths, resistances and surface reactions.
+- **Tiers and components:** each row also stores `element_tier` and, for composite advanced elements, `components`. Components feed the interaction chart, most of which is deferred. They add no tags, and a query for `elem.water` does not match `elem.ice`.
 
 | Tag | Tier | Components | Player description | Used by |
 | --- | --- | --- | --- | --- |
-| `elem.fire` | Base | — | Warmth, flame, and burning | Gates Fire magic such as Warmth Flick; harms as Heat |
-| `elem.water` | Base | — | Flowing water, wetting, and soothing | Gates Water magic such as Dawn Thread; harms as Flow; later puts out Burning |
+| `elem.fire` | Base | — | Warmth, flame, and burning | Gates Fire magic such as Warmth Flick; harms as Heat; makes Steam from Wet (D52) |
+| `elem.water` | Base | — | Flowing water, wetting, and soothing | Gates Water magic such as Dawn Thread; harms as Flow; wets tiles; puts out Burning (D52) |
 | `elem.earth` | Base | — | Soil and stone used for barriers and binding | Gates Earth magic such as Root Shield; harmful effects deal Flow |
-| `elem.air` | Base | — | Wind, breaths of air, and clearing effects | Gates Air magic such as Side Gust; harms as Flow; later clears steam |
+| `elem.air` | Base | — | Wind, breaths of air, and clearing effects | Gates Air magic such as Side Gust; harms as Flow; clears steam (D52) |
 | `elem.kinetic` *(later)* | Base | — | Direct force and movement | Later: gates Kinetic magic and its interaction rules (50) |
 | `elem.ice` *(later)* | Advanced | Water, Air | Cold that freezes water and slows targets | Later: gates Ice magic and its interaction rules (50) |
 | `elem.lightning` *(later)* | Advanced | Fire, Air | Quick electrical bursts that travel through water | Later: gates Lightning magic and its interaction rules (50) |
-| `elem.steam` *(later)* | Advanced | Fire, Water | Hot vapor that obscures a small area | Later: gates Steam magic and its interaction rules (50) |
+| `elem.steam` *(later)* | Advanced | Fire, Water | Hot vapor that obscures a small area | Later: gates Steam magic and its interaction rules (50). First-loop steam clouds use `cond.steam` instead |
 | `elem.nature` *(later)* | Advanced | Earth, Water | Growth and control of living plants | Later: gates Nature magic and its interaction rules (50) |
 | `elem.metal` *(later)* | Advanced | Earth, Fire | Shaping and reinforcing metal | Later: gates Metal magic and its interaction rules (50) |
 | `elem.sound` *(later)* | Advanced | Kinetic, Air | Vibrations that signal, distract, or interrupt | Later: gates Sound magic and its interaction rules (50) |
@@ -421,7 +421,7 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 
 | Tag | Player description | Used by |
 | --- | --- | --- |
-| `trait.mana_dense` | Rich in mana. Worth more and lengthens Camp Ward | Rare. Passes to harvested material, raises its value, extends Camp Ward |
+| `trait.mana_dense` | Rich in mana. Worth more and lengthens Camp Ward | Rare. In the first loop (D54): passes to harvested wood, gives 1.5× base value, extends Camp Ward from 5 to 8 minutes |
 | `trait.sturdy` *(later)* | Tougher than usual | Later: tougher material for sturdier results |
 | `trait.warded` *(later)* | Guarded against magical damage | Later: carries Ward against Heat and Flow |
 
@@ -510,9 +510,9 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 
 - **Purpose:** Groups of status effects.
 - **ID format:** `cond.<name>`, for example `cond.boon`.
-- **Carried by:** Status effects, wounds, injuries.
+- **Carried by:** Status effects, wounds, injuries, temporary surface effects.
 - **Storage:** Type. **How many:** 1–3
-- **Consumed by:** Status cap, resistance stat and cures.
+- **Consumed by:** Status cap, resistance stat and cures; first-loop element reactions (D52).
 
 | Tag | Player description | Used by |
 | --- | --- | --- |
@@ -524,13 +524,16 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 | `cond.body` | Resisted by CON | Resisted by CON |
 | `cond.need` | Caused by hunger or Fatigue | Caused by hunger or Fatigue |
 | `cond.wound` | A treatable wound | Ordinary wound treatment |
-| `cond.lasting` | A lasting injury | Lasting-injury treatment |
+| `cond.lasting` | A lasting injury | Lasting-injury treatment: four healer visits fully clear it; medicine is faster (D53) |
 | `cond.mind` *(later)* | Resisted by WILLPOWER | Later: resisted by WIL |
+| `cond.wet` | Wet ground. Fire turns it into steam | Wet surface; reacts with Fire; reduces Fire damage to a target standing on it (D52) |
+| `cond.steam` | A cloud of steam that blocks sight | Steam surface; blocks sight for 3 seconds; Air clears it (D52) |
+| `cond.burning` | Burning ground. Water puts it out | Burning surface; hurts those standing on it; Water puts it out (D52) |
 | `cond.taint` *(later)* | Resisted by WIS | Later: resisted by WIS |
 
 ### Notes on particular families
 
-- **Element.** The 19 elements are those of [50 — Elemental taxonomy](50-elemental-taxonomy.md). The four invented affinity names in the earlier draft were removed before release and have no aliases or tombstones. Harmful Fire effects deal Heat and all other harmful elements deal Flow ([34](34-stats-combat-formulas-balance.md)). Only Fire, Water, Earth and Air are active in the first loop. Strengths, weaknesses, surface reactions, specializations and learned elements come later. Then the chart is separate interaction data keyed by element IDs, with no tag per resistance pair. Ordinary materials and physical attacks carry no element, and `trait.mana_dense` stays neutral.
+- **Element.** The 19 owner-approved elements are those of [50 — Elemental taxonomy](50-elemental-taxonomy.md) (D49). The four invented affinity names in the earlier draft were removed before release and have no aliases or tombstones. Harmful Fire effects deal Heat and all other harmful elements deal Flow ([34](34-stats-combat-formulas-balance.md)). Only Fire, Water, Earth and Air are active in the first loop (D50). The first loop has four interactions (D52): Fire on `cond.wet` makes `cond.steam`; Air clears `cond.steam`; Water removes `cond.burning`; and Water deals +20% damage to a target on `cond.burning`, while Fire deals 20% less to a target on `cond.wet`. All other strengths, weaknesses and surface reactions, and all specializations and learned elements, come later. The chart is separate interaction data keyed by element IDs, with no tag per resistance pair. Ordinary materials and physical attacks carry no element, and `trait.mana_dense` stays neutral.
 - **Age of trees.** `age.young` is the broad first stage and covers most ordinary woodland. The registry keeps to the owner's three stages.
 - **Materials on finished goods.** The Material tag on gear names its main material and, except for leather gear in the first loop, its repair material. Basic recipe inputs accept only raw materials (`use.raw`), so an axe never counts as stone.
 - **Diet.** Deer and sheep eat `mat.produce` without `use.meal`. Hounds eat `mat.meat` without `use.meal`.
@@ -624,7 +627,7 @@ A prerequisite over tags has the form `{ from, match, need, at }`, where `from` 
 
 - **Spawning.** A generated object or creature may appear where its `spawn_biomes` list includes the cell's biome. Once placed, it carries that cell's biome. Habitat tables still set the numbers in the first loop. Instance traits roll from a table keyed by biome, using an independent seeded stream.
 - **AI preferences.** Diets, prey choice, and skill choice by role are queries. They advise the existing priority order and do not override it.
-- **Damage and resistance.** Later element interactions follow 50 §3. Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
+- **Damage and resistance.** The first loop uses only the four interactions in D52 and [spec §3.11](../design/first-loop-spec.md#311-magic). Later element interactions follow 50 §3. Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
 - **Filters.** Lists offer chips for the families relevant to that screen. Chips in one family combine as `any`; different families combine as `all`. Filters show display names with an icon or word, never color alone. They work by controller without typing. Filters, sorting, search and result counts use only tags the player knows.
 
 ### 4.5 Gradual discovery
@@ -634,7 +637,7 @@ Tags are revealed in stages through knowledge the game already tracks (47 §3, 4
 - **First look:** the plain category and the `public` tags.
 - **Observation:** less obvious properties such as `trait.mana_dense`, through Observation, gathering or the Reading Rune.
 - **Familiarity:** an NPC's tags follow the inspection levels (D19), and their element appears once known.
-- **Unknown:** where a category the player can reasonably learn is still hidden, show one fixed **Unknown** marker and never a count of hidden tags.
+- **Unknown (D55, owner-approved):** each inspected entry that still has tags the player can reasonably learn shows **one** fixed **Unknown** marker, with the hint "There is more to learn about this." It never shows a hidden tag's name or a count of hidden tags. It disappears once every learnable tag is known. Internal tags and secrets never cause the marker to appear.
 - Revealed tags are always accurate. Ownership disputes, stolen goods, secret harm and ancestry are never revealed as tags.
 - Deeper discovery, such as a codex of hidden traits per species or separate lore names for categories, is optional later content.
 
@@ -1004,6 +1007,8 @@ A cargo loss caused by theft also matches `errand.threat`. The tag is derived fr
 | `event.vw.toll` | `errand: threat, parley`; `role: social, combat` |
 
 ### 8.12 Status effects
+The three `status.surface_*` rows are temporary surface effects on one tile. Their tags belong only to that surface and are not added to the character standing on it.
+
 | Status | Tags |
 | --- | --- |
 | `status.cut` | `cond: bane, linger, body` |
@@ -1014,6 +1019,9 @@ A cargo loss caused by theft also matches `errand.threat`. The tag is derived fr
 | `status.rallied` | `cond: boon` |
 | `status.shielded` | `cond: boon`; `elem: earth` |
 | `status.ward` | `cond: boon` |
+| `status.surface_wet` | `cond: wet`; `elem: water` |
+| `status.surface_steam` | `cond: steam` |
+| `status.surface_burning` | `cond: burning, linger`; `elem: fire` |
 | `status.well_fed` | `cond: boon` |
 | `status.hungry` | `cond: need` |
 | `status.starving` | `cond: need` |
@@ -1029,5 +1037,4 @@ A cargo loss caused by theft also matches `errand.threat`. The tag is derived fr
 
 ## 9. Open points
 - Whether later content should add Paths devoted wholly to `disc.spiritual`. None is designed yet.
-- The element list, tiers and aptitude rules await owner sign-off of the chart in 50 (D48).
 - Later candidates, none registered yet: `trait.discordant` and `trait.seasoned`, and Anomaly and Environment families (47, 48). Each is added only with the content that uses it, and new families need owner approval.
