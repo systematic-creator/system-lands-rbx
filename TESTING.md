@@ -12,7 +12,7 @@ Install the tools listed in `rokit.toml` with `rokit install`, then from the rep
 bash tools/run-checks.sh
 ```
 
-It runs StyLua, Selene, the shared-code boundary check, the tag registry check, the Lune tests in `tests/shared`, and a Rojo build. Every step should pass.
+It runs StyLua, Selene, the shared-code boundary check, the tag registry check, the Lune tests under `tests/`, and a Rojo build. Every step should pass. The same checks run on every pull request (`.github/workflows/ci.yml`).
 
 To build the place file:
 

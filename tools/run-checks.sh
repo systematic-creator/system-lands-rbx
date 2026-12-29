@@ -10,7 +10,7 @@ run stylua --check shared roblox tests tools
 run selene shared roblox tests tools
 run lune run tools/check-boundaries/main
 run lune run tools/check-tags/main
-for spec in tests/shared/*_spec.luau; do
+for spec in $(find tests -name '*_spec.luau' | sort); do
   run lune run "$spec"
 done
 run rojo build roblox/places/default.project.json --output /tmp/system-lands-check.rbxl

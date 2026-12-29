@@ -1,0 +1,43 @@
+# Lightweight checks for pull requests. Tool versions come from rokit.toml.
+name: ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: CompeyDev/setup-rokit@v0.2.1
+      - name: stylua --check
+        run: stylua --check shared roblox tests tools
+      - name: selene
+        run: selene shared roblox tests tools
+      - name: Boundary check
+        run: lune run tools/check-boundaries/main
+      - name: Tag check
+        run: lune run tools/check-tags/main
+      - name: Lune tests
+        run: |
+          set -euo pipefail
+          shopt -s globstar nullglob
+          specs=(tests/**/*_spec.luau)
+          [ "${#specs[@]}" -gt 0 ] || { echo "::error::No tests found"; exit 1; }
+          for spec in "${specs[@]}"; do
+            lune run "$spec"
+          done
+      - name: rojo build
+        run: rojo build roblox/places/default.project.json --output "$RUNNER_TEMP/system-lands.rbxl"
