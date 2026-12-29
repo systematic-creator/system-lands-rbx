@@ -21,6 +21,7 @@ local map = require(ui.map)
 local stealth = require(ui.stealth)
 local ambush = require(ui.ambush)
 local behavior = require(ui.behavior)
+local guide = require(ui.guide)
 local autonomyData = require(Shared.data.autonomy)
 local cones = require(script.Parent.render.cones)
 
@@ -246,19 +247,9 @@ function wiring.new(gui: ScreenGui, big: boolean, deps: any): any
 		end)
 	end
 	function api.guide()
-		if not ctx.sheets.guide then
-			ctx.request("guide")
-		end
+		ctx.request("guide")
 		page("guide", "Field Guide", function(rows)
-			local s = ctx.sheets.guide
-			if not s then
-				nav.text(rows, "Loading...", "muted")
-				return
-			end
-			for _, g in s.entries do
-				nav.text(rows, g.title, "head")
-				nav.text(rows, g.text)
-			end
+			guide.rows(rows, ctx)
 		end)
 	end
 

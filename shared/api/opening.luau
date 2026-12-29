@@ -10,6 +10,7 @@ local sheets = require("./sheets")
 local stealth = require("./stealth")
 local autonomy = require("./autonomy")
 local rescue = require("./rescue")
+local guidance = require("../sim/guidance")
 
 local opening = {}
 opening.FLAG = "valewood"
@@ -62,6 +63,7 @@ function opening.setup(st: any): any
 	bind.install(st)
 	autonomy.install(st)
 	rescue.install(st)
+	guidance.install(st)
 	return s
 end
 

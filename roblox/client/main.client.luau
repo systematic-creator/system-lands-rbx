@@ -29,6 +29,7 @@ local guard = require(ReplicatedStorage:WaitForChild("Shared").core.guard)
 local devConsole = require(here.ui.dev_console)
 local wiringUi = require(here.wiring_ui)
 local stealthUi = require(here.ui.stealth)
+local guideUi = require(here.ui.guide)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -121,7 +122,7 @@ local function entry(label: string, fn: () -> ()): any
 	}
 end
 panel.extra = function()
-	return {
+	local list: { any } = {
 		entry("Companion behavior", function()
 			menus.behavior()
 		end),
@@ -136,6 +137,17 @@ panel.extra = function()
 			end,
 		},
 	}
+	local story = snap and snap.story
+	if story and story.guide ~= nil then
+		table.insert(
+			list,
+			2,
+			entry(if story.guide then "Skip guidance" else "Turn guidance on", function()
+				send({ type = "Guide", op = if story.guide then "skip" else "resume" })
+			end)
+		)
+	end
+	return list
 end
 local pad = gamepad.start(r)
 local chud = combatHud.new(hud.root, r)
@@ -491,6 +503,9 @@ on("openOrders", function()
 	for i, e in extra do
 		table.insert(list, i, e)
 	end
+	for i, e in guideUi.orders(snap.story) do
+		table.insert(list, i, e)
+	end
 	if cam.view ~= "top" and not pad.using then
 		table.insert(list, { label = "1st / 3rd person", action = "toggleFirst" })
 	end
@@ -504,6 +519,9 @@ on("stealthAct", function(kind)
 		return
 	end
 	send({ type = "StealthAct", kind = kind, member = snap.controlled or focusId })
+end)
+on("guide", function(op)
+	send({ type = "Guide", op = op })
 end)
 on("ambush", function()
 	menus.ambush()
