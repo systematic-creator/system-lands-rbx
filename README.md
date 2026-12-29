@@ -52,6 +52,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/31-frontier-continent-region-atlas.md](docs/research/31-frontier-continent-region-atlas.md) | Nine-region atlas of the frontier continent, with biomes, clans and houses, resources, travel links, and ports (**proposal**). |
 | [docs/research/32-lore-bible-history-timeline.md](docs/research/32-lore-bible-history-timeline.md) | Lost Concord history and timeline, the failed Threshold Trial, anomalies, beliefs about the Great System, and Lost Wanderer backstory hooks (**proposal**). |
 | [docs/research/33-runes-rituals-magic-system.md](docs/research/33-runes-rituals-magic-system.md) | Magical affinities, Mana, Runes and Rituals, magical Paths, and phone and Xbox controls (**proposal**). |
+| [docs/research/34-stats-combat-formulas-balance.md](docs/research/34-stats-combat-formulas-balance.md) | Stat, damage, hit, status effect, and injury formulas, with party scaling and worked combat examples (**proposal**). |
+| [docs/research/35-items-crafting-recipe-catalog.md](docs/research/35-items-crafting-recipe-catalog.md) | Regional materials, tools, gear tiers, workstations, first-loop recipes, durability, and inventory (**proposal**). |
+| [docs/research/36-economy-and-trade.md](docs/research/36-economy-and-trade.md) | Currency, prices, merchant behavior, regional supply and demand, caravan trade, and anti-exploit rules (**proposal**). |
 
 ## Background
 
