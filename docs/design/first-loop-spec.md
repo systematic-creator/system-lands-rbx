@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–65 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–68 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -125,7 +125,7 @@ Move → notice something (node, tracks, person, creature, landmark) → act (ga
 - Watch seasons turn and NPCs age. Over very long play, hand on to an heir (D41).
 
 ### 2.4 New world start flow
-Comfort and accessibility screen (first launch only) → save slot → world setup (§3.1) → character creation (§3.4) → offer Skip opening guidance → save the new world → wake at the Awakening Clearing at 07:00 on Spring 1, Year 1, in third person.
+Comfort and accessibility screen (first launch only) → save slot → world setup (§3.1) → character creation (§3.4; D68 keeps it right after world setup) → offer Skip opening guidance → save the new world → wake at the Awakening Clearing at 07:00 on Spring 1, Year 1, in third person.
 
 Starting kit: 10 tallies, 6 berries, 1 bandage and a fiber wrap (berries, bandage and wrap are new). The unowned item at the clearing is a bundle of 2 wood and 1 stone. An unowned trail cache on the road before Fenrahollow holds a simple bow and 10 arrows, so archers can start before Asterisk (new).
 
@@ -204,7 +204,7 @@ At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). Th
 - Every fallen tree across a road is clearable (C04), takes 4 actions and gives 4 wood.
 - Discovery states per cell: Undiscovered, Rumored, Seen from afar, Explored. Entering a cell explores it. Cleared sites change their icon. The party shares one map. Panning never reveals cells. A lookout marks cells within 2 cells as Seen from afar (new).
 - Site loot is created once and persists. Solved mechanisms stay solved.
-- Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. Observation checks, including spotting hidden things and road-ambush warning signs, use PERCEPTION (D62): K(PERCEPTION) + Observation − 1. Tracking checks for reading tracks keep WIS. Results are deterministic. No required step depends on a check.
+- Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. The one exception is the 4-tile road ambush check at difficulty 2 (D66). Observation checks, including spotting hidden things and road-ambush warning signs, use PERCEPTION (D62): K(PERCEPTION) + Observation − 1. Tracking checks for reading tracks keep WIS. Results are deterministic. No required step depends on a check.
 - Load (R26, R35): C = 30. Capacity = max(20, 30 + 2 × K(STR)). Light ≤ 75% (100% speed); Heavy ≤ 100% (85%, +50% travel Fatigue); Overloaded ≤ 125% (60%, no sprint); above 125% refuse the pickup. Equipped gear counts. Stacks hold 20, arrows 50, durable gear 1. Ground piles hold 4 stacks [fixed]. Tallies weigh nothing.
 - Each cell has one biome. Creature and node definitions list where generation may place them in `spawn_biomes`; hand-placed ones keep their authored spots. A placed creature or object carries only the biome of the cell it is in (R45 §2, R49 §1).
 
@@ -218,6 +218,8 @@ Obstacle definitions carry `blocks_sight` and brush patches `soft_cover` (§3.22
 **Stats.** IDs in order, prefixed `stat.`: `STR`, `DEX`, `CON`, `WIS`, `INT`, `END`, `CHA`, `VITALITY`, `AGILITY`, `REFLEX`, `WILLPOWER`, `PERCEPTION` [fixed]. There are 12 core stats (D62) [fixed]; PERCEPTION is appended after the 11 canon stats so their order and IDs stay as they are. Effective = Base + Allocated + Path bonus + modifiers. Path bonus is capped at +5 per stat; overflow becomes 1 USP. Modifiers for one stat are clamped to −3..+3. K(x) = x − 5 up to 15, then 10 + (x − 15) / 2, with x at least 1.
 
 **Creation.** Simple appearance choices; all 12 stats start at 5, plus 10 free points, with at most 5 in one stat (new cap); one innate trait with 3 rerolls; one innate Magical Aptitude (§3.11). Three one-tap spreads are offered: Fighter (+3 STR, +3 DEX, +2 VIT, +2 CON), Caster (+5 INT, +5 WIS), Scout (+3 AGI, +3 DEX, +2 REF, +2 PER). Unspent free points stay as free points.
+
+**Creation screen (D68).** Creation is built in two steps. Name, appearance and stats come now; the innate trait and Magical Aptitude are added after M1. The screen follows world setup and comes before the opening. It is meant to be finished in under a minute on touch and Xbox. The player picks a name, then a few looks for the block figure: skin tone, hair or headwear shape, hair colour, top and bottom outfit colours, and a build preset. Looks never affect play. Randomize rolls new looks and stats, and Use defaults starts at once with the default character, whose 10 points stay unspent.
 
 **Point budget (D62).** The free points stay at 10 and the per-stat cap at 5, so adding PERCEPTION adds no points to spend. A new character's starting total rises from 65 to 70 only because the new stat starts at 5 like the others (12 × 5 + 10). Named people likewise start at 5 in PERCEPTION and keep their 6 allocated points (§4.3). No innate trait, Magical Aptitude or Race Level changes a stat, and this loop has no race choice or stat growth from use, so none of them touches PERCEPTION. USP and Path stat rewards may go to PERCEPTION like any other stat, within the +5 Path-bonus cap per stat.
 
@@ -281,7 +283,7 @@ Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of on
 *Sources: D3, D5, D17, D32, D36; R24, R38 §2; A26, A42.*
 
 - Order: Awakening Clearing → captors' camp → Fenrahollow → first camp → eastern tracks → Asterisk. Steps are in §4.6.
-- Skip opening guidance is offered at the start and in the game menu. It removes prompts only.
+- Skip opening guidance is offered at the start and in the game menu. It removes prompts only: tips are hidden, and the goal line with its direction and distance stays visible (D67).
 - The combat lesson starts at the first real fight. That first fight cannot cause a serious wound (it becomes a Sore leg) or a lasting injury. If no fight has happened by Asterisk, the guard Alis Merret offers an optional practice lesson at a training post. The lesson earns no steps.
 - At the captors' camp a skippable stealth lesson shows sneaking, soft cover, the notice meter and a distraction. Knockout and ambush planning are offered as optional prompts.
 - At the start of each of the first 2 fights, offer auto-pause once (new count). The player may accept, decline, or turn the offer off. All other auto-pause defaults to Off.
@@ -741,7 +743,7 @@ D56 [fixed] puts stealth in the game: sightlines, ambushing and being ambushed, 
 | --- | --- | --- |
 | 12 tiles | 10 | Spots every Barkcutter and one safe way out |
 | 8 tiles | 5 | Spots every Barkcutter |
-| 4 tiles | 0 | A last-moment glimpse. That member is braced, so the opener against them gets no bonus, and the warning grows from 1.5 s to 2.5 s (new; see §8) |
+| 4 tiles | 2 (D66) | A last-moment glimpse. That member is braced, so the opener against them gets no bonus, and the warning grows from 1.5 s to 2.5 s (new; see §8) |
 
 - Checks happen once per event. A successful companion calls it out. A tamed hound warns at 8 tiles without revealing positions.
 - **Spotted early (12 or 8 tiles):** go around, leave, counter-ambush, or tell the caravan driver, wherever she is before the event ends, for +2 Hearth Council standing (new). The Barkcutters let a retreating party go. Coming within 3 tiles, they step out and offer: pay 5 tallies, talk (Hard Persuade), or fight.
@@ -1212,7 +1214,7 @@ rng:      { combat, storyteller, weather, life, loot }
 player:   { controlled_id, leadership_granted, aging_anchor, guidance, lessons, flags }
 characters: { [id] = { kind, pos, cell, state, cond{hp,fat,mana,sat}, stats /* 12 incl. PERCEPTION */, usp,
               prof, skills, paths, titles, wound, injury, affinity, runes,
-              job, home, recruit, loyalty, know, trait, tg? } }
+              job, home, recruit, loyalty, know, trait, look?, tg? } }
 lineages: { [id] = { p1, p2, adopt, age0, day0, died } }
 households, groups, unions, property, debts
 inventories: { [id] = { holder, tallies, items[] } }   // items: def, qty, owner, dur, fresh, rune, stolen, tg?
@@ -1224,6 +1226,8 @@ stealth{ watchers[]{obs, tgt, meter, st, last, t}, calls[], plan?, sneak[], ko{ 
          carry{ [carrier]=carried }, met[], spared[], paid[], ambush{cooldown, known} }   // omitted when empty
 businesses={}, colonies={}, migration_recovery={}
 ```
+`look` (D68) holds the chosen appearance IDs for the player's character. A missing value keeps the plain figure. Unspent creation points are saved in `usp`.
+
 `party.auto` (D65) is `{ [id] = { preset, rules[] (at most 2), work?{ [job] = 1–4 }, day? (24 letters W, F, S), on? } }`. A missing entry means Aggressive with no rules and settlement work off. An old `party.stances` entry maps Guard and Hold to Defensive, Keep distance and Passive to Cautious, and Balanced to Aggressive.
 
 Player age uses a stored accumulated age plus the day counting resumed. `stats` holds the 12 core stats (D62). A record with no PERCEPTION entry loads it at 5, the starting value, so saves written before D62 still load. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
@@ -1267,7 +1271,7 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | S6 | Off-screen life (R42 S6) | S2, S4 | Run 100–1,000 abstract people at 5× within budget; a birth and an inheritance happen once across reload; nothing moves offline. At 80 people the save fits 200 KB. |
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. A stealth event earns Stealth practice, and the Path of the Quiet Step is offered. |
 | M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by four healer visits. |
-| M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. Rescue Gareth by sneaking, knockout or a planned ambush; carry and set down the knocked-out captor; sight range follows each observer's Perception; detection stays within 0.5 ms. Set a companion's preset and two rules and see them used in a fight; set work ranks and a schedule, which survive reload (D65). |
+| M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. Rescue Gareth by sneaking, knockout or a planned ambush; carry and set down the knocked-out captor; sight range follows each observer's Perception; detection stays within 0.5 ms. Set a companion's preset and two rules and see them used in a fight; set work ranks and a schedule, which survive reload (D65). Create a character with a name, looks and stats and see them kept after reload (D68). |
 | S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; slip past the captor and run the optional road-ambush test (§4.10); reload during a knockout or while carrying; a companion follows its work ranks and schedule at a settlement (D65); 15 minutes within budget. **Owner checkpoint (D47).** |
 | M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. Unseen theft goes unreported; spot and escape a road ambush on each storyteller setting. |
 | M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. Recruit a spared outlaw. |
@@ -1371,7 +1375,7 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B126 | M3 | Stealth save records | `sim/stealth/save`, `shared/schema/save`, `t/stealth_save_spec` |
 | B130 | M1 | Stealth proficiency, practice events and noise scaling | `sys/proficiencies`, `data/proficiencies`, `t/stealth_prof_spec` |
 | B131 | M1 | Path of the Quiet Step, Tiers I–II, with the Tier III hold | `data/paths/profession`, `sys/paths`, `t/quiet_step_spec` |
-| B077 | M3 | Character creation | `sys/creation`, `ui/creation`, `srv/wiring_opening` |
+| B077 | M3 | Character creation: name, appearance and stats (D68) | `sys/creation`, `ui/creation`, `srv/wiring_opening` |
 | B132 | M3 | Perception-scaled sight range and creature PERCEPTION band on the compact card | `sim/stealth/sight`, `data/creatures`, `ui/creaturecard` |
 | B133 | M3 | Carrying and setting down knocked-out people | `sim/stealth/carry`, `sim/movement`, `t/carry_spec` |
 | B134 | M3 | Carry controls, prompts and carrying label | `ui/stealth`, `cli/input/bindings` |
@@ -1424,8 +1428,9 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B139 | M3 | Companion behavior screen, commands and save fields (D65) | `ui/behavior`, `shared/api/autonomy`, `shared/schema/save` |
 | B140 | M3 | Settlement work ranks and day schedule: data model and interface (D65) | `sim/work/routine`, `t/routine_spec` |
 | B141 | S7 | Run settlement work through the S6 schedules and M2 jobs (D65) | `sim/work/autojobs`, `srv/wiring_autonomy`, `t/autojobs_spec` |
+| B142 | M3 | Innate trait and Magical Aptitude in character creation, after M1 (D68) | `sys/creation`, `ui/creation`, `t/creation_traits_spec` |
 
-Total: 141 items, 7 of them for tags, 21 for stealth or Perception and 4 for companion autonomy. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
+Total: 142 items, 7 of them for tags, 21 for stealth or Perception and 4 for companion autonomy. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ### 6.3 Integration contracts
 M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md), together with the stand-ins used by the authored opening.
@@ -1435,7 +1440,7 @@ M3 systems built ahead of M1 and M2 connect to them through `shared/api/contract
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 141 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 142 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1520,7 +1525,8 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 58 | §4.10, §6.1 S7 | 61 | §3.2, §3.15, §3.16, §3.22, §4.4, §5.4 |
 | 59 | §3.22, §4.6 | 62 | §1.5, §3.3, §3.4, §3.9, §3.16, §3.21, §3.22, §4.3, §4.4, §5.3, §6.2 |
 | 63 | §3.18 | 64 | §3.2, §3.10 |
-| 65 | §3.8, §3.18, §3.23, §5.3, §6 | | |
+| 65 | §3.8, §3.18, §3.23, §5.3, §6 | 66 | §3.3, §3.22 |
+| 67 | §3.7 | 68 | §2.4, §3.4, §5.3, §6 |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1562,3 +1568,9 @@ Rechecked against D1–D62 after adding decision 62. No remaining conflict was f
 - **Companion autonomy.** D65's five presets overlap the S4 stances in §3.8, so presets replace them. The 12-tile Aggressive reach is wider than the 8-tile chase leash; the other presets stay within it. Settlement work applies only to party members in existing settlements, so colonies stay out of scope (D11, D26).
 
 Rechecked against D1–D65 after adding decision 65. No remaining conflict was found.
+
+- **Ambush check difficulty.** §3.3 allows only difficulties 0, 5 and 10. D66 makes the 4-tile check an exception at 2. A character with base Perception and no Observation now fails it; the Scout spread's +2 PERCEPTION passes. Success still only braces that member.
+- **Skipping guidance.** D67 confirms that skipping removes prompts only and states that the goal line stays.
+- **Creation before M1.** D68 splits B077 so name, appearance and stats ship before M1. The innate trait moves to B142 after M1. The Magical Aptitude (D51) is not part of the first step and is grouped with the trait in B142. The point budget and the order of the start flow are unchanged.
+
+Rechecked against D1–D68 after adding decisions 66–68. No remaining conflict was found.

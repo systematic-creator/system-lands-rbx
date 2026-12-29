@@ -17,7 +17,7 @@ local lessons: { any } = {
 		id = "move",
 		when = "start",
 		title = "Moving",
-		text = "Follow the goal at the bottom of the screen. The game menu turns guidance off or on.",
+		text = "Follow the goal at the bottom of the screen. Skipping guidance hides tips and keeps the goal.",
 		touch = "Drag on the left to walk. To skip tips: Orders > Skip guidance.",
 		pad = "Walk with the left stick. To skip tips: RT > Skip guidance.",
 	},
@@ -171,7 +171,7 @@ function guidance.install(st: any): any
 			if not g.on then
 				g.offer = nil
 			end
-			b.say(if g.on then "Guidance on" else "Guidance off. The Field Guide keeps every lesson.")
+			b.say(if g.on then "Guidance on" else "Tips off. Your goal stays on screen.")
 		elseif op == "accept" then
 			g.auto, g.offer = "on", nil
 			if a.active then
@@ -240,8 +240,9 @@ function guidance.install(st: any): any
 		local s = story()
 		s.guide = g.on
 		s.offer = g.offer
+		-- Skipping hides tips only (D67).
 		if not g.on then
-			s.goal, s.dir, s.dist = nil, nil, nil
+			s.tip, s.touch, s.pad = nil, nil, nil
 		elseif g.tip and (a.active or not s.tip) then
 			s.tip, s.touch, s.pad = g.tip.text, g.tip.touch, g.tip.pad
 		end

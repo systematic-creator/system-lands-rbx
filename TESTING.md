@@ -310,7 +310,7 @@ Start a new world. Random road ambushes arrive in M4; until then use the test en
 4. The sign south of the camp offers paying 5 tallies or fighting. A captor who surrenders flees.
 5. With Gareth in the party, choose **Orders → Test fights → Road ambush (Observation 6)** and walk east. Examine the scattered goods. Gareth calls out the Barkcutters.
 6. Walk closer and choose to pay, talk or fight. Or go to Esi in Asterisk and warn her.
-7. Choose **Road ambush (Observation 1)** and walk in. "Ambush!" shows with a direction before they attack. You can pause during the warning, then fight or run.
+7. Choose **Road ambush (Observation 1)** and walk in. "Ambush!" shows with a direction before they attack. With ordinary Perception nobody braces (the last check needs 2), so the warning is 1.5 s. You can pause during the warning, then fight or run.
 
 ## Xbox (controller)
 
@@ -325,7 +325,7 @@ Start a new world. Random road ambushes arrive in M4; until then use the test en
 2. Walk and take the bundle. The next tip follows. Anything you already did is skipped.
 3. Start a fight. A fighting tip and an auto-pause offer appear. Answer in **Orders**: accept, not now, or never ask. The offer comes only in the first two fights.
 4. After the first fight, a downed companion has only a sore leg.
-5. **Menu → Skip guidance** hides tips and the goal line. Quests carry on. **Menu → Field Guide** lists every lesson, marks learned ones and turns guidance and auto-pause on or off.
+5. **Menu → Skip guidance** hides tips only. The goal line, its direction and its distance stay, and quests carry on. **Menu → Field Guide** lists every lesson, marks learned ones and turns guidance and auto-pause on or off.
 6. Save and reload. These choices remain.
 
 ## Xbox (controller)
