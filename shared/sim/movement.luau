@@ -23,6 +23,7 @@ export type Mover = {
 	loadMult: number,
 	woundMult: number,
 	canSprint: boolean,
+	carrying: boolean?, -- B133
 }
 
 local movement = {}
@@ -69,6 +70,10 @@ end
 
 -- Speed before terrain: AGI x Fatigue x load x wound, with sprint or sneak.
 function movement.baseSpeed(m: Mover): number
+	if m.carrying then
+		-- Carrying: 1.5 tiles/s before terrain, load and wound. No sprint.
+		return WALK * SNEAK * m.loadMult * m.woundMult
+	end
 	local gait = 1
 	if m.sneaking then
 		gait = SNEAK

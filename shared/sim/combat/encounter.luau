@@ -85,6 +85,8 @@ function encounter.foe(id: string, defId: string, x: number, z: number, opts: an
 	f.hp = f.maxHp
 	f.armor = def.armor
 	f.person = def.person == true
+	f.hearing = def.hearing or 1
+	f.group = o.group
 	f.hostile = def.hostile
 	f.protected = def.protected
 	f.style = def.style
@@ -139,7 +141,14 @@ function encounter.step(arena: any, dt: number)
 	arena.tick += 1
 	-- Detection at 5 Hz, staggered, at most 4 observers per step (spec 3.22).
 	local budget = 4
+	if arena.detect then
+		arena.detect(arena, dt)
+		budget = 0
+	end
 	for i, f in arena.list do
+		if arena.detect then
+			break
+		end
 		if f.side == "foe" and f.hostile and f.state == "up" and (f.tier or "full") == "full" then
 			f.sense = (f.sense or 0) + dt
 			if budget > 0 and (arena.tick + i) % 2 == 0 then
@@ -168,6 +177,7 @@ local function finish(arena: any)
 		f.helping = nil
 		f.act = nil
 		f.lastHitBy = nil
+		f.held = nil
 	end
 end
 

@@ -134,6 +134,13 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 	act.Activated:Connect(function()
 		router.fire(r, "interact")
 	end)
+	local go = button(root, "Start ambush", 136)
+	go.AnchorPoint = Vector2.new(1, 1)
+	go.Position = UDim2.new(1, -214, 1, -176)
+	go.Visible = false
+	go.Activated:Connect(function()
+		router.fire(r, "ambushOp", "signal")
+	end)
 	local where = text(
 		root,
 		UDim2.new(0.5, 0, 0, if big then 62 else 80),
@@ -222,6 +229,9 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		table.clear(itemButtons)
 		items = list
 		focus = 1
+		local wide = #list > 15
+		menu.Size = UDim2.fromOffset(if wide then 700 else 600, 286)
+		mg.CellSize = UDim2.fromOffset(if wide then 166 else 190, 48)
 		for i, item in list do
 			local b = button(menu, item.label, 190)
 			b.LayoutOrder = i
@@ -297,6 +307,19 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 			fills[m.id].Size = UDim2.new(frac or 0, -12 * (frac or 0), 0, 4)
 			b.BackgroundColor3 = if on then Color3.fromRGB(40, 100, 170) else Color3.fromRGB(30, 34, 44)
 		end
+		for id, b in portraits do
+			local here = false
+			for i, m in snap.members do
+				if m.id == id then
+					here = true
+					b.LayoutOrder = i
+				end
+			end
+			if not here then
+				b:Destroy()
+				portraits[id], fills[id] = nil, nil
+			end
+		end
 		allButton.Visible = top
 		local viewName = if top then "Top-down" elseif view == "first" then "First person" else "Third person"
 		status.Text = string.format("%s  |  switches: %d", viewName, switches)
@@ -307,12 +330,18 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		strip.Visible = plan ~= nil
 		strip.Text = plan or ""
 		local seen = stealth.label(sv, me)
-		exposure.Visible = seen ~= nil and not top
+		exposure.Visible = seen ~= nil and (not top or (sv.carry ~= nil and sv.carry[me] ~= nil))
 		exposure.Text = seen or ""
 		buttons.sneak.Text = if sv and sv.sneaking[me] then "Sneak on" else "Sneak"
 		local w = snap.world
 		local prompt = (cb and cb.prompt) or (sv and sv.prompt) or (w and w.prompt)
 		act.Visible = not usingPad and prompt ~= nil and not top
+		act.Text = if cb and cb.prompt then "Interact" else stealth.button(sv)
+		go.Visible = not usingPad
+			and sv ~= nil
+			and sv.plan ~= nil
+			and sv.plan.live
+			and sv.plan.mode == "signal"
 		where.Visible = w ~= nil
 		if w then
 			local line = string.format(

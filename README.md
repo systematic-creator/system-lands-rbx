@@ -4,9 +4,9 @@
 
 Paths are the encompassing progression layer, with Class Paths and Profession Paths as categories alongside General, Solo, and Party Paths. The System data and rules are designed to be engine-agnostic so the game can be ported to another engine later.
 
-## Status: building (S5 interface shell)
+## Status: building (M3 stealth)
 
-**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository holds the design and research, plus the game code built from the signed-off first-loop spec. **Built so far: S0–S5 (B001–B044, B117–B119, B136), plus a hardening pass on saves, remotes, input, error isolation and performance.** The S5 menus use sample Paths, quests and people until M1–M3 replace them. See [TESTING.md](TESTING.md). Anything marked as a proposal needs owner sign-off before it becomes canon.
+**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository holds the design and research, plus the game code built from the signed-off first-loop spec. **Built so far: S0–S5 (B001–B044, B117–B119, B136), a hardening pass on saves, remotes, input, error isolation and performance, and M3 stealth (B120–B124, B126, B132–B135).** The S5 menus use sample Paths, quests and people until M1–M3 replace them. See [TESTING.md](TESTING.md). Anything marked as a proposal needs owner sign-off before it becomes canon.
 
 ## Game vision
 

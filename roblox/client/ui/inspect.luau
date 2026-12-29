@@ -4,6 +4,7 @@
 local nav = require("./nav")
 local chips = require("./tagchips")
 local status = require("./status")
+local card = require("./creaturecard")
 
 local inspect = {}
 
@@ -16,17 +17,7 @@ end
 function inspect.screen(ctx: any, s: any, tab: number): nav.Screen
 	local rows: { nav.Row } = {}
 	if s.kind == "creature" then
-		nav.text(rows, string.format("%s, %s, %s", s.role, s.state, s.condition))
-		nav.text(rows, "Behavior: " .. s.behavior)
-		nav.text(rows, string.format("Perception: %s (%d)", s.perception, s.per))
-		if s.food then
-			nav.text(rows, "Food: " .. s.food)
-		end
-		if not s.tameable then
-			nav.text(rows, "Cannot be tamed", "muted")
-		end
-		chips.add(rows, ctx, s.tags, s.unknown)
-		return { title = s.name, rows = rows }
+		return card.screen(ctx, s)
 	elseif s.kind == "thing" then
 		nav.text(rows, string.format("%d left to gather", s.left))
 		chips.add(rows, ctx, s.tags, s.unknown)

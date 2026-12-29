@@ -99,6 +99,9 @@ function actions.strike(
 	heavy: boolean,
 	direct: boolean
 ): (boolean, string?)
+	if f.carrying then
+		return false, "Set them down first"
+	end
 	if not actions.ready(f) then
 		return false, "Not ready"
 	end
@@ -174,6 +177,9 @@ function actions.connects(arena: Arena, f: Fighter, t: Fighter, act: any): boole
 end
 
 function actions.hurt(arena: Arena, t: Fighter, amount: number, by: Fighter?)
+	if t.state == "ko" and arena.onHurtKo then
+		arena.onHurtKo(arena, t, by)
+	end
 	local absorbed = math.min(t.absorb, amount)
 	t.absorb -= absorbed
 	t.hp = math.max(0, t.hp - (amount - absorbed))
@@ -251,6 +257,9 @@ local function resolve(arena: Arena, f: Fighter, act: any)
 		arena.out,
 		{ type = "Hit", id = f.id, target = t.id, amount = dmg, crit = crit, blocked = blocked }
 	)
+	if act.ambush and arena.onOpener then
+		arena.onOpener(arena, f, t)
+	end
 	actions.hurt(arena, t, dmg, f)
 	if t.state ~= "up" then
 		return
@@ -329,6 +338,8 @@ function actions.step(arena: Arena, f: Fighter, dt: number)
 			f.act = nil
 			if act.kind == "strike" then
 				resolve(arena, f, act)
+			elseif arena.acts and arena.acts[act.kind] then
+				arena.acts[act.kind](arena, f, act)
 			elseif act.kind == "revive" then
 				local t = arena.byId[act.target]
 				if t and t.state == "down" and actions.dist(f, t) <= 1.8 then

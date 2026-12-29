@@ -28,6 +28,7 @@ local combatHud = require(here.ui.combat_hud)
 local guard = require(ReplicatedStorage:WaitForChild("Shared").core.guard)
 local devConsole = require(here.ui.dev_console)
 local wiringUi = require(here.wiring_ui)
+local stealthUi = require(here.ui.stealth)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -196,7 +197,13 @@ local function fighting(): boolean
 	return snap ~= nil and snap.combat ~= nil and snap.combat.active
 end
 
+local aiming = false -- the next top-down pick is a distraction
 local function actAt(x: number, z: number, allowPick: boolean)
+	if aiming then
+		aiming = false
+		send({ type = "StealthAct", kind = "Distract", member = focusId, x = x, z = z })
+		return
+	end
 	if snap.combat then
 		local downed, foes = {}, {}
 		for i, m in snap.combat.party do
@@ -336,6 +343,9 @@ router.on(r, "cancel", function()
 		return
 	elseif hud.menuOpen() then
 		hud.closeMenu()
+	elseif aiming then
+		aiming = false
+		hud.notify("Cancelled")
 	elseif cam.view == "top" then
 		send({ type = if snap.speed == 0 then "UndoOrder" else "ClearOrders", member = selected })
 	else
@@ -413,6 +423,8 @@ on("tests", function()
 	for _, e in
 		{
 			{ "Lone hound", "lone" },
+			{ "Lone guard", "guard" },
+			{ "Guard pair", "pair" },
 			{ "Hound pack", "hounds" },
 			{ "Barkcutters", "cutters" },
 			{ "Mossbell", "mossbell" },
@@ -484,11 +496,29 @@ on("openOrders", function()
 		table.insert(list, { label = "Stance: " .. now, action = "stances" })
 		table.insert(list, { label = "Test fights", action = "tests" })
 	end
+	local extra = stealthUi.orders(snap.stealth, snap.controlled or focusId)
+	for i, e in extra do
+		table.insert(list, i, e)
+	end
 	if cam.view ~= "top" and not pad.using then
 		table.insert(list, { label = "1st / 3rd person", action = "toggleFirst" })
 	end
 	table.insert(list, { label = "Close", action = "noop" })
 	hud.openMenu(list)
+end)
+on("stealthAct", function(kind)
+	if kind == "Distract" and cam.view == "top" then
+		aiming = true
+		hud.notify(if pad.using then "Aim and press A to toss a pebble" else "Tap where to toss a pebble")
+		return
+	end
+	send({ type = "StealthAct", kind = kind, member = snap.controlled or focusId })
+end)
+on("ambush", function()
+	menus.ambush()
+end)
+on("ambushOp", function(op)
+	send({ type = "Ambush", op = op })
 end)
 on("fightOrder", function(kind)
 	if cam.view == "top" then

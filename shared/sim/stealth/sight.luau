@@ -3,6 +3,7 @@
 
 local tune = require("../../core/tune")
 local tuning = require("../../data/tuning")
+local stats = require("../../system/stats")
 
 export type TileTest = (tx: number, tz: number) -> boolean
 export type Field = {
@@ -32,6 +33,27 @@ end
 function sight.range(factor: number, dark: boolean, alert: boolean): number
 	local base = if dark then n("sight_dark") else n("sight_day")
 	return math.min(n("sight_cap"), base * factor + (if alert then n("sight_alert_bonus") else 0))
+end
+
+-- Recomputes an observer's Perception and cached factor (B132, D61, D62).
+-- Call only when PERCEPTION, Observation or the definition changes.
+function sight.observe(f: any, observation: number?)
+	local creature = f.person == false
+	f.observation = if creature then 1 else math.max(1, observation or 1)
+	f.perception = stats.perception(f.stats, f.observation, creature)
+	f.factor = sight.factor(f.perception)
+end
+
+-- Band word shown on the compact creature card (spec 4.4).
+function sight.band(per: number): string
+	if per >= 9 then
+		return "Keen"
+	elseif per >= 7 then
+		return "Sharp"
+	elseif per >= 5 then
+		return "Ordinary"
+	end
+	return "Dull"
 end
 
 -- Grid traversal. A line through the shared corner of two blocking tiles is blocked.

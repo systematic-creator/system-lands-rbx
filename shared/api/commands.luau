@@ -78,6 +78,20 @@ commands.SPECS = {
 	SetStance = { member = { kind = "string" }, stance = { kind = "string" } },
 	TestFight = { kind = { kind = "string" } },
 	SetSneak = { member = { kind = "string" }, on = { kind = "boolean" } },
+	-- M3: stealth actions and ambush planning.
+	StealthAct = {
+		kind = { kind = "string" },
+		member = { kind = "string", optional = true },
+		target = { kind = "string", optional = true },
+		x = { kind = "number", min = -10000, max = 10000, optional = true },
+		z = { kind = "number", min = -10000, max = 10000, optional = true },
+	},
+	Ambush = {
+		op = { kind = "string" },
+		member = { kind = "string", optional = true },
+		target = { kind = "string", optional = true },
+		kind = { kind = "string", optional = true },
+	},
 	RequestSheet = { kind = { kind = "string" }, id = { kind = "string", optional = true } },
 	Talk = { id = { kind = "string" }, choice = { kind = "number", integer = true, min = 0, max = 8 } },
 	Trade = {

@@ -18,7 +18,7 @@ function targeting.nearest(
 ): any
 	local best, bestD = nil, radius
 	for _, o in arena.list do
-		if actions.canTarget(f, o) and (not filter or filter(o)) then
+		if actions.canTarget(f, o) and not o.hidden and (not filter or filter(o)) then
 			local d = movement.distance(cx, cz, o.mover.x, o.mover.z)
 			if d <= bestD then
 				best, bestD = o, d

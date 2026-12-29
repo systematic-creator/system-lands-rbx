@@ -31,6 +31,8 @@ orders.KINDS = table.freeze({
 	"Distract",
 	"KnockOut",
 	"Ambush",
+	"PickUp",
+	"SetDown",
 })
 
 function orders.new(): Queue

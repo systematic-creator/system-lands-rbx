@@ -136,8 +136,12 @@ function cones.apply(v: any, snap: any, view: string, who: string)
 			head.Size = Vector3.new(1.4, 1.4, 1.4)
 			head.Transparency = 0
 			head.Position = Vector3.new(p.x * S, 4.1, p.z * S)
-			r = { body = body, label = tag(body, p.name, 4.6) }
+			r = { body = body, head = head, label = tag(body, p.name, 4.6), x = p.x, z = p.z }
 			v.people[p.id] = r
+		elseif r.x ~= p.x or r.z ~= p.z then
+			r.x, r.z = p.x, p.z
+			r.body.Position = Vector3.new(p.x * S, 1.7, p.z * S)
+			r.head.Position = Vector3.new(p.x * S, 4.1, p.z * S)
 		end
 		r.label.Text = p.name
 	end
@@ -177,6 +181,39 @@ function cones.apply(v: any, snap: any, view: string, who: string)
 		if v.pool[i].id then
 			hide(v.pool[i])
 		end
+	end
+	-- Ambush lines and the noise ring.
+	v.lines = v.lines or {}
+	local used = 0
+	if sv and sv.plan then
+		for _, l in sv.plan.lines do
+			local t = foes[l.target]
+			for _, m in snap.members do
+				if t and m.id == l.id then
+					used += 1
+					local line = v.lines[used] or part(v.folder, Color3.fromRGB(255, 120, 220))
+					v.lines[used] = line
+					local dx, dz = t.x - m.x, t.z - m.z
+					strip(line, m.x, m.z, math.atan2(dz, dx), math.sqrt(dx * dx + dz * dz), 0.6)
+					line.Transparency = 0.2
+				end
+			end
+		end
+	end
+	for i = used + 1, #v.lines do
+		v.lines[i].Transparency = 1
+	end
+	if sv and sv.ring then
+		if not v.ring then
+			v.ring = part(v.folder, Color3.fromRGB(200, 220, 255))
+			v.ring.Shape = Enum.PartType.Cylinder
+		end
+		local d = sv.ring.r * 2 * S
+		v.ring.Size = Vector3.new(0.1, d, d)
+		v.ring.CFrame = CFrame.new(sv.ring.x * S, 0.1, sv.ring.z * S) * CFrame.Angles(0, 0, math.pi / 2)
+		v.ring.Transparency = 0.8
+	elseif v.ring then
+		v.ring.Transparency = 1
 	end
 end
 

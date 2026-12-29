@@ -61,6 +61,26 @@ function notice.attacked(m: Meter, x: number, z: number)
 	end
 end
 
+-- Raises the meter to at least `value` and starts an investigation (distraction, waking).
+function notice.investigate(m: Meter, value: number, x: number, z: number): boolean
+	if notice.alert(m) then
+		return false
+	end
+	m.value, m.quiet, m.x, m.z = math.max(m.value, value), 0, x, z
+	enter(m, "Investigating")
+	return true
+end
+
+-- An ally's call: search from `value`.
+function notice.search(m: Meter, value: number, x: number, z: number): boolean
+	if notice.alert(m) then
+		return false
+	end
+	m.value, m.quiet, m.x, m.z = value, 0, x, z
+	enter(m, "Searching")
+	return true
+end
+
 function notice.calm(m: Meter)
 	m.value = CALM
 	enter(m, "Calm")

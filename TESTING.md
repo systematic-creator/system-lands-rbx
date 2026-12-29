@@ -235,3 +235,25 @@ The System menu has six tabs: Status, Pack, Paths, Journal, Map and Messages. Op
 3. Repeat steps 1–10 above.
 4. In third person, hold RT and press X to sneak. Letting go of RT alone opens Orders. In top-down, click the right stick to sneak. While paused in third person, X opens Orders.
 5. Hold D-pad up and open World rules, Settings and Field Guide. Check that long lists scroll with the selection.
+
+# M3 stealth (B120–B124, B126, B132–B135)
+
+Use **Orders → Test fights → Lone guard** or **Guard pair**. The guards start facing away. Knockouts are non-lethal. Stealth practice is recorded but gives no growth until progression is connected.
+
+## Android phone (touch)
+
+1. Start **Lone guard**. Walk up behind the guard without sneaking: within about 4 tiles they should hear you.
+2. Start it again and tap **Sneak**. Come up behind the guard and tap **Knock out**. After about a second the guard lies down with a 60 s "Knocked out" label.
+3. Tap **Pick up**. You move slowly and a "Carrying" label counts down. Attack is refused. **Save and quit**, continue, and check you are still carrying. Tap **Set down**.
+4. Wait for the guard to wake. Tap **Talk**, then **Let go**.
+5. Start **Guard pair**. In top-down choose **Orders → Distract** and tap near them. One walks over and the other turns to look.
+6. Knock one out where the other can see them. The other should come and wake them.
+7. Pause, choose **Orders → Ambush**, give a member an order and read the range and bonus. Choose **Set ambush** and resume. Try **On my signal** with the **Start ambush** button.
+8. Attack a guard from behind: "Ambush opener!" shows. With a pair, an alerted guard calls the other after 1 s.
+9. Inspect a hound: the card shows "Perception: Sharp (7)" and its sight range.
+
+## Xbox (controller)
+
+1. Repeat the steps above. A runs Knock out, Pick up and Set down. B cancels a knockout.
+2. RT (X in top-down) opens Orders for Distract, Ambush and Start ambush. In top-down, aim a distraction with the stick and press A.
+3. In the ambush planner, D-pad moves, A chooses and B goes back.

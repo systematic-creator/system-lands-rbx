@@ -29,9 +29,75 @@ function stealth.meter(state: string, value: number): string
 	return string.format("%s %s %s", s.icon, s.name, string.rep("|", filled) .. string.rep(".", 5 - filled))
 end
 
+local ACTS: { [string]: string } = {
+	knockout = "Knocking out",
+	pickup = "Picking up",
+	setdown = "Setting down",
+	distract = "Tossing",
+	wake = "Waking ally",
+}
+
+-- Overhead text for stealth states (B134).
+function stealth.state(f: any): string?
+	if f.state == "ko" then
+		return string.format("zz Knocked out %ds", f.ko or 0)
+	elseif f.spared then
+		return "Spared"
+	elseif f.act and ACTS[f.act] then
+		return string.format("%s %d%%", ACTS[f.act], math.floor((f.prog or 0) * 100))
+	elseif f.call then
+		return "(( Calling for help ))"
+	end
+	return nil
+end
+
+local BUTTONS: { [string]: string } =
+	{ KnockOut = "Knock out", PickUp = "Pick up", SetDown = "Set down", Spared = "Talk" }
+function stealth.button(sv: any): string
+	return (sv and sv.act and BUTTONS[sv.act]) or "Interact"
+end
+
+-- Entries for the Orders menu.
+function stealth.orders(sv: any, who: string): { any }
+	local list = {}
+	if not sv then
+		return list
+	end
+	local function add(label: string, action: string, arg: string?)
+		table.insert(list, { label = label, action = action, arg = arg })
+	end
+	if sv.plan and sv.plan.live then
+		if sv.plan.mode == "signal" then
+			add("Start ambush", "ambushOp", "signal")
+		end
+		add("Cancel ambush", "ambushOp", "cancel")
+	end
+	if sv.carry and sv.carry[who] then
+		add("Set down", "stealthAct", "SetDown")
+		return list
+	end
+	if sv.canKo then
+		add("Knock out", "stealthAct", "KnockOut")
+	end
+	if sv.canLift then
+		add("Pick up", "stealthAct", "PickUp")
+	end
+	if sv.foes then
+		add(if sv.distract then "Distract (" .. sv.distract .. "s)" else "Distract", "stealthAct", "Distract")
+		if not (sv.plan and sv.plan.live) then
+			add("Ambush", "ambush")
+		end
+	end
+	return list
+end
+
 function stealth.label(sv: any, who: string): string?
 	if not sv then
 		return nil
+	end
+	local held = sv.carry and sv.carry[who]
+	if held then
+		return string.format("Carrying %s (%ds left)", held.name, held.left)
 	end
 	local sneaking = sv.sneaking[who] == true
 	if not sneaking and sv.exposure == "Hidden" then
@@ -73,6 +139,22 @@ function stealth.pick(cones: { any }, limit: number, selected: string?, mode: st
 		end
 	end
 	return out
+end
+
+function stealth.plan(sv: any): string?
+	local p = sv and sv.plan
+	if not p or #p.lines == 0 then
+		return nil
+	end
+	if not p.live then
+		return string.format("Ambush plan: %d assigned", #p.lines)
+	end
+	return string.format(
+		"Ambush: %d/%d in position%s",
+		p.ready,
+		#p.lines,
+		if p.mode == "signal" then ", waiting for your signal" else ""
+	)
 end
 
 return stealth
