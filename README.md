@@ -26,6 +26,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/06-camera-controls-ux.md](docs/research/06-camera-controls-ux.md) | Player-facing camera feel and party-command UX for phone and Xbox: view switching, selection, orders, paused planning, and readability (**proposal**). |
 | [docs/research/07-progression-pacing-economy.md](docs/research/07-progression-pacing-economy.md) | LitRPG progression pacing, build diversity, Path swapping, and the relationship between Profession and combat progression (**proposal**). |
 | [docs/research/08-valewood-art-direction.md](docs/research/08-valewood-art-direction.md) | Stylized low-poly Valewood art direction on Roblox: silhouettes, proposed palette, scale, performance, and readability checklist (**proposal**). |
+| [docs/research/09-party-adventuring-core-loop.md](docs/research/09-party-adventuring-core-loop.md) | Small-party adventuring loop, companion recruitment and management, party sizes, and defeat rules for phone and Xbox (**proposal**). |
+| [docs/research/10-topdown-pause-planning-ux.md](docs/research/10-topdown-pause-planning-ux.md) | Paused top-down troop planning on phone and Xbox, route previews, automatic behaviour after resuming, and Roblox pause constraints (**proposal**). |
+| [docs/research/11-region-world-streaming.md](docs/research/11-region-world-streaming.md) | Continuous region structure, streaming across region boundaries, discovery and saves, tile-size options, and device test checklist (**proposal**). |
 
 ## Background
 
