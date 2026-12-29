@@ -27,6 +27,7 @@ local predict = require(here.predict)
 local combatHud = require(here.ui.combat_hud)
 local guard = require(ReplicatedStorage:WaitForChild("Shared").core.guard)
 local devConsole = require(here.ui.dev_console)
+local wiringUi = require(here.wiring_ui)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -86,8 +87,21 @@ local showSave = saveIndicator.new(gui)
 local fightView = telegraph.new()
 local lead = predict.new()
 
+local menus = wiringUi.new(gui, GuiService:IsTenFootInterface(), {
+	send = send,
+	snap = function()
+		return snap
+	end,
+	focus = function()
+		return focusId
+	end,
+	guard = function(name, fn)
+		return guard.call(g, name, fn)
+	end,
+})
+
 local r = router.new(function(): string
-	if devLog.isOpen() or panel.isOpen() or (hud and hud.menuOpen()) then
+	if devLog.isOpen() or panel.isOpen() or menus.isOpen() or (hud and hud.menuOpen()) then
 		return "menu"
 	end
 	return if cam.view == "top" then "top" else "direct"
@@ -96,8 +110,20 @@ r.onError = function(action, err)
 	guard.record(g, "input " .. action, err)
 end
 hud = hudProto.new(gui, r, GuiService:IsTenFootInterface())
+local function entry(label: string, fn: () -> ()): any
+	return {
+		label = label,
+		fn = function()
+			panel.close()
+			fn()
+		end,
+	}
+end
 panel.extra = function()
 	return {
+		entry("World rules", menus.rules),
+		entry("Settings", menus.settings),
+		entry("Field Guide", menus.guide),
 		{
 			label = "Dev console",
 			fn = function()
@@ -116,6 +142,7 @@ local function refresh()
 		setBanner(snap.elapsed, snap.speed)
 		hud.update(snap, selected, cam.view, cam.switches, pad.using, sprint)
 		chud.update(snap, cam.view, pad.using)
+		guard.call(g, "menus", menus.update, snap, cam.view, focusId, pad.using)
 	end
 end
 
@@ -237,6 +264,26 @@ end)
 on("speed", function()
 	send({ type = "SetSpeed", speed = router.nextSpeed(snap.speed) })
 end)
+local function sneaking(): boolean
+	local sv = snap.stealth
+	local who = snap.controlled or focusId
+	return sv ~= nil and sv.sneaking[who] == true
+end
+on("sneak", function()
+	local now = not sneaking()
+	if now then
+		sprint = false
+	end
+	send({
+		type = "SetSneak",
+		member = if cam.view == "top" then selected else (snap.controlled or focusId),
+		on = now,
+	})
+	hud.notify(if now then "Sneaking" else "Stopped sneaking")
+end)
+on("inspect", function()
+	menus.inspect()
+end)
 on("sprint", function()
 	sprint = not sprint
 	refresh()
@@ -261,8 +308,14 @@ end)
 on("rotateRight", function()
 	rig.rotate(cam, -1)
 end)
+local zoomDir = -1
 on("zoomIn", function()
-	rig.zoom(cam, -3)
+	local before = cam.tiles
+	rig.zoom(cam, 6 * zoomDir)
+	if cam.tiles == before then
+		zoomDir = -zoomDir
+		rig.zoom(cam, 6 * zoomDir)
+	end
 end)
 on("zoomOut", function()
 	rig.zoom(cam, 3)
@@ -277,6 +330,8 @@ router.on(r, "cancel", function()
 		devLog.toggle()
 	elseif panel.isOpen() then
 		panel.back()
+	elseif menus.isOpen() then
+		menus.back()
 	elseif not snap then
 		return
 	elseif hud.menuOpen() then
@@ -292,8 +347,20 @@ end)
 local attackAt: number? = nil
 local blocking = false
 local steerX, steerZ = 0, 0
+local trigger: string? = nil -- "armed" while RT is held outside combat, "used" after RT + X
 on("attackDown", function()
-	if cam.view ~= "top" and not hud.menuOpen() and not panel.isOpen() then
+	if trigger then
+		if trigger == "armed" then
+			trigger = "used"
+			router.fire(r, "sneak")
+		end
+		return
+	end
+	if cam.view ~= "top" and snap.speed == 0 and pad.using and r.mode() ~= "menu" then
+		router.fire(r, "orders")
+		return
+	end
+	if cam.view ~= "top" and r.mode() ~= "menu" then
 		attackAt = os.clock()
 	end
 end)
@@ -310,13 +377,13 @@ on("dodge", function()
 	end
 end)
 on("blockDown", function()
-	if cam.view ~= "top" and not hud.menuOpen() and not panel.isOpen() then
+	if cam.view ~= "top" and r.mode() ~= "menu" then
 		blocking = true
 		send({ type = "Block", on = true })
 	end
 end)
 router.on(r, "releaseAll", function()
-	attackAt = nil
+	attackAt, trigger = nil, nil
 	router.fire(r, "blockUp")
 end)
 router.on(r, "blockUp", function()
@@ -364,11 +431,27 @@ on("test", function(kind)
 	send({ type = "TestFight", kind = kind })
 end)
 
+-- RT opens Orders when let go, so RT + X can toggle sneaking.
 on("orders", function()
-	if fighting() and cam.view ~= "top" and pad.using then
-		router.fire(r, "blockDown")
+	if cam.view ~= "top" and pad.using and pad.keys.ButtonR2 then
+		if fighting() then
+			router.fire(r, "blockDown")
+		else
+			trigger = "armed"
+		end
 		return
 	end
+	router.fire(r, "openOrders")
+end)
+router.on(r, "ordersUp", function()
+	local was = trigger
+	trigger = nil
+	router.fire(r, "blockUp")
+	if was == "armed" and snap and r.mode() ~= "menu" then
+		router.fire(r, "openOrders")
+	end
+end)
+on("openOrders", function()
 	local list: { any } = {
 		{ label = "Follow", action = "order", arg = "Follow" },
 		{ label = "Hold", action = "order", arg = "Hold" },
@@ -376,7 +459,9 @@ on("orders", function()
 		{ label = "Change speed", action = "speed" },
 		{ label = "Reset camera", action = "resetCam" },
 	}
-	if cam.view == "top" and snap.world and snap.world.prompt then
+	if
+		cam.view == "top" and ((snap.world and snap.world.prompt) or (snap.stealth and snap.stealth.prompt))
+	then
 		table.insert(list, 1, { label = "Leader: interact", action = "interact" })
 	end
 	if cam.view ~= "top" then
@@ -399,8 +484,8 @@ on("orders", function()
 		table.insert(list, { label = "Stance: " .. now, action = "stances" })
 		table.insert(list, { label = "Test fights", action = "tests" })
 	end
-	if not pad.using then
-		table.insert(list, { label = "Game menu", action = "gameMenu" })
+	if cam.view ~= "top" and not pad.using then
+		table.insert(list, { label = "1st / 3rd person", action = "toggleFirst" })
 	end
 	table.insert(list, { label = "Close", action = "noop" })
 	hud.openMenu(list)
@@ -431,7 +516,7 @@ on("interact", function()
 	send({ type = "Interact" })
 end)
 on("pack", function()
-	panel.openGoods()
+	menus.open(1)
 end)
 -- Holding D-pad up opens the game menu (D63).
 on("gameMenu", function()
@@ -440,6 +525,8 @@ end)
 router.on(r, "menuUp", function()
 	if panel.isOpen() then
 		panel.move(-1)
+	elseif menus.isOpen() then
+		menus.move(-1)
 	else
 		hud.moveFocus(-1)
 	end
@@ -447,6 +534,8 @@ end)
 router.on(r, "menuDown", function()
 	if panel.isOpen() then
 		panel.move(1)
+	elseif menus.isOpen() then
+		menus.move(1)
 	else
 		hud.moveFocus(1)
 	end
@@ -456,10 +545,38 @@ router.on(r, "menuConfirm", function()
 		devLog.toggle()
 	elseif panel.isOpen() then
 		panel.confirm()
+	elseif menus.isOpen() then
+		menus.confirm()
 	else
 		hud.confirm()
 	end
 end)
+
+for action, fn in
+	{
+		tabPrev = function()
+			menus.tab(-1)
+		end,
+		tabNext = function()
+			menus.tab(1)
+		end,
+		memberPrev = function()
+			menus.member(-1)
+		end,
+		memberNext = function()
+			menus.member(1)
+		end,
+		menuPause = function()
+			menus.pause()
+		end,
+	} :: { [string]: () -> () }
+do
+	router.on(r, action, function()
+		if menus.isOpen() and not devLog.isOpen() then
+			fn()
+		end
+	end)
+end
 
 input = touch.start(gui, {
 	tap = function(pos: Vector2)
@@ -534,6 +651,7 @@ local function handle(e: any)
 			rigs.apply(views, { speed = 0, members = {} })
 			telegraph.apply(fightView, { speed = 0 }, views)
 			chud.edges(nil)
+			menus.reset()
 			predict.reset(lead)
 			attackAt, blocking = nil, false
 			rigs.setCursor(views, nil, nil)
@@ -544,6 +662,7 @@ local function handle(e: any)
 			panel.showSlots(e)
 		elseif e.type == "WorldOpened" then
 			panel.close()
+			menus.reset()
 			snap = nil
 			sprint = false
 			rig.reset(cam)
@@ -551,19 +670,23 @@ local function handle(e: any)
 			hud.root.Visible = true
 			input.setStickVisible(true)
 		elseif e.type == "Goods" then
-			panel.setGoods(e)
+			menus.goods(e)
+		elseif e.type == "Sheet" then
+			menus.sheet(e)
 		elseif e.type == "SaveState" then
 			showSave(e)
 		elseif e.type == "Hit" or e.type == "Miss" then
 			telegraph.event(fightView, e, views)
 		elseif e.type == "Notice" then
 			hud.notify(tostring(e.text))
+			menus.log(tostring(e.text))
 		elseif e.type == "DevLog" then
 			devLog.setServer(e.lines or {}, e.total or 0)
 		elseif e.type == "CombatEnd" then
 			sentX, sentZ = 0, 0 -- the server may have cleared steering
 		elseif e.type == "CommandRejected" or e.type == "OrderSkipped" then
 			panel.failed(tostring(e.reason))
+			menus.failed(tostring(e.reason))
 			hud.notify(tostring(e.reason))
 		end
 	end
@@ -645,7 +768,9 @@ local function frame(dt: number)
 		end
 	else
 		rigs.setCursor(views, nil, nil)
-		rig.look(cam, -pad.right.X * 2.5 * dt, pad.right.Y * 1.8 * dt)
+		if not menuOpen then
+			rig.look(cam, -pad.right.X * 2.5 * dt, pad.right.Y * 1.8 * dt)
+		end
 		sinceSend += dt
 		wx, wz = math.clamp(wx, -1, 1), math.clamp(wz, -1, 1)
 		steerX, steerZ = wx, wz

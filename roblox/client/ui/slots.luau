@@ -210,76 +210,21 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 		show("slots", heading, list, nil)
 	end
 
-	local goods: any = nil
-	local function showGoods(keep: boolean?)
-		if not goods then
-			return
-		end
-		local list: { Item } = {}
-		table.insert(list, { label = "Close", fn = api.close })
-		table.insert(list, {
-			label = "Save now",
-			fn = function()
-				send({ type = "SaveNow" })
-			end,
-		})
-		table.insert(list, { label = "Save and quit", fn = cmd({ type = "SaveQuit" }) })
-		table.insert(list, {
-			label = "Test: add wood + mana-dense wood",
-			fn = function()
-				send({ type = "TestGrant" })
-			end,
-		})
-		for i, m in goods.members do
-			local to = goods.members[i % #goods.members + 1]
-			for _, it in m.items do
-				table.insert(list, {
-					label = string.format("%s: %s x%d  (give 1 to %s)", m.name, it.name, it.qty, to.name),
-					fn = function()
-						send({ type = "GiveItem", from = m.id, to = to.id, index = it.index, qty = 1 })
-					end,
-				})
-			end
-		end
-		local m = goods.members[1]
-		show(
-			"goods",
-			string.format(
-				"%s: %d tallies, %.1f/%d weight (%s)",
-				m.name,
-				m.tallies,
-				m.weight,
-				m.capacity,
-				m.load
-			),
-			list,
-			api.close,
-			keep
-		)
-	end
-	function api.setGoods(e: any)
-		goods = e
-		if api.kind == "goods" then
-			showGoods(true)
-		end
-	end
-	function api.openGoods()
-		showGoods(false)
-	end
-	-- Game menu (D63). World rules, Settings and Field Guide arrive with the S5 menus.
 	function api.failed(reason: string)
 		if frame.Visible and title.Text == "Please wait..." then
 			title.Text = reason
 		end
 	end
 
+	-- Game menu (D63).
 	function api.openGameMenu()
 		local list: { Item } = {
 			{ label = "Close", fn = api.close },
 			{
-				label = "Pack / Save",
+				label = "Save now",
 				fn = function()
-					showGoods(false)
+					send({ type = "SaveNow" })
+					api.close()
 				end,
 			},
 			{ label = "Save and quit", fn = cmd({ type = "SaveQuit" }) },
@@ -289,7 +234,7 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 				table.insert(list, math.max(1, #list), item)
 			end
 		end
-		show("game", "Game menu (World rules, Settings and Field Guide come later)", list, api.close)
+		show("game", "Game menu", list, api.close)
 	end
 	return api
 end

@@ -42,6 +42,8 @@ authority.COOLDOWN = {
 	RequestBuildInfo = 1,
 	TestFight = 0.5,
 	TestGrant = 0.2,
+	Trade = 0.1,
+	Talk = 0.1,
 } :: { [string]: number }
 
 export type Cooldowns = { [string]: number }

@@ -39,6 +39,19 @@ function goods.install(st: any)
 	end
 end
 
+-- Tags of a carried item. Carried items show their discoverable tags.
+function goods.tags(s: any): { string }
+	local d = inventory.def(s.def) :: any
+	local list = table.clone(s.tg or {})
+	for _, id in d.tags do
+		table.insert(list, id)
+	end
+	if d.damage then
+		table.insert(list, d.damage)
+	end
+	return list
+end
+
 function goods.view(st: any): any
 	local w = st.extra.world
 	local list = {}
@@ -48,10 +61,14 @@ function goods.view(st: any): any
 		for i, s in inv.items do
 			local d = inventory.def(s.def) :: any
 			local dense = tagstore.has(s.tg, "trait.mana_dense")
-			table.insert(
-				rows,
-				{ index = i, name = (if dense then "Mana-dense " else "") .. d.name, qty = s.qty }
-			)
+			table.insert(rows, {
+				index = i,
+				name = (if dense then "Mana-dense " else "") .. d.name,
+				qty = s.qty,
+				weight = d.weight,
+				value = inventory.unitValue(s),
+				tags = goods.tags(s),
+			})
 		end
 		table.insert(list, {
 			id = m.id,

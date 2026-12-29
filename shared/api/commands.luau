@@ -77,6 +77,14 @@ commands.SPECS = {
 	Block = { on = { kind = "boolean" } },
 	SetStance = { member = { kind = "string" }, stance = { kind = "string" } },
 	TestFight = { kind = { kind = "string" } },
+	SetSneak = { member = { kind = "string" }, on = { kind = "boolean" } },
+	RequestSheet = { kind = { kind = "string" }, id = { kind = "string", optional = true } },
+	Talk = { id = { kind = "string" }, choice = { kind = "number", integer = true, min = 0, max = 8 } },
+	Trade = {
+		side = { kind = "string" },
+		index = { kind = "number", integer = true, min = 1, max = 500 },
+		qty = { kind = "number", integer = true, min = 1, max = 50 },
+	},
 } :: { [string]: { [string]: FieldSpec } }
 
 commands.MAX_STRING = 64
