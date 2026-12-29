@@ -23,6 +23,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/03-external-agent-briefs.md](docs/research/03-external-agent-briefs.md) | Three research briefs: camera/UX benchmarks, progression pacing and economy, and Valewood 3D art direction. |
 | [docs/research/04-roblox-camera-controls-streaming.md](docs/research/04-roblox-camera-controls-streaming.md) | Roblox technical architecture for 3D overhead-to-3rd/1st-person camera, Android touch and Xbox gamepad controls, 3x3 cell streaming, and 6-character AI party performance. |
 | [docs/research/05-original-system-lands-audit.md](docs/research/05-original-system-lands-audit.md) | Summary of the original System Lands audit: canon snapshot, resolved and remaining conflicts, prototype balance baselines, streaming and camera lessons, Valewood art readability, and legacy workbook policy. |
+| [docs/research/06-camera-controls-ux.md](docs/research/06-camera-controls-ux.md) | Player-facing camera feel and party-command UX for phone and Xbox: view switching, selection, orders, paused planning, and readability (**proposal**). |
+| [docs/research/07-progression-pacing-economy.md](docs/research/07-progression-pacing-economy.md) | LitRPG progression pacing, build diversity, Path swapping, and the relationship between Profession and combat progression (**proposal**). |
+| [docs/research/08-valewood-art-direction.md](docs/research/08-valewood-art-direction.md) | Stylized low-poly Valewood art direction on Roblox: silhouettes, proposed palette, scale, performance, and readability checklist (**proposal**). |
 
 ## Background
 
