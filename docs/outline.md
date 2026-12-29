@@ -101,6 +101,8 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 
 ## 6. Build order
 
+The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off.
+
 1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party.
 2. **Banditry and businesses.** Banditry and justice, then craft houses and merchant guilds.
 3. **Colonies.** Campsite to kingdom, with defense.

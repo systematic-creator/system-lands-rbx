@@ -1,0 +1,1044 @@
+# System Lands: First-Loop Design Spec
+
+**Status:** Draft for owner sign-off. No game code is written until the owner signs this off.
+**Scope:** The first playable loop of System Lands (RBX): the Valewood opening and small-party adventuring on foot.
+
+## 0. How to read this spec
+
+**Precedence.** Owner decisions 1–42 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec once signed off, then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+
+**Notation.**
+- **D12** means owner decision 12. **R18** means research doc 18. **A11** or **C06** means an audit entry.
+- Every number is a **tunable default** stored in a data table, unless it is tagged **[fixed]**. Fixed values come from an owner decision, signed-off canon, or an invariant, and builders must not tune them.
+- **(new)** marks a value or rule this spec sets because no source gave one. Signing off this spec adopts those, along with the research values it selects.
+- Time is simulation time at 1× unless marked real time. Distance is in tiles (1 tile = 4 studs).
+- Round to the nearest whole number with halves upward unless a rule says otherwise.
+- Anything a source doc leaves for later, or that this spec does not include, is out of scope. Section 1.5 lists the exclusions.
+
+**Content rules.** 13+ and alcohol-free. Injuries, harm and hunting are non-graphic. Romance is non-explicit. Use original names. Build the world from Roblox primitives and built-in UI. Leave audio and other asset IDs blank until a reviewed asset is chosen. Nothing in this loop is sold for Robux.
+
+## 1. Goals and scope
+
+### 1.1 Player fantasy
+You are the Lost Wanderer, a person from the age of the Lost Concord thrown forward in time by the failed continent-scale Threshold Trial. You wake in Valewood with no memory. The Great System records what you do and rewards practice with Paths. Alone at first, you help a captured hunter, earn the trust of a few companions, and choose how to live among ruins, farms and a half-built Guild Outpost. The people around you have families, jobs and histories of their own.
+
+### 1.2 Goals
+1. Prove that three camera views and real-time combat with tactical pause work well on a phone and on Xbox.
+2. Make small-party adventuring satisfying: prepare, travel, explore, fight or avoid, haul, rest, return.
+3. Show visible Path growth in every session.
+4. Show a living world at small scale: inspectable NPCs, families, three factions, trade and world events.
+5. Lay foundations (core simulation, saves, lineage, rider and mount fields) that later play styles extend without rewriting.
+
+### 1.3 Session lengths
+| Span | Target at 1× |
+| --- | --- |
+| Short outing (one errand or fight) | 5–10 minutes (new) |
+| First session, Awakening Clearing to Asterisk | 15–20 minutes (R24) |
+| Typical session | 20–40 minutes, one or two days (new) |
+| Home Again complete, normal pace | 2–3 hours (new) |
+| First Class Tier I (20 Insight) | about 1.5–3 hours (new) |
+| All authored content | 5–8 hours (new) |
+| Sandbox play after that | Open-ended |
+
+### 1.4 Success criteria
+The loop is complete when all of these hold on both an Android phone and Xbox:
+1. A new player reaches Asterisk in about 15–20 minutes and can recruit a first permanent companion within 30 minutes.
+2. Testers can plan while paused, switch views, hand over an item, and explain how Paths grow and why Gareth is temporary (R24 §6).
+3. Every authored quest works solo and without any particular affinity, and every authored fight has a non-combat alternative.
+4. Home Again can be finished with either ending. Three hostile encounters across two or three party members are winnable.
+5. A scripted long run gains Class Tier I, unlocks the Profession slot, and gains 8–12 USP after about four completed Basic Paths.
+6. Saves survive 20 save-and-load cycles and 10 interrupted saves, with no lost or duplicated items or tallies.
+7. The performance and save budgets in §5 hold during a 15-minute session.
+8. Every requirement in the decision cross-check (§8) passes.
+
+### 1.5 Scope
+**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people; on-foot combat; Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; basic magic; world setup; three save slots; touch and controller input; accessibility basics.
+
+**Immediately next:** F1, the mounted phase (D16, A33, A34), described in §6.
+
+**Out of the first loop:**
+- Banditry as a play style, caravan and settlement raids, assault on peaceful NPCs, lethal killing of people, bounties, trials, jail and playing a companion while jailed (D18), fences, disguises.
+- Craft houses, merchant guilds, the Asterisk rental business and its storage, hiring and automation (D33).
+- Colonies, the Permanent Outpost structure, expeditions, colony raids and remote defense (D11, D26), parties above 3.
+- Other regions, the Barkcutter stronghold, Threshold Trial sites, ocean travel and other continents.
+- Paid carriages and any fast travel (D15), carts and bought pack animals.
+- Permadeath (D4 calls it later) and the raid-frequency setting. Their slots are reserved in world settings.
+- Advanced, Adept, Elite and rare Paths; gear tiers 2–4, forging and quality grades; salvage; preserved food; Poisoned and Shaken.
+- Generated quests other than The Missing Cart; the events and sites marked deferred in §4.
+- Modifier Runes, land and structure Runes, surface reactions, advanced magic, the Runecaster, Waymarker and Runewright Paths.
+- Visitor play, co-op and a PC-specific control pass; crossbows; jumping and fall damage; weather-based travel penalties, storms, snow, seasonal crop effects and festivals.
+- Noble houses, succession disputes, diplomacy, wars, indirect standing and faction recruitment.
+- Skill merges and evolutions beyond the two canon examples; custom controller profile lists and narration.
+
+The order of post-loop play styles stays open (D40). Only the mounted phase is placed next, because D16 fixes that.
+
+## 2. The loops
+
+### 2.1 Minute to minute
+Move → notice something (node, tracks, person, creature, landmark) → act (gather, observe, talk, attack, avoid) → receive feedback (item, practice, Path steps, map marker) → choose the next thing. Something noticeable appears every 30–60 seconds of walking and a minor point of interest every 2–3 minutes (R17).
+
+### 2.2 One outing or session (R09)
+1. **Prepare** at camp or a settlement: food, medicine, tools, load, stances.
+2. **Travel** on foot along a road or through the woods.
+3. **Explore** and uncover cells and sites.
+4. **Gather or face an encounter**, using direct control or commands.
+5. **Haul**: choose what each person carries.
+6. **Rest** at a camp or bed.
+7. **Return**: hand in quests, craft, trade, heal, claim Path rewards.
+8. **Choose** the next lead.
+
+### 2.3 Across sessions
+- Grow from one character to a party of three, with optional tamed creature.
+- Follow the Home Again arc and recruit Gareth for good, or ignore it and keep adventuring.
+- Finish Basic Paths to earn Insight, a Class and the Profession slot.
+- Improve gear from hand-made to workbench-made.
+- Build standing with factions and a household, join or found a house, form a family.
+- Watch seasons turn and NPCs age. Over very long play, hand on to an heir (D41).
+
+### 2.4 New world start flow
+Comfort and accessibility screen (first launch only) → save slot → world setup (§3.1) → character creation (§3.4) → offer Skip opening guidance → save the new world → wake at the Awakening Clearing at 07:00 on Spring 1, Year 1, in third person.
+
+Starting kit: 10 tallies, 6 berries, 1 bandage and a fiber wrap (berries, bandage and wrap are new). The unowned item at the clearing is a bundle of 2 wood and 1 stone. An unowned trail cache on the road before Fenrahollow holds a simple bow and 10 arrows, so archers can start before Asterisk (new).
+
+## 3. Systems
+
+### 3.1 Session mode and world setup
+*Sources: D1, D4, D12, D14, D41, D42; R39 §2, R41 §4, R43 §6; A11.*
+
+**Rules.**
+- One human plays each world. The Roblox place allows one player per server. Control of pause with several humans is moot in this loop.
+- Flow: pick a preset, optionally open Advanced, then Generate. Editing any value labels the world Custom.
+- Rule settings can be changed mid-game from the game menu → World rules, outside combat. Structural settings are locked after creation and shown with the word "Locked".
+- Every value is validated on the server at creation, on change and on load. Values beyond a cap are clamped, and the UI says why.
+- Difficulty never removes lasting injuries (D12), never grants Insight directly, and never bypasses Home Again or other quest rules.
+
+**Rule settings (changeable):**
+| ID | Setting | Story | Standard | Hardcore | Range |
+| --- | --- | --- | --- | --- | --- |
+| `rule.growth` | Experience gain (Path steps, proficiency and skill practice) | 1.25× | 1.0× | 0.75× | 0.5–2.0×, step 0.25 |
+| `rule.gather` | Gathering yield | 1.5× | 1.0× | 0.75× | 0.5–2.0×, step 0.25 |
+| `rule.damage_taken` | Damage taken by the party | 0.75× | 1.0× | 1.25× | 0.5–1.5×, step 0.25 |
+| `rule.injury` | Injury severity | Relaxed | Standard | Harsh | Relaxed, Standard, Harsh |
+| `rule.hunger` | Hunger rate | 0.75× | 1.0× | 1.25× | 0.5–1.5×, step 0.25 |
+| `rule.storyteller` | Storyteller | Calm | Standard | Eventful | Calm, Standard, Eventful [fixed] |
+| `rule.player_aging` | Player aging | On | On | On | On or Off [fixed] |
+| `rule.creature_density` | Creature density | 1.0× | 1.0× | 1.25× | 0.5–1.5×; hard cap 1.5× |
+
+All numeric preset values and ranges are new.
+- Growth and gathering use fractional accumulators: add `amount × scale` to a per-track remainder and pay out whole units. Gathering yield changes the items produced; each action still uses one node charge.
+- Damage taken multiplies the final damage to party members and the tamed creature before rounding.
+- Injury severity: Relaxed halves the lasting-injury chance and its penalties (R34, A11). Harsh (new) multiplies the chance by 1.5. Penalties stay unchanged. Lasting injuries exist in every setting.
+- Creature density scales habitat capacity. Visible wild creatures never exceed 8. Enemy budgets in §3.10 do not change.
+- Reserved for later, shown as unavailable: `rule.permadeath` (fixed Off, D4) and `rule.raid_frequency` (no colonies).
+
+**Structural settings (locked):**
+| ID | Setting | Default | Allowed in this loop |
+| --- | --- | --- | --- |
+| `setup.seed` | World seed | Random 1–999999 | Any integer 1–999999 |
+| `setup.population` | NPC population scale | 1.0× | 0.75×, 1.0×, 1.5×; hard cap 1.5× |
+| `setup.region_count` | Region count | 1 | 1 only |
+| `setup.start_region` | Starting region | `region.valewood` | Valewood only |
+
+At 1.0× the world starts with 40 living people, 18 of them authored (§4.3). The scale applies to the 22 generated people: 17, 22 or 33, for totals of 35, 40 or 51. Later growth by birth or arrival stops at a hard cap of 80 living NPCs. Settlement limit is fixed at the two settlements in §4.2; player settlements are capped at 0.
+
+**Data:** `header.settings` {version, preset, rules, structure}. **UI:** preset cards, Advanced tab, World rules. **Depends on:** saves.
+
+### 3.2 Time, seasons and weather
+*Sources: D7, D25; R29; C06, A38.*
+
+**Rules and numbers.**
+- Day = 1,200 s [fixed]. Hour = 50 s. Season = 14 days, year = 56 days [fixed]. Order: Spring, Summer, Autumn, Winter. A new year starts the day after Winter 14.
+- Phases: Dawn 05–06, Day 06–19, Dusk 19–20, Night 20–05, identical in every season.
+- Speeds: Pause, 1×, 2×, 5× (C06). 10× exists only in test builds. Combat starting or a hostile approaching forces 1×.
+- Pause freezes the clock, movement, cooldowns, statuses, AI and all simulation tiers. Nothing advances offline (D7).
+- Weather is chosen per 6-hour period starting 00, 06, 12, 18. Weights (Clear / Cloudy / Rain / Fog), with R29's Storm and Snow folded into Cloudy:
+  - Spring 35/25/25/15. Summer 45/35/15/5. Autumn 25/35/25/15. Winter 30/55/5/10.
+- Fog is allowed only in the 00:00 and 06:00 periods; otherwise it becomes Cloudy. Weather stays Clear until the player starts `quest.vw.tracks`, or for the first 3 hours if they avoid the opening, whichever is later. Changes blend over 20 s. A fight keeps the modifiers it started with.
+- The forecast shows the next period exactly. The current and next two periods are stored.
+- Night or fog cuts detection and witness range by 25%, using only the strongest reduction, except near a light. A lit lamp, fire or torch covers 4 tiles (new). Telegraphs stay fully visible.
+- Rain is visual. Some residents take cover and Fernback deer shelter.
+- Seasonal presentation after spring: summer lush green, autumn amber canopy, winter pale ground and bare canopy. No snow weather.
+- Sleep advances the same simulation to the next 06:00. It is offered outside combat between 18:00 and 05:00 (new window); the first camp also allows it in daytime, advancing 6 hours. and takes at most 10 real seconds while processing all scheduled events (new). Other waiting options are deferred.
+
+**Data:** `clock` (elapsed seconds), `weather` (table version, three periods). **UI:** compact "Spring 3, Year 1 — Dusk" indicator with next weather. **Depends on:** core clock.
+
+### 3.3 World, movement and discovery
+*Sources: D9, D15; R05, R11, R17, R26, R31; C01, C04, C08–C10.*
+
+**Rules and numbers.**
+- World → Region → Local Cell → Tile. Cells are 32×32 tiles [fixed]. 1 tile = 4 studs, to be confirmed in S1.
+- Macro geography and authored sites are fixed. The seed varies decorative scatter, minor node placement and generated people.
+- Terrain: `OPEN_GROUND`, `BLOCKED_OBSTACLE`, `ROAD_OPEN`, `WATER_BLOCKED`, `FORD_OPEN`. Walk speed is 3 tiles/s (new); sprint is 1.4× and adds 1 Fatigue per 10 s (new). Off-road and ford costs are 1.35, so speed there is 1/1.35. A* allows diagonals without corner cutting. Fords use the 24-tile slab.
+- Every walkable tile connects orthogonally to its cell's main area. Movement checks `is_traversable`. Tasks target a free tile next to a blocked object.
+- Speed multiplier = AGI × terrain × Fatigue × load × wound. A group moves at its slowest member's speed. Party members split off individually may cross cells (C09) up to 3 cells from the leader (new); beyond that, ask the player to regroup.
+- Danger: Low across Valewood, Moderate in the Red Gulch fringe and the Ancient Forest pocket, which apply R34's 1.2× Health and 1.1× damage. There are no locks inside the region (D9). Roads at the map edge continue into terrain that this build has not made; the player sees "The road to [region] is not open in this version" and stops there. This is a build boundary, not a design gate.
+- Every fallen tree across a road is clearable (C04), takes 4 actions and gives 4 wood.
+- Discovery states per cell: Undiscovered, Rumored, Seen from afar, Explored. Entering a cell explores it. Cleared sites change their icon. The party shares one map. Panning never reveals cells. A lookout marks cells within 2 cells as Seen from afar (new).
+- Site loot is created once and persists. Solved mechanisms stay solved.
+- Checks (R34): K(stat) + proficiency level − 1 ≥ difficulty 0, 5 or 10. Results are deterministic. No required step depends on a check.
+- Load (R26, R35): C = 30. Capacity = max(20, 30 + 2 × K(STR)). Light ≤ 75% (100% speed); Heavy ≤ 100% (85%, +50% travel Fatigue); Overloaded ≤ 125% (60%, no sprint); above 125% refuse the pickup. Equipped gear counts. Stacks hold 20, arrows 50, durable gear 1. Ground piles hold 4 stacks [fixed]. Tallies weigh nothing.
+
+**Data:** region discovery array, cell deltas (nodes, removed objects, site state, structures, ground piles). **UI:** Map tab, carry bar. **Depends on:** core, saves.
+
+### 3.4 Character, stats, proficiencies and skills
+*Sources: D23, D32, D38; R01 §7–9 [canon], R05, R34 §2.*
+
+**Stats.** IDs in order, prefixed `stat.`: `STR`, `DEX`, `CON`, `WIS`, `INT`, `END`, `CHA`, `VITALITY`, `AGILITY`, `REFLEX`, `WILLPOWER` [fixed]. Effective = Base + Allocated + Path bonus + modifiers. Path bonus is capped at +5 per stat; overflow becomes 1 USP. Modifiers for one stat are clamped to −3..+3. K(x) = x − 5 up to 15, then 10 + (x − 15) / 2, with x at least 1.
+
+**Creation.** Simple appearance choices; all stats 5 plus 10 free points, with at most 5 in one stat (new cap); one innate trait with 3 rerolls; one innate Magical Aptitude (§3.11). Three one-tap spreads are offered: Fighter (+3 STR, +3 DEX, +2 VIT, +2 CON), Caster (+5 INT, +5 WIS), Scout (+3 AGI, +3 DEX, +2 REF, +2 WIS). Unspent free points stay as free points.
+
+Innate traits (new; social only, no stat effect): `trait.patient`, `trait.bold`, `trait.observant`, `trait.genial`. Each unlocks one optional dialogue line in some conversations.
+
+**Growth from use.** R01 leaves strain growth unresolved. This loop gives no stat growth from use.
+
+**Proficiencies.** Levels 1–10. Learned by first successful use, except Leadership (grant-only). Practice to the next level from level L = 15 × L (new), so level 3 needs 45 total and level 4 needs 90, before the Bushcraft and Construction Tier IV gates at 100 steps. Each successful event gives 1 practice, using the same throttle and Trivial rule as Paths. Ranks: Novice 1–2, Apprentice 3–5, Journeyman 6–8, Expert 9–10.
+IDs use `prof.*`: `swords`, `daggers`, `axes`, `spears`, `hammers`, `bows`, `staves`, `shields`, `tracking`, `beast_dismantle`, `loot` (opening an unowned cache or site container, once), `leadership`, `observation`, `bushcraft`, `carpentry`, `construction`, `leatherworking`, `stoneworking`, `herbalism`, `cooking`, `tailoring`, `smithing` (registered, unused here), `inscription`, `mining`, `fishing`.
+
+**Race Level (provisional, new).** Essence stays folded into Race Level [fixed]. Race Level = 1 + floor(sum of proficiency levels gained above 1 ÷ 10). It is displayed only and gives no rewards in this loop.
+
+**Leadership.** Leadership 1 is granted exactly once, at the earlier of Gareth joining temporarily or the first permanent recruit (D32) [fixed]. The grant is applied in the same transaction as that recruitment. No further Leadership is gained here, so the party cap is 3 people including the leader (R05 baseline). The schema keeps later caps (4 at 3–4, 5 at 5–7, 6 at 8+) and the Outpost appointment source.
+
+**Skills.** 4 slots [fixed]; Minor and Lesser cost 1, Greater 2. Level caps 10/15/20. Practice to the next skill level = 5 × current level successful uses (new). Each level above 1 adds +2% to that skill's numeric effect (new). Passives with no scalable number do not scale. Outside combat the player can change equipped skills. Grants with no free slot stay known.
+
+Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of one kind cap at +50%. Only one multiplier per kind applies, at most ×1.25.
+
+**Data:** stat parts, unspent points, trait, proficiencies, skills, facets, Leadership grant flag. **UI:** creation screen, Status → Stats and Growth. **Depends on:** saves.
+
+### 3.5 Paths and Classes
+*Sources: D23; R01 [canon], R07.*
+
+**Rules (all from R01 unless marked).**
+- 4 shared slots + 1 Class slot at System recognition, which happens on waking [fixed]. Class Paths use only the Class slot.
+- +1 shared slot on completing a Basic Class Path. The dedicated Profession slot unlocks on reaching Tier III of a Profession Path in a shared slot. Profession Paths may still use shared slots afterward (new choice for this open default).
+- Steps accrue only to equipped Paths, once per successful event. Weights ×0, ×1, ×2, ×3. Ordinary actions are Routine. Trivial: the practice dummy and re-examining a finished site. Nothing else in Valewood is far below a first-loop character. Challenging: an enemy costing 2 budget, a cargo recovery by bargaining or fighting, a check of difficulty 5. Dangerous is unused in this loop. One action may feed several Paths. Throttle: 3 paid repeats per action and target per 60 s.
+- Basic thresholds 10/30/60/100/150 steps. Basic Class Path 20/40/60/80/100 Insight. Insight: 2 per Basic Tier, +4 on completion, once ever. Insight with no Class equipped goes to reserve. Class overflow is kept for the next Class in the chain.
+- A gated Tier holds its progress at the threshold until the proficiency gate is met.
+- Unequipping drops only current-Tier progress. A changed slot is locked for 10 minutes of unpaused play, except filling an empty slot or finishing a Path. Swaps only outside combat. Completed Paths free their slot. Rewards are one-time and permanent. Choices and Seeds can wait; at most 3 options.
+- Class offer after unlocking 2 Paths. Score per candidate = Σ (1 if unlocked + 2 if completed) × affinity. Affinity is 2 for a matching tag and 1 otherwise, so both classes are always offered.
+- Companions have their own Paths and the player manages them. Only the performer earns.
+- Advanced, Adept and rare follow-on Paths are not built. The offer is saved and shown greyed out as "Not available in this version". At Class Tier V the choice shows +1 Skill Slot and the named high-tier reward in §4.7, with the rare Path shown unavailable.
+- Insight supply: 12 non-Class Basic Paths × 14 = 168 Insight, enough for one full Basic Class Path. The six canon Paths alone give 84, which is why six more are added.
+
+**Data:** slots, progress, dormant and completed lists, unlocked list, unlock counters, Insight reserve, granted, pending and banked rewards, saved future offers, slot lock times. **UI:** Paths tab. **Depends on:** character system.
+
+### 3.6 Titles, notices and quests
+*Sources: D6, D8; R16, R38; A10, A27.*
+
+- One displayed title per character. Its bonus applies only while displayed (new reading of R16) and counts inside the perk caps. Titles give no Insight or steps. Achievements give recognition only.
+- Notices: four priorities from R16 §3. One important or normal notice at a time; normal notices last 4 s. Messages keep 200 entries and are not required in saves beyond 50.
+- Quest states: Lead, Offered, Active, Completed, Declined, Abandoned, Failed. Track 1, pin 2. Declined or abandoned authored quests can be taken again. Objectives done early count. No authored quest has a timer.
+- Accepting reserves the reward from the payer. Each payer starts with enough stock and tallies for its authored rewards. Authored quests offer themselves regardless. If a generated quest's payer cannot cover it, it is not offered.
+- Generated quests: only `template.vw.missing_cart` (A27), tied to a real `event.vw.cargo_loss`. One per event, and not at a site used by any of the last 3 generated quests. Expires after 2 days (new).
+- Quest items cannot be sold, dropped or consumed. If a carrier leaves the party, hand them to the leader when adjacent.
+- The completion flag is set when `quest.vw.asterisk` and `quest.vw.home_again` are done and two other authored side quests are done. It shows a summary and play continues.
+
+**Data:** titles, achievements, quest state map, generated bindings, reservations. **UI:** Journal, notices. **Depends on:** economy, NPCs.
+
+### 3.7 Opening and guidance
+*Sources: D3, D5, D17, D32, D36; R24, R38 §2; A26, A42.*
+
+- Order: Awakening Clearing → captors' camp → Fenrahollow → first camp → eastern tracks → Asterisk. Steps are in §4.6.
+- Skip opening guidance is offered at the start and in the game menu. It removes prompts only.
+- The combat lesson starts at the first real fight. That first fight cannot cause a serious wound (it becomes a Sore leg) or a lasting injury. If no fight has happened by Asterisk, the guard Alis Merret offers an optional practice lesson at a training post. The lesson earns no steps.
+- At the start of each of the first 2 fights, offer auto-pause once (new count). The player may accept, decline, or turn the offer off. All other auto-pause defaults to Off.
+- Lessons never move the camera and never pause by themselves. An action done early marks its lesson learned. The Field Guide keeps every lesson.
+- If the player reaches Asterisk without rescuing Gareth, Gareth waits at the camp and a resident gives his location.
+- The party may briefly hold 3 during the opening (leader, Gareth, Tavi).
+
+**Data:** guidance flag, learned lessons, fight count, Gareth state. **UI:** prompt strip, Field Guide. **Depends on:** quests, party.
+
+### 3.8 Party, cameras and commands
+*Sources: D3, D5, D17; R06, R09, R10, R15, R20, R39; C05, A29, A31, A42.*
+
+- Views: first person, third person, top-down. Switching takes at most 0.5 s, preserves positions, queues and cooldowns, and never pauses [fixed D5]. Held attack input must be released after a switch.
+- Top-down: perspective view showing 16 tiles across by default, 9–26 with zoom; rotation in 90° steps with reset. Panning is limited to 24 tiles from the nearest party member (new).
+- Tactical pause works in every view. Orders given while paused show as dashed previews and start on resume. Queue up to 4 orders per member (new). Returning to direct control resumes time; the controlled member's unstarted orders are kept for later.
+- Orders: Move, Attack, Follow, Hold, Interact, Revive, Skill, Retreat.
+- Stances: Balanced (default), Guard, Keep distance, Hold, Passive. Travel roles: Follow, Forage (gathers known unowned nodes within 6 tiles), Guard.
+- When a plan ends, the member returns to its stance or role. An invalid order is skipped with a portrait notice. A member under attack defends itself and resumes its plan afterward.
+- Chase leash is 8 tiles from the leader or held point (new). Companions never attack neutrals, commit crimes or spend the last medicine on a minor wound by themselves.
+- Companion AI priority follows R20 §5: escape area attacks, revive, protect, current order, choose target, attack, return.
+- A follower stuck for 5 s repaths. Stuck for 15 s outside combat and off screen, it rejoins beside the leader (new). During combat it only repaths.
+- A full party offers Swap, Wait here, or Decline. Dismissed companions keep their belongings and walk home. A companion left at a settlement or camp keeps loyalty and progress and eats carried or assigned food.
+- Loyalty 0–100, shown in words: Distrustful <25, Wary <45, Steady <70, Warm <90, Devoted. Starts at 50, or 60 after a rescue. Reviving or finishing their request +5; no food for half a day −5; witnessing the player's theft −10 (−5 unless Protective). At Distrustful, two warnings on separate rests precede departure. Keep 3 memories, and at most one camp conversation per rest. Two shared victories make two companions Friends.
+
+**Data:** party roster, reserve roster, stances, roles, queues, loyalty, memories. **UI:** party bar, order strip, party sheet. **Depends on:** character, world.
+
+### 3.9 NPC lives, recruitment and families
+*Sources: D10, D19–D23, D27, D35, D41; R27, R37, R41 §7; A05, A06, A37.*
+
+**Lives.**
+- Every person has a full status record (D10) [fixed]. Authored people use fixed data. Generated people are built from independent seeded streams when first met, inspected, fought or affected, after saved lineage and pending changes are applied.
+- Daily routine by job: 06 wake, 08–17 work, 17–20 social, 21–06 home. Guards rotate in two shifts. Talk is possible at any hour; merchants trade only 06–20, and their counter shows "Closed until 06:00".
+- Off-screen adults earn 2 steps per worked day on their main Profession Path, up to Tier III (new).
+- Life checks every 5 days per person (within R27's 3–7). 10% chance of one event: job loss, new job, minor injury, or loss of home by mishap. No household gets two harmful events within 14 days.
+- Generated backgrounds draw only from §4.7 Paths, with personality and two traits from the R15 §3 lists.
+
+**Inspection (D19).**
+| Level | Reached by | Shows |
+| --- | --- | --- |
+| Seen | Looking | Description or name, visible job or insignia, visible gear, condition word, one public Path |
+| Met | First conversation | Name, job, home, basic Paths, personality, public family |
+| Familiar | 2 familiarity points | Path history, proficiencies, traits, concerns, recruitment reasons |
+| Trusted | 6 points, or joining the party | Full Paths, stats, skills, ties |
+
+Familiarity points (new): one meaningful conversation per day +1, finishing their request +2, a trade of 20+ tallies once per day +1. Hostile people show only Seen.
+
+**Recruitment (D10, D20, D21).**
+- Score = up to two strongest anchors (−1 or −2 each) + up to two strongest motives (+1 or +2) + one modifier (−1..+1). ≤ −1 Unwilling, 0–1 Open, ≥ 2 Eager. Show up to three reasons.
+- Blocks: under 18, essential duty marked in §4.3, known betrayal, Hostile faction. Authored overrides in §4.3 win. Generated adults get 1 anchor and 1 motive from their situation plus up to 1 modifier from traits; generated hires are Open.
+- Routes: Hire (20 tallies once), Persuade (pick the response that addresses a known concern; retry after that concern changes or after 1 day), Rescue, Help, Settle debt (Rian's authored debt only), Reformed, Personal quest. Eager people accept an invitation with no check. Only the player invites.
+- Short expedition: the person travels for up to 1 day, then returns home.
+- Harm by the player: in this loop, secretly spoiling an owned harvest store or stealing stock from a household. The cause is recorded. While undiscovered it adds a +2 motive. Discovery chance is 10% at once and 5% each following day for 14 days, never 0 (new). On discovery the NPC refuses or leaves for good, stands Hostile to the player, and reports theft notoriety. Harm never bypasses Home Again. No quest requires it.
+
+**Aging (D22, D35, D41).**
+- NPCs: +1 life-year per 7 days [fixed]. Player character: +1 per 14 days [fixed]. Age is computed from a stored age and anchor day, and stages update on the 7-day tick.
+- Stages: Child 0–17, Adult 18–49, Elder 50+. Children cannot fight, be recruited, be targeted, or form partnerships.
+- The Lost Wanderer begins at 24 (new). For the controlled character, peaceful passing from old age comes at 60, after 168 hours, which matches the "about 170 hours" in D41. NPCs pass at a seeded age of 60–72 (new). Warnings appear for the player at 56 and 59.
+- Turning player aging off freezes the age. Turning it back on resumes from that age.
+- NPCs pass only after their authored role has an understudy (§4.3). Ordinary NPC death happens only by old age in this loop, shown as a notice.
+- Elder stage gives no stat penalty.
+
+**Families (D27).** All wording is non-explicit.
+- Partnership and parenthood: adults aged 21 or older on both sides, not close kin (parent, sibling, child), one partnership each, mutual agreement. A proposal to an NPC needs Trusted familiarity and, for companions, Warm loyalty. They may accept, wait or decline. Either may end it.
+- Births: each eligible household is checked every 14 days with a 10% chance if both adults are 21–44, the household has food and fewer than 6 members, and population is under cap. For the player's household the event is offered, and happens only if both agree. A lone adult may adopt a child in the care of the Hearth Council, at most once every 28 days.
+- Inheritance: debts from the estate, spouse, children equally, parents, siblings, household dependents. Movable goods go to recorded storage until collected. A guardian holds a child's share. If nobody remains, goods go to the local settlement.
+- Groups: households of 1–6, clans and common houses. Group standing uses the faction bands and shows Unknown until met. Half of a known deed, rounded toward zero, passes to the tied faction, once per deed. This group-to-faction spillover is the only indirect change in this loop.
+- Joining a group: Friendly standing and one request or invitation. Founding a common house: after reaching Asterisk, the founder plus one willing adult, a name picked from generated options or a filtered name, and a succession custom (Council choice or Designated line). Joining changes no Leadership or Paths.
+- A group elects a new adult head on the next day after a vacancy, by its custom.
+
+**Succession of the player (D41).** The controlled character's passing waits until outside combat. Then:
+1. The player picks among adult heirs in the family line: children (adopted included), then other adult kin.
+2. If none, an adult spouse or an adult member of the player's house.
+3. If none exists, a generated adult named as a ward of the household arrives through the Hearth Council (new fallback), so the world is never lost.
+The heir keeps their own stats, Paths and inventory, inherits the estate and the Leadership grant, and keeps whatever Magical Aptitude they were born with (R33 gives one in five NPCs an aptitude); without one they can still use universal Runes and Rituals. Map, journal, companions, house and faction standing carry over. The old character remains in the lineage. Ages of other kin keep the NPC clock.
+
+**Data:** character deltas, lineage, households, groups, partnerships, property, life events (5 minor recent, 2 if distant, 8 major), pending deltas, knowledge. **UI:** Inspect panel with Overview, Paths, Abilities, Life, Join; Journal → People and Families; succession screen. **Depends on:** character, time, paths.
+
+### 3.10 On-foot combat
+*Sources: D4, D5, D16, D37; R20, R34; C07, A20.*
+
+**Formulas (R34).**
+- Max Health = round(50 + 8 × (5 + K(VIT)) + 2 × (5 + K(CON))). Ratio is kept when the maximum changes.
+- Raw = base × action × (1 + 0.03 × K(stat)) × (1 + additive bonuses). Armor A by type: Cut 100%, Pierce 90%, Blunt 80%, Heat and Flow 75%. Reduction = min(0.6, A / (A + 40)). Combined with defensive bonuses ≤ 75%.
+- Final = raw × crit × (1 − reduction) × (1 − block) × `rule.damage_taken` where applicable; minimum 1. Shields absorb first. Total Armor ≤ 40.
+- Hit % = clamp(50, 95, 85 + 1.5 × (K(DEX) − K(REF)) + min(9, proficiency − 1) + 5 flank). Spells replace proficiency with clamp(0, 9, 0.5 × K(INT)).
+- Crit % = clamp(0, 20, 5 + 0.5 × K(DEX)); ×1.5 damage. Frontal block (120° arc, new) 50%, shield 70%. Side and rear attacks are flanks: +15% and unblockable.
+- Move ×clamp(0.9, 1.1, 1 + 0.01 × K(AGI)). Dodge window clamp(0.20, 0.35, 0.25 + 0.01 × K(REF)) s, dodge distance 2 tiles, cooldown 1.5 s (new). Combat Fatigue ×clamp(0.8, 1.2, 1 − 0.02 × K(END)). Support duration ×clamp(0.9, 1.2, 1 + 0.02 × K(CHA)).
+- Heavy hit interrupts an interruptible wind-up if K(STR) ≥ target K(CON) − 3.
+
+| Action | Factor | Cycle | Fatigue | Range |
+| --- | --- | --- | --- | --- |
+| Light melee | 1.0 | 1.0 s | 1 | 1.5 tiles (stake 2) |
+| Heavy melee | 1.5 | 1.8 s | 2 | same |
+| Bow | 1.0 | 1.4 s | 1 | 10 tiles, line of sight, 1 arrow |
+| Spell | 1.0 | §3.11 | §3.11 | 8 tiles |
+
+Ranges and the bow Fatigue are new. Unarmed base 4 Blunt. STR governs stake, axe, hammer, staff strikes and unarmed; DEX governs knife and bow; INT governs spells. Half of fired arrows, rounded down, drop where they landed.
+
+**Statuses.** Chance = clamp(5, 80, listed − 2 × K(CON)). Only on unblocked hits. No stacking; at most 3. Cut 20%, 1 per second for 4 s, cannot go below 1 Health. Slowed 50%, −25% speed for 3 s. Stunned 25%, 0.8 s, then 4 s immunity. All clear when combat ends or on downing.
+
+**Encounters.**
+- Fights start from current positions. Enemies detect at 8 tiles (new) and leave after 16 tiles from their anchor or 8 s without contact (new). Telegraph ≥ 0.6 s, heavy about 1 s; one heavy attack per target at a time.
+- Budget by party size: 1 → 2, 2 → 3, 3 → 4. Add 0.5 only if the tamed creature is a fighter set to Guard (D37). Chosen from existing creatures before combat and never raised mid-fight. Active limit: 3 people, 1 creature, 4 enemies.
+- Hostile people surrender at 25% Health (new) and leave once released. Nobody dies from combat in this loop. A surrendered captor or scavenger may be let go; robbing them is not offered.
+- A character is downed at 0 Health. An adjacent ally revives in 2 s at 25% Health. Downed members of a winning side wake at 10% (new) with a serious wound.
+- Whole party down: wake at the last camp or shelter at 30% Health and +20 Fatigue (new). Unequipped materials and trade goods stay in a recoverable pack at the site. Gear, quest items, medicine, food and tallies stay carried (new split). The pack never expires.
+
+**Data:** encounter state, cooldowns, statuses, pack location. **UI:** health bars, telegraphs, edge indicators, skill buttons. **Depends on:** character, party, world.
+
+### 3.11 Magic
+*Sources: D30, D38; R33, R34 §3.*
+
+- One innate affinity, equally likely: `affinity.cinderwake`, `affinity.merewake`, `affinity.loamwake`, `affinity.galevane`. The player may pick one at creation instead. NPCs have a 20% chance. It is revealed on examining the practice stone, on the first fight, or on reaching Fenrahollow.
+- Mana = min(120, 30 + 3 × INT), or 15 without an aptitude. Regeneration starts after max(1.5, 3 − 0.1 × (WIS − 5)) s: 0.5/s in combat, 1.5/s outside, 3/s resting; halved at Fatigue ≥ 90. Companions hold 12 Mana in reserve.
+- Minor cast: 8 Mana, 1 Fatigue, 0.6 s, 4 s cooldown. Effects are in §4.8. Healing magic never removes wounds.
+- Runes: learn by studying 3 s or reading a tablet. `rune.keeping` (universal): inscribed on armor or a shield, blocks 4 damage of the next hit taken (new). `rune.reading` (universal): inscribed on a tool, shows magical traces within 6 tiles for 10 s (new). Learning either also teaches both Rituals (new). Sources: Alderwen Teaching Court, Bellroot Cistern and Tavi's lessons.
+- Inscription: outside combat, 6 s, 6 Mana, 2 Fatigue, 1 stone; one Rune per item; 5 activations; 5 s cooldown. Earns Inscription practice.
+- Rituals, outside combat, 1 lead and up to 2 helpers within 3 tiles; 3 Fatigue each; Mana split evenly, remainder on the lead; two helpers give −25% time.
+  - `ritual.camp_ward`: 15 s, 10 Mana, 1 wood, 1 fiber. For 5 minutes warns of hostiles within 4 tiles and prevents one camp interruption.
+  - `ritual.settling_circle`: 20 s, 12 Mana, 2 stone. Calms the Repeating Glade.
+  - Materials, Mana and Fatigue are spent when it starts with no refund; cancelling before the start keeps them (D30) [fixed].
+
+**Data:** affinity, revealed flag, Mana, known Runes and Rituals, per-item Rune and charges, active ward. **UI:** Mana bar, Journal → Runes, ritual preview. **Depends on:** combat, crafting.
+
+### 3.12 Survival, camp and injuries
+*Sources: D4, D12, D31; R18, R34 §6; A11, A12, C13.*
+
+**Hunger.** Satiety 0–100, falling 100 per day. Auto-eat below 60 outside combat, using own food, then a handover from an ally within 6 tiles, then camp food. Hungry < 50: travel Fatigue +25%. Starving < 15: no natural healing, sleep leaves at least 25 Fatigue. Nobody dies of hunger. No thirst [fixed]. A cooked meal gives Well Fed (−15% travel Fatigue) until the next sleep. Food is Stale after 3 days (75% value, rounded down) and Spoiled after 5.
+
+**Fatigue.** +1 per 30 s walking on road, ×1.25 off-road. Tired 50–74: −5% speed. Weary 75–89: −15% speed, +25% recovery time on heavy attacks and dodges. Exhausted 90+: −25% speed, no sprint, heavy attack or dodge.
+Short rest: 20 s, −10 Fatigue, +10% Health, once per 2 minutes. Sleep with bedroll −60; sheltered after a cooked meal −80; without bedroll −40 (new); bed clears all. Sleep heals clamp(40, 70, 50 + 2 × K(VIT))% Health.
+
+**Camp.** 3×3 free tiles outside combat, not on owned land. Fire costs 1 wood. Safety Quiet, Exposed or Dangerous. Interruption chance per night 0%, 10%, 30% (new), only where hostile creatures live within 1 cell, at most once, never in the protected first camp. One action packs camp.
+
+**Wounds.** At most one ordinary wound and one lasting injury.
+| ID | Trigger | Effect | Recovery |
+| --- | --- | --- | --- |
+| `wound.bruise` | End fight ≤ 50% Health | None | 1 rest |
+| `wound.sore_leg` / `wound.sore_arm` | End fight < 25%, or revived | −10% speed / +10% attack time (5% after 1 bandage); 50/50 which | 0.5 day treated, 1 day untreated |
+| `wound.serious` | End fight downed | No sprint, +20% attack and gather time; untreated also −10% speed | Treated (1 bandage + 1 poultice) 2 sleeps; untreated 3 |
+| `injury.lasting_arm` | After a serious wound | −2 STR, −2 DEX | See below |
+| `injury.lasting_leg` | After a serious wound | −2 AGI, −2 REF | See below |
+
+- Lasting chance % = clamp(10, 25, 20 − K(CON)) × severity scale (0.5, 1, 1.5). One roll per character per encounter, 50/50 arm or leg. Never in the first fight.
+- A lasting injury has 4 points (new model that keeps R34's numbers). Penalty per stat = −0.5 × points. Relaxed halves that.
+  - Medicine: 1 bandage + 1 poultice sets points to at most 2 and marks it treated. Each later sleep removes 1, fully healed after 2 sleeps.
+  - Healer visit: 10 tallies, removes 1 point, once per character per day. Four visits can clear it, which is how "repeated healer visits" reduce it (D31).
+  - Brace: while worn, halves the current penalty. It removes no points. One brace per character, worn outside the gear slots.
+- K accepts fractional stats. Treatment takes 3 s and consumes items on completion.
+
+**Data:** satiety, Fatigue, Well Fed, wound, injury points, treated flag, brace, camp and last shelter. **UI:** food-days indicator, camp panel. **Depends on:** time, items, combat.
+
+### 3.13 Gathering, crafting and building
+*Sources: D33, D38; R05, R35; A17, A18, A21.*
+
+- One gather action yields 1 item and uses 1 charge: 4 s by hand, 3 s with the right tier 1 tool. Contents in §4.5.
+- Plants regain 2 charges per day while no party member is in that cell. A felled tree returns after 7 days. Stone deposits do not regrow (R35); renewable shore stones and merchants keep stone available. Fallen roadside trees from events do not return by themselves.
+- Stations: hands, campfire, camp workbench, and the Asterisk workbench free of charge (D33) [fixed]. Work time 3 s by hand, 5 s at a station, 20 s for a structure (new). The hammer cuts structure and repair building time by 25% (new).
+- Reserve inputs, station and output space before starting. Consume and produce once on completion. Cancelling earlier releases everything. Weight lost in crafting is logged as waste.
+- Known from the start: sharpened stone, lashings, stone knife, bandage. Others appear when the character first carries an input, except recipes taught by Paths. Fishing nets 1 raw fish per 6 s at marked spots holding 6 charges.
+- Durability 40. Lose 1 per gather, landed hit, or hit on armor or shield. At 0 the item is worn: half damage and armor, hand speed. Self repair uses 1 unit of the main material for +50%.
+- Primitive Shelter and storage crate may be built only on unowned land away from roads, up to 3 of each per world (new). Neither founds anything. A crate holds 20 stacks and 120 weight (new). A shelter counts as sheltered camp. Odd jobs at Asterisk's construction yard give unlimited repeatable Construction work: one 5 s task, up to 20 per day, with no pay (new).
+- Fishing, farming and trade actions feed the everyday Paths in §4.7. At the Orrel farm, after `quest.vw.farm`, up to 10 field tasks per day, 5 s each with no pay except the Seedwise perk (new).
+
+**Data:** known recipes, active jobs and reservations, node deltas, structures. **UI:** crafting list with Can make first. **Depends on:** world, character.
+
+### 3.14 Economy
+*Sources: D7, D34, D39; R36; A22.*
+
+- Tallies are whole and non-negative, each amount in one purse, cash box or treasury.
+- Market value = base × condition × market factor. Condition = 0.5 + 0.5 × durability fraction; stale food 0.5. Spoiled food and quest items cannot be sold.
+- Market factor = clamp(0.7, 1.5, stock × regional × seasonal). Stock = clamp(0.75, 1.4, 1 + 0.4 × (1 − stock / target)), recomputed per unit. Regional 0.9 for wood, fiber, berries and hide. Autumn −10% berries; winter +15% food and +10% rain cape.
+- Buy at 120%, sell at 70%. Unfriendly 130/60, Friendly 117/73, Trusted 115/75, Hostile refuses. One bargain per merchant per day succeeds at CHA ≥ 6 for 0.5 points × K(CHA). Total favorable adjustment ≤ 5. Notoriety 10–29 adds 10 points and caps sales at 50 per day; 30+ refuses.
+- Round the total once: purchases up, sales down. Quotes hold 10 s. Barter uses the same two prices and settles the difference in tallies.
+- Merchants keep 20% of morning cash. Each morning they buy up to their targets from the named producer, paying 80% of base (new) from their own cash. Off-screen producers add goods to their own stores each morning as recorded production.
+
+| Merchant | Cash | Stock targets | Accepts |
+| --- | --- | --- | --- |
+| `npc.brenna_hollis` general trader, Asterisk | 200 | wood 20, stone 10, fiber 20, berries 20, fish 6, hide 4, arrow 20, knife 2, bow 1, shield 1, axe 1, rod 1, bedroll 2 | any sellable |
+| `npc.corin_osk` healer, Asterisk | 120 | herb 10, bandage 8, poultice 6, brace 2 | herbs, medicine |
+| `npc.yara_mossel` herbalist, Mossel Rest | 80 | herb 8, bandage 4, poultice 4 | herbs, medicine |
+
+Starting treasuries (new): Survey Guild 300, Hearth Council 200, Orrel farm 60. Authored cash rewards total at most 60, plus generated ones. The caravan cash box holds 150.
+
+**Sources and sinks.**
+- Inflow [fixed cap 20]: each morning Asterisk and Mossel Rest each receive up to 20 new tallies, only as much as their treasury is below its starting amount, logged as outside trade. Treasuries top up their merchants to 50% of starting cash each morning.
+- Services: bed 5 per person, NPC repair 3 plus material, healer visit 10. Half of each service fee, rounded up, leaves the economy as a recorded sink for upkeep and outside supplies; the rest goes to the provider (new).
+- Fines: 1 fine unit = 5 tallies [fixed]. 10%, rounded down, is retired; the rest goes to the faction.
+- Settlement upkeep: above its starting treasury, a treasury retires 25% of the excess each day, rounded up (new).
+- A ledger records every creation and removal. One transaction ID per trade. The Asterisk workbench has no fee.
+
+**Data:** purses, stocks, ledger totals, bargain days, recent transaction IDs. **UI:** two-sided trade screen. **Depends on:** crafting, factions.
+
+### 3.15 Factions, storyteller and basic crime
+*Sources: D8, D14, D21, D28, D36, D39; R13, R22, R23, R25, R38 §5.*
+
+| ID | Faction | Start | Emblem |
+| --- | --- | --- | --- |
+| `faction.survey_guild` | Asterisk Survey Guild, separate partner guild at Asterisk (D28) | 0 | star |
+| `faction.hearth_council` | Valewood Hearth Council | 0 | hearth |
+| `faction.barkcutters` | Red Gulch Barkcutters | −20 | split axe |
+
+The Adventurers' Guild owns Asterisk and is background only; it has no standing track here. Southmere and Hollenreach appear only in dialogue.
+- Bands: Hostile ≤ −50, Unfriendly ≤ −15, Neutral ≤ 14, Friendly ≤ 49, Trusted ≥ 50. Small deed ±2, quest +6. Gains capped at +10 per faction per day. Where an authored outcome helps two factions, each change is direct.
+
+**Storyteller.** Starts after `quest.vw.asterisk`, or after reaching Asterisk without guidance. Checks every 5 minutes. At most 1 major and 2 minor events nearby.
+| Setting | Minimum gap | Chance of an event per check (new) | Hostile weight (new) |
+| --- | --- | --- | --- |
+| Calm | 8 min | 35% | 0.5× |
+| Standard | 5 min | 50% | 1× |
+| Eventful | 5 min | 75% | 1.5× |
+10 minutes between major threats; same type not twice in one place within a day; none in the first 3 minutes after loading, in the protected camp, or at the Home Again finale. No new major threat while a solo character or two members are seriously wounded. Hounds and toll never overlap. Ignored events end after 1 day.
+
+**Caravan.** One cart runs Asterisk ↔ Mossel Rest each day, driven by `npc.esi_merret`, carrying up to 20 goods. The shipment holds 6 cargo units (wood or berries) taken from the sender's stores.
+
+**Basic crime.** Only theft of marked owned items and the harvest spoiling in §3.9. Confirming shows "This belongs to X".
+- Each NPC within 8 tiles with line of sight is a witness. A witness reports in 60 s (new) to their faction. Notoriety per faction 0–100, +5 per reported theft, −5 standing. Unreported acts add nothing. Companions count as witnesses only if Protective and then object instead of reporting.
+- Penalty: minor theft (value < 20) = return goods + 10 tallies, or a warning the first time if returned at once. Major theft or spoiling = 20 tallies + replacement value. Service alternative with no money (D39): 1 or 2 tasks of delivering 4 wood. Stolen goods keep provenance; merchants refuse reported ones. Settling a case removes 5 notoriety; otherwise −1 per 2 quiet days (new).
+- Refusing to settle leaves the case open and the faction's merchants apply the restrictions above. No pursuit or arrest.
+
+**Data:** standing, daily gains, notoriety, crimes, event instances, cooldowns. **UI:** faction list under Journal → People, event notices. **Depends on:** NPCs, economy.
+
+### 3.16 Creatures
+*Sources: D16, D24, D37; R28; A14, A30, A34.*
+
+- Four habitats (§4.2) hold counts and update daily. +1 per species per day below capacity. At most 8 wild creatures are visible. A touched creature gets its own ID. Drops appear once.
+- Compact card for every creature: species, role, state, condition word, observed behavior, food if known.
+- One shared slot for a travelling tamed creature or, from F1, a bought mount (D37) [fixed]. It is separate from the Leadership cap.
+- Taming here covers the Fernback deer and the Greyroot hound. Approach by walking slowly, not sprinting. Offer food from the inventory: 2 successes for a deer and 3 for a hound, at least 60 s apart. A hound accepts only when it is alone, has not attacked, and the offering is placed from 4 tiles away. Sprint or combat ends the attempt. Other species show "Cannot be tamed".
+- Orders: Follow, Hold, Retreat. Hound also Guard. Deer also Carry (15 weight, new). Bond 0–3 shown as Wary, Trusting, Loyal, Devoted; +1 per day fed (new). Eats 40 Food Value a day; unfed, it will not Carry or Guard.
+- Full card: name, species, Health, hunger, bond, injuries, orders, carried goods, owner. A defeated tamed creature recovers like a companion and may take a lasting injury. Release outside combat returns carried goods. To swap, release the current one; stabling comes later.
+
+**Data:** habitat counts, creature records, slot, rider and mount fields (empty until F1). **UI:** compact and full cards. **Depends on:** combat, party, world.
+
+### 3.17 Saves
+*Sources: D7, D13; R21, R41; A35, A36.*
+
+- Three independent slots [fixed]. No character, item, tally or progress moves between worlds.
+- Stores `SL_PlayerIndex` (key `User_<UserId>`) and `SL_Worlds` (keys `w_<id>`, `w_<id>_backup`, `w_<id>_premig`). World IDs are 20 characters.
+- Write inline only; read both inline and split envelopes. Autosave every 3 real minutes. Event saves (recruit, Path Tier, quest done, combat end, rest, succession) coalesce for 15 s. Also Save and quit, leaving, and shutdown. Refresh the backup every third autosave.
+- Session lock lease 10 minutes, renewed every 3, checked on every write. A failed read never creates a world. Replacing a world builds the new one first and then swaps the slot. Deleting asks for confirmation and is final after it.
+- Load validates everything before writing. Incompatible saves are refused untouched.
+
+**Data:** §5.3. **UI:** Continue, Worlds, Save and quit, save indicator. **Depends on:** core.
+
+### 3.18 Controls and UI
+*Sources: R01 §10, R06, R39; A31, A32.*
+
+The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered.
+
+Default bindings (new where R06 and R39 leave them open). Buttons reserved by the platform are never bound. Because Class rewards can add slots beyond 4, LT + D-pad left/right pages to a second set of skills.
+| Action | Touch | Controller, direct | Controller, top-down |
+| --- | --- | --- | --- |
+| Move / cursor | Left stick / tap | Left stick | Left stick |
+| Camera | Drag | Right stick | Right stick; LT/RT zoom |
+| Interact / confirm / move order | Context button | A | A |
+| Dodge / cancel | Dodge button | B | B (undo while paused) |
+| Attack (hold for heavy) | Attack | X | X opens Orders |
+| Block in combat / Orders outside combat | Block / Orders | Hold RT | X opens Orders |
+| Skills 1–4 | Four buttons | Hold LT + A/B/X/Y | In Orders |
+| Inspect | Inspect | Y | Y |
+| Switch member | Portrait | LB / RB | LB / RB, both = all |
+| Tactical pause | Pause | D-pad down | D-pad down |
+| Switch view | View button | View button | View button |
+| System menu | System | D-pad up | D-pad up |
+| Speed / rotate | Speed button | D-pad right speed, left sprint toggle | D-pad left/right rotate; speed in Orders |
+| Game menu | Menu | Menu button | Menu button |
+| First / third person | Zoom button | Click right stick | — |
+
+
+Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change character. Touch targets ≥ 48dp with 8dp spacing. Handovers need adjacency; Walk over closes the distance and then asks to confirm. Destructive confirmations focus Cancel. Phone layout is landscape. Keyboard and mouse get only a basic developer mapping.
+
+**Data:** UI state is client-only except bindings in preferences. **Depends on:** each system it shows.
+
+### 3.19 Accessibility
+*Sources: D17; R43; A42.*
+
+- Controls: one remapped controller layout with swap on conflict, swap sticks, mirrored touch layout, button size 100/125/150%, opacity 50–100%, hold or toggle for sprint and block, press-to-start for held interactions, and a button alternative for every gesture.
+- Text: Follow Roblox or 100–200%; minimum 16 px phone and 26 px at 1080p; 4.5:1 contrast, 3:1 for large text; high-contrast mode.
+- Color: red-green and blue-yellow palettes. Every cue also has shape, label or icon (R43 §4).
+- Motion: shake 0/25/50/100% (default 50), bob off, no motion blur, no rapid flashing, field-of-view offset −10..+10, cut transitions, invert, and one Reduce motion switch.
+- Assists, all off by default except the opening offer: auto-pause on combat start, on downed ally, on new enemy. Assisted targeting on by default. Captions default to Important. Dialogue is text and advances manually. Assists never change rewards.
+- Stored in `Prefs_<UserId>` inside `SL_PlayerIndex`, separate from worlds. Offered on first launch.
+
+**Depends on:** UI, storage.
+
+### 3.20 Presentation and audio
+*Sources: R05 §5, R08, R40; C11.*
+
+Priority: characters, interactions, nodes and structures, routes, terrain, decoration. Decorations never imitate usable objects. Road, bridge, ford and deep water look distinct. Audio cues are named by stable keys from R40 with blank asset IDs; a missing sound is silent and its caption still shows. Limits: 16 sounds on phone, 32 on Xbox. Separate music, effects and ambience volume.
+
+## 4. Content
+
+### 4.1 ID rules
+IDs are lowercase (stat IDs keep the R02 form), stable and never reused. Save retirement aliases if one is replaced. Authored IDs from R38 are kept. Generated instances use `<kind>.gen_<counter>`.
+
+### 4.2 Locations
+`region.valewood` is 20 × 12 cells (new), x east from 0 to 19, y south from 0 to 11. The sea lies along x = 0. Crossing the map east–west on road takes about 3.5 minutes. The main track runs west to east near y = 6.
+
+| ID | Name | Cell | Danger | Notes |
+| --- | --- | --- | --- | --- |
+| `loc.vw.clearing` | Awakening Clearing | (2, 6) | Low | Start, practice stone, starter nodes |
+| `loc.vw.captors` | Captors' camp | (4, 6) | Low | One captor, Gareth |
+| `site.vw.fenrahollow` | Fenrahollow | (7, 5) | Low | Ruins, woodshed, well |
+| `loc.vw.overlook` | Fenrahollow overlook | (6, 5) | Low | Lookout 1 |
+| `loc.vw.first_camp` | First camp | (8, 6) | Low | Protected camp with fire |
+| `loc.vw.junction` | Track junction | (10, 6) | Low | Tavi; fallen tree on main track at (11, 6) |
+| `loc.vw.root_stream` | Hollow root stream | (10, 7) | Low | Notebook; ford downstream at (9, 8) |
+| `loc.vw.orrel_farm` | Orrel farm | (13, 7) | Low | Owned fields, 3 Hearth sheep |
+| `loc.vw.mossel_rest` | Mossel Rest | (13, 4) | Low | Settlement, Hearth Council |
+| `loc.vw.reedbank` | Reedbank grounds | (12, 3) | Low | Iven Alder's clan grounds (not a settlement) |
+| `loc.vw.asterisk` | Asterisk | (16, 6) | Low | Settlement: workbench, beds, construction yard, notices |
+| `loc.vw.side_road` | Asterisk side road | (16, 8) | Low | Marn Vey's fallen tree |
+| `loc.vw.old_grove` | Old Grove | (14, 3) | Low | Timber dispute |
+| `loc.vw.gulch_fringe` | Gulch fringe | (8–11, 1) | Moderate | Edge of Red Gulch; stronghold out of scope |
+| `site.vw.teaching_court` | Alderwen Teaching Court | (5, 3) | Low | Dial cabinet: 2 herbs, 1 bandage, Keeping Rune |
+| `site.vw.coast_post` | Tideglass Survey Post | (1, 4) | Low | Counterweight: simple bow, 5 arrows |
+| `site.vw.bellroot` | Bellroot Cistern | (12, 9) | Moderate | 5-room vault per R17 §7; 2 bandages, 3 fiber, lore tablet, Reading Rune |
+| `loc.vw.ridge` | Cistern ridge | (12, 8) | Low | Lookout 2 |
+| `site.vw.leaves` | Repeating Glade | (1, 8) | Low | Harmless anomaly |
+
+Minor sites: `site.vw.waymark_1..3` at (3, 6), (9, 6), (15, 6); `site.vw.cache_1..4` at (4, 8), (8, 9), (15, 10), (18, 4), each 2 of one material and 1 bandage; `site.vw.story_1..2` at (11, 5), (17, 7). Exits east (19, 6), south (14, 11), north (10, 0). The Broken Stone Line is deferred; the cistern only gives its rumor toward the northeast.
+
+Habitats (capacity deer / hounds / Mossbell): `habitat.vw.west` x 1–6: 6/2/0. `habitat.vw.north` y 0–3, x 7–12: 4/6/0. `habitat.vw.middle` x 7–13, y 5–11: 8/2/1. `habitat.vw.east` x 14–19, y 2–10: 6/3/0. The Mossbell lives at the cistern approach and warns before attacking.
+
+### 4.3 People
+Ages and kits are new. Every recruit has Health and stats from the same formulas. All named non-children are adults of 22 or more.
+| ID | Name | Age | Role, base | Group | Joining |
+| --- | --- | --- | --- | --- | --- |
+| `npc.gareth_ashwood` | Gareth Ashwood | 27 | Hunter; bow, 20 arrows; Bow Tier II | House Ashwood | Temporary, then only after Home Again |
+| `npc.lessa_ashwood` | Lessa Ashwood | 31 | Refuge organizer, Mossel Rest | House Ashwood head | Duty block |
+| `npc.tavi_orrel` | Tavi Orrel | 22 | Collector, junction; staff; Trailwise Tier I; Curious, Hearth-minded | Orrel cousin | Open, free after `quest.vw.tavi` |
+| `npc.marn_vey` | Marn Vey | 34 | Ex-guard, side road; stake and shield; Shieldmates Tier II; Steady, Protective | none | After `quest.vw.road`: 20 tallies or persuade |
+| `npc.sava_assel` | Sava Assel | 22 | Apprentice, Asterisk; hammer; Builder Tier I; Curious | lodger | Open, persuade; automatic success after `quest.vw.shelves` |
+| `npc.toren_kestil` | Toren Kestil | 26 | Former Barkcutter; axe; Close Guard Tier I | ex-Kestil | After `quest.vw.reformed` |
+| `npc.rian_assel` | Rian Assel | 40 | Trader on the road; Trading Tier II; 25-tally debt to Brenna | Sava's uncle | Eager after debt paid; refuses if you robbed him |
+| `npc.yara_mossel` | Yara Mossel | 25 | Herbalist; Herbal Tier II | House Mossel | Short expedition after `quest.vw.herbs` |
+| `npc.pell_durn` | Pell Durn | 36 | Builder, Asterisk | House Durn head | Duty block for 14 days, then by score |
+| `npc.onessa_durn` | Onessa Durn | 33 | Survey coordinator | House Durn | Duty block |
+| `npc.alis_merret` | Alis Merret | 30 | Guard, offers practice and settles cases | Merret household | Duty block |
+| `npc.esi_merret` | Esi Merret | 32 | Caravan driver (given an ID here) | Alis's spouse | By score |
+| `npc.tomas_orrel` | Tomas Orrel | 38 | Farmer | Orrel household | Anchors −2, −2 |
+| `npc.edda_orrel` | Edda Orrel | 37 | Seed keeper | Orrel household | Anchors −2, −2; short guiding trip |
+| `npc.halen_mossel` | Halen Mossel | 46 | Council speaker | House Mossel head | Duty block |
+| `npc.iven_alder` | Iven Alder | 44 | Clan speaker | Reedbank Circle head | Duty block |
+| `npc.brenna_hollis` | Brenna Hollis | 35 | General trader (new) | Hollis household | −2 anchor |
+| `npc.corin_osk` | Corin Osk | 41 | Healer (new) | Osk household | −2 anchor |
+
+Named people start at 5 in every stat plus 6 allocated points: +3 in two stats that fit their work (fighters STR or DEX and VIT; traders CHA and WIS; others WIS and END). Anyone without a listed Path has one matching Path at Tier I, or Tier II if over 35. Those without a listed weapon carry a stone knife.
+
+Generated: the captor and the second scavenger use `tpl.npc.barkcutter`, and `tpl.npc.hire` is a generated hire at Asterisk. Seven generated adults fill fixed roles: four outlaws (one is the captor, one the scavenger), two hires and the travelling trader. The rest form households in Asterisk (40%) and Mossel Rest (60%), about three adults aged 20–50 for each child aged 2–15. Names come from the Eldenrow, Tamsen and Orrin rows of R37 §7, skipping authored full names.
+
+Groups: `house.ashwood`, `house.durn` (tied to the Survey Guild), `house.mossel` (Hearth Council), `clan.reedbank` (Hearth Council). Eldenrow dialogue presents its own customs first and may question the word "rediscovered". Dialogue allows that some families recall Concord ancestry and others have none (D29); this spec assigns no fixed ancestry to the whole Eldenrow culture.
+
+If a service holder is away or has died, their understudy, the next adult of the settlement nearest in job, fills that service the next morning. The understudy keeps the same stock and can run any open side quest of that role. For Home Again, Halen or the acting Council head stands in for Lessa; if Gareth dies of old age before joining, the arc ends.
+
+### 4.4 Creatures and foes
+| ID | Name | Health | Armor | REF/CON | Attack | Budget | Drops |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `creature.fernback_deer` | Fernback deer | 30 | 0 | 8/5 | Flees. Food: 2 berries | — | hide, raw meat |
+| `creature.greyroot_hound` | Greyroot hound | 40 | 0 | 7/5 | Harrier, Cut 8 every 1.6 s, Cut status. Food: raw meat | 1 | hide, fang |
+| `creature.greyroot_hound_weak` | Lone hound (opening) | 25 | 0 | 5/5 | Cut 5 every 2 s | 1 | hide |
+| `creature.mossbell` | Mossbell | 110 | 10 | 3/8 | Charger, Blunt 16 heavy every 4 s up to 5 tiles, Stunned; Blunt 8 light every 2.5 s otherwise | 2 | thick hide, shed horn |
+| `creature.hearth_sheep` | Hearth sheep | 25 | 0 | 5/5 | Owned, cannot be attacked | — | none |
+| `tpl.npc.barkcutter` | Barkcutter captor or scavenger | 70 | 4 | 5/5 | Brute: axe Cut 8, heavy every 5 s; one in three carries a bow (Pierce 6) | 1 | none |
+
+Values not in R34 §8 are new. Other stats are 5. A tamed hound fights with the same numbers. Defeated animals are gathered with one 3 s Beast Dismantle action.
+### 4.5 Items, nodes and recipes
+Item IDs are `item.<key>` and recipe IDs `recipe.<key>`. One output unless noted. Self repair uses 1 wood by default; 1 stone for the knife, axe and pick; 1 fiber for clothing; 1 hide for the bedroll.
+
+| Key | Item | Weight | Value | Use |
+| --- | --- | --- | --- | --- |
+| `berries` | Berries | 0.05 | 2 | Food 10 |
+| `fiber` | Fiber | 0.1 | 3 | Material |
+| `wood` | Wood | 1 | 4 | Material |
+| `stone` | Stone | 1.5 | 4 | Material |
+| `field_herb` | Field herb | 0.05 | 4 | Material |
+| `hide` | Hide | 0.8 | 8 | Material |
+| `raw_meat` | Raw meat | 0.4 | 6 | Food 30, cook first |
+| `raw_fish` | Raw fish | 0.4 | 6 | Food 25, cook first |
+| `fang` | Hound fang | 0.1 | 6 | Trade good |
+| `thick_hide` | Thick hide | 1.6 | 12 | Counts as 2 hide in recipes |
+| `shed_horn` | Shed horn | 1 | 12 | Trade good |
+
+| Key | Item | Weight | Value | Use | Inputs | Station | Proficiency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `sharpened_stone` | Sharpened stone | 1 | 5 | Component | 1 stone | Hands | stoneworking |
+| `lashings` | Lashings | 0.2 | 7 | Component | 2 fiber | Hands | bushcraft |
+| `stone_knife` | Stone knife | 0.5 | 20 | Cut 10, daggers; cutting tool | 1 sharpened stone + 1 lashings + 1 wood | Hands | stoneworking |
+| `wooden_stake` | Wooden stake | 0.8 | 13 | Pierce 10, spears | 2 wood + 1 fiber | Bench | carpentry |
+| `camp_workbench` | Camp workbench | 3 | 20 | Portable station | 3 wood + 2 fiber | Hands | construction |
+| `leather` | Leather | 1.2 | 18 | Component | 2 hide | Bench | leatherworking |
+| `stone_axe` | Stone axe | 2 | 24 | Cut 9, axes; wood tool | 1 sharpened stone + 1 lashings + 2 wood | Bench | stoneworking |
+| `stone_pick` | Stone pick | 2 | 24 | Stone tool | 1 sharpened stone + 1 lashings + 2 wood | Bench | stoneworking |
+| `wooden_hammer` | Wooden hammer | 1.5 | 18 | Blunt 8, hammers; building tool | 2 wood + 1 lashings | Bench | carpentry |
+| `simple_bow` | Simple bow | 1.2 | 20 | Pierce 9, bows, two hands | 2 wood + 2 fiber | Bench | carpentry |
+| `arrow` | Arrow | 0.05 | 2 | Ammunition | 1 wood + 1 sharpened stone → 5 | Hands | carpentry |
+| `wooden_shield` | Wooden shield | 2.5 | 23 | Off hand, Armor 4 | 3 wood + 1 lashings | Bench | carpentry |
+| `walking_staff` | Walking staff | 1.5 | 13 | Blunt 8, two hands | 2 wood + 1 fiber | Hands | carpentry |
+| `hide_vest` | Hide vest | 2 | 45 | Body, Armor 6 | 2 leather + 1 fiber | Bench | leatherworking |
+| `fiber_wrap` | Fiber wrap | 0.4 | 14 | Body, Armor 2 | 4 fiber | Hands | tailoring |
+| `rain_cape` | Fiber rain cape | 0.5 | 18 | Outer, −50% extra off-road Fatigue in rain | 3 fiber + 1 lashings | Hands | tailoring |
+| `bandage` | Bandage | 0.2 | 7 | Treatment | 2 fiber | Hands | bushcraft |
+| `herbal_poultice` | Herbal poultice | 0.25 | 12 | Treatment | 1 bandage + 1 field herb | Hands | herbalism |
+| `brace` | Brace | 0.8 | 12 | Worn for an injury | 1 wood + 2 fiber | Hands | carpentry |
+| `bedroll` | Bedroll set | 1.1 | 25 | Covers the whole party; reusable | 1 hide + 3 fiber | Hands | tailoring |
+| `fishing_rod` | Fishing rod | 0.8 | 13 | Fishing tool | 1 wood + 2 fiber | Hands | fishing |
+| `torch` | Torch | 0.5 | 9 | Light for 180 s | 1 wood + 1 fiber | Hands | bushcraft |
+| `teaching_tablet` | Teaching tablet | 0.5 | 5 | Holds one known Rune | 1 wood | Hands | inscription |
+
+Values for fang, thick hide, shed horn, tablet and the missing R36 prices, and missing weights, are new. Stations `station.hands`, `station.campfire`, `station.camp_workbench`, `station.asterisk_workbench`; Bench means either workbench.
+
+| Recipe or structure | Inputs → output | Where | Proficiency |
+| --- | --- | --- | --- |
+| `recipe.bark_cordage` | 2 wood → 2 lashings (needs Bushcraft Path Tier II) | Hands | bushcraft |
+| `recipe.roast_meat` | 1 raw meat + 2 berries → `item.meal_meat`, Food 50, weight 0.5, value 12 | Fire | cooking |
+| `recipe.roast_fish` | 1 raw fish + 2 berries → `item.meal_fish`, Food 45, weight 0.5, value 12 | Fire | cooking |
+| `recipe.roast_berries` | 6 berries → `item.meal_berries`, Food 60, weight 0.3, value 13 | Fire | cooking |
+| `struct.storage_crate` | 4 wood + 2 lashings | In place | construction |
+| `struct.primitive_shelter` | 4 wood + 2 fiber | In place | construction |
+
+Meals keep ingredient Food Value. That is 29 entries.
+
+Quest items, unsellable, 0.2 weight: `item.tavi_notebook`, `item.carved_whistle`, `item.record_box`, `item.seed_jar`, `item.cistern_tablet`, `item.builders_request`. Toren's returned axe is an `item.stone_axe` owned by Tomas.
+
+| Node | Item | Charges | Faster with | Practice by hand / with tool |
+| --- | --- | --- | --- | --- |
+| `node.berry_bush` | berries | 8 | — | bushcraft |
+| `node.fiber_plant` | fiber | 8 | knife | bushcraft |
+| `node.field_herb` | field herb | 4 | — | herbalism |
+| `node.tree` | wood | 6 | axe | bushcraft / axes |
+| `node.fallen_tree` | wood | 4 | axe | bushcraft / axes |
+| `node.stone_deposit` | stone | 6 | pick | bushcraft / mining |
+| `node.shore_stones` | stone | 3, regains 2 a day (new) | pick | bushcraft / mining |
+| `node.fishing_spot` | raw fish | 6, regains 2 a day | rod required | fishing |
+
+At least 3 of each common node lie on the opening route, and at least 40 stone deposits exist across the map.
+
+### 4.6 Quests and events
+Taken from R38. Story: a splinter band of Red Gulch Barkcutters burned Fenrahollow after residents refused a toll (D36). Pay and exact amounts not in R38 are new. Person checks use Persuade: the response tied to what the player has learned always works; otherwise K(CHA) ≥ 0 for Easy or ≥ 5 for Hard, and a failed check leaves the other options open.
+
+| ID | Title | Needs | Steps and choices | Result |
+| --- | --- | --- | --- | --- |
+| `quest.vw.wake` | A Strange Morning | Start | Take the bundle; walk east. Optional gather, craft, practice stone | — |
+| `quest.vw.rescue` | The Hunter's Trail | Reach the tracks | Sneak in while the captor patrols (a 10 s gap every 30 s), pay 5 tallies, or fight. Untie Gareth; hand him any item | Gareth temporary; Leadership 1 |
+| `quest.vw.village` | Through Fenrahollow | Arrive | Survey from the overlook; find tracks. Optional lone hound | — |
+| `quest.vw.camp` | The First Camp | Leave village | Eat, treat or make a bandage, rest. Saves | Protected shelter |
+| `quest.vw.tracks` | Tracks to the East | Examine tracks | Main track (clear tree) or side path | — |
+| `quest.vw.asterisk` | Asterisk under Construction | Reach Asterisk | Talk to any resident; return items from Gareth | Gareth waits at Asterisk; events begin |
+| `quest.vw.home_news` | News of the Survivors | Gareth rescued and Asterisk reached | Ask Tomas or Esi, or read the notice | Locates Mossel Rest |
+| `quest.vw.home_sister` | Mossel Rest | home_news | Meet Lessa | Carved whistle |
+| `quest.vw.home_relics` | What Fenrahollow Held | home_sister | Show Toren the whistle, give 3 bandages, or fight him and one scavenger | Record box, seed jar |
+| `quest.vw.home_again` | Home Again | home_relics | Deliver box to Lessa; choose rebuild Fenrahollow or settle at Mossel Rest; deliver 4 wood either way | Gareth offers to join; title; +6 Hearth Council |
+| `quest.vw.tavi` | Tavi's Lost Notes | Meet Tavi | Fetch notebook | Tavi offers to join |
+| `quest.vw.shelves` | Shelves for the Outpost | Meet Pell | 4 wood + 2 fiber | Stone axe; +2 Survey Guild |
+| `quest.vw.road` | The Fallen Tree | Meet Marn | Clear tree; hound optional | Marn recruitable |
+| `quest.vw.herbs` | Remedies for the Refugees | Meet Yara | 3 herbs | 2 poultices or 15 tallies |
+| `quest.vw.farm` | The Orrel Fence | Visit farm | Mend fence or add a deer gate; 2 wood + 1 fiber | 8 berries, cache rumor, field tasks |
+| `quest.vw.timber` | Timber from the Old Grove | Notice or Iven | Gather 4 wood at the Old Grove, where two fallen trees lie, and deliver 4 wood; or carry the builders' request to Iven | 20 tallies; +6 Survey Guild and Hearth Council |
+| `quest.vw.cistern` | Water under the Roots | Rumor from Tavi or discovery | Read the basin device, report to Onessa | 25 tallies; +6 Survey Guild; ruin rumor |
+| `quest.vw.reformed` | Returning the Tools | home_relics, or, if the arc is left alone for 7 days after `quest.vw.asterisk`, meet Toren at Mossel Rest. In that case a second scavenger replaces him at the woodshed | Walk with Toren to return Tomas's axe; speak for him or let him speak | Toren offers to join; +2 Hearth Council |
+| `quest.vw.leaves` | The Repeated Leaves | Visit glade | Observe, then leave it or cast Settling Circle | Journal entry |
+| `template.vw.missing_cart` | The Missing Cart | `event.vw.cargo_loss` | Recover cargo from ground, bargain for half of it, or fight 1–2 outlaws | floor(20 × returned share) tallies |
+
+Persuasion prompts: Marn wants assurance the party retreats from hopeless fights; Sava wants to see more than the outpost. The right response is learned at Familiar, or from another resident's hint.
+
+| Event ID | Kind | Cause | What happens | Calm / Standard / Eventful |
+| --- | --- | --- | --- | --- |
+| `event.vw.cargo_loss` | Minor (major if theft) | Caravan en route | Breaks down or is robbed at one of 5 road points | Breakdown only / either / either |
+| `event.vw.road_tree` | Minor | Rain in the last day | Tree blocks a road for up to 1 day | All |
+| `event.vw.rescue` | Minor | Any time away from towns | A generated adult living nearby is stranded and needs a bandage or an escort home | All |
+| `event.vw.trader` | Minor | Any | One travelling trader, created with the world holding 60 tallies and 10 mixed goods, sets up for 10 minutes | All |
+| `event.vw.hounds` | Major (minor on Calm) | Habitat has hounds | Hounds near a farm or road; hunt, drive off, or warn | 1 / 2 / 3 hounds |
+| `event.vw.toll` | Major | Caravan en route | Two of the generated outlaws demand 10 tallies; pay, talk them down (Hard), take another road, or fight | Caravan detours / full / full |
+
+Deferred from R38: shortage, gathering and anomaly events, the five other templates, Broken Stone Line. Helping the stranded traveller makes them Open for 3 days. Warning about hounds gives +2 standing with the nearest faction.
+
+### 4.7 Paths
+The eight canon Paths keep every rule in R01 §11. Only their step sources and unquantified perks are filled in here (new).
+| ID | Path | Step source and filled-in values |
+| --- | --- | --- |
+| `path.bow.basic` | Path of the Bow | Each bow hit on a valid target |
+| `path.trailwise.basic` | Path of the Trailwise | Explore a cell; first Observe on each node, track, clue or creature species per cell. Wayfinder −20% Fatigue on roads |
+| `path.bushcraft.basic` | Path of the Bushcraft (Profession) | Gather plant or wood, campcraft and hand bushcraft recipes. Herbal Pocket +10% herb yield; Dry Store +2 days |
+| `path.builder.basic` | Path of the Builder (Profession) | Build structures or the workbench, fence and yard work; each 5 s of building is one step. Braced Frame is recorded now and takes effect when structures can be damaged |
+| `path.lone_hunt.basic` | Path of the Lone Hunt | Hits and defeats with no ally within 12 tiles |
+| `path.shieldmates.basic` | Path of the Shieldmates | Assists, protects, revives |
+| `path.hunter.class` | Hunter | Tags bow, track, stealth, beast. High-tier reward: Deepened Mark |
+| `path.warden.class` | Warden | Tags guard, protect, party, build. High-tier reward: Deepened Brace |
+
+Six further Basic Profession and General Paths (new) support D23, melee fighters and the Insight supply. Each follows R01's budget: two +1 stats, two minor perks, 2 USP and a completion perk.
+| ID | Path | Unlock; steps | I | II | III | IV | V perk |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `path.close_guard.basic` | Path of the Close Guard (General; guard) | 10 melee hits; melee hits and blocks | −5% Fatigue from blocking | +1 STR | Heavy Swing skill | +1 VIT | Firm Footing: +10% damage with heavy attacks |
+| `path.fieldkeeper.basic` | Path of the Fieldkeeper (Profession; farm) | 3 field tasks; field tasks | +5% field task speed | +1 END | Seedwise: +1 berry per 5 tasks | +1 CON, needs Bushcraft 3 | Good Rows: berries you gather or earn last +2 days |
+| `path.trader.basic` | Path of the Trader (Profession; trade) | 3 trades of 10+; each transaction of 10+ | +1 point bargain | +1 CHA | Packer's Knot: +2 capacity | +1 WIS | Fair Terms: quotes shown for 1 more day in journal and +1 bargain point |
+| `path.herbal.basic` | Path of the Herbal Hand (Profession; support) | Gather 3 herbs and treat 1 wound; either | +5% herb yield | +1 WIS | Steady Hands: treat in 2 s | +1 WIL, needs Herbalism 3 | Gentle Care: +10% Health after any treatment |
+| `path.angler.basic` | Path of the Angler (Profession; forage) | Craft a rod and catch 1 fish; catches | +5% catch | +1 DEX | Quick Line: +10% fishing speed | +1 REF, needs Fishing 3 | Deep Pool: +10% catch |
+| `path.crafter.basic` | Path of the Benchwright (Profession; build) | Make 3 bench items; bench recipes | +5% bench speed | +1 DEX | Spare Peg: 10% chance to get 1 fiber back | +1 INT, needs Carpentry 3 | True Edge: items you craft have +10 durability |
+
+Field tasks practise Bushcraft. Trade steps count once per merchant per direction in 60 s, and an item bought from a merchant earns nothing when sold back that day. Bargain points stay inside the 5-point cap. Extra items from Seedwise and Spare Peg are recorded bonus outputs. No follow-on is built for these six.
+
+### 4.8 Skills
+Cooldown and numeric effects not given in R01 or R34 are new. Skills not marked cost 3 Fatigue.
+| ID | Skill | Grade | Effect |
+| --- | --- | --- | --- |
+| `skill.aimed_shot` | Aimed Shot | Minor | Bow shot ×1.5, +10 hit, 6 s cooldown |
+| `skill.foragers_eye` | Forager's Eye | Minor | Reveals nodes within 12 tiles for 10 s, 30 s cooldown |
+| `skill.self_reliant` | Self-Reliant | Minor | Passive: 1 Health per 5 s resting out of combat alone |
+| `skill.cover_ally` | Cover Ally | Minor | Take the next hit on an adjacent ally within 4 s, 10 s cooldown |
+| `skill.heavy_swing` | Heavy Swing | Minor | Melee ×1.6, interrupts as if K(STR) were 2 higher, 8 s cooldown |
+| `skill.hunters_mark` | Hunter's Mark | Lesser | Mark one enemy for 10 s: allies +5 hit against it, 12 s cooldown |
+| `skill.snare_trap` | Snare Trap | Minor | Place on a tile; first enemy takes a Slowed roll, 15 s cooldown |
+| `skill.brace` | Brace | Lesser | 20% defensive bonus for 4 s, 12 s cooldown |
+| `skill.rally_call` | Rally Call | Minor | Allies within 4 tiles −10 Fatigue and +5 hit for 6 s, 20 s cooldown |
+| `skill.warmth_flick` | Warmth Flick | Minor | Heat 12 at range; lights a fire outside combat |
+| `skill.dawn_thread` | Dawn Thread | Minor | Flow 8 at range, or heal 10 + K(WIS) + 0.5 × K(INT) |
+| `skill.root_shield` | Root Shield | Minor | Absorb 12 + K(INT) for 6 s on self or adjacent ally |
+| `skill.side_gust` | Side Gust | Minor | Push one enemy 1 tile and interrupt a normal wind-up; not Mossbell |
+
+Canon examples: `skill.longshot` (range 14), `skill.snap_shot` (0.7 s cycle), `skill.covering_shot` (also interrupts an enemy attacking an ally) evolve from Aimed Shot. Merge `skill.keen_quarry` combines both inputs and gives +10 hit against animals. `skill.hunters_mark_deep` lasts 15 s; `skill.brace_deep` gives 25%. These are Deepened Mark and Deepened Brace. Skill levels scale damage, healing and absorption only.
+
+### 4.9 Titles
+| ID | Title | Earned by | Bonus |
+| --- | --- | --- | --- |
+| `title.road_finder` | Road Finder | Visit all 3 waymarks | −3% road Fatigue |
+| `title.mender_of_asterisk` | Mender of Asterisk | `quest.vw.shelves` | +3% building speed |
+| `title.walked_alone` | Walked Alone | Finish `quest.vw.cistern` solo | +2% damage while alone |
+| `title.hound_turner` | Hound Turner | Defeat or drive off 10 hounds | +3% damage against Greyroot hounds |
+| `title.homebringer` | Homebringer | `quest.vw.home_again` | +5% support duration |
+| `title.trail_cook` | Trail Cook | Cook 10 meals | Cooked meals last +1 day |
+
+Achievements without effect: `ach.first_steps`, `ach.first_companion`, `ach.first_class`, `ach.full_party`, `ach.first_tame`.
+
+## 5. Technical architecture
+
+### 5.1 Modules (R02)
+Pure `--!strict` Luau in `shared/` with no engine APIs. Inputs are commands, outputs are events, time and seeded RNG are injected. Dependencies run `roblox → shared/api → shared/system, shared/sim → shared/data, shared/schema`.
+```
+shared/api/      session, commands, events
+shared/core/     rng, ids, fixed_step, scheduler, tune
+shared/system/   stats, proficiencies, skills, paths, rewards, classes, titles, quests
+shared/sim/      time, world, movement, inventory, party, ai, combat, magic, survival,
+                 orders, follow, stream, weather, settings, assists, guidance, mechanisms,
+                 work, economy, factions, crime, storyteller, people, family, recruit, creatures
+shared/data/     tuning, stats, proficiencies, skills, paths/, titles, items, recipes, nodes,
+                 creatures, people, groups, factions, quests, events, magic, settings, cells/
+shared/schema/   content and save validators
+shared/save/     serialize, migrate, envelope
+roblox/server/   host, replication, storage, cellhost, authority
+roblox/client/   camera/, input/, ui/, render/, audio/
+roblox/shared/   remotes and message types
+roblox/places/   Rojo project
+tests/shared/    Lune tests        tests/roblox/  adapter tests
+tools/           check-boundaries, export-json, sim-runner
+```
+`shared/core` is a new folder for helpers that `system` and `sim` may use. A name may be one file or a folder of files, as the backlog shows.
+
+### 5.2 Runtime and streaming (R04, R11, R12)
+- The server owns one session. Fixed step 10 Hz for combat and movement; slower work goes through one event scheduler. The client sends commands and predicts only its own movement.
+- One Roblox place. Keep engine streaming on. A server-side cell host builds and recycles cell content. An anchored focus part under the camera is the `ReplicationFocus`.
+- Custom scriptable camera; default movement controls off; never swap `Player.Character` to possess another member.
+- Positions are authoritative in the core, pathed by A* on the tile grid. Rigs follow them. On pause, anchor rigs and stop animations.
+- Simulation tiers: **Full** in the 3×3 cells around each party anchor (10 Hz for party and combat, 5 Hz others); **Reduced** in the 5×5 ring (1–2 Hz); **Abstract** outside, on scheduled events. Caps: 24 full and 24 reduced rigs including the party. Priority: party, engaged enemies, interacting NPCs, civilians, ambient. Actors in combat or conversation are pinned.
+- Generate at most 2 NPCs per frame. Never more than 10 distant life checks per second. Send only what the player may know.
+- Remote commands are type-checked, range-checked and rate-limited to 20 per second.
+
+### 5.3 Save schema v1 (subset of R41)
+```
+root: { schema=1, content, gen_world, gen_npc, topology, world_id, owner, lock, generation, payload }
+header:   { seed, sim_seconds, next_id, settings }
+rng:      { combat, storyteller, weather, life, loot }
+player:   { controlled_id, leadership_granted, aging_anchor, guidance, lessons, flags }
+characters: { [id] = { kind, pos, cell, state, cond{hp,fat,mana,sat}, stats, usp,
+              prof, skills, paths, titles, wound, injury, affinity, runes,
+              job, home, recruit, loyalty, know, trait } }
+lineages: { [id] = { p1, p2, adopt, age0, day0, died } }
+households, groups, unions, property, debts
+inventories: { [id] = { holder, tallies, items[] } }   // items: def, qty, owner, dur, fresh, rune, stolen
+reservations, life_events, pending_life, cohorts
+regions.valewood: { discovery, cells{ [key] = deltas }, weather, habitats }
+creatures{ [id] = { species, pos, hp, bond, order, inv, rider } }, party{ members, reserve, slot_creature, orders }
+quests, factions, crimes, events, storyteller, economy{ ledger, tx }
+businesses={}, colonies={}, migration_recovery={}
+```
+Player age uses a stored accumulated age plus the day counting resumed. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
+
+**Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, total 159 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe up to 400 KB.
+
+### 5.4 Performance budget (R42)
+| Measure | Low-end Android (2–3 GB) | Xbox |
+| --- | --- | --- |
+| Frame rate | ≥ 30 FPS, p95 ≤ 33.33 ms | ≥ 60 FPS, p95 ≤ 16.67 ms |
+| Frames over 100 ms | ≤ 1 per minute | same |
+| Client memory | 1,000 MB, recalibrate after S0 | 2,000 MB, recalibrate |
+| Memory after repeated routes | within 10% | same |
+| First load / load from menu | ≤ 15 s / ≤ 10 s | ≤ 10 s / ≤ 7 s |
+| Scene | < 1,000 draw calls, < 1M triangles | measured |
+| Sounds | 16 | 32 |
+
+Server: p95 frame ≤ 16.67 ms; AI and pathing 3 ms (hard 4) including 0.25 ms life events; 1 ms rig recycling; 2 ms cell building; 1 ms other simulation; memory under 50%. Camera switch ≤ 0.5 s, menu open ≤ 0.3 s, 95% of paths start within 0.5 s. Measure 3 runs of at least 3 minutes each.
+
+## 6. Milestones and build backlog
+
+S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working days. Every acceptance test below is run by a person on an Android phone using touch and on Xbox using a controller, after automated tests pass. A crash, duplicated item or lost save fails the milestone. Long-duration tests use a test-only time skip. S5 uses prototype data where the full system comes later, and world settings use their Standard defaults until M8.
+
+### 6.1 Milestones
+| # | Milestone | After | Acceptance on phone and Xbox |
+| --- | --- | --- | --- |
+| S0 | Project skeleton and empty place | Sign-off | Join the place and see a build label; record baseline memory and FPS. |
+| S1 | Cameras, orders, pause (R42 S1) | S0 | 20 view switches keep positions; top-down keeps running; 60 s pause freezes all; plans start on resume. Confirm 4-stud tiles. |
+| S2 | Saves and items (R42 S2) | S0 | 3 worlds, 20 save/load cycles, 10 interrupted saves, no cross-world transfer. |
+| S3 | Streaming (R42 S3) | S1, S2 | Cross boundaries 10 times per view; harvested node persists; enter an interior. |
+| S4 | On-foot combat and AI (R42 S4) | S3 | Win a 3-on-4 fight within budget at 24 + 24 rigs; revive and recover from a wipe. |
+| S5 | UI shell (R42 S5) | S4 | Testers inspect, view a Path, transfer, order while paused and trade; 5 of 6 unaided. |
+| S6 | Off-screen life (R42 S6) | S2, S4 | Run 100–1,000 abstract people at 5× within budget; a birth and an inheritance happen once across reload; nothing moves offline. At 80 people the save fits 200 KB. |
+| M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. |
+| M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by a healer. |
+| M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; 15 minutes within budget. |
+| M4 | Trade, factions, events | S7 | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. |
+| M5 | People and families | S7 | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. |
+| M6 | Creatures, magic, time | S7 | Tame a deer, see both cards, cancel and interrupt a Ritual, watch weather and a season change. |
+| M7 | Content complete | M4–M6 | Finish Home Again both ways, all side quests and the cistern. |
+| M8 | Setup, accessibility, polish | M7 | Create all three presets, change a rule mid-game, play at 200% text with remapped controls. |
+| M9 | Loop complete | M8 | All of §1.4 passes in the R24 playtest with 3 new players per device. |
+| F1 | Mounted phase (R42 S8) | M9, or after S7 if the owner prefers | Buy a mount into the shared slot; three riders mount, move, charge, pause, dismount in all views; reload keeps state. Uses R26 speeds (1.5× road, 1.25× open) and R34's +20% charge. Needs its own short spec, including how mounts for two companions fit the single shared slot. |
+
+### 6.2 Build backlog
+Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/` = shared/sim, `data/` = shared/data, `srv/` = roblox/server, `cli/` = roblox/client, `ui/` = roblox/client/ui, `t/` = tests/shared. The `.luau` extension is implied. Each milestone's last wiring item connects its modules to the session host.
+| ID | Milestone | Work | Files |
+| --- | --- | --- | --- |
+| B001 | S0 | Repo tooling and boundary check | `rokit.toml`, `selene.toml`, `tools/check-boundaries/main` |
+| B002 | S0 | RNG, IDs, fixed step | `shared/core/rng`, `shared/core/ids`, `t/core_spec` |
+| B003 | S0 | Tuning table and scheduler | `shared/core/tune`, `shared/core/scheduler`, `t/scheduler_spec` |
+| B004 | S0 | Session, commands, events | `shared/api/session`, `shared/api/commands`, `shared/api/events` |
+| B005 | S0 | Place, host, remotes | `roblox/places/default.project.json`, `srv/host`, `roblox/shared/remotes` |
+| B006 | S1 | Clock and movement | `sim/time`, `sim/movement`, `t/movement_spec` |
+| B007 | S1 | Order queue and follower | `sim/orders`, `sim/follow`, `t/orders_spec` |
+| B008 | S1 | Camera rig and blend | `cli/camera/rig`, `cli/camera/blend` |
+| B009 | S1 | Input router and bindings | `cli/input/router`, `cli/input/bindings` |
+| B010 | S1 | Touch HUD prototype | `cli/input/touch`, `ui/hud_proto` |
+| B011 | S1 | Controller reticle | `cli/input/gamepad`, `cli/input/reticle` |
+| B012 | S1 | Rig sync and pause freeze | `srv/rigsync`, `cli/render/rigs` |
+| B013 | S1 | S1 test area and wiring | `srv/test_s1`, `cli/main`, `ui/time_banner` |
+| B014 | S2 | Inventory and ledger | `sim/inventory`, `sim/ledger`, `t/inventory_spec` |
+| B015 | S2 | Save serializer and validator | `shared/save/serialize`, `shared/schema/save`, `t/save_spec` |
+| B016 | S2 | Envelope and migration | `shared/save/envelope`, `shared/save/migrate`, `t/migrate_spec` |
+| B017 | S2 | DataStore adapter and lock | `srv/storage`, `srv/lock`, `tests/roblox/storage_spec` |
+| B018 | S2 | Slots index and autosave | `srv/slots`, `srv/autosave`, `tests/roblox/slots_spec` |
+| B019 | S2 | Slot menu and wiring | `ui/slots`, `ui/save_indicator`, `srv/wiring_saves` |
+| B020 | S3 | Cell model and generator | `sim/world`, `sim/worldgen`, `t/world_spec` |
+| B021 | S3 | Grid A* pathing | `sim/pathing`, `sim/pathqueue`, `t/pathing_spec` |
+| B022 | S3 | Cell streaming lifecycle | `sim/stream`, `srv/cellhost`, `t/stream_spec` |
+| B023 | S3 | Terrain and prop rendering | `srv/terrain`, `srv/props`, `cli/render/occlusion` |
+| B024 | S3 | Discovery and deltas | `sim/discovery`, `sim/deltas`, `t/discovery_spec` |
+| B025 | S3 | Interior test and wiring | `data/cells/test_interior`, `srv/wiring_world` |
+| B026 | S4 | Stats and derived values | `sys/stats`, `data/stats`, `t/stats_spec` |
+| B027 | S4 | Damage and hit formulas | `sim/combat/formula`, `sim/combat/status`, `t/formula_spec` |
+| B028 | S4 | Actions, encounters, downing | `sim/combat/actions`, `sim/combat/encounter`, `t/encounter_spec` |
+| B029 | S4 | Stances and companion AI | `sim/ai/companion`, `sim/ai/targeting`, `t/companion_spec` |
+| B030 | S4 | Enemy AI and telegraphs | `sim/ai/enemy`, `cli/render/telegraph`, `t/enemy_spec` |
+| B031 | S4 | Simulation tiers and caps | `sim/tiers`, `srv/rigpool`, `t/tiers_spec` |
+| B032 | S4 | Replication and prediction | `srv/replicate`, `cli/predict`, `srv/authority` |
+| B033 | S4 | Combat HUD and S4 wiring | `ui/combat_hud`, `data/creatures`, `srv/wiring_combat` |
+| B034 | S5 | Navigation stack and widgets | `ui/nav`, `ui/widgets`, `ui/theme` |
+| B035 | S5 | Status and inspect prototypes | `ui/status`, `ui/inspect` |
+| B036 | S5 | Inventory and transfer panel | `ui/inventory`, `ui/transfer` |
+| B037 | S5 | Party bar and order strip | `ui/partybar`, `ui/orderstrip` |
+| B038 | S5 | Dialogue frame and map frame | `ui/dialogue`, `ui/map` |
+| B039 | S5 | Paths frame and S5 wiring | `ui/paths`, `cli/wiring_ui` |
+| B040 | S6 | Abstract travel and schedules | `sim/abstract`, `data/schedules`, `t/abstract_spec` |
+| B041 | S6 | Lineage and age clocks | `sim/family/lineage`, `sim/family/aging`, `t/lineage_spec` |
+| B042 | S6 | Births, passing, inheritance | `sim/family/life`, `sim/family/inherit`, `t/life_spec` |
+| B043 | S6 | Household generation | `sim/people/generate`, `data/names`, `t/generate_spec` |
+| B044 | S6 | Cohorts and pending changes | `sim/people/cohorts`, `sim/people/events`, `t/cohorts_spec` |
+| B045 | S6 | S6 stress and save size | `t/s6_stress_spec`, `srv/wiring_life` |
+| B046 | M1 | Proficiencies and action events | `sys/proficiencies`, `data/proficiencies`, `t/prof_spec` |
+| B047 | M1 | Path steps, slots, dormancy | `sys/paths`, `sys/slots`, `t/paths_spec` |
+| B048 | M1 | Rewards, perks, caps | `sys/rewards`, `sys/perks`, `t/rewards_spec` |
+| B049 | M1 | Insight and Class offers | `sys/classes`, `sys/insight`, `t/classes_spec` |
+| B050 | M1 | Skills, facets, merges | `sys/skills`, `sys/evolve`, `t/skills_spec` |
+| B051 | M1 | Leadership, titles, Race Level | `sys/leadership`, `sys/titles`, `t/titles_spec` |
+| B052 | M1 | Canon Path data | `data/paths/general`, `data/paths/profession`, `data/paths/class` |
+| B053 | M1 | Added Paths, skills, titles data | `data/paths/everyday`, `data/skills`, `data/titles` |
+| B054 | M1 | Content validation and wiring | `shared/schema/content`, `t/content_spec`, `srv/wiring_progress` |
+| B055 | M2 | Items, nodes, recipes data | `data/items`, `data/nodes`, `data/recipes` |
+| B056 | M2 | Gathering and regrowth | `sim/work/gather`, `sim/work/regrow`, `t/gather_spec` |
+| B057 | M2 | Crafting, repair, jobs | `sim/work/craft`, `sim/work/jobs`, `t/craft_spec` |
+| B058 | M2 | Structures and field tasks | `sim/work/build`, `sim/work/chores`, `t/build_spec` |
+| B059 | M2 | Hunger and Fatigue | `sim/survival/needs`, `sim/survival/food`, `t/needs_spec` |
+| B060 | M2 | Wounds and injuries | `sim/survival/injury`, `data/injuries`, `t/injury_spec` |
+| B061 | M2 | Camp, rest, wipe pack | `sim/survival/camp`, `sim/survival/defeat`, `t/camp_spec` |
+| B062 | M2 | Craft and camp UI, wiring | `ui/crafting`, `ui/camp`, `srv/wiring_survival` |
+| B063 | M3 | Valewood layout data | `data/cells/region`, `data/cells/roads`, `data/cells/sites` |
+| B064 | M3 | Opening site templates | `data/cells/opening`, `data/cells/asterisk` |
+| B065 | M3 | Quest engine | `sys/quests`, `sim/quests_bind`, `t/quests_spec` |
+| B066 | M3 | Opening quests and dialogue | `data/quests/opening`, `data/dialogue/opening` |
+| B067 | M3 | Guidance and Field Guide | `sim/guidance`, `ui/guide`, `t/guidance_spec` |
+| B068 | M3 | Recruitment basics and roster | `sim/recruit/core`, `sim/party`, `t/party_spec` |
+| B069 | M3 | Authored people data | `data/people`, `data/groups` |
+| B070 | M3 | Character creation | `sys/creation`, `ui/creation`, `srv/wiring_opening` |
+| B071 | S7 | Slice scenario and checks | `t/slice_spec`, `srv/perf_probe` |
+| B072 | M4 | Prices and trade | `sim/economy/price`, `sim/economy/trade`, `t/trade_spec` |
+| B073 | M4 | Merchants, inflow, sinks | `sim/economy/market`, `sim/economy/flow`, `data/merchants` |
+| B074 | M4 | Caravan | `sim/economy/caravan`, `sim/economy/producers`, `t/flow_spec` |
+| B075 | M4 | Factions and standing | `sim/factions`, `data/factions`, `t/factions_spec` |
+| B076 | M4 | Theft, witnesses, cases | `sim/crime`, `ui/case`, `t/crime_spec` |
+| B077 | M4 | Storyteller and events | `sim/storyteller`, `data/events`, `t/storyteller_spec` |
+| B078 | M4 | Missing Cart template | `sim/quests_gen`, `data/quests/templates`, `t/gen_quest_spec` |
+| B079 | M4 | Trade UI, notices, wiring | `ui/trade`, `ui/notices`, `srv/wiring_society` |
+| B080 | M5 | Familiarity and inspection data | `sim/people/knowledge`, `srv/inspect_dto`, `t/knowledge_spec` |
+| B081 | M5 | Willingness and routes | `sim/recruit/score`, `sim/recruit/routes`, `t/recruit_spec` |
+| B082 | M5 | Covert harm and discovery | `sim/people/harm`, `t/harm_spec` |
+| B083 | M5 | Loyalty and camp talk | `sim/recruit/loyalty`, `data/dialogue/camp`, `t/loyalty_spec` |
+| B084 | M5 | Partnership, adoption, houses | `sim/family/player`, `sim/family/groups`, `t/groups_spec` |
+| B085 | M5 | Succession | `sim/family/succession`, `ui/succession`, `t/succession_spec` |
+| B086 | M5 | Families, join UI, wiring | `ui/families`, `ui/join`, `srv/wiring_people` |
+| B087 | M6 | Habitats and wildlife | `sim/creatures/habitat`, `sim/creatures/wild`, `t/habitat_spec` |
+| B088 | M6 | Taming and shared slot | `sim/creatures/tame`, `ui/creaturecard`, `t/tame_spec` |
+| B089 | M6 | Mana and casting | `sim/magic/mana`, `sim/magic/cast`, `data/magic` |
+| B090 | M6 | Runes and Rituals | `sim/magic/runes`, `sim/magic/ritual`, `t/magic_spec` |
+| B091 | M6 | Weather and lighting | `sim/weather`, `cli/render/sky`, `t/weather_spec` |
+| B092 | M6 | Season visuals and wiring | `cli/render/seasons`, `ui/clock`, `srv/wiring_wild` |
+| B093 | M7 | Home Again content | `data/quests/home`, `data/dialogue/home`, `t/home_spec` |
+| B094 | M7 | Side quests part 1 | `data/quests/side_a`, `data/dialogue/side_a` |
+| B095 | M7 | Side quests part 2 | `data/quests/side_b`, `data/dialogue/side_b`, `t/side_spec` |
+| B096 | M7 | Settlements and farm layout | `data/cells/mossel`, `data/cells/farm` |
+| B097 | M7 | Ruins, mechanisms, cistern | `data/cells/ruins`, `data/cells/cistern`, `sim/mechanisms` |
+| B098 | M7 | Journal, ambient dialogue, completion | `ui/journal`, `data/dialogue/ambient`, `srv/wiring_content` |
+| B099 | M8 | World settings rules | `sim/settings`, `data/settings`, `t/settings_spec` |
+| B100 | M8 | Setup and rules screens | `ui/setup`, `ui/worldrules` |
+| B101 | M8 | Preferences and remap | `srv/prefs`, `cli/input/remap`, `ui/settings` |
+| B102 | M8 | Text, color, motion options | `ui/a11y_text`, `ui/a11y_color`, `cli/camera/comfort` |
+| B103 | M8 | Assists and captions | `sim/assists`, `ui/captions` |
+| B104 | M8 | Audio keys | `data/audio`, `cli/audio/player` |
+| B105 | M8 | Art pass for rigs and props | `cli/render/shapes`, `data/visuals`, `srv/wiring_polish` |
+| B106 | M9 | Full-loop and balance runs | `t/loop_spec`, `tools/sim-runner/balance` |
+| B107 | M9 | Cross-check suite | `t/decisions_spec`, `tools/sim-runner/main` |
+
+Total: 107 items. F1 is split later in its own spec.
+
+## 7. Risks and open questions
+
+### 7.1 Risks
+| Risk | Mitigation |
+| --- | --- |
+| Scope: 100+ items is a large first loop | Gates after S4 and S7. If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
+| Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
+| Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
+| Little content is seen in the long tail (heir at ~170 h) | Automated long-run tests; nothing in the first sessions depends on it. |
+| Authored people age out | Understudies and role succession. |
+| Class Tier I feels late | Tune step sources and gather density in M9; thresholds stay as canon defaults unless the owner agrees. |
+| XP slider and step exploits | Throttle, Trivial rule, one-time rewards, repeat limits on trades and chores. |
+| Inflation or runaway tallies | Finite merchant cash, capped inflow, sinks, simulated 100-day economy test. |
+| Rewarding covert harm at 13+ | Property only, offscreen, guaranteed discovery risk, no quest requires it. |
+| Player-entered house names | Platform text filtering, with generated names as fallback. |
+| No testers or no Xbox at hand | Automated checks continue, but a device gate stays open. Plan access before S1. |
+| Missing audio | Blank keys are silent; captions and visuals carry the information. |
+
+### 7.2 Open questions
+These defaults let building start. Only the last is outside tuning.
+1. **World scale.** 4 studs per tile and a 20 × 12 cell Valewood, confirmed in S1 and S3.
+2. **Direct-control hits.** Keep the 85% base hit roll (R34), or make connected direct hits always land.
+3. **Ages for D41.** Starting at 24 and passing at 60 gives 168 hours. A longer life span would need either a slower clock or more than about 170 hours.
+4. **Leadership and Race Level.** Cap of 3 people; Race Level shown with no rewards.
+5. **Healer visits.** Four visits can clear a lasting injury, or stop at 1 point so medicine must finish it.
+6. **Devices and targets.** Which exact phones and console, and whether 30/60 FPS stands.
+7. **Mounted phase timing.** After M9 by default, or straight after S7.
+
+## 8. Decision cross-check
+| D | Where | D | Where |
+| --- | --- | --- | --- |
+| 1 | §3.1 | 22 | §3.9 |
+| 2 | §1, §2 | 23 | §4.7 |
+| 3 | §3.7, §4.3 | 24 | §3.16 |
+| 4 | §3.1, §3.10 | 25 | §3.2 |
+| 5 | §3.8 | 26 | §1.5 (colonies out) |
+| 6 | §3.6, §4.9 | 27 | §3.9 |
+| 7 | §3.2, §3.17 | 28 | §3.15 |
+| 8 | §3.6 | 29 | §4.3 |
+| 9 | §3.3 | 30 | §3.11 |
+| 10 | §3.9 | 31 | §3.12 |
+| 11 | §1.5 (colonies out) | 32 | §3.4 |
+| 12 | §3.12 | 33 | §3.13 |
+| 13 | §3.17 | 34 | §3.14 |
+| 14 | §3.15 | 35 | §3.9 |
+| 15 | §1.5, §3.3 | 36 | §4.6 |
+| 16 | §1.5, F1 | 37 | §3.16 |
+| 17 | §3.7 | 38 | §3.4 |
+| 18 | §1.5 (jail out) | 39 | §3.15 |
+| 19 | §3.9 | 40 | §1.5 |
+| 20 | §4.3, §4.6 | 41 | §3.9 |
+| 21 | §3.9 | 42 | §3.1 |
+
+Conflicts found while writing and how they were settled:
+- **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
+- **Taming.** R28 §7 put taming after the loop. Simple taming is included so D24 and D37 are present.
+- **Permadeath.** D42 lists it and D4 calls it later. It is reserved and Off.
+- **Basic crime.** R13 and R25 defer it. A minimal theft and fine path is included so D21 and D39 work.
+- **Roads and weather.** R38 says a tree falls in a storm; with no storms here it follows rain. R35's rain cape now reduces off-road Fatigue in rain.
+- **Merchants.** R36 wants an Asterisk herbalist that R38 lacks, so Brenna Hollis and Corin Osk were added, plus an ID for Esi Merret.
+- **Time speed and recruitment retry.** C06 gives 5× from the start. Persuasion retries follow the newer R27 (1 day).
