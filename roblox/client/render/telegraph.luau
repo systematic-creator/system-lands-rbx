@@ -4,6 +4,10 @@
 
 local STUDS = 4
 local stealth = require(script.Parent.Parent.ui.stealth)
+local r15 = require(script.Parent.r15)
+local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local rigdef = require(Shared.core.rigdef)
+local anim = require(Shared.core.anim)
 local telegraph = {}
 
 local function part(parent: Instance, size: Vector3, color: Color3): Part
@@ -64,7 +68,6 @@ local function bar(adornee: BasePart, height: number, withName: boolean): any
 end
 
 local SHAPES: { [string]: { Vector3 } } = {
-	person = { Vector3.new(2, 3.4, 1.2), Vector3.new(1.4, 1.4, 1.4) },
 	beast = { Vector3.new(1.6, 1.6, 3.2), Vector3.new(1.3, 1.3, 1.3) },
 	big = { Vector3.new(4, 3.4, 5.5), Vector3.new(2.4, 2.2, 2) },
 }
@@ -73,30 +76,44 @@ function telegraph.new(): any
 	local folder = Instance.new("Folder")
 	folder.Name = "CombatView"
 	folder.Parent = workspace
-	return { folder = folder, foes = {}, allies = {}, packs = {}, pops = {}, frozen = false }
+	return {
+		folder = folder,
+		foes = {},
+		allies = {},
+		packs = {},
+		pops = {},
+		frozen = false,
+		speed = 1,
+		bodies = r15.pool(24),
+	}
 end
 
 local function makeFoe(v: any, f: any): any
-	local shape = SHAPES[f.shape] or SHAPES.person
-	local model = Instance.new("Model")
+	local shape = SHAPES[f.shape]
+	local rig, model, body, y, barY
+	if shape then
+		model = Instance.new("Model")
+		local color = if not f.hostile
+			then Color3.fromRGB(225, 225, 215)
+			elseif f.shape == "big" then Color3.fromRGB(90, 120, 60)
+			else Color3.fromRGB(110, 105, 100)
+		body = part(model, shape[1], color)
+		local head = part(model, shape[2], color:Lerp(Color3.new(0, 0, 0), 0.3))
+		head.CFrame = CFrame.new(0, shape[1].Y * 0.4, -shape[1].Z / 2 - 0.3)
+		model.PrimaryPart = body
+		y, barY = shape[1].Y / 2 + 0.6, shape[1].Y / 2 + 4
+	else
+		-- People and humanoid foes share the R15 rig (D69).
+		rig = r15.take(
+			v.bodies,
+			rigdef.forPerson(f.id, if f.hostile then { 150, 50, 45 } else { 225, 225, 215 }, f.hostile)
+		)
+		model, body, y = rig.model, rig.root, rig.lift
+		barY = 6.9 - y
+	end
 	model.Name = f.id
-	local color = if not f.hostile
-		then Color3.fromRGB(225, 225, 215)
-		elseif f.shape == "big" then Color3.fromRGB(90, 120, 60)
-		elseif f.shape == "beast" then Color3.fromRGB(110, 105, 100)
-		else Color3.fromRGB(150, 50, 45)
-	local body = part(model, shape[1], color)
-	local head = part(
-		model,
-		shape[2],
-		if f.shape == "person" then Color3.fromRGB(225, 190, 150) else color:Lerp(Color3.new(0, 0, 0), 0.3)
-	)
-	head.CFrame = if f.shape == "person"
-		then CFrame.new(0, 2.4, 0)
-		else CFrame.new(0, shape[1].Y * 0.4, -shape[1].Z / 2 - 0.3)
-	model.PrimaryPart = body
 	local named = f.hostile == true or f.spared == true or f.ko ~= nil
-	local b = bar(body, shape[1].Y / 2 + 4, named)
+	local b = bar(body, barY, named)
 	b.fill.BackgroundColor3 = Color3.fromRGB(230, 80, 70)
 	b.gui.Enabled = false -- drawn by render.plates, under the HUD
 	b.named = named
@@ -106,17 +123,24 @@ local function makeFoe(v: any, f: any): any
 	model.Parent = v.folder
 	return {
 		model = model,
+		rig = rig,
+		plateY = barY,
 		bar = b,
 		warn = warn,
-		y = shape[1].Y / 2 + (if f.shape == "person" then 0 else 0.6),
+		y = y,
 		x = f.x,
 		z = f.z,
 		data = f,
 	}
 end
 
-local function drop(r: any)
-	r.model:Destroy()
+local function drop(v: any, r: any)
+	if r.rig then
+		r.bar.gui:Destroy()
+		r15.give(v.bodies, r.rig)
+	else
+		r.model:Destroy()
+	end
 	r.warn:Destroy()
 end
 
@@ -151,6 +175,14 @@ end
 
 function telegraph.apply(v: any, snap: any, rigs: any)
 	v.frozen = snap.speed == 0
+	v.speed = snap.speed or 1
+	local held = snap.stealth and snap.stealth.carry
+	v.ax, v.az = nil, nil
+	for id, rig in rigs.views do
+		v.ax, v.az = rig.x, rig.z
+		rig.row = nil
+		rig.carrying = held ~= nil and held[id] ~= nil
+	end
 	local cb = snap.combat or { foes = {}, party = {}, packs = {} }
 	local seen = {}
 	for _, f in cb.foes do
@@ -173,7 +205,7 @@ function telegraph.apply(v: any, snap: any, rigs: any)
 	end
 	for id, r in v.foes do
 		if not seen[id] then
-			drop(r)
+			drop(v, r)
 			v.foes[id] = nil
 		end
 	end
@@ -197,6 +229,8 @@ function telegraph.apply(v: any, snap: any, rigs: any)
 			b.gui.Enabled = false -- drawn by render.plates, under the HUD
 			if rig then
 				rig.down = m.state == "down"
+				rig.row = m
+				anim.observe(rig.rig.track, m)
 			end
 		end
 	end
@@ -249,6 +283,11 @@ function telegraph.step(v: any, dt: number)
 	local k = math.min(1, dt * 12)
 	for _, r in v.foes do
 		local f = r.data
+		if r.rig then
+			local moving = math.abs(f.x - r.x) + math.abs(f.z - r.z) > 0.05
+			local near = if v.ax then math.abs(r.x - v.ax) + math.abs(r.z - v.az) else 0
+			r15.animate(r.rig, dt, moving, f, false, v.frozen, v.speed, near * STUDS)
+		end
 		if r.drawn == f then
 			continue
 		end
@@ -263,14 +302,21 @@ function telegraph.step(v: any, dt: number)
 			r.drawn = f
 		end
 		local fallen = f.state ~= "up"
-		local pos =
-			Vector3.new(r.x * STUDS, if f.carried then 3.6 elseif fallen then 0.35 else r.y, r.z * STUDS)
-		local cf = CFrame.lookAt(pos, pos + Vector3.new(f.fx, 0, f.fz))
-		r.model:PivotTo(if fallen then cf * FALLEN else cf)
-		local sink = if fallen and not f.carried then 0.55 else 0
-		for _, q in r.model:GetChildren() do
-			if q:IsA("BasePart") then
-				q.LocalTransparencyModifier = sink
+		if r.rig then
+			-- The clip lays the body down; the root stays upright.
+			local at = Vector3.new(r.x * STUDS, if f.carried then 3.4 else r.y, r.z * STUDS)
+			r.model:PivotTo(CFrame.lookAt(at, at + Vector3.new(f.fx, 0, f.fz)))
+			r15.fade(r.rig, if fallen and not f.carried then 0.55 else 0)
+		else
+			local pos =
+				Vector3.new(r.x * STUDS, if f.carried then 3.6 elseif fallen then 0.35 else r.y, r.z * STUDS)
+			local cf = CFrame.lookAt(pos, pos + Vector3.new(f.fx, 0, f.fz))
+			r.model:PivotTo(if fallen then cf * FALLEN else cf)
+			local sink = if fallen and not f.carried then 0.55 else 0
+			for _, q in r.model:GetChildren() do
+				if q:IsA("BasePart") then
+					q.LocalTransparencyModifier = sink
+				end
 			end
 		end
 		if f.act == "strike" and f.ax then

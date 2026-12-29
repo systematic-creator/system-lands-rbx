@@ -4,10 +4,10 @@
 
 local data = require("../data/stats")
 local stats = require("./stats")
+local rigdef = require("../core/rigdef")
 
 export type Look = { [string]: string }
 export type Draft = { name: string, look: Look, alloc: stats.Block, trait: string? }
-export type Block = { w: number, h: number, d: number, x: number, y: number, z: number, c: { number } }
 
 local creation: any = {}
 
@@ -299,41 +299,25 @@ function creation.install(st: any)
 	end
 end
 
--- The block figure, in studs from the ground, facing -z. The first block is the torso.
--- The world rig and the creation preview both draw this list.
-function creation.figure(look: Look): { Block }
+-- The character's R15 layout (D69). The world rig and the creation preview both use it.
+function creation.layout(look: Look): rigdef.Layout
 	local o: any = {}
 	for _, p in creation.PICKS do
 		o[p.id] = creation.option(p, look)
 	end
-	local wide, tall = o.build.wide, o.build.tall
-	local legs = tall * 0.45
-	local out: { Block } = {}
-	local function add(w: number, h: number, d: number, x: number, y: number, z: number, c: { number })
-		table.insert(out, { w = w, h = h, d = d, x = x, y = y, z = z, c = c })
-	end
-	local tint = o.tint.c
-	local top = tall + 1.4
-	add(wide, tall - legs, 1.2, 0, (tall + legs) / 2, 0, o.top.c)
-	add(wide * 0.9, legs, 1.1, 0, legs / 2, 0, o.bottom.c)
-	local hair = o.hair.id
-	if hair == "long" then
-		add(1.7, 1.9, 0.4, 0, top - 0.95, 0.75, tint)
-	elseif hair == "hood" then
-		add(1.8, 1.7, 1.5, 0, tall + 0.75, 0.2, tint)
-	end
-	add(1.4, 1.4, 1.4, 0, tall + 0.7, 0, o.skin.c)
-	add(0.9, 0.3, 0.2, 0, tall + 0.8, -0.75, { 30, 30, 30 })
-	if hair ~= "none" then
-		add(1.55, 0.4, 1.55, 0, top + 0.05, 0, tint)
-		if hair == "short" or hair == "bun" then
-			add(1.55, 0.9, 0.25, 0, top - 0.4, 0.68, tint)
-		end
-		if hair == "bun" then
-			add(0.7, 0.5, 0.7, 0, top + 0.5, 0.2, tint)
-		elseif hair == "cap" then
-			add(1.4, 0.15, 0.6, 0, top - 0.1, -1, tint)
-		end
+	return rigdef.layout(
+		o.build.id,
+		o.hair.id,
+		{ skin = o.skin.c, top = o.top.c, bottom = o.bottom.c, tint = o.tint.c }
+	)
+end
+
+-- The same layout as a flat list of blocks for the preview.
+function creation.figure(look: Look): { rigdef.Piece }
+	local l = creation.layout(look)
+	local out = table.clone(l.body)
+	for _, e in l.extras do
+		table.insert(out, e)
 	end
 	return out
 end
