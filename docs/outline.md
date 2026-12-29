@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–56 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–61 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -71,7 +71,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
 - **Hits.** A strike that connects while the player directly controls a character always hits. The hit roll applies only to automatic or AI party fighting (decision 44).
-- **Stealth.** The game has sightlines and vision cones, ambushing and being ambushed, a notice meter that brings NPCs to investigate, and non-lethal takedowns. Core stealth is in the first loop and the rest comes later (decision 56). See [51 — Stealth, sightlines, ambushes, detection and non-lethal takedowns](research/51-stealth-ambush-detection.md).
+- **Stealth.** The game has sightlines and vision cones, ambushing and being ambushed, a notice meter that brings NPCs to investigate, and non-lethal takedowns. Core stealth is in the first loop and the rest comes later (decision 56). Quiet movement grows through a new Stealth proficiency and the entry tiers of a dedicated stealth Profession Path, weighted to Agility with Dexterity secondary (decision 57). The S7 slice holds the stealth rescue and an optional road-ambush test (decision 58), and Calm uses a minor roadside warning with one Barkcutter (decision 59). Knocked-out adults can be carried in the first loop (decision 60). Each observer's sight range scales with its Perception, read from Wisdom and Observation (decision 61). See [51 — Stealth, sightlines, ambushes, detection and non-lethal takedowns](research/51-stealth-ambush-detection.md).
 - **Sessions.** Solo / private-server only at first (decision 1). Three world save slots per player; characters and items never move between worlds (decision 13).
 - **World setup.** Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders (decision 42). Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41) and permadeath. Structural settings are locked at creation: world seed, region count, NPC population scale and starting region. Scales that affect performance or save size, such as NPC count, creature density and settlement limits, have hard caps sized for phone, Xbox and the save budget. The game starts with a small set of settings and adds more over time.
 - **Player aging.** The player character ages at half the NPC rate, 1 life-year every 14 in-game days, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off (decision 41).
@@ -109,7 +109,7 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 
 The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off. Partway through, the owner playtests the integrated slice (S7) on Android and Xbox before the remaining milestones proceed (decision 47).
 
-1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party of up to 3 people and 1 creature (decision 46), with core stealth (decision 56). Mounted combat follows once this loop is finished (decision 45).
+1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party of up to 3 people and 1 creature (decision 46), with core stealth (decisions 56–61). Mounted combat follows once this loop is finished (decision 45).
 2. **Banditry and businesses.** Banditry and justice, then craft houses and merchant guilds.
 3. **Colonies.** Campsite to kingdom, with defense.
 4. **More regions.** The rest of the frontier continent, using the region atlas once it is approved.
@@ -186,5 +186,10 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 54 | Rare mana-dense wood in the first loop | §3 |
 | 55 | One Unknown marker for undiscovered tags | §3 |
 | 56 | Stealth, with the core in the first loop | §3, §6 |
+| 57 | New Stealth proficiency and stealth Profession Path; Agility primary, Dexterity secondary | §3, §6 |
+| 58 | S7 slice: stealth rescue plus optional road-ambush test | §6 |
+| 59 | Calm: minor roadside warning with one Barkcutter | §3 |
+| 60 | Carrying knocked-out adults in the first loop | §3 |
+| 61 | Observer sight range scales with Perception | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).

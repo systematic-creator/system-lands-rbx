@@ -738,6 +738,7 @@ Class scoring queries: Hunter `any: [form.bow, form.track, role.stealth, form.hu
 | `path.herbal.basic` | `disc: spiritual`; `role: noncombat, support, gathering`; `form: treat` |
 | `path.angler.basic` | `role: noncombat, gathering` |
 | `path.crafter.basic` | `role: noncombat, production`; `form: build` |
+| `path.quiet_step.basic` | `role: noncombat, stealth` |
 
 ### 8.2 Skills, Runes and Rituals
 | ID | Tags |
@@ -784,6 +785,7 @@ Class scoring queries: Hunter `any: [form.bow, form.track, role.stealth, form.hu
 | `prof.herbalism` | `role: gathering, support`; `form: treat` |
 | `prof.inscription` | `disc: arcane`; `role: production`; `form: inscribe` |
 | `prof.mining`, `prof.fishing` | `role: gathering` |
+| `prof.stealth` | `role: stealth, noncombat` |
 
 ### 8.4 Titles
 | Title | Tags |
@@ -1039,13 +1041,15 @@ The three `status.surface_*` rows are temporary surface effects on one tile. The
 | `injury.lasting_leg` | `cond: lasting` |
 
 ### 8.13 Basic stealth actions
-Stealth adds no tags (51 §6). `use.light` restores sight range, `place.roadside` marks eligible ambush sites, and `cond.steam` blocks sight for both sides. Sneaking, notice states, knockouts and cover are typed state. These basic actions may carry their listed tags.
+Stealth adds no new tag IDs (51 §6). Decision 57 adds the Stealth proficiency (`prof.stealth`) and the stealth Profession Path (`path.quiet_step.basic`), which are assigned existing tags in §8.1 and §8.3; the registry stays at 188 tags in 22 families. `use.light` restores sight range, `place.roadside` marks eligible ambush sites, and `cond.steam` blocks sight for both sides. Sneaking, notice states, knockouts, carrying and cover are typed state. These basic actions may carry their listed tags.
 | ID | Basic action | Tags |
 | --- | --- | --- |
 | `action.sneak` | Sneak | `role: stealth, noncombat`; `form: track` |
 | `action.distract` | Distract | `role: stealth, noncombat` |
 | `action.ambush` | Ambush | `disc: martial`; `role: combat, stealth` |
 | `action.knock_out` | Knock out | `disc: martial`; `role: stealth`; `form: control` |
+| `action.pick_up` | Pick up | `role: stealth, noncombat` |
+| `action.set_down` | Set down | `role: stealth, noncombat` |
 
 ## 9. Open points
 - Whether later content should add Paths devoted wholly to `disc.spiritual`. None is designed yet.
