@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–42 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–46 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -63,9 +63,12 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Everyday Profession Paths** such as farming and trading exist alongside adventuring Paths (decision 23).
 - **Proficiencies.** Three new proficiencies are added: Inscription for rune carving, Mining (split from Stoneworking) and Fishing (split from Bushcraft) (decision 38).
 - **Leadership.** The player gets Leadership 1 once, when Gareth temporarily joins or at the first permanent recruit, whichever comes first. An Outpost appointment remains another source (decision 32).
+- **Party size.** In the first loop the party holds up to 3 people plus 1 creature in the shared slot (decision 46).
+- **Tags.** Everything in the game, from Paths and items to creatures, quests and individual trees, is categorized with tags from one shared registry. Tags drive rules or filters, and type tags are stored once per definition (decision 43). See [45 — Universal tag registry](research/45-universal-tag-registry.md).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
 - **Views.** First-person and third-person give direct control of one character. Top-down is for commanding the party. Switching to top-down does not pause by itself; the game pauses only when the player presses pause (decision 5), and while paused the player plans the party's moves. Combat is real-time with tactical pause. See [06 — Camera and controls UX](research/06-camera-controls-ux.md), [10 — Top-down pause planning](research/10-topdown-pause-planning-ux.md) and [20 — Party tactical combat](research/20-party-tactical-combat.md). Proposed: auto-pause assists are off by default, except the optional auto-pause in the opening's first fights (decision 17).
+- **Hits.** A strike that connects while the player directly controls a character always hits. The hit roll applies only to automatic or AI party fighting (decision 44).
 - **Sessions.** Solo / private-server only at first (decision 1). Three world save slots per player; characters and items never move between worlds (decision 13).
 - **World setup.** Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders (decision 42). Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41) and permadeath. Structural settings are locked at creation: world seed, region count, NPC population scale and starting region. Scales that affect performance or save size, such as NPC count, creature density and settlement limits, have hard caps sized for phone, Xbox and the save budget. The game starts with a small set of settings and adds more over time.
 - **Player aging.** The player character ages at half the NPC rate, 1 life-year every 14 in-game days, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off (decision 41).
@@ -91,7 +94,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 
 Progression adds options rather than replacing earlier ones, and founding a settlement stays optional.
 
-- **Adventuring.** Solo, with a small party, or later with a guild. Quests, exploration, Concord ruins and dungeons. Mounted combat is included from the start but built after on-foot party combat is solid (decision 16). No fast travel at first; paid carriages come later (decision 15). See [09 — Party adventuring core loop](research/09-party-adventuring-core-loop.md), [17 — Exploration](research/17-exploration-ruins-dungeons-discoveries.md), [18 — Light survival and camping](research/18-light-survival-camping-wounds.md) and [26 — Mounts, caravans and travel](research/26-mounts-caravans-travel-logistics.md).
+- **Adventuring.** Solo, with a small party, or later with a guild. Quests, exploration, Concord ruins and dungeons. Mounted combat is included from the start but built after on-foot party combat is solid (decision 16), once the first loop is finished (decision 45). No fast travel at first; paid carriages come later (decision 15). See [09 — Party adventuring core loop](research/09-party-adventuring-core-loop.md), [17 — Exploration](research/17-exploration-ruins-dungeons-discoveries.md), [18 — Light survival and camping](research/18-light-survival-camping-wounds.md) and [26 — Mounts, caravans and travel](research/26-mounts-caravans-travel-logistics.md).
 - **Banditry and justice.** Crimes and raids on caravans or settlements. Notoriety grows only if word of the crime spreads. Guards, fines, hearings and jail follow; if the leader is jailed, the player can switch to a free companion (decision 18). See [13 — Banditry, crime and notoriety](research/13-banditry-crime-notoriety.md) and [25 — Law, justice, guards and trials](research/25-law-justice-guards-trials.md).
 - **Craft houses and merchant guilds.** Businesses in NPC settlements or the player's own, run directly or automated with *RimWorld*-like scheduling. Businesses stop while the player is offline (decision 7). See [14 — Craft houses and merchant guilds](research/14-craft-houses-merchant-guilds.md).
 - **Colonies.** From a campsite to a village, a town, and eventually a kingdom with several settlements. Proposed stages are in [19 — Colony growth](research/19-colony-campsite-to-kingdom.md).
@@ -103,7 +106,7 @@ Progression adds options rather than replacing earlier ones, and founding a sett
 
 The detailed plan for the first step is the [first-loop design spec](design/first-loop-spec.md), which awaits owner sign-off.
 
-1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party.
+1. **Valewood opening and small-party adventuring.** The first loop to build (decision 2): the Lost Wanderer opening through Asterisk, plus adventuring with a small party of up to 3 people and 1 creature (decision 46). Mounted combat follows once this loop is finished (decision 45).
 2. **Banditry and businesses.** Banditry and justice, then craft houses and merchant guilds.
 3. **Colonies.** Campsite to kingdom, with defense.
 4. **More regions.** The rest of the frontier continent, using the region atlas once it is approved.
@@ -115,6 +118,7 @@ This order after the first loop is **provisional**. Decision 40 keeps the build 
 
 - **Decision 22** (NPCs are born and age from the start) and **decision 27** (family lines, clans and houses from the start) override the original audit, which deferred full generational life simulation, romance, marriage, children and bloodlines. The owner's decisions are canon.
 - Decision 25 replaces the earlier proposed 28-day year with the 56-day year.
+- Decision 44 replaces the hit roll for connected strikes under direct control.
 - The original audit flags a story conflict over whether Gareth becomes a permanent companion. The vision settles it: he is temporary in the tutorial and joins permanently only after **Home Again**.
 
 The applied cross-document corrections, including those from owner decisions 28–41, are listed in the [audit resolution log](research/44a-audit-resolutions.md).
@@ -165,5 +169,9 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 40 | Build order after the first loop stays open | §6 |
 | 41 | Player ages at half the NPC rate; heir continues; world setting | §3 |
 | 42 | World setup screen with presets and an Advanced tab | §3 |
+| 43 | Universal tag system with one registry | §3 |
+| 44 | Connected direct-control strikes always hit | §3 |
+| 45 | Mounted combat after the first loop | §5, §6 |
+| 46 | First-loop party: 3 people plus 1 creature | §3, §6 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).

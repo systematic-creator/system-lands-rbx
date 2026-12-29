@@ -96,6 +96,10 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 40 | Build order after the first loop | **The build order after the first loop stays open** until the first-loop plan is done. It remains listed in §8. |
 | 41 | Player character aging | **The player character ages at half the NPC rate: 1 life-year every 14 in-game days**, about 170 hours of play from young adult to old age. On death from old age, play continues as an heir from the player's family line (decision 27). A world setting can turn player aging off. |
 | 42 | World setup screen | **Before a world is generated, a world setup screen in the style of *ARK* and *Conan Exiles* offers Story, Standard and Hardcore presets plus an Advanced tab of sliders.** Rule settings can be changed mid-game: XP, gathering, damage, raid frequency, the storyteller (decision 14), player aging on or off (decision 41), and permadeath. Structural settings are locked when the world is created: world seed, region count, NPC population scale and starting region. Every scale that affects performance or save size (NPC count, creature density, settlement limits) has hard caps sized for phone, Xbox and the save budget in [41 — Data schemas and save format](research/41-data-schemas-save-format.md). Start with a small set of settings and add more over time. |
+| 43 | Universal tag system | **Everything in the game is categorized with tags.** This includes Paths, classes, professions, skills, items, materials, recipes, creatures, NPCs, structures, world objects such as pre-generated trees and rocks, biomes, regions, quests and status effects. There is one master tag registry, grouped into families, with stable IDs, and new tags are added only through it. Every tag must drive at least one rule (such as prerequisites, synergies, crafting inputs, spawning, AI preferences, damage or resistances) or support filtering and search. Decorative-only tags are not allowed. Type tags are stored once on the definition; only per-instance tags, such as a tree's age or mana-dense, are kept per object. See [45 — Universal tag registry](research/45-universal-tag-registry.md). |
+| 44 | Direct-control hits | **When the player directly controls a character and the strike connects, it always hits.** The hit roll in [34 — Stats and combat formulas](research/34-stats-combat-formulas-balance.md) applies only to automatic or AI party fighting. |
+| 45 | Mounted combat timing | **Mounted combat (phase F1) is built after the first loop is finished.** This sets the timing left open by decision 16. |
+| 46 | First-loop party cap | **In the first loop the party holds at most 3 people plus 1 creature in the shared slot** (decision 37). |
 
 ## 6. Relationship to existing canon
 
@@ -118,10 +122,9 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 
 These have not been decided by the owner:
 
-- How party size grows from the first companion toward larger parties and a guild.
+- How party size grows after the first loop toward larger parties and a guild. Decision 46 caps the first loop at 3 people plus 1 creature.
 - How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
 - Who controls the pause if a private server has more than one human player.
-- Which specific build includes mounted combat. Decision 16 settles the order: it is included from the start and built after on-foot party combat is solid, so it need not block the first playable.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
 - The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
 - The order in which banditry, non-combat businesses, and colony management are added after the first loop. Decision 40 keeps this open until the first-loop plan is done.

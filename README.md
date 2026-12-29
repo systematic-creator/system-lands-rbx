@@ -13,8 +13,8 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | Document | Contents |
 | --- | --- |
 | [docs/outline.md](docs/outline.md) | Game design outline (v1): premise and Lost Concord lore, the frontier continent and its regions, the player and the System, the living world, play styles, and build order, with links to the vision and research docs. |
-| [docs/vision.md](docs/vision.md) | Owner's long-term vision (2026-12-28): world and references, camera views and top-down paused planning, adventuring, banditry, non-combat businesses, and colonies growing into kingdoms; solo / private-server decision, small-party adventuring as the first loop, and known risks. |
-| [docs/design/first-loop-spec.md](docs/design/first-loop-spec.md) | Build-ready spec for the first playable loop: systems with numbers, content IDs, architecture, milestones and build backlog (**awaiting owner sign-off**). |
+| [docs/vision.md](docs/vision.md) | Owner's long-term vision (2026-12-28): world and references, camera views and top-down paused planning, adventuring, banditry, non-combat businesses, and colonies growing into kingdoms; solo / private-server decision, small-party adventuring as the first loop, the later owner decisions including universal tags, and known risks. |
+| [docs/design/first-loop-spec.md](docs/design/first-loop-spec.md) | Build-ready spec for the first playable loop: systems with numbers, tagged content IDs, architecture, milestones and build backlog (**awaiting owner sign-off**). |
 
 ## Pre-build research
 
@@ -65,6 +65,7 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/43-accessibility-and-controls.md](docs/research/43-accessibility-and-controls.md) | Control remapping, text and contrast, colorblind cues, motion settings, and assists (**proposal**). |
 | [docs/research/44-cross-document-consistency-audit.md](docs/research/44-cross-document-consistency-audit.md) | Cross-document conflict audit, proposed resolutions, owner questions, and terminology glossary (**proposal**). |
 | [docs/research/44a-audit-resolutions.md](docs/research/44a-audit-resolutions.md) | Resolution log for the consistency audit, listing applied fixes and the owner decisions that resolved the remaining questions (**proposal**). |
+| [docs/research/45-universal-tag-registry.md](docs/research/45-universal-tag-registry.md) | Master tag registry: 22 families and 170 tags, matching and recipe rules, saving, governance, and tags for first-loop content (**proposal** under decision 43). |
 
 ## Background
 
