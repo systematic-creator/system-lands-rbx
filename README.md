@@ -69,6 +69,7 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/48-tag-coverage-and-usage-patterns.md](docs/research/48-tag-coverage-and-usage-patterns.md) | Catalog of taggable entity types and tag usage patterns, with first-loop and later priorities (**proposal**). |
 | [docs/research/49-tag-system-technical-design-roblox.md](docs/research/49-tag-system-technical-design-roblox.md) | Technical design for tags on Roblox: data model, queries, validation, save size, and performance (**proposal**). |
 | [docs/research/50-elemental-taxonomy.md](docs/research/50-elemental-taxonomy.md) | Nineteen plain-named elements in base, advanced, and rare tiers, interactions, and Magical Aptitude rules (**proposal**). |
+| [docs/research/51-stealth-ambush-detection.md](docs/research/51-stealth-ambush-detection.md) | Stealth research: shared sight and hearing, notice meter and investigation, ambushes in both directions, and non-lethal takedowns (**proposal**). |
 
 ## Background
 
