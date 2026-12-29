@@ -92,7 +92,7 @@ assets.list = {
 	},
 	mdl_prop_crate = {
 		kind = "Model",
-		id = "",
+		id = "96491288391198",
 		source = "own",
 		author = "System Lands team",
 		license = "own",
