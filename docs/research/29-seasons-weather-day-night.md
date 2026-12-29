@@ -20,18 +20,18 @@ The Wartales sources checked describe terrain such as snow and swamp, but do not
 
 ## 2. Proposed calendar (Q1)
 
-**Keep the prototype day of 1,200 simulation seconds (20 minutes) as the starting point.** This is a tunable baseline, not a final value ([05](05-original-system-lands-audit.md)). It is shorter than Valheim's 30-minute cycle, so a short session can still see more than one part of the day. One game hour lasts **50 seconds at 1×**. At 2× a day takes 10 minutes; at 5× it takes 4 minutes.
+**A day lasts 1,200 simulation seconds (20 minutes)**, chosen by the owner ([vision §5, decision 25](../vision.md#5-decisions--owner-2026-12-28)), matching the prototype day ([05](05-original-system-lands-audit.md)). It is shorter than Valheim's 30-minute cycle, so a short session can still see more than one part of the day. One game hour lasts **50 seconds at 1×**. At 2× a day takes 10 minutes; at 5× it takes 4 minutes.
 
-Propose four seasons of **7 days**, for a **28-day year**. This is shorter than RimWorld's 60-day year. A player who sleeps through nights will see seasons change sooner.
+Use four seasons of **14 days**, for a **56-day year**, chosen by the owner ([vision §5, decision 25](../vision.md#5-decisions--owner-2026-12-28)). This is shorter than RimWorld's 60-day year. A player who sleeps through nights will see seasons change sooner.
 
 | Season | Days of year | Temperate Valewood character later |
 | --- | --- | --- |
-| **Spring** (starting season) | 1–7 | New leaves, regular rain, normal crop growth |
-| **Summer** | 8–14 | More clear weather, occasional storms, normal crop growth |
-| **Autumn** | 15–21 | Colored leaves and more rain and fog, normal crop growth |
-| **Winter** | 22–28 | Snow possible; outdoor crops grow more slowly but do not die solely because of the season |
+| **Spring** (starting season) | 1–14 | New leaves, regular rain, normal crop growth |
+| **Summer** | 15–28 | More clear weather, occasional storms, normal crop growth |
+| **Autumn** | 29–42 | Colored leaves and more rain and fog, normal crop growth |
+| **Winter** | 43–56 | Snow possible; outdoor crops grow more slowly but do not die solely because of the season |
 
-At uninterrupted 1×, one season takes **140 minutes** (2 hours 20 minutes) and a year takes **560 minutes** (9 hours 20 minutes). At 5×, a season takes 28 minutes. If testing shows that seasons pass too quickly, try 14-day seasons. The first Valewood version can remain in spring visually while the calendar still records days.
+At uninterrupted 1×, one season takes **280 minutes** (4 hours 40 minutes) and a year takes **1,120 minutes** (18 hours 40 minutes). At 5×, a season takes 56 minutes. The first Valewood version can remain in spring visually while the calendar still records days.
 
 | Phase | Game time | Real time at 1× |
 | --- | --- | --- |
@@ -135,9 +135,9 @@ Food, camping, and Fatigue remain as described in [18](18-light-survival-camping
 | --- | --- |
 | **1. First Valewood loop** | Shared 20-minute day and saved calendar; four daily phases; Clear, Cloudy, Rain, and light Fog; next-period forecast; NPC day/night responses; night and fog recognition changes; sleeping and pausing; compact phone and Xbox indicator |
 | **2. First expansion** | Additional waiting choices; independent weather in more regions; modest rain effects on off-road travel; sheltered-camp presentation |
-| **3. Seasons and colonies** | Four 7-day seasons with changing foliage colors, optional plants, festivals, and crop growth; snow and storms |
+| **3. Seasons and colonies** | Four 14-day seasons with changing foliage colors, optional plants, festivals, and crop growth; snow and storms |
 | **4. Later or leave out** | Unusual weather events through the living-world system; detailed temperature survival remains out of scope |
 
 If the first version must be smaller, keep day and night with clear weather, then add rain and fog before adding any seasonal mechanics.
 
-**Owner decisions needed:** approve the retained 20-minute day, the 28-day year, exact forecasts, and the private-server time-control rule.
+**Owner decisions needed:** approve exact forecasts and the private-server time-control rule. The 20-minute day and 56-day year are settled ([vision §5, decision 25](../vision.md#5-decisions--owner-2026-12-28)).

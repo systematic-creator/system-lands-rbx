@@ -72,6 +72,14 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 16 | Mounted combat | **Mounted combat is included from the start.** It is built after on-foot party combat is solid, so it doesn't block the first playable. |
 | 17 | Tutorial | **Skippable guided opening, with optional auto-pause in the first fights.** |
 | 18 | Jailed leader | **If the leader is jailed, the player can switch to a free companion.** |
+| 19 | NPC inspection | **NPC inspection shows basic status first.** More of their Paths and history are revealed as the player gets to know them. |
+| 20 | Reformed bandits | **Reformed bandits can be recruited.** |
+| 21 | Secretly caused harm | **Harm the player secretly causes can make an NPC easier to recruit**, as long as the NPC never finds out. Design note: there is always a chance of discovery, and discovery has lasting consequences (hostility, notoriety, a broken relationship). Keep presentation suitable for a 13+ audience, with no graphic depiction. |
+| 22 | NPC births and aging | **NPCs are born and age from the start.** Design note: simulate births and aging in coarse, low-cost ticks, especially for off-screen NPCs. |
+| 23 | Everyday Profession Paths | **Everyday Profession Paths such as farming and trading exist alongside adventuring Paths.** |
+| 24 | Creature status | **Every creature has a compact status card.** Tamed creatures get a fuller card. |
+| 25 | Time | **A day lasts 20 real minutes and a year is 56 days**, with four seasons of 14 days each. This supersedes the earlier proposed 28-day year with four 7-day seasons. |
+| 26 | Remote colony defense | **From a raid warning, the player can remotely pick a colony defense preset.** |
 
 ## 6. Relationship to existing canon
 
