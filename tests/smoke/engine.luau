@@ -300,6 +300,9 @@ function engine.new(opts)
 		end
 		o._p[k] = v
 	end
+	function M.CaptureFocus(o)
+		E.typing = o
+	end
 	function M.FindFirstChild(o, name, deep)
 		for _, c in o._c do
 			if c._p.Name == name then
@@ -444,6 +447,20 @@ function engine.new(opts)
 		GamepadEnabled = opts.console == true,
 		TouchEnabled = opts.console ~= true,
 		KeyboardEnabled = false,
+		GetFocusedTextBox = function()
+			return E.typing
+		end,
+	})
+	-- E.banned names come back filtered; E.filterDown makes the filter fail.
+	service("TextService", {
+		FilterStringAsync = function(_, text)
+			assert(not E.filterDown, "filter down")
+			return {
+				GetNonChatStringForBroadcastAsync = function()
+					return if text == E.banned then "####" else text
+				end,
+			}
+		end,
 	})
 	service("Stats", {
 		GetTotalMemoryUsageMb = function()

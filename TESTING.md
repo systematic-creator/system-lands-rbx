@@ -352,3 +352,23 @@ The build label at the top left now reads "M3 opening". If it still says "S4 com
 
 1. Repeat the steps above with the controller. Hold D-pad up to open the game menu and choose **Start a new world**.
 2. In top-down, press LB + RB to select All and check the paths.
+
+# M3 character creation (B077)
+
+New worlds now open **World settings** and then **Your character** before the opening. For the quickest start in any other test, choose **Standard** and then **Use defaults**.
+
+## Android phone (touch)
+
+1. Choose an empty slot. **World settings** lists Standard, Story and Hardcore. **Back** returns to the world list.
+2. Choose one. **Your character** shows a preview of the figure. **Randomize** changes looks and stats.
+3. Change the name with **-** and **+**, or tap **Type a name**. Change skin tone, hair or headwear and its colour, both outfit colours and the build. The preview follows.
+4. On **Stats**, tap Fighter, Caster or Scout, or adjust any of the 12 stats. No stat takes more than 5 points and no more than 10 can be spent.
+5. Tap **Start**. The figure in the world matches, and **System → Status** shows the name, stats and any unspent points.
+6. Save and reload. Everything is kept. **Menu → World rules** shows the chosen preset.
+7. In another slot, **Use defaults** starts at once as the Lost Wanderer with 10 unspent points.
+
+## Xbox (controller)
+
+1. A chooses a preset. D-pad up and down move, left and right change a value, LB and RB switch tabs, B goes back.
+2. A on **Type a name** opens the on-screen keyboard.
+3. Y starts from anywhere on the character screen. A on **Use defaults** starts at once.

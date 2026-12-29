@@ -1,8 +1,26 @@
 --!strict
 -- Navigation stack and the screen model every menu is built from (B038).
 
-export type Row = { text: string, act: (() -> ())?, style: string?, fill: number? }
-export type Screen = { title: string, rows: { Row }, tabs: { string }?, tab: number?, grid: any? }
+-- step adds - and + beside a row. input turns the row into a text field.
+export type Row = {
+	text: string,
+	act: (() -> ())?,
+	style: string?,
+	fill: number?,
+	step: ((number) -> ())?,
+	input: ((string) -> ())?,
+}
+-- head: extra header controls. back: label for the closing control. figure: blocks for a preview.
+export type Screen = {
+	title: string,
+	rows: { Row },
+	tabs: { string }?,
+	tab: number?,
+	grid: any?,
+	head: { Row }?,
+	back: string?,
+	figure: { any }?,
+}
 export type Entry = { kind: string, build: () -> Screen, focus: number, tab: number, state: any }
 export type Nav = { stack: { Entry }, changed: () -> () }
 
@@ -78,6 +96,16 @@ end
 
 function nav.button(rows: { Row }, text: string, act: () -> (), style: string?)
 	table.insert(rows, { text = text, act = act, style = style })
+end
+
+function nav.stepper(rows: { Row }, text: string, step: (number) -> (), act: (() -> ())?)
+	table.insert(rows, {
+		text = text,
+		step = step,
+		act = act or function()
+			step(1)
+		end,
+	})
 end
 
 function nav.bar(rows: { Row }, text: string, have: number, need: number)

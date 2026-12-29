@@ -45,8 +45,8 @@ bindings.menu = {
 	ButtonX = "cancel",
 	ButtonL1 = "tabPrev",
 	ButtonR1 = "tabNext",
-	DPadLeft = "tabPrev",
-	DPadRight = "tabNext",
+	DPadLeft = "sidePrev",
+	DPadRight = "sideNext",
 	ButtonL2 = "memberPrev",
 	ButtonR2 = "memberNext",
 	ButtonY = "menuPause",
@@ -96,9 +96,9 @@ bindings.keyboardMenu = {
 	Backspace = "cancel",
 	O = "cancel",
 	Q = "tabPrev",
-	Left = "tabPrev",
+	Left = "sidePrev",
 	E = "tabNext",
-	Right = "tabNext",
+	Right = "sideNext",
 	P = "menuPause",
 } :: { [string]: string }
 

@@ -41,6 +41,9 @@ function status.rows(rows: { nav.Row }, ctx: any, e: nav.Entry)
 		end
 	else
 		nav.text(rows, "Stats", "head")
+		if s.usp and s.usp > 0 then
+			nav.text(rows, string.format("%d unspent points saved for later", s.usp), "muted")
+		end
 		status.statRows(rows, s.stats)
 	end
 end

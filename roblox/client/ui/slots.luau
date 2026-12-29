@@ -95,12 +95,12 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 			send(c)
 		end
 	end
-	local function confirm(question: string, yes: string, c: any, onBack: () -> ())
+	local function confirm(question: string, yes: string, c: any, onBack: () -> (), go: (() -> ())?)
 		-- Cancel comes first so it has focus.
 		show(
 			"confirm",
 			question,
-			{ { label = "Cancel", fn = onBack }, { label = yes, fn = cmd(c), danger = true } },
+			{ { label = "Cancel", fn = onBack }, { label = yes, fn = go or cmd(c), danger = true } },
 			onBack
 		)
 	end
@@ -134,6 +134,16 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 	function api.showSlots(e: any)
 		local function again()
 			api.showSlots(e)
+		end
+		-- With api.create and e.create, a new world goes through settings and character creation.
+		local function newWorld(c: any): () -> ()
+			if e.create and api.create then
+				return function()
+					api.close()
+					api.create(c.slot, c.replace, again)
+				end
+			end
+			return cmd(c)
 		end
 		local list: { Item } = {}
 		if not e.ok then
@@ -172,11 +182,13 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 								label = "Replace with a new world",
 								danger = true,
 								fn = function()
+									local c = { type = "CreateWorld", slot = s.slot, replace = s.id }
 									confirm(
 										"Replace " .. s.name .. "? It will be gone for good.",
 										"Replace " .. s.name,
-										{ type = "CreateWorld", slot = s.slot, replace = s.id },
-										again
+										c,
+										again,
+										newWorld(c)
 									)
 								end,
 							},
@@ -199,7 +211,7 @@ function slotsUi.new(gui: ScreenGui, send: (any) -> (), big: boolean): any
 			else
 				table.insert(list, {
 					label = string.format("Slot %d: New world", s.slot),
-					fn = cmd({ type = "CreateWorld", slot = s.slot }),
+					fn = newWorld({ type = "CreateWorld", slot = s.slot }),
 				})
 			end
 		end

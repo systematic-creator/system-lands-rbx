@@ -114,7 +114,11 @@ function gamepad.start(r: router.Router): Pad
 			if action then
 				router.fire(r, action)
 			end
-		elseif input.UserInputType == Enum.UserInputType.Keyboard and not processed then
+		elseif
+			input.UserInputType == Enum.UserInputType.Keyboard
+			and not processed
+			and not UserInputService:GetFocusedTextBox()
+		then
 			pad.keys[key] = true
 			local action = bindings.keyAction(r.mode(), key)
 			if action then

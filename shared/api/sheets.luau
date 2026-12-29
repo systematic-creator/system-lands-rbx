@@ -207,6 +207,7 @@ function sheets.install(st: any, startX: number, startZ: number)
 			wounded = f ~= nil and f.wounded == true,
 			tallies = w.inventories[m.id].tallies,
 			stats = stats.rows(block),
+			usp = c.usp,
 			growth = if sample then proto.growth else {},
 			sample = sample,
 		}

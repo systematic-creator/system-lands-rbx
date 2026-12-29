@@ -114,6 +114,12 @@ function schema.validate(p: any, index: any): (boolean, string?)
 					need(type(k) == "string" and num(v), "bad stat")
 				end
 			end
+			need(c.usp == nil or (num(c.usp) and c.usp >= 0), "bad unspent points")
+			if c.look ~= nil and need(type(c.look) == "table", "bad look") then
+				for k, v in c.look do
+					need(type(k) == "string" and type(v) == "string", "bad look")
+				end
+			end
 			tg(c.tg, id)
 		end
 	end

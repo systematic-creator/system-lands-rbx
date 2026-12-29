@@ -193,9 +193,32 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		return cell * g.width + 8
 	end
 
+	-- Front view of a block figure, drawn back to front.
+	local function drawFigure(blocks: { any }, top: number): number
+		local h = math.min(viewH, 320)
+		local w = math.min(math.floor(width * 0.26), math.floor(h * 0.7))
+		local k = math.min((h - 16) / 6.2, (w - 8) / 2.8)
+		mapBox.Position = UDim2.fromOffset(8, top)
+		mapBox.Size = UDim2.fromOffset(w, h)
+		mapBox.Visible = true
+		local list = table.clone(blocks)
+		table.sort(list, function(a, b)
+			return a.z - a.d / 2 > b.z - b.d / 2
+		end)
+		for i, b in list do
+			local f = keep(make("Frame", mapBox, 22 + i))
+			f.Position = UDim2.fromOffset(w / 2 - (b.x + b.w / 2) * k, h - 8 - (b.y + b.h / 2) * k)
+			f.Size = UDim2.fromOffset(math.ceil(b.w * k), math.ceil(b.h * k))
+			f.BackgroundColor3 = Color3.fromRGB(b.c[1], b.c[2], b.c[3])
+		end
+		return w + 8
+	end
+
 	local lastEntry: any = nil
 	local lastTab = 0
+	local field: any = nil
 	function api.render()
+		field = nil -- destroying a focused field must not submit it
 		for _, o in owned do
 			o:Destroy()
 		end
@@ -227,8 +250,13 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		title.TextColor3 = if message then C.accent else C.text
 
 		local controls = footer()
+		if screen.head then
+			for _, c in screen.head do
+				table.insert(controls, c)
+			end
+		end
 		table.insert(controls, {
-			text = if #n.stack > 1 then "Back" else "Close",
+			text = screen.back or (if #n.stack > 1 then "Back" else "Close"),
 			act = function()
 				nav.pop(n)
 			end,
@@ -263,7 +291,10 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		end
 		viewH = math.max(60, height - top - 8)
 		mapBox.Visible = false
-		local left = if screen.grid then drawMap(screen.grid, top) else 0
+		local left = if screen.grid
+			then drawMap(screen.grid, top)
+			elseif screen.figure then drawFigure(screen.figure, top)
+			else 0
 		local listW = width - 16 - left
 		scroll.Position = UDim2.fromOffset(8 + left, top)
 		scroll.Size = UDim2.fromOffset(listW, viewH)
@@ -271,9 +302,25 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		local y = 0
 		for i, row in screen.rows do
 			local act = row.act
-			local h = widgets.height(row.text, listW, act ~= nil)
+			local step = row.step
+			local inset = if step then 112 else 0
+			local h = widgets.height(row.text, listW - inset, act ~= nil)
 			local o
-			if act then
+			local done = row.input
+			if done then
+				o = keep(make("TextBox", scroll, 22))
+				styled(o)
+				o.BackgroundColor3 = C.row
+				o.ClearTextOnFocus = false
+				o.PlaceholderText = row.text
+				o.FocusLost:Connect(function()
+					if field == o then
+						field = nil
+						done(o.Text)
+					end
+				end)
+				field = o
+			elseif act then
 				o = keep(button(scroll, 22, function()
 					e.focus = i
 					act()
@@ -289,7 +336,20 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 					else WHITE
 			end
 			o.Position = UDim2.fromOffset(0, y)
-			o.Size = UDim2.new(1, -10, 0, h)
+			o.Size = UDim2.new(1, -10 - inset, 0, h)
+			if step then
+				for j, d in { -1, 1 } do
+					local b = keep(button(scroll, 22, function()
+						e.focus = i
+						step(d)
+					end))
+					b.Name = if d < 0 then "Less" else "More"
+					b.Text = if d < 0 then "-" else "+"
+					b.TextSize = 22
+					b.Position = UDim2.new(1, -10 - 48 - (2 - j) * 56, 0, y)
+					b.Size = UDim2.fromOffset(48, h)
+				end
+			end
 			if row.fill then
 				local f = keep(make("Frame", scroll, 23))
 				f.Position = UDim2.fromOffset(4, y + h - 4)
@@ -307,6 +367,20 @@ function widgets.new(gui: ScreenGui, n: nav.Nav, big: boolean, footer: () -> { n
 		if api.pad then
 			reveal()
 		end
+		if field then
+			field:CaptureFocus()
+		end
+	end
+
+	-- D-pad left and right adjust a stepper row. Returns false when the row has none.
+	function api.step(d: number): boolean
+		local e = nav.top(n)
+		local row = e and screen.rows[e.focus]
+		if row and row.step then
+			row.step(d)
+			return true
+		end
+		return false
 	end
 
 	function api.move(d: number)
