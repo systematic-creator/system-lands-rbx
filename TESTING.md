@@ -90,3 +90,23 @@ You start in third person with three party members on a 32 x 32 tile area with a
 5. While paused, place several moves with A, undo one with B, switch members with LB/RB (both together selects all), then resume with D-pad down.
 6. Open Orders with X in top-down or RT in direct control. Choose with D-pad up/down and A.
 7. Check the 4-stud scale from the couch and record FPS and memory.
+
+# S2 saves and items (B016–B022)
+
+The game now opens on a Worlds menu with three slots. Saves use Roblox DataStores, so test in the published private place. In an unpublished Studio session saves are temporary. The game autosaves every 3 minutes. Interrupted saves (10 cases) and cross-world transfers are covered by the automated tests in `tests/roblox/storage_spec.luau` and `tests/shared/inventory_spec.luau`.
+
+## Android phone (touch)
+
+1. Create a world in slot 1. Tap **Pack / Save**, then **Test: add wood + mana-dense wood**. Check that plain wood and mana-dense wood are separate rows.
+2. Tap a row to give one item to the next member. Tap **Save now** and look for "Saved" with a size.
+3. Walk somewhere, then **Pack / Save → Save and quit**.
+4. Create worlds in slots 2 and 3. Check each starts with only the starting kit and 10 tallies.
+5. Reopen slot 1. Position, clock, items and the separate mana-dense stack should be as you left them. Repeat **Save and quit → Continue** several times (20 cycles are also run automatically).
+6. Leave the experience without saving through the menu, rejoin and continue. Recent progress should be there.
+7. Open slot 3 and choose **Delete**. **Cancel** is first. Cancel once, then delete.
+
+## Xbox (controller)
+
+1. Use D-pad up/down, A to choose and B to go back in the Worlds menu.
+2. In a world, press D-pad up to open Pack / Save.
+3. Repeat steps 1–7 above with the controller. Check that the delete confirmation starts on **Cancel**.

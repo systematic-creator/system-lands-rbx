@@ -18,11 +18,13 @@ function banner.new(gui: ScreenGui): (elapsed: number, speed: number) -> ()
 	label.Font = Enum.Font.GothamBold
 	label.TextScaled = true
 	label.Text = ""
+	label.Visible = false
 	label.Parent = gui
 	local limit = Instance.new("UITextSizeConstraint")
 	limit.MaxTextSize = 26
 	limit.Parent = label
 	return function(elapsed: number, speed: number)
+		label.Visible = true
 		local cal = clock.calendar(elapsed)
 		local state = if speed == 0 then "|| PAUSED" else string.format("> %dx", speed)
 		label.Text = string.format("%s  %02d:%02d  %s", clock.label(elapsed), cal.hour, cal.minute, state)

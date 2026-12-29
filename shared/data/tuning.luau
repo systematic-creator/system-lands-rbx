@@ -56,6 +56,33 @@ local tuning: { [string]: number | string | boolean } = {
 	topdown_tiles_min = 9,
 	topdown_tiles_max = 26,
 	topdown_pan_limit = 24,
+
+	-- Inventory and load (spec 3.3, 3.13).
+	carry_base = 30,
+	carry_min = 20,
+	carry_per_str = 2,
+	load_light = 0.75,
+	load_heavy = 1.0,
+	load_max = 1.25,
+	load_heavy_speed = 0.85,
+	load_over_speed = 0.6,
+	stack_default = 20,
+	stack_arrows = 50,
+	pile_stacks = 4,
+	durability_max = 40,
+	trait_value_multiplier = 1.5,
+	trait_world_cap = 200,
+	ledger_tx_keep = 64,
+
+	-- Saves (spec 3.17, 5.3).
+	save_slots = 3,
+	autosave_seconds = 180,
+	event_save_coalesce = 15,
+	backup_every = 3,
+	lock_lease_seconds = 600,
+	lock_renew_seconds = 180,
+	save_target_bytes = 200000,
+	save_inline_limit = 400000,
 }
 
 return table.freeze(tuning)

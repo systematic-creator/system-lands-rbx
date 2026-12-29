@@ -19,6 +19,8 @@ local reticle = require(here.input.reticle)
 local rigs = require(here.render.rigs)
 local hudProto = require(here.ui.hud_proto)
 local timeBanner = require(here.ui.time_banner)
+local slotsUi = require(here.ui.slots)
+local saveIndicator = require(here.ui.save_indicator)
 
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 local gui = Instance.new("ScreenGui")
@@ -64,15 +66,18 @@ local selected = "m1"
 local focusId = "m1"
 local sprint = false
 local hud: any = nil
+local panel: any = slotsUi.new(gui, send, GuiService:IsTenFootInterface())
+local showSave = saveIndicator.new(gui)
 
 local r = router.new(function(): string
-	if hud and hud.menuOpen() then
+	if panel.isOpen() or (hud and hud.menuOpen()) then
 		return "menu"
 	end
 	return if cam.view == "top" then "top" else "direct"
 end)
 hud = hudProto.new(gui, r, GuiService:IsTenFootInterface())
 local pad = gamepad.start(r)
+hud.root.Visible = false
 
 local function refresh()
 	if snap then
@@ -199,8 +204,12 @@ on("confirm", function()
 		actAt(cursor.x, cursor.z, false)
 	end
 end)
-on("cancel", function()
-	if hud.menuOpen() then
+router.on(r, "cancel", function()
+	if panel.isOpen() then
+		panel.back()
+	elseif not snap then
+		return
+	elseif hud.menuOpen() then
 		hud.closeMenu()
 	elseif cam.view == "top" then
 		send({ type = if snap.speed == 0 then "UndoOrder" else "ClearOrders", member = selected })
@@ -236,19 +245,34 @@ end)
 on("resetCam", function()
 	rig.reset(cam)
 end)
-on("menuUp", function()
-	hud.moveFocus(-1)
+on("pack", function()
+	panel.openGoods()
 end)
-on("menuDown", function()
-	hud.moveFocus(1)
+router.on(r, "menuUp", function()
+	if panel.isOpen() then
+		panel.move(-1)
+	else
+		hud.moveFocus(-1)
+	end
 end)
-on("menuConfirm", function()
-	hud.confirm()
+router.on(r, "menuDown", function()
+	if panel.isOpen() then
+		panel.move(1)
+	else
+		hud.moveFocus(1)
+	end
+end)
+router.on(r, "menuConfirm", function()
+	if panel.isOpen() then
+		panel.confirm()
+	else
+		hud.confirm()
+	end
 end)
 
 input = touch.start(gui, {
 	tap = function(pos: Vector2)
-		if not snap or cam.view ~= "top" or hud.menuOpen() then
+		if not snap or cam.view ~= "top" or hud.menuOpen() or panel.isOpen() then
 			return
 		end
 		local ray = workspace.CurrentCamera:ScreenPointToRay(pos.X, pos.Y)
@@ -298,6 +322,27 @@ eventRemote.OnClientEvent:Connect(function(list: any)
 				end
 			end
 			refresh()
+		elseif e.type == "Slots" then
+			snap = nil
+			rigs.apply(views, { speed = 0, members = {} })
+			rigs.setCursor(views, nil, nil)
+			hud.closeMenu()
+			hud.root.Visible = false
+			input.setStickVisible(false)
+			showSave({ state = "hide" })
+			panel.showSlots(e)
+		elseif e.type == "WorldOpened" then
+			panel.close()
+			snap = nil
+			sprint = false
+			rig.reset(cam)
+			cam.view, cam.lastDirect = "third", "third"
+			hud.root.Visible = true
+			input.setStickVisible(true)
+		elseif e.type == "Goods" then
+			panel.setGoods(e)
+		elseif e.type == "SaveState" then
+			showSave(e)
 		elseif e.type == "CommandRejected" or e.type == "OrderSkipped" then
 			hud.notify(tostring(e.reason))
 		end
@@ -317,8 +362,9 @@ RunService:BindToRenderStep("SystemLandsCamera", Enum.RenderPriority.Camera.Valu
 		wasPad = pad.using
 		refresh()
 	end
-	local move: Vector2 = if hud.menuOpen() then Vector2.zero else gamepad.move(pad)
-	if move.Magnitude == 0 and not hud.menuOpen() then
+	local menuOpen = hud.menuOpen() or panel.isOpen()
+	local move: Vector2 = if menuOpen then Vector2.zero else gamepad.move(pad)
+	if move.Magnitude == 0 and not menuOpen then
 		move = input.stick
 	end
 	local wx, wz = blend.toWorld(cam.yaw, move.X, move.Y)
