@@ -12,7 +12,7 @@ local test = {}
 local SIZE = 32
 local STUDS = 4
 
-local function terrain(x: number, z: number): string
+local function baseTerrain(x: number, z: number): string
 	if x < 0 or z < 0 or x >= SIZE or z >= SIZE then
 		return "BLOCKED_OBSTACLE"
 	elseif x == 22 and z >= 6 and z <= 13 then
@@ -45,7 +45,15 @@ local function block(
 	return p
 end
 
-function test.build(): any
+local function terrain(x: number, z: number): string
+	-- The S0 scale marker occupies tile (4, 4).
+	if x == 4 and z == 4 then
+		return "BLOCKED_OBSTACLE"
+	end
+	return baseTerrain(x, z)
+end
+
+function test.area()
 	gridReference.build(workspace)
 	local folder = Instance.new("Folder")
 	folder.Name = "S1TestArea"
@@ -55,20 +63,18 @@ function test.build(): any
 	a.Transparency, b.Transparency = 0.35, 0.35
 	a.CanQuery, b.CanQuery = false, false
 	block(folder, "Wall", 22, 6, 23, 14, 8, Color3.fromRGB(120, 120, 125))
-	-- The S0 scale marker occupies tile (4, 4).
 	folder.Parent = workspace
+end
 
-	local st = play.new(function(x: number, z: number): string
-		if x == 4 and z == 4 then
-			return "BLOCKED_OBSTACLE"
-		end
-		return terrain(x, z)
-	end)
+function test.empty(_seed: number): any
+	return play.new(terrain)
+end
+
+function test.populate(st: any)
 	party.add(st.party, "m1", "Leader", 16.5, 16.5)
 	party.add(st.party, "m2", "Ally 1", 15.5, 18)
 	party.add(st.party, "m3", "Ally 2", 17.5, 18)
 	party.control(st.party, "m1")
-	return st
 end
 
 return test

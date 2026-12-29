@@ -19,6 +19,7 @@ local buildLabel = require(script.Parent.build_label)
 local play = require(Shared.api.play)
 local testS1 = require(script.Parent.test_s1)
 local rigsync = require(script.Parent.rigsync)
+local wiringSaves = require(script.Parent.wiring_saves)
 
 local commandRemote, eventRemote = remotes.create()
 
@@ -27,10 +28,9 @@ local current = session.new({ registry = registry, tuning = tuning }, {
 	buildLabel = buildLabel.stage,
 })
 
-local st = testS1.build()
-current.play = st
+testS1.area()
+local st: any = nil
 local sync = rigsync.new()
-rigsync.update(sync, st)
 
 -- One human plays each world (spec 3.1): the first player to join controls the session.
 local owner: Player? = nil
@@ -59,6 +59,18 @@ local function allow(player: Player): boolean
 	return true
 end
 
+local saves = wiringSaves.new(current.tagIndex, testS1, send, function(nextPlay: any?)
+	st = nextPlay
+	current.play = nextPlay
+	if st then
+		sync.frozen = false
+		rigsync.update(sync, st)
+		send({ play.snapshot(st) })
+	else
+		rigsync.clear(sync)
+	end
+end)
+
 local function sendBuildInfo(player: Player)
 	eventRemote:FireClient(player, { session.buildInfo(current) })
 end
@@ -73,12 +85,17 @@ commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
 	end
 	if command.type == "RequestBuildInfo" then
 		sendBuildInfo(player)
-		if player == owner then
+		if player == owner and st then
 			send({ play.snapshot(st) })
+		elseif player == owner then
+			saves.handle(player, { type = "ListSlots" })
 		end
-	elseif player == owner and command.type ~= "AdvanceSteps" then
+	elseif player == owner and saves.handles(command.type) then
+		saves.handle(player, command)
+	elseif player == owner and st and command.type ~= "AdvanceSteps" then
 		-- Stepping is driven by the server only.
 		local out = session.apply(current, { command })
+		saves.afterCommand(command.type)
 		if command.type ~= "Steer" and command.type ~= "SetOnScreen" then
 			table.insert(out, play.snapshot(st))
 		end
@@ -87,7 +104,7 @@ commandRemote.OnServerEvent:Connect(function(player: Player, command: any)
 end)
 
 local function joined(player: Player)
-	if not owner then
+	if not owner or not st then
 		owner = player
 	end
 	rigsync.attach(sync, player)
@@ -102,8 +119,8 @@ end
 Players.PlayerRemoving:Connect(function(player: Player)
 	windows[player] = nil
 	if player == owner then
+		saves.leave()
 		owner = nil
-		session.apply(current, { { type = "Steer", dx = 0, dz = 0 } })
 	end
 end)
 
@@ -118,6 +135,10 @@ RunService.Heartbeat:Connect(function(dt: number)
 		table.insert(out, play.snapshot(st))
 	end
 	send(out)
+end)
+
+game:BindToClose(function()
+	saves.leave()
 end)
 
 local info = session.buildInfo(current)

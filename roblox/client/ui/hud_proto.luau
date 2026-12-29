@@ -111,6 +111,13 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		buttons[a] = b
 	end
 
+	local pack = button(root, "Pack / Save", 140)
+	pack.AnchorPoint = Vector2.new(1, 1)
+	pack.Position = UDim2.new(1, -8, 1, -120)
+	pack.Activated:Connect(function()
+		router.fire(r, "pack")
+	end)
+
 	local status = text(
 		root,
 		UDim2.new(0.5, 0, 0, if big then 34 else 52),
@@ -247,10 +254,11 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		local viewName = if top then "Top-down" elseif view == "first" then "First person" else "Third person"
 		status.Text = string.format("%s  |  switches: %d", viewName, switches)
 		bar.Visible = not usingPad
+		pack.Visible = not usingPad
 		hint.Visible = usingPad
 		hint.Text = if top
-			then "A move  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  View: switch"
-			else "View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders"
+			then "A move  B undo  X orders  LB/RB member (both: all)  D-pad: down pause, left/right rotate  LT/RT zoom  D-pad up pack  View: switch"
+			else "View: switch  R3: 1st/3rd  LB/RB member  D-pad: down pause, right speed, left sprint  RT orders  D-pad up pack"
 		buttons.pause.Text = if snap.speed == 0 then "Resume" else "Pause"
 		buttons.toggleFirst.Visible = not top
 		buttons.sprint.Visible = not top

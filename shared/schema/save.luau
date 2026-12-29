@@ -1,0 +1,203 @@
+--!strict
+-- Validator for save schema v1 (B017, spec 5.3).
+
+local rng = require("../core/rng")
+local tagstore = require("../core/tagstore")
+local items = require("../data/items")
+
+local schema = {}
+
+schema.VERSION = 1
+schema.COLLECTIONS = {
+	"header",
+	"rng",
+	"player",
+	"characters",
+	"lineages",
+	"households",
+	"groups",
+	"unions",
+	"property",
+	"debts",
+	"inventories",
+	"reservations",
+	"life_events",
+	"pending_life",
+	"cohorts",
+	"regions",
+	"creatures",
+	"party",
+	"quests",
+	"factions",
+	"crimes",
+	"events",
+	"storyteller",
+	"economy",
+	"businesses",
+	"colonies",
+	"migration_recovery",
+}
+schema.STATS = {
+	"STR",
+	"DEX",
+	"CON",
+	"WIS",
+	"INT",
+	"END",
+	"CHA",
+	"VITALITY",
+	"AGILITY",
+	"REFLEX",
+	"WILLPOWER",
+	"PERCEPTION",
+}
+
+local function int(v: any, min: number): boolean
+	return type(v) == "number" and v % 1 == 0 and v >= min
+end
+local function num(v: any): boolean
+	return type(v) == "number" and v == v and math.abs(v) < math.huge
+end
+
+function schema.validWorldId(id: any): boolean
+	return type(id) == "string" and #id == 20 and string.match(id, "^[a-z0-9]+$") ~= nil
+end
+
+-- Returns true, or false and the first problem found.
+function schema.validate(p: any, index: any): (boolean, string?)
+	local err: string? = nil
+	local function need(cond: any, msg: string): boolean
+		if not cond and not err then
+			err = msg
+		end
+		return cond and true or false
+	end
+	local function tg(v: any, where: string)
+		local ok, why = tagstore.validate(index, v)
+		need(ok, where .. ": " .. tostring(why))
+	end
+	if not need(type(p) == "table", "payload is not a table") then
+		return false, err
+	end
+	for _, k in schema.COLLECTIONS do
+		if not need(type(p[k]) == "table", "missing collection " .. k) then
+			return false, err
+		end
+	end
+	need(p.stealth == nil or type(p.stealth) == "table", "bad stealth")
+
+	local h = p.header
+	need(int(h.seed, 1) and h.seed <= 999999, "bad seed")
+	need(num(h.sim_seconds) and h.sim_seconds >= 0, "bad sim_seconds")
+	need(int(h.next_id, 1), "bad next_id")
+	need(
+		type(h.settings) == "table"
+			and type(h.settings.rules) == "table"
+			and type(h.settings.structure) == "table",
+		"bad settings"
+	)
+
+	for _, name in rng.STREAM_NAMES do
+		local s = p.rng[name]
+		need(
+			type(s) == "table" and int(s.state, 0) and s.state < 4294967296 and int(s.calls, 0),
+			"bad rng " .. name
+		)
+	end
+
+	for id, c in p.characters do
+		if need(type(id) == "string" and type(c) == "table", "bad character") then
+			need(type(c.kind) == "string", "character without kind")
+			need(type(c.pos) == "table" and num(c.pos[1]) and num(c.pos[2]), "bad position for " .. id)
+			if c.stats ~= nil and need(type(c.stats) == "table", "bad stats") then
+				for k, v in c.stats do
+					need(type(k) == "string" and num(v), "bad stat")
+				end
+			end
+			tg(c.tg, id)
+		end
+	end
+	for id, c in p.creatures do
+		if need(type(c) == "table", "bad creature") then
+			tg(c.tg, tostring(id))
+		end
+	end
+
+	local held = 0
+	for id, inv in p.inventories do
+		if
+			need(
+				type(inv) == "table"
+					and type(inv.holder) == "string"
+					and int(inv.tallies, 0)
+					and type(inv.items) == "table",
+				"bad inventory " .. tostring(id)
+			)
+		then
+			held += inv.tallies
+			for _, s in inv.items do
+				local d: any = if type(s) == "table" then items[s.def] else nil
+				if need(d, "unknown item in " .. tostring(id)) and d then
+					need(int(s.qty, 1) and s.qty <= d.stack, "bad quantity of " .. s.def)
+					need(s.dur == nil or (num(s.dur) and s.dur >= 0), "bad durability")
+					tg(s.tg, s.def)
+				end
+			end
+		end
+	end
+
+	local e = p.economy
+	if
+		need(
+			type(e.ledger) == "table"
+				and type(e.ledger.created) == "table"
+				and type(e.ledger.removed) == "table"
+				and type(e.tx) == "table",
+			"bad economy"
+		)
+	then
+		local net = 0
+		for _, v in e.ledger.created do
+			if need(int(v, 0), "bad ledger") then
+				net += v
+			end
+		end
+		for _, v in e.ledger.removed do
+			if need(int(v, 0), "bad ledger") then
+				net -= v
+			end
+		end
+		need(net == held, "tallies do not match the ledger")
+	end
+
+	local party = p.party
+	if need(type(party.members) == "table" and #party.members >= 1 and #party.members <= 3, "bad party") then
+		local seen = {}
+		for _, id in party.members do
+			need(p.characters[id] ~= nil and not seen[id], "bad party member")
+			seen[id] = true
+		end
+		need(
+			p.player.controlled_id == nil or seen[p.player.controlled_id],
+			"controlled character not in party"
+		)
+		need(type(party.orders) == "table", "bad party orders")
+	end
+
+	local region = p.regions.valewood
+	if
+		need(
+			type(region) == "table" and type(region.cells) == "table" and type(region.discovery) == "table",
+			"bad region"
+		)
+	then
+		for key, cell in region.cells do
+			if need(type(cell) == "table", "bad cell") then
+				tg(cell.tg, tostring(key))
+			end
+		end
+	end
+	return err == nil, err
+end
+
+return schema

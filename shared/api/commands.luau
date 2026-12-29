@@ -45,6 +45,30 @@ commands.SPECS = {
 	UndoOrder = { member = { kind = "string" } },
 	ClearOrders = { member = { kind = "string" } },
 	SetOnScreen = { member = { kind = "string" }, visible = { kind = "boolean" } },
+	-- S2: saves and items (B022).
+	ListSlots = {},
+	CreateWorld = {
+		slot = { kind = "number", integer = true, min = 1, max = 3 },
+		replace = { kind = "string", optional = true },
+	},
+	OpenWorld = { slot = { kind = "number", integer = true, min = 1, max = 3 } },
+	DeleteWorld = {
+		slot = { kind = "number", integer = true, min = 1, max = 3 },
+		confirm = { kind = "string" },
+	},
+	RestoreWorld = {
+		slot = { kind = "number", integer = true, min = 1, max = 3 },
+		confirm = { kind = "string" },
+	},
+	SaveNow = {},
+	SaveQuit = {},
+	GiveItem = {
+		from = { kind = "string" },
+		to = { kind = "string" },
+		index = { kind = "number", integer = true, min = 1, max = 500 },
+		qty = { kind = "number", integer = true, min = 1, max = 50 },
+	},
+	TestGrant = {},
 } :: { [string]: { [string]: FieldSpec } }
 
 local function isPlain(value: any, depth: number): boolean

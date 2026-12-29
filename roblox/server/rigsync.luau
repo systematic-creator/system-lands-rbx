@@ -70,6 +70,11 @@ function rigsync.update(s: Sync, st: any)
 	end
 end
 
+function rigsync.clear(s: Sync)
+	s.folder:ClearAllChildren()
+	table.clear(s.rigs)
+end
+
 function rigsync.attach(s: Sync, player: Player)
 	player.ReplicationFocus = s.focus
 end
