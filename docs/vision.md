@@ -64,6 +64,14 @@ Decisions 3–9 were made after the first research batches (docs/research/06–1
 | 8 | Quest delivery | **Authored stories are mixed with quests generated from real world events.** |
 | 9 | Region gating | **Regions use soft gates** (danger and terrain), not hard locks. |
 | 10 | NPC lives and recruitment | **Every NPC and character has its own LitRPG status menu and a simulated life**, which can be outlined by the Paths they have taken and completed. **In most cases where it is viable, NPCs can be recruited in varying ways.** Recruitment depends on the NPC's circumstances. For example, a farmer will not leave his wife, house, and steady job to become an adventurer, but if his wife is killed or his situation changes, he may become interested in being recruited. |
+| 11 | Colony raids while away | **The player gets a warning first, then the raid resolves off-screen** if they don't return. |
+| 12 | Lasting injuries | **Lasting injuries always exist, but medicine can heal them.** |
+| 13 | World saves | **Three world save slots per player.** Characters and items never move between worlds. |
+| 14 | Storyteller | **Patterned event pacing with Calm, Standard and Eventful settings.** |
+| 15 | Fast travel | **No fast travel at first; paid carriages come later.** |
+| 16 | Mounted combat | **Mounted combat is included from the start.** It is built after on-foot party combat is solid, so it doesn't block the first playable. |
+| 17 | Tutorial | **Skippable guided opening, with optional auto-pause in the first fights.** |
+| 18 | Jailed leader | **If the leader is jailed, the player can switch to a free companion.** |
 
 ## 6. Relationship to existing canon
 
@@ -89,6 +97,7 @@ These have not been decided by the owner:
 - How party size grows from the first companion toward larger parties and a guild.
 - How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
 - Who controls the pause if a private server has more than one human player.
+- Whether mounted combat ships in the first playable or right after it.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
 - The intermediate stages between a campsite and a kingdom, and how multiple settlements under one kingdom are managed.
 - The order in which banditry, non-combat businesses, and colony management are added after the first loop.
