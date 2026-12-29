@@ -4,6 +4,8 @@
 **Scope:** System Lands (RBX) only.
 **Status:** **This entire report is a proposal pending owner sign-off.** Every new name, rule, and number below is a tunable proposal. Owner decisions in [vision §5](../vision.md#5-decisions--owner-2026-12-28) and the v1 Path canon in [01](01-unified-path-system.md) take precedence.
 
+> **Element names note (2026-12-28).** The owner rejected the invented affinity names originally proposed in this report on 2026-12-28 and asked for plain element names. Those names have been replaced here with Fire, Water, Earth, and Air, mapped by meaning. [Doc 50 — Elemental taxonomy](50-elemental-taxonomy.md) now defines the elements, their tiers, and their interactions, pending owner sign-off of that chart. Where this report differs from doc 50 on elements, follow doc 50.
+
 **Boundary.** The [frontier continent region atlas](31-frontier-continent-region-atlas.md) (31) supplies the later region names. The [lore bible](32-lore-bible-history-timeline.md) (32) covers Concord history. Combat damage formulas (34), material and recipe lists (35), and save schemas (41) belong to their planned reports.
 
 ## 1. Reference comparison — verified facts
@@ -27,10 +29,10 @@ An **affinity** is the kind of magic a character can shape. **Magical Aptitude**
 
 | Proposed affinity | Shape | Uses | Basic skill |
 | --- | --- | --- | --- |
-| **Cinderwake** | Split triangle | Warmth, light, fire | **Warmth Flick**: ranged strike; lights an unlit, unowned or owned campfire |
-| **Merewake** | Two waves | Water, soothing | **Dawn Thread**: a small ranged strike on an enemy, or healing on an ally; choose one target |
-| **Loamwake** | Square with inner bar | Stone, roots, protection | **Root Shield**: temporary shield on self or an adjacent ally |
-| **Galevane** | Three offset strokes | Air, pushing, movement | **Side Gust**: pushes one ordinary enemy or clears one small temporary surface effect |
+| **Fire** | Split triangle | Warmth and fire; separate Light magic comes later (doc 50) | **Warmth Flick**: ranged strike; lights an unlit, unowned or owned campfire |
+| **Water** | Two waves | Water, soothing | **Dawn Thread**: a small ranged strike on an enemy, or healing on an ally; choose one target |
+| **Earth** | Square with inner bar | Stone, roots, protection | **Root Shield**: temporary shield on self or an adjacent ally |
+| **Air** | Three offset strokes | Air, pushing, movement | **Side Gust**: pushes one ordinary enemy or clears one small temporary surface effect |
 
 - Assign the Lost Wanderer's affinity at creation with seeded RNG, equally among the four. It is **exactly one innate Magical Aptitude**. Character creation may offer an optional setting to choose the affinity instead; by default it stays hidden. Innate-trait rerolls affect traits only and do not add or change this aptitude. These choices are separate from the starting 11 stats.
 - **Discovery:** examining a practice stone at the Awakening Clearing gives a hint. The first time the player uses the contextual **Sense** action on a magical clue, or enters a fight, the aptitude appears as a queued notice and grants the matching basic skill. If the tutorial is skipped, the aptitude still reveals itself at the ruined village at the latest ([24](24-onboarding-phone-xbox.md)). Reveal it under Status, and store learned Runes in the Journal ([16](16-great-system-ui-titles-quests.md)).
@@ -70,10 +72,10 @@ A **Rune** records and holds one magical function. It is a knowledge entry, not 
 | --- | --- | --- | --- |
 | **Mark of Keeping** | Universal | None | Protect a container or structure with a small durability bonus |
 | **Mark of Reading** | Universal | None | Make a nearby magical trace visible; does not reveal hidden enemies or undiscovered cells |
-| **Mark of Embers** | Affinity | Cinderwake | Stores a brief light or heat effect |
-| **Mark of Currents** | Affinity | Merewake | Stores a wet patch or a small healing effect |
-| **Mark of Binding** | Affinity | Loamwake | Stores a slowing patch or a protective effect |
-| **Mark of Passage** | Affinity | Galevane | Stores a short push; does not teleport |
+| **Mark of Embers** | Affinity | Fire | Stores a brief light or heat effect |
+| **Mark of Currents** | Affinity | Water | Stores a wet patch or a small healing effect |
+| **Mark of Binding** | Affinity | Earth | Stores a slowing patch or a protective effect |
+| **Mark of Passage** | Affinity | Air | Stores a short push; does not teleport |
 
 Propose two modifier Runes, both universal: **Narrowing**, which reduces an area by one tile where possible and shortens cooldown by **1 second**, and **Lingering**, which adds **2 seconds** to a timed effect and raises the cost by **3 Mana**. Each equipped magical skill holds **one** modifier, changed only outside combat. Lingering has no effect on instant strikes and cannot be attached to them. Narrowing applies only to area skills with a radius of at least 2 tiles.
 
@@ -87,7 +89,7 @@ Propose two modifier Runes, both universal: **Narrowing**, which reduces an area
 
 The fourth land Rune requires the player to remove an existing one or confirm replacement of the oldest; show which one will disappear. Land Runes never change underlying terrain, `is_walkable`, ownership, or map boundaries. Writing on another person's property is an offense under [13](13-banditry-crime-notoriety.md); notoriety grows only if word spreads. Erasing a Rune outside combat returns no materials. Item Runes activate only when their effect is useful and have a **5-second** cooldown.
 
-**Surface reactions.** Cinderwake on a wet patch creates steam for **3 seconds**, blocking line of sight through that tile. Galevane on steam clears it. Only these two reactions are active in the first loop. Rain wets outdoor tiles naturally under [29](29-seasons-weather-day-night.md); magic does not change regional weather. No effect spreads through an unlimited number of tiles.
+**Surface reactions.** Fire on a wet patch creates steam for **3 seconds**, blocking line of sight through that tile. Air on steam clears it. This report originally proposed these two reactions for the first loop; doc 50 §6 now defers all surface reactions until after the first loop. Rain wets outdoor tiles naturally under [29](29-seasons-weather-day-night.md); magic does not change regional weather. No effect spreads through an unlimited number of tiles.
 
 ## 5. Rituals (Q4) — proposal
 
@@ -116,7 +118,7 @@ All participants gain **3 Fatigue**. Helpers share the Mana cost equally with th
 | **Path of the Runewright** (new Profession Path) | Unlocks through the combined activity of gathering stone and inscribing a Rune. Uses **Inscription**, a new proficiency approved by owner decision 38, and existing Construction proficiencies. Teaches inscriptions for items and structures | Basic Profession Path in a shared slot; action steps |
 | **Path of the Circle Tender** (new Profession Path) | Unlocks after preparing and completing Rituals with physical materials. Teaches additional Rituals | Deferred; Basic Profession Path |
 | **Runecaster** (new Basic Class Path) | Offered to a revealed Magical Aptitude after the existing Class Path offer condition is met. Uses the character's own affinity | Class Path, **5 Tiers**; **Insight only** |
-| **Merewake Mender** (example Advanced Class Path) | Requires Merewake and completion of Runecaster | Advanced Class Path, **5 Tiers**; Insight only |
+| **Water Mender** (example Advanced Class Path) | Requires Water and completion of Runecaster | Advanced Class Path, **5 Tiers**; Insight only |
 | **Keeper of the Still Line** (example rare Elite Class Path) | Follows an advanced magical Class Path; requires a matching aptitude | Rare Elite Class Path, **5 Tiers**; Insight only |
 | **Path of the Master Runewright** (example standard Elite Path) | Follows advanced Runewright work | Standard Elite, **3 Tiers** |
 
