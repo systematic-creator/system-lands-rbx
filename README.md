@@ -35,6 +35,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/15-companions-recruitment-relationships.md](docs/research/15-companions-recruitment-relationships.md) | Companion recruitment, personalities and traits, relationships, departure, injuries, and defeat options (**proposal**). |
 | [docs/research/16-great-system-ui-titles-quests.md](docs/research/16-great-system-ui-titles-quests.md) | Great System status windows, prioritized notifications, titles and achievements, and authored and template-based quests (**proposal**). |
 | [docs/research/17-exploration-ruins-dungeons-discoveries.md](docs/research/17-exploration-ruins-dungeons-discoveries.md) | Exploration of ruins and dungeons, fog of war, hidden discoveries, persistent cleared sites, and map controls (**proposal**). |
+| [docs/research/18-light-survival-camping-wounds.md](docs/research/18-light-survival-camping-wounds.md) | Light survival with food and cooking, fatigue, travelling camps, wounds and treatment, and phone and Xbox controls (**proposal**). |
+| [docs/research/19-colony-campsite-to-kingdom.md](docs/research/19-colony-campsite-to-kingdom.md) | Settlement growth from campsite to kingdom, residents, governors and vassals, defense, and colony management (**proposal**). |
+| [docs/research/20-party-tactical-combat.md](docs/research/20-party-tactical-combat.md) | Real-time party combat with tactical pause, switching between views, companion tactics, and enemy telegraphs (**proposal**). |
 
 ## Background
 
