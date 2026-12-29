@@ -25,6 +25,7 @@ contracts.EVENTS = {
 	"quest.completed",
 	"world.gathered",
 	"world.visited",
+	"guidance.soreleg", -- the first fight's wound, in place of a serious one
 	-- Sent by M2 so quests can count them.
 	"survival.ate",
 	"survival.treated",

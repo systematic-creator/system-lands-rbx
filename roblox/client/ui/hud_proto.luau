@@ -6,6 +6,7 @@ local router = require(script.Parent.Parent.input.router)
 local partybar = require(script.Parent.partybar)
 local orderstrip = require(script.Parent.orderstrip)
 local stealth = require(script.Parent.stealth)
+local guide = require(script.Parent.guide)
 
 local hud = {}
 
@@ -382,10 +383,11 @@ function hud.new(gui: ScreenGui, r: router.Router, big: boolean): any
 		if aim then
 			goal.Text = if story.dir then string.format("%s (%s, %d)", aim, story.dir, story.dist) else aim
 		end
-		local lesson = story and story.tip
+		local lesson = guide.tip(story, usingPad)
 		tip.Visible = lesson ~= nil
 		if lesson then
-			tip.Text = (if usingPad then story.pad else story.touch) or lesson
+			tip.Text = lesson
+			tip.Size = UDim2.fromOffset(300, if story.offer then 84 else 56)
 		end
 		hint.Visible = usingPad
 		hint.Text = if fight and not top

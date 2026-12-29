@@ -74,6 +74,7 @@ The campfire at the first camp calls these with the acting member's ID. Return `
 | `quest.completed` | `target` is the quest ID. `title` is set for `quest.vw.home_again` and `quest.vw.shelves` |
 | `party.joined` | `target` joined. `temp` is true for Gareth's first stretch |
 | `party.leadership` | Once per world. `player.leadership_granted` is saved |
+| `guidance.soreleg` | `who` fell in the first fight. M2 injuries should give a Sore leg instead of a serious wound |
 | `world.visited` | First entry to a named location (`target`) |
 | `world.gathered` | `amount` of item `target` gathered in cell `group`. M2 gathering must emit this so the Old Grove quest counts |
 
@@ -114,3 +115,5 @@ M2 should emit `survival.ate`, `survival.treated`, `survival.rested` and `craft.
 - An ambush spotted early stays until the party settles it, warns Esi, or one day passes. An unspotted one ends when the party is 32 tiles away.
 - The captor is paid off at a sign south of the camp. A surrendered captor flees.
 - Tamed hound warnings wait for taming.
+
+- Guidance is offered in the prompt strip rather than a setup screen. The auto-pause choice is saved per world in `player.flags.autopause` until player preferences exist.

@@ -98,6 +98,7 @@ commands.SPECS = {
 		value = { kind = "string", optional = true },
 		slot = { kind = "number", integer = true, min = 1, max = 6, optional = true },
 	},
+	Guide = { op = { kind = "string" } },
 	Quest = { op = { kind = "string" }, id = { kind = "string" } },
 	RequestSheet = { kind = { kind = "string" }, id = { kind = "string", optional = true } },
 	Talk = { id = { kind = "string" }, choice = { kind = "number", integer = true, min = 0, max = 8 } },

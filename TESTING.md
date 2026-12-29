@@ -316,3 +316,19 @@ Start a new world. Random road ambushes arrive in M4; until then use the test en
 
 1. Repeat the steps above. The first prompt names RT + X. A examines signs and chooses.
 2. D-pad down pauses during the ambush warning.
+
+# M3 guidance and Field Guide (B074)
+
+## Android phone (touch)
+
+1. Start a new world. A tip above the goal explains moving and offers skipping. Tips never pause or move the camera.
+2. Walk and take the bundle. The next tip follows. Anything you already did is skipped.
+3. Start a fight. A fighting tip and an auto-pause offer appear. Answer in **Orders**: accept, not now, or never ask. The offer comes only in the first two fights.
+4. After the first fight, a downed companion has only a sore leg.
+5. **Menu → Skip guidance** hides tips and the goal line. Quests carry on. **Menu → Field Guide** lists every lesson, marks learned ones and turns guidance and auto-pause on or off.
+6. Save and reload. These choices remain.
+
+## Xbox (controller)
+
+1. Repeat the steps. Tips name controller buttons. RT opens Orders to skip; hold D-pad up for the game menu.
+2. To answer the auto-pause offer in a fight, press D-pad down and then X.

@@ -257,4 +257,23 @@ t.test("companion behavior screen", function()
 	end
 end)
 
+t.test("field guide", function()
+	local guide = require("../../roblox/client/ui/guide")
+	local c = ctx()
+	c.sheets.guide =
+		{ live = true, on = true, auto = false, entries = { { title = "A", text = "B", learned = true } } }
+	local rows = {}
+	guide.rows(rows, c)
+	press(rows, "Guidance: On")
+	press(rows, "starts: Off")
+	t.eq(c.sent[1].op, "skip")
+	t.eq(c.sent[2].op, "accept")
+	t.eq(rows[3].text, "A (learned)")
+	t.eq(#guide.orders({ offer = "autopause" }), 3)
+	t.eq(guide.orders({ guide = true, tip = "x" })[1].arg, "skip")
+	t.eq(#guide.orders(nil), 0)
+	t.eq(guide.tip({ tip = "x", pad = "y" }, true), "y")
+	t.ok(string.find(guide.tip({ offer = "autopause" }, false) :: string, "Orders", 1, true))
+end)
+
 t.finish("ui_spec")
