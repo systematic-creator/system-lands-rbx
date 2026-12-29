@@ -149,7 +149,7 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 | `form.observe` | Studying what is around you | Observe actions; Trailwise steps |
 | `form.trap` | Setting and handling traps | Placed-trap handling |
 | `form.control` | Stops or moves an opponent | AI does not repeat control on a target already stopped |
-| `form.ward` | Protective magic | Overlap check for protective magic |
+| `form.ward` | Protective magic | Overlap check for protective magic; Earth wards reduce Fire damage (D52) |
 | `form.party` | Working with companions | Warden Class scoring |
 | `form.solo` | Acting alone | Lone bonuses; Paths filter |
 | `form.build` | Construction work | Warden Class scoring; building-speed bonuses |
@@ -173,7 +173,7 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 | --- | --- | --- | --- | --- |
 | `elem.fire` | Base | — | Warmth, flame, and burning | Gates Fire magic such as Warmth Flick; harms as Heat; makes Steam from Wet (D52) |
 | `elem.water` | Base | — | Flowing water, wetting, and soothing | Gates Water magic such as Dawn Thread; harms as Flow; wets tiles; puts out Burning (D52) |
-| `elem.earth` | Base | — | Soil and stone used for barriers and binding | Gates Earth magic such as Root Shield; harmful effects deal Flow |
+| `elem.earth` | Base | — | Soil and stone used for barriers and binding | Gates Earth magic such as Root Shield; harmful effects deal Flow; active Earth protection reduces Fire damage to the protected target (D52) |
 | `elem.air` | Base | — | Wind, breaths of air, and clearing effects | Gates Air magic such as Side Gust; harms as Flow; clears steam (D52) |
 | `elem.kinetic` *(later)* | Base | — | Direct force and movement | Later: gates Kinetic magic and its interaction rules (50) |
 | `elem.ice` *(later)* | Advanced | Water, Air | Cold that freezes water and slows targets | Later: gates Ice magic and its interaction rules (50) |
@@ -533,7 +533,7 @@ ID format is `<family>.<name>`: one dot, lowercase ASCII letters, digits and sin
 
 ### Notes on particular families
 
-- **Element.** The 19 owner-approved elements are those of [50 — Elemental taxonomy](50-elemental-taxonomy.md) (D49). The four invented affinity names in the earlier draft were removed before release and have no aliases or tombstones. Harmful Fire effects deal Heat and all other harmful elements deal Flow ([34](34-stats-combat-formulas-balance.md)). Only Fire, Water, Earth and Air are active in the first loop (D50). The first loop has four interactions (D52): Fire on `cond.wet` makes `cond.steam`; Air clears `cond.steam`; Water removes `cond.burning`; and Water deals +20% damage to a target on `cond.burning`, while Fire deals 20% less to a target on `cond.wet`. All other strengths, weaknesses and surface reactions, and all specializations and learned elements, come later. The chart is separate interaction data keyed by element IDs, with no tag per resistance pair. Ordinary materials and physical attacks carry no element, and `trait.mana_dense` stays neutral.
+- **Element.** The 19 owner-approved elements are those of [50 — Elemental taxonomy](50-elemental-taxonomy.md) (D49). The four invented affinity names in the earlier draft were removed before release and have no aliases or tombstones. Harmful Fire effects deal Heat and all other harmful elements deal Flow ([34](34-stats-combat-formulas-balance.md)). Only Fire, Water, Earth and Air are active in the first loop (D50). The first loop has four interactions (D52): Fire on `cond.wet` makes `cond.steam`; Air clears `cond.steam`; Water removes `cond.burning`; and Fire deals 20% less to a target on `cond.wet` or to a target protected by an active `elem.earth` + `role.defense` effect, such as Root Shield, while that protection lasts. These Fire reductions do not stack beyond −20% in total in the first loop. Read the protection tags from the active effect, not from the character's affinity. All other strengths, weaknesses and surface reactions, and all specializations and learned elements, come later. The chart is separate interaction data keyed by element IDs, with no tag per resistance pair. Ordinary materials and physical attacks carry no element, and `trait.mana_dense` stays neutral.
 - **Age of trees.** `age.young` is the broad first stage and covers most ordinary woodland. The registry keeps to the owner's three stages.
 - **Materials on finished goods.** The Material tag on gear names its main material and, except for leather gear in the first loop, its repair material. Basic recipe inputs accept only raw materials (`use.raw`), so an axe never counts as stone.
 - **Diet.** Deer and sheep eat `mat.produce` without `use.meal`. Hounds eat `mat.meat` without `use.meal`.
@@ -627,7 +627,7 @@ A prerequisite over tags has the form `{ from, match, need, at }`, where `from` 
 
 - **Spawning.** A generated object or creature may appear where its `spawn_biomes` list includes the cell's biome. Once placed, it carries that cell's biome. Habitat tables still set the numbers in the first loop. Instance traits roll from a table keyed by biome, using an independent seeded stream.
 - **AI preferences.** Diets, prey choice, and skill choice by role are queries. They advise the existing priority order and do not override it.
-- **Damage and resistance.** The first loop uses only the four interactions in D52 and [spec §3.11](../design/first-loop-spec.md#311-magic). Later element interactions follow 50 §3. Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
+- **Damage and resistance.** The first loop uses only the four interactions in D52 and [spec §3.11](../design/first-loop-spec.md#311-magic). Its only damage changes are the two Fire resistances, which do not stack beyond −20% in total. Later element interactions follow 50 §3. Later gear and creatures may adjust damage through a query over `elem.*` and `dmg.*`, inside R34's limits. D44 still decides whether a directly controlled strike hits.
 - **Filters.** Lists offer chips for the families relevant to that screen. Chips in one family combine as `any`; different families combine as `all`. Filters show display names with an icon or word, never color alone. They work by controller without typing. Filters, sorting, search and result counts use only tags the player knows.
 
 ### 4.5 Gradual discovery
@@ -1007,6 +1007,8 @@ A cargo loss caused by theft also matches `errand.threat`. The tag is derived fr
 | `event.vw.toll` | `errand: threat, parley`; `role: social, combat` |
 
 ### 8.12 Status effects
+`status.shielded` marks active Earth protection such as Root Shield; while active, it reduces Fire damage (D52).
+
 The three `status.surface_*` rows are temporary surface effects on one tile. Their tags belong only to that surface and are not added to the character standing on it.
 
 | Status | Tags |

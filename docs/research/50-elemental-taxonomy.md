@@ -70,7 +70,7 @@ Light and Darkness carry no moral meaning. Mind cannot control NPCs or change re
 
 ### Strengths and weaknesses
 
-Owner-approved damage effects (decision 49): a **strong** attack deals **+20%** damage; an attack against a **resistant** target uses a **20%** defensive bonus; everything else is neutral. The full chart applies after the first loop; decision 52 enables only the small pair in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). These fit [34 §3](34-stats-combat-formulas-balance.md): a weakness increases damage by at most 20%, and a target cannot have both a weakness and a defensive bonus against the same attack. No element is completely immune. A connected direct-control strike always hits (decision 44); elements change only the resulting damage or effect.
+Owner-approved damage effects (decision 49): a **strong** attack deals **+20%** damage; an attack against a **resistant** target uses a **20%** defensive bonus; everything else is neutral. The full chart applies after the first loop; decision 52 enables only the two Fire resistances in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). These fit [34 §3](34-stats-combat-formulas-balance.md): a weakness increases damage by at most 20%, and a target cannot have both a weakness and a defensive bonus against the same attack. No element is completely immune. A connected direct-control strike always hits (decision 44); elements change only the resulting damage or effect.
 
 | Attacking element | Strong against | Resisted by defenders with |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ Party members may create an advanced effect together through the surface table b
 | Nature | Wet | Deferred: A brief barrier; no permanent terrain change |
 | Light | Darkness area effect | Deferred: Removes the magical Darkness effect |
 
-Limit each tile to one surface effect. Apply only one reaction per cast, and never chain reactions automatically. A reaction replaces the existing surface. Keep 33 §8's limit of **12** active surface or land effects in the active area. Later, rain may create Wet on outdoor tiles and remove Burning; night or fog may allow Darkness magic to provide concealment, without changing the existing detection rules more than the strongest existing modifier. Magic never changes regional weather. By decision 52, the first loop uses only the three Fire, Air and Water surface reactions marked above, plus one small damage pair; see the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). All other rows and all weather reactions are deferred.
+Limit each tile to one surface effect. Apply only one reaction per cast, and never chain reactions automatically. A reaction replaces the existing surface. Keep 33 §8's limit of **12** active surface or land effects in the active area. Later, rain may create Wet on outdoor tiles and remove Burning; night or fog may allow Darkness magic to provide concealment, without changing the existing detection rules more than the strongest existing modifier. Magic never changes regional weather. By decision 52, the first loop uses only the three Fire, Air and Water surface reactions marked above, plus the two Fire resistances, which do not stack beyond −20% in total; see the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic). All other rows and all weather reactions are deferred.
 
 ## 4. Magical Aptitude — owner-approved
 
@@ -191,7 +191,7 @@ Before release, replace the old IDs everywhere in content, including `affinity.*
 | Air | Yes | Side Gust pushes an enemy or interrupts a normal wind-up |
 | All other 15 | Deferred | None required |
 
-Preserve the existing costs and basic effects of these four skills. By decision 52, the first loop adds four interactions, defined exactly in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic): Fire makes Steam on Wet for 3 seconds; Air clears Steam; Water douses Burning; and Water does +20% damage to a target on Burning ground while Fire does 20% less to a target on Wet ground. Defer every other weakness, resistance and surface reaction, and align 33 §4 with this list.
+Preserve the existing costs and basic effects of these four skills. By decision 52, the first loop adds four interactions, defined exactly in the [first-loop spec §3.11](../design/first-loop-spec.md#311-magic): Fire makes Steam on Wet for 3 seconds; Air clears Steam; Water douses Burning; and Fire does 20% less damage to a target on Wet ground or to a target protected by an Earth shield (Root Shield or another Earth protection effect) while that shield lasts, because Earth smothers Fire. In the first loop, these reductions do not stack beyond −20% in total. Defer every other weakness, resistance and surface reaction, and align 33 §4 with this list.
 
 Every allowed starting aptitude can complete Valewood's required routes, use universal Runes, inscribe universal items, and help with Camp Ward and Settling Circle. Companions and ordinary weapons remain available regardless of element. A Fire player has the most direct damage option; Water can heal; Earth defends; Air controls movement. This keeps the starting choices distinct without making any of them necessary.
 
