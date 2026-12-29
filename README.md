@@ -38,6 +38,9 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/18-light-survival-camping-wounds.md](docs/research/18-light-survival-camping-wounds.md) | Light survival with food and cooking, fatigue, travelling camps, wounds and treatment, and phone and Xbox controls (**proposal**). |
 | [docs/research/19-colony-campsite-to-kingdom.md](docs/research/19-colony-campsite-to-kingdom.md) | Settlement growth from campsite to kingdom, residents, governors and vassals, defense, and colony management (**proposal**). |
 | [docs/research/20-party-tactical-combat.md](docs/research/20-party-tactical-combat.md) | Real-time party combat with tactical pause, switching between views, companion tactics, and enemy telegraphs (**proposal**). |
+| [docs/research/21-world-persistence-datastores.md](docs/research/21-world-persistence-datastores.md) | World saves in Roblox DataStores, ownership and private-server access, size budgets, session locking, backups, and migrations (**proposal**). |
+| [docs/research/22-factions-diplomacy-territory.md](docs/research/22-factions-diplomacy-territory.md) | Factions, territory control, reputation, diplomacy, war and peace, and faction map controls (**proposal**). |
+| [docs/research/23-living-world-storyteller-events.md](docs/research/23-living-world-storyteller-events.md) | Travelling caravans and other groups, off-screen faction activity, world events, storyteller pacing, and spreading news (**proposal**). |
 
 ## Background
 
