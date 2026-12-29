@@ -50,10 +50,19 @@ These play styles correspond to the existing perspectives of Direct Control, Par
 
 ## 5. Decisions — Owner (2026-12-28)
 
+Decisions 3–9 were made after the first research batches (docs/research/06–17).
+
 | # | Topic | Decision |
 | --- | --- | --- |
 | 1 | Session mode | **The whole game is solo / private-server only at first.** This allows top-down planning to truly pause the game. |
 | 2 | First loop | **The first loop to build is adventuring with a small party.** |
+| 3 | Starting party | **The player starts solo and recruits a first companion early**, then grows the party. |
+| 4 | Companion defeat | **Defeat is recoverable** by default. Permadeath may come later as an optional world setting. |
+| 5 | Top-down pause | **Switching to top-down view does not pause on its own**; the game pauses only when the player presses pause. |
+| 6 | Titles | **All titles grant small bonuses.** Keep them small and situational (for example, a bonus against one creature type) so players don't grind titles for raw power. |
+| 7 | Offline businesses | **Businesses stop while the player is offline.** There is no offline progress. |
+| 8 | Quest delivery | **Authored stories are mixed with quests generated from real world events.** |
+| 9 | Region gating | **Regions use soft gates** (danger and terrain), not hard locks. |
 
 ## 6. Relationship to existing canon
 
@@ -75,7 +84,7 @@ These play styles correspond to the existing perspectives of Direct Control, Par
 
 These have not been decided by the owner:
 
-- The initial size of the small party, and how party size grows toward larger parties and a guild.
+- How party size grows from the first companion toward larger parties and a guild.
 - How far automatic troop actions go, and what happens when a planned set of orders ends or the situation changes.
 - Who controls the pause if a private server has more than one human player.
 - How crime witnesses and rumors spread, and how notoriety, factions, and consequences are represented.
