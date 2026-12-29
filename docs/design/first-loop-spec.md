@@ -12,7 +12,7 @@ A short summary for reading on a phone. This spec was signed off on 2026-12-29.
 **The systems.**
 - **World and saves:** play solo, choose presets and rules before creating a world, and keep up to 3 separate worlds. [World setup](#31-session-mode-and-world-setup), [time and weather](#32-time-seasons-and-weather), [exploration](#33-world-movement-and-discovery), [saves](#317-saves).
 - **Growth:** practice actions to grow Paths; there is no generic character level. There are 12 core stats, including Perception, which decides how well you and others notice things. [Character](#34-character-stats-proficiencies-and-skills), [Paths](#35-paths-and-classes), [quests](#36-titles-notices-and-quests).
-- **Party and combat:** up to 3 people and 1 creature. Fight in first or third person, or command from above and pause to plan. [Party and cameras](#38-party-cameras-and-commands), [combat](#310-on-foot-combat), [creatures](#316-creatures).
+- **Party and combat:** up to 3 people and 1 creature. Fight in first or third person, or command from above and pause to plan. Companions you aren't controlling follow a behavior preset and up to two rules, and can keep a work list and schedule at settlements. [Party and cameras](#38-party-cameras-and-commands), [companion autonomy](#323-companion-autonomy), [combat](#310-on-foot-combat), [creatures](#316-creatures).
 - **Stealth:** watch enemy vision cones from above and keep their notice meter low. Pause to plan an ambush, watch for Barkcutter ambushes on the road, and knock hostile people out instead of fighting, and carry a knocked-out person away. Quiet movement grows a new Stealth proficiency and the first two tiers of a stealth Profession Path. [Stealth](#322-stealth-ambushes-and-knockouts).
 - **Magic:** you are born with one element. This loop has Fire, Water, Earth and Air, with four simple interactions, plus Runes and Rituals. [Magic](#311-magic).
 - **Survival and trade:** manage hunger, fatigue and injuries; gather, craft, and trade with tallies or barter. [Survival](#312-survival-camp-and-injuries), [crafting](#313-gathering-crafting-and-building), [economy](#314-economy).
@@ -31,7 +31,7 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–64 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–65 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
 - **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
@@ -299,7 +299,7 @@ Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of on
 - Top-down: perspective view showing 16 tiles across by default, 9–26 with zoom; rotation in 90° steps with reset. Panning is limited to 24 tiles from the nearest party member (new).
 - Tactical pause works in every view. Orders given while paused show as dashed previews and start on resume. Queue up to 4 orders per member (new). Returning to direct control resumes time; the controlled member's unstarted orders are kept for later.
 - Orders: Move, Attack, Follow, Hold, Interact, Revive, Skill, Retreat, and the stealth orders Sneak, Distract, Knock out and Ambush (§3.22).
-- Stances: Balanced (default), Guard, Keep distance, Hold, Passive. Travel roles: Follow, Forage (gathers known unowned `origin.nature` nodes within 6 tiles, skipping `age.ancient`, nodes that need a tool the member lacks, and the mana-dense unit of a tree), Guard.
+- Stances: Balanced (default), Guard, Keep distance, Hold, Passive. Since D65 the behavior presets in §3.23 replace stances; old saves map onto them. Travel roles: Follow, Forage (gathers known unowned `origin.nature` nodes within 6 tiles, skipping `age.ancient`, nodes that need a tool the member lacks, and the mana-dense unit of a tree), Guard.
 - When a plan ends, the member returns to its stance or role. An invalid order is skipped with a portrait notice. A member under attack defends itself and resumes its plan afterward.
 - Chase leash is 8 tiles from the leader or held point (new). Companions never attack neutrals, commit crimes or spend the last medicine on a minor wound by themselves.
 - Companion AI priority follows R20 §5: escape area attacks, revive, protect, current order, choose target, attack, return.
@@ -606,6 +606,8 @@ On Xbox, holding D-pad up for about 0.5 seconds opens the game menu, because Rob
 
 Menus: A confirm, B back, bumpers change the innermost tabs, LT/RT change character. Touch targets ≥ 48dp with 8dp spacing. Handovers need adjacency; Walk over closes the distance and then asks to confirm. Destructive confirmations focus Cancel. Phone layout is landscape. Keyboard and mouse get only a basic developer mapping.
 
+**Companion setup (D65).** Opened from Orders → Companion behavior, or from the game menu. It is a list screen with no dragging and no new button binding: tap on phone, or D-pad and A on Xbox, with B to go back. One row switches member. The field page lists the five presets and two rule slots; choosing a slot opens the list of rules. The settlement page shows one row per job, and each press cycles its priority through 1, 2, 3, 4 and Off. The schedule is shown in six 4-hour blocks, and each press cycles Work, Free and Sleep. Ready-made schedules fill the day in one press. Every value is written as text, never shown by color alone.
+
 **Data:** UI state is client-only except bindings in preferences. **Depends on:** each system it shows.
 
 ### 3.19 Accessibility
@@ -815,6 +817,35 @@ While paused in direct control, X opens Orders. Each character keeps their own s
 - **Per-observer values (D61)** are cheap: each observer's Perception factor is computed once and recomputed only when its PERCEPTION, Observation or creature definition changes, and each sneaking target's concealment is cached the same way. Each pair then costs one multiply for range, the same as a fixed range. The §3.1 population and creature caps stay as they are.
 
 **Data:** active meters, pending calls, ambush plans, knockout timers, who carries whom, encounter memory, ambush cooldown, paid practice (§5.3). **UI:** exposure label, meters, cones, ambush planner, Pick up and Set down, carrying label. **Depends on:** world, time, party, combat, crime.
+
+### 3.23 Companion autonomy
+*Sources: D65, D5, D46; R20 §5.*
+
+A party member the player is not directly controlling acts on its own. This includes every member in top-down view. Direct orders and ambush plans always come first. The limits in §3.8 still hold: companions never attack neutrals or commit crimes by themselves. Values below are new defaults to check in testing.
+
+**Field presets.** Each member has one. Presets act only on enemies already in the fight.
+
+| Preset | Behavior |
+| --- | --- |
+| Aggressive (default) | Fights the nearest enemy within 12 tiles of the leader. Revives a downed ally only when no enemy is within 3 tiles of it |
+| Defensive | Stays within 4 tiles of the leader, goes for whoever targets the leader, and blocks incoming strikes |
+| Support | Revives first, heals any ally under 50% Health, then fights within 6 tiles |
+| Cautious | Keeps distance, fights within 6 tiles, and falls back below 40% Health |
+| Stealthy | Sneaks whenever an unaware hostile is within 16 tiles outside combat. In a fight, attacks only enemies within 8 tiles that are busy with someone else or that hit it |
+
+**Priority rules.** Up to 2 per member, checked in order before the preset and after reviving. A rule that cannot act is skipped.
+- Heal any ally under 40% Health. Heal self under 30% Health.
+- Attack the leader's target. Attack the weakest enemy. Attack whoever is attacking an ally.
+- Fall back when under 25% Health.
+
+Healing uses one bandage carried by the healer and restores 25% of maximum Health, at most once every 8 s per healer. Survival (M2) may replace this effect. A companion never uses the party's last bandage on someone above 25% Health.
+
+**Settlement work.** Applies to an uncontrolled member inside a settlement (`place.settlement`) outside combat, once the player turns it on for that member. It covers existing settlements only and adds no colony (D11, D26).
+- Jobs: Gather, Craft, Cook, Guard, Train, Rest. Each is ranked 1 (first) to 4, or Off. The member takes the best-ranked job that has work available; ties go in the order listed.
+- Schedule: 24 hourly slots of Work, Free or Sleep over the 20-minute day. The default is Work 08–17, Free 06–08 and 17–22, Sleep 22–06. Guard duty may run in any Work slot.
+- Work uses the same gathering, crafting, cooking, rest and NPC schedule systems as the rest of the game. Until those are connected, the setup is saved and the screen says the work is not active yet.
+
+**Data:** preset, rules, work ranks, schedule and whether settlement work is on, per member. **UI:** Companion behavior screen (§3.18). **Depends on:** party, combat; for settlement work also NPC lives, survival and crafting.
 
 ## 4. Content
 
@@ -1187,12 +1218,14 @@ households, groups, unions, property, debts
 inventories: { [id] = { holder, tallies, items[] } }   // items: def, qty, owner, dur, fresh, rune, stolen, tg?
 reservations, life_events, pending_life, cohorts
 regions.valewood: { discovery, cells{ [key] = deltas }, weather, habitats }
-creatures{ [id] = { species, pos, hp, bond, order, inv, rider, tg? } }, party{ members, reserve, slot_creature, orders }
+creatures{ [id] = { species, pos, hp, bond, order, inv, rider, tg? } }, party{ members, reserve, slot_creature, orders, auto? }
 quests, factions, crimes, events, storyteller, economy{ ledger, tx }   // events keep cause
 stealth{ watchers[]{obs, tgt, meter, st, last, t}, calls[], plan?, sneak[], ko{ [id]={t, imm} },
          carry{ [carrier]=carried }, met[], spared[], paid[], ambush{cooldown, known} }   // omitted when empty
 businesses={}, colonies={}, migration_recovery={}
 ```
+`party.auto` (D65) is `{ [id] = { preset, rules[] (at most 2), work?{ [job] = 1–4 }, day? (24 letters W, F, S), on? } }`. A missing entry means Aggressive with no rules and settlement work off. An old `party.stances` entry maps Guard and Hold to Defensive, Keep distance and Passive to Cautious, and Balanced to Aggressive.
+
 Player age uses a stored accumulated age plus the day counting resumed. `stats` holds the 12 core stats (D62). A record with no PERCEPTION entry loads it at 5, the starting value, so saves written before D62 still load. Committed claims are saved; other reservations are rebuilt. Tombstones mark removed generated things.
 
 `tg` is an optional sorted list of at most 2 instance tag IDs, omitted when empty (R45 §5). The schema also allows it on cell deltas, though this loop writes it only on item stacks. `affinity` holds one of the IDs in §3.11. Type, derived and seed-generated tags are never written. The load step applies registry aliases before validation. Stacks with different `tg` stay apart.
@@ -1234,8 +1267,8 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | S6 | Off-screen life (R42 S6) | S2, S4 | Run 100–1,000 abstract people at 5× within budget; a birth and an inheritance happen once across reload; nothing moves offline. At 80 people the save fits 200 KB. |
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. A stealth event earns Stealth practice, and the Path of the Quiet Step is offered. |
 | M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by four healer visits. |
-| M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. Rescue Gareth by sneaking, knockout or a planned ambush; carry and set down the knocked-out captor; sight range follows each observer's Perception; detection stays within 0.5 ms. |
-| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; slip past the captor and run the optional road-ambush test (§4.10); reload during a knockout or while carrying; 15 minutes within budget. **Owner checkpoint (D47).** |
+| M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. Rescue Gareth by sneaking, knockout or a planned ambush; carry and set down the knocked-out captor; sight range follows each observer's Perception; detection stays within 0.5 ms. Set a companion's preset and two rules and see them used in a fight; set work ranks and a schedule, which survive reload (D65). |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; slip past the captor and run the optional road-ambush test (§4.10); reload during a knockout or while carrying; a companion follows its work ranks and schedule at a settlement (D65); 15 minutes within budget. **Owner checkpoint (D47).** |
 | M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. Unseen theft goes unreported; spot and escape a road ambush on each storyteller setting. |
 | M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. Recruit a spared outlaw. |
 | M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cast with each of the four elements, trigger all four element interactions with readable previews, cancel and interrupt a Ritual, create an 8-minute Camp Ward with mana-dense wood, watch weather and a season change. Steam hides both sides and Air restores sight; a hound hears twice as far. |
@@ -1387,8 +1420,12 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B112 | M8 | Art pass for rigs and props | `cli/render/shapes`, `data/visuals`, `srv/wiring_polish` |
 | B113 | M9 | Full-loop and balance runs | `t/loop_spec`, `tools/sim-runner/balance` |
 | B114 | M9 | Cross-check suite | `t/decisions_spec`, `tools/sim-runner/main` |
+| B138 | M3 | Field behavior presets and priority rules (D65) | `data/autonomy`, `sim/ai/autonomy`, `t/autonomy_spec` |
+| B139 | M3 | Companion behavior screen, commands and save fields (D65) | `ui/behavior`, `shared/api/autonomy`, `shared/schema/save` |
+| B140 | M3 | Settlement work ranks and day schedule: data model and interface (D65) | `sim/work/routine`, `t/routine_spec` |
+| B141 | S7 | Run settlement work through the S6 schedules and M2 jobs (D65) | `sim/work/autojobs`, `srv/wiring_autonomy`, `t/autojobs_spec` |
 
-Total: 137 items, 7 of them for tags and 21 for stealth or Perception. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
+Total: 141 items, 7 of them for tags, 21 for stealth or Perception and 4 for companion autonomy. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ### 6.3 Integration contracts
 M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md), together with the stand-ins used by the authored opening.
@@ -1398,7 +1435,7 @@ M3 systems built ahead of M1 and M2 connect to them through `shared/api/contract
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 135 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 141 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1483,6 +1520,7 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 58 | §4.10, §6.1 S7 | 61 | §3.2, §3.15, §3.16, §3.22, §4.4, §5.4 |
 | 59 | §3.22, §4.6 | 62 | §1.5, §3.3, §3.4, §3.9, §3.16, §3.21, §3.22, §4.3, §4.4, §5.3, §6.2 |
 | 63 | §3.18 | 64 | §3.2, §3.10 |
+| 65 | §3.8, §3.18, §3.23, §5.3, §6 | | |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1521,4 +1559,6 @@ Rechecked against D1–D62 after adding decision 62. No remaining conflict was f
 - **Xbox game menu.** The earlier table put the game menu on the Menu button, which Roblox reserves on Xbox. D63 moves it to holding D-pad up; a tap keeps opening the pack, which the build already binds to D-pad up.
 - **Time speed in combat.** The earlier §3.2 said combat forces 1×, and S4 refused speeds above 1× during a fight. D64 keeps the drop to 1× when combat starts but lets the player raise the speed again during the fight.
 
-Rechecked against D1–D64 after adding decisions 63 and 64. No remaining conflict was found.
+- **Companion autonomy.** D65's five presets overlap the S4 stances in §3.8, so presets replace them. The 12-tile Aggressive reach is wider than the 8-tile chase leash; the other presets stay within it. Settlement work applies only to party members in existing settlements, so colonies stay out of scope (D11, D26).
+
+Rechecked against D1–D65 after adding decision 65. No remaining conflict was found.
