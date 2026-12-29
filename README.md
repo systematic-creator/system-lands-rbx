@@ -6,7 +6,7 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 
 ## Status: pre-build research
 
-**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository still holds design and research only; no game code exists yet. Anything marked as a proposal needs owner sign-off before it becomes canon.
+**The v1 Path System canon was signed off by the owner on 2026-12-28** ([01 — Unified Path System](docs/research/01-unified-path-system.md)). Values marked as tunable defaults remain open for balancing. This repository holds the design and research, plus a draft S0 foundation spike (see [TESTING.md](TESTING.md)) built before the first-loop spec is signed off. Anything marked as a proposal needs owner sign-off before it becomes canon.
 
 ## Game vision
 
