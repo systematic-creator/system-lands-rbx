@@ -63,12 +63,14 @@ One server-side combat state governs every character. Direct input, planned orde
 
 ## 4. Switching characters and views (Q4) — proposal
 
+Switching to top-down view does not pause the game on its own; the game pauses only when the player presses pause ([vision §5, owner decision 5](../vision.md#5-decisions--owner-2026-12-28)).
+
 Use the camera and input handoff already proposed in [04 §2.7](04-roblox-camera-controls-streaming.md#27-possession-handoff-recommendation) and [06 §4](06-camera-controls-ux.md). The following rules define combat state during those switches.
 
 | Switch | Previous character | New controlled character | Rest of party |
 | --- | --- | --- | --- |
 | Direct control → another character in direct control | Finishes any committed action, then resumes its remaining queued orders; if none remain, follows its stance | Takes control immediately; its unstarted queued orders are saved | Continue current plans or automatic behaviour |
-| Direct control → top-down command | Finishes committed action; retains remaining orders; pauses with everyone else | No direct character while planning | All pause; show existing plans |
+| Direct control → top-down command | Finishes committed action, then resumes its remaining queued orders; if none remain, follows its stance | No direct character while in top-down command | Continue current plans or automatic behaviour; show existing plans and pause only if the player presses pause |
 | Top-down → direct control | Not applicable | Resume real time on the selected character; save that character's unstarted queued orders | Carry out planned orders or act automatically |
 | Controlled character is downed | Character stays down | Offer selection of another available character; do not force a camera jump | Continue fighting or protecting according to stance |
 
@@ -144,10 +146,10 @@ Gareth Ashwood follows these same combat rules as a temporary tutorial teammate 
 
 On the eastern trail through Valewood, the Lost Wanderer, Gareth, and a recruited archer approach a fallen tree. Two harriers wait beside the trail, and a charger stands farther back near rocks.
 
-1. **Top-down, paused:** the charger notices the party and combat begins. Nobody moves for free. The player sees the charger lowering its body and places the Lost Wanderer behind the fallen tree's end by drawing a short route. Gareth is ordered to Guard the archer. The archer receives an attack order on the nearer harrier.
+1. **Top-down, paused:** the charger notices the party and combat begins. The player presses pause. Nobody moves for free. The player sees the charger lowering its body and places the Lost Wanderer behind the fallen tree's end by drawing a short route. Gareth is ordered to Guard the archer. The archer receives an attack order on the nearer harrier.
 2. **Third-person:** the player takes control of the Lost Wanderer. Time resumes. The charger runs along the marked strip and misses. Gareth moves beside the archer, and the archer fires. The Lost Wanderer strikes the recovering charger.
 3. **First-person:** the player switches to the archer when a harrier circles around a rock. The Lost Wanderer finishes the current strike and resumes automatic Balanced behaviour. The archer's reticle softly follows the harrier; a tree blocks the first line of fire, so the player steps sideways and shoots.
-4. **Return to top-down:** Gareth's Health drops, and optional combat auto-pause stops the fight. The player orders the Lost Wanderer to intercept the second harrier. One harrier is defeated; the other flees when the archer and the Lost Wanderer approach from different sides. The party then treats its wounds and collects only existing loot.
+4. **Return to top-down:** Gareth's Health drops, and the player presses pause to stop the fight. The player orders the Lost Wanderer to intercept the second harrier. One harrier is defeated; the other flees when the archer and the Lost Wanderer approach from different sides. The party then treats its wounds and collects only existing loot.
 
 ## 9. Roblox constraints (Q8)
 

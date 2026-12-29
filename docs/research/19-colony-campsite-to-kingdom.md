@@ -97,7 +97,7 @@ Do not make residents leave without warning. A former resident travels to a know
 - A lost settlement can be **Occupied** or **Abandoned**. Survivors move to another friendly settlement or a nearby refuge, carrying what they can.
 - Recovery options include retaking or negotiating for an occupied site, returning survivors, and sending relief materials. If the capital falls, the player can choose another surviving settlement as temporary capital.
 - If every settlement is lost, the player can still adventure and later rebuild. Completed character Path progress is never removed by losing a settlement.
-- No offline raids occur under the default rule that simulation stops when the player logs off.
+- No offline raids occur, consistent with the owner's decision that there is no offline progress ([vision §5, owner decision 7](../vision.md#5-decisions--owner-2026-12-28)).
 
 ## 6. Phone and Xbox management UI (Q6) — proposal
 
