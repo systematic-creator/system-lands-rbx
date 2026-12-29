@@ -70,8 +70,8 @@ Derived values:
 | **Cut** | Stone knives, swords, claws | 100% of Armor |
 | **Pierce** | Spears, wooden stakes, arrows | 90% of Armor |
 | **Blunt** | Hammers, unarmed strikes, creature charges | 80% of Armor |
-| **Heat** | Cinderwake | 75% of Armor + Ward |
-| **Flow** | Harmful Merewake, Loamwake, and Galevane effects | 75% of Armor + Ward |
+| **Heat** | Fire | 75% of Armor + Ward |
+| **Flow** | Harmful Water, Earth, and Air effects (and other harmful non-Fire elements; see [50 §5](50-elemental-taxonomy.md)) | 75% of Armor + Ward |
 
 **Armor reduction = A / (A + 40)**, capped at **60%**, where A is effective armor. **Ward** is extra protection against magic on some later armor and creatures; it is **0** on ordinary first-loop gear. Armor does not create a second health bar.
 
@@ -100,9 +100,9 @@ Apply a listed status only on a successful hit that was not blocked. The chance 
 | Status | Typical source | Chance and resistance | Duration and effect | Counter |
 | --- | --- | --- | --- | --- |
 | **Cut** | Cut attacks from Greyroot hounds | 20%; CON | 4 seconds; **1** damage each second | Bandage outside combat; ends when combat ends |
-| **Slowed** | Loamwake binding, snares | 50%; CON | 3 seconds; movement **25%** slower | Side Gust or waiting; can still walk away |
+| **Slowed** | Earth binding, snares | 50%; CON | 3 seconds; movement **25%** slower | Side Gust or waiting; can still walk away |
 | **Stunned** | Brute heavy attack | 25%; CON | **0.8 seconds**; cannot attack or move | Ends automatically; **4 seconds** of stun immunity afterward |
-| **Burning** | Some later Cinderwake skills | 30%; WIS | 3 seconds; **2** Heat damage each second | Merewake water effect or rain on an outdoor target |
+| **Burning** | Some later Fire skills | 30%; WIS | 3 seconds; **2** Heat damage each second | Water effect or rain on an outdoor target |
 | **Poisoned** | Later marsh creatures | 30%; WIS | 6 seconds; **1** damage each second | Herbal poultice outside combat |
 | **Shaken** | Later intimidating enemies | 30%; WIL | 3 seconds; **10%** less damage dealt | Ends automatically |
 
@@ -111,7 +111,7 @@ Apply a listed status only on a successful hit that was not blocked. The chance 
 - Ticks ignore armor and do not trigger further statuses. Limit simultaneous damage over time to **3 Health per second** per target.
 - Stunned, slowed, and movement penalties combine without stopping walking entirely unless stunned. A stunned character recovers without losing a committed cost already spent under doc 20.
 - Clear all temporary harmful combat statuses when combat ends or a character is downed. Pause freezes every duration.
-- The first loop uses Cut, Slowed, and Stunned. Add Burning with the Cinderwake evolution. Defer Poisoned and Shaken.
+- The first loop uses Cut, Slowed, and Stunned. Add Burning with the Fire evolution. Defer Poisoned and Shaken.
 
 ## 6. Injuries, falls, and recovery (Q5) — proposal
 

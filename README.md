@@ -64,6 +64,11 @@ Paths are the encompassing progression layer, with Class Paths and Profession Pa
 | [docs/research/43-accessibility-and-controls.md](docs/research/43-accessibility-and-controls.md) | Control remapping, text and contrast, colorblind cues, motion settings, and assists (**proposal**). |
 | [docs/research/44-cross-document-consistency-audit.md](docs/research/44-cross-document-consistency-audit.md) | Cross-document conflict audit, proposed resolutions, owner questions, and terminology glossary (**proposal**). |
 | [docs/research/44a-audit-resolutions.md](docs/research/44a-audit-resolutions.md) | Resolution log for the consistency audit, listing applied fixes and the owner decisions that resolved the remaining questions (**proposal**). |
+| [docs/research/46-tag-systems-in-games.md](docs/research/46-tag-systems-in-games.md) | Survey of tag, keyword, and category systems in games and engines, with lessons for the tag registry (**proposal**). |
+| [docs/research/47-tag-mechanics-in-litrpg.md](docs/research/47-tag-mechanics-in-litrpg.md) | Tag-like mechanics in LitRPG and progression fantasy: discovery, skill evolution, lore fit, and what to avoid (**proposal**). |
+| [docs/research/48-tag-coverage-and-usage-patterns.md](docs/research/48-tag-coverage-and-usage-patterns.md) | Catalog of taggable entity types and tag usage patterns, with first-loop and later priorities (**proposal**). |
+| [docs/research/49-tag-system-technical-design-roblox.md](docs/research/49-tag-system-technical-design-roblox.md) | Technical design for tags on Roblox: data model, queries, validation, save size, and performance (**proposal**). |
+| [docs/research/50-elemental-taxonomy.md](docs/research/50-elemental-taxonomy.md) | Nineteen plain-named elements in base, advanced, and rare tiers, interactions, and Magical Aptitude rules (**proposal**). |
 
 ## Background
 
