@@ -1,6 +1,6 @@
 # Art and asset pipeline
 
-How System Lands makes, reviews, uploads and uses its own meshes and animations. This follows owner decisions 69 and 70 (2026-12-29) in [vision §5](../vision.md) and [first-loop spec §3.20](first-loop-spec.md#320-presentation-and-audio). The budgets below are starting defaults to tune after measuring on a phone.
+How System Lands makes or sources, reviews, uploads and uses meshes and animations. This follows owner decisions 69 and 70 (2026-12-29) in [vision §5](../vision.md) and [first-loop spec §3.20](first-loop-spec.md#320-presentation-and-audio). The budgets below are starting defaults to tune after measuring on a phone.
 
 ## 1. Style guide
 
@@ -58,6 +58,19 @@ Files use the key as their name (`mdl_prop_crate.fbx`). The Roblox display name 
 - Each asset is exported as FBX for upload and OBJ for inspection. The run also writes triangle counts and a PNG preview sheet.
 - Git keeps the scripts and the small upload files, each under 1 MB. OBJ previews and full-size preview sheets stay out of git.
 - **Review gate.** The owner looks at the preview sheet before anything in a batch is uploaded or used in the game.
+- Commands are in `tools/assets/README.md`.
+
+### Sources and licenses
+
+On 2026-12-29 the owner widened the pipeline to free public-domain libraries.
+
+- **Allowed:** our own Blender work, and CC0 1.0 assets from libraries such as Quaternius (low-poly stylized models, rigged characters with animations) and Kenney.
+- **Not allowed:** anything else, including CC-BY, editorial or custom "free" licenses. Some Quaternius kits now use the Quaternius Asset License (QAL) instead of CC0, so the author's name alone is not enough.
+- **Verify each pack before use.** Open that pack's own page and confirm it says CC0, and check the license file in the download when there is one. Record the page link. Prefer the author's own uploads.
+- **Record for every asset:** source, author, license, source URL, license link and the edits we made. These live in the manifest.
+- Library assets follow the same style, budgets and review gate. Reduce or reject models that are over budget.
+- Downloaded packs stay out of git. Only the prepared files for an approved batch are committed.
+- `tools/assets/retarget_r15.py` converts a rigged Quaternius character into the 15 rigid R15 parts and transfers an animation onto them.
 
 ## 5. Uploading
 
@@ -78,7 +91,9 @@ Supported types, from the Roblox guide checked on 2026-12-29. The limit is one a
 
 Audio and Video are also supported by the API but are outside this pipeline.
 
-After uploading, the workflow writes the returned IDs into the manifest on a new branch and opens a pull request. That pull request is merged like any other.
+The workflow defaults to a dry run. A real upload needs the approval box ticked.
+
+After uploading, the workflow writes the returned IDs into the manifest on a new branch and opens a pull request. That pull request is merged like any other. If the repository does not let GitHub Actions create pull requests, the branch is still pushed and the run summary links to it so the pull request can be opened by hand.
 
 ## 6. Moderation
 
@@ -90,7 +105,7 @@ Every upload is moderated. The state is `Reviewing`, `Approved` or `Rejected`.
 
 ## 7. The manifest
 
-`shared/data/assets.luau` is the only place asset IDs are stored. Each entry has a stable key, the Roblox type and an ID. An empty ID means "not uploaded". IDs come only from an upload result and are never typed from guesswork. Code elsewhere refers to assets by key.
+`shared/data/assets.luau` is the only place asset IDs are stored. Each entry has a stable key, the Roblox type, an ID, and its provenance: `source`, `author`, `license`, `url`, `licenseUrl` and `edits`. Our own work uses the license `own`. An empty ID means "not uploaded". IDs come only from an upload result and are never typed from guesswork. Code elsewhere refers to assets by key.
 
 ## 8. Fallback rule
 
@@ -98,7 +113,7 @@ Every use of a mesh must have a primitive fallback.
 
 - If the ID is empty or invalid, or the mesh fails to load or is still loading, draw the primitive version.
 - Loading never blocks starting or loading a world.
-- A Model ID is not a mesh ID. The server loads each Model once with `InsertService:LoadAsset`, strips anything unexpected, and keeps a template for reuse.
+- A Model ID is not a mesh ID. The server loads each Model once with `InsertService:LoadAsset`, strips anything unexpected, and keeps a template for reuse. The loader sets each mesh's size and checks its facing, so import scale differences do not matter.
 - Fallbacks keep the same footprint, pivot and gameplay meaning. Swapping between mesh and fallback changes looks only.
 - Animations follow the same rule: with no uploaded animation, or if it fails, the code-driven clip plays.
 

@@ -10,6 +10,7 @@ run stylua --check shared roblox tests tools
 run selene shared roblox tests tools
 run lune run tools/check-boundaries/main
 run lune run tools/check-tags/main
+run python3 tools/assets/test_upload.py
 for spec in $(find tests -name '*_spec.luau' | sort); do
   run lune run "$spec"
 done

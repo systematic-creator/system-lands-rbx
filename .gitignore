@@ -4,3 +4,5 @@
 *.rbxmx
 sourcemap.json
 globalTypes.d.luau
+__pycache__/
+upload-report.json
