@@ -2,7 +2,7 @@
 
 **Target file:** `docs/research/52-codex-field-guide.md`
 **Scope:** System Lands (RBX) only.
-**Status:** **This entire report is a proposal pending owner sign-off.**
+**Status:** **This entire report was a proposal pending owner sign-off.** The owner decided its five questions on 2026-12-29 (decisions 71–75 in [vision §5](../vision.md#5-decisions--owner-2026-12-28)): the codex is built inside the first slice now (71); it is a sixth System menu tab, and the game menu's Field Guide entry opens it (72); a small optional save block per world holds only facts not already saved, and it ships in the slice (73); a bestiary entry unlocks through an Observation skill check (74); each lore paragraph reveals only when its own condition is met (75). Where this report differs, the decisions and the [first-loop spec §3.24](../design/first-loop-spec.md#324-codex) win. The report is otherwise kept as written.
 
 **Version read:** System Lands main commit `8cdd4b7295794b3741f845dade84bf1f2e161d5b` [1]. All new counts, sizes, thresholds and performance limits are proposals.
 

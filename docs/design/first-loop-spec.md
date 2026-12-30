@@ -18,12 +18,13 @@ A short summary for reading on a phone. This spec was signed off on 2026-12-29.
 - **Survival and trade:** manage hunger, fatigue and injuries; gather, craft, and trade with tallies or barter. [Survival](#312-survival-camp-and-injuries), [crafting](#313-gathering-crafting-and-building), [economy](#314-economy).
 - **Living world:** NPCs have jobs, families and ages; you can recruit them, form a family and, much later, continue as an heir. [NPCs and families](#39-npc-lives-recruitment-and-families), [factions and crime](#315-factions-storyteller-and-basic-crime).
 - **Tags and interface:** everything has tags from one shared list, discovered gradually. Controls are built for phone and Xbox. [Tags](#321-tags), [controls](#318-controls-and-ui), [accessibility](#319-accessibility), [presentation](#320-presentation-and-audio).
+- **Codex:** a sixth System menu tab holds lessons, bestiary, glossary, lore and learned knowledge, inside the first slice. [Codex](#324-codex).
 - **More detail:** [content list](#4-content) and [technical setup](#5-technical-architecture).
 
 **The milestones.**
 - **S0–S6:** small tests of setup, cameras, saves, world streaming, combat and detection, interface and off-screen NPC lives.
 - **M1–M3:** progression, survival and crafting, then the opening with stealth, ambush planning and knockouts.
-- **S7:** a playable slice, with the stealth rescue and an optional road-ambush test. The build stops here so you can playtest on Android and Xbox.
+- **S7:** a playable slice, with the stealth rescue, an optional road-ambush test and the Codex tab (D71). The build stops here so you can playtest on Android and Xbox.
 - **M4–M9:** trade, factions and road ambushes, families, creatures and magic, the rest of the content, polish, and the finished loop.
 - **F1:** mounted combat, after the first loop.
 
@@ -31,10 +32,10 @@ See [milestones](#61-milestones), [build backlog](#62-build-backlog), [risks](#7
 
 ## 0. How to read this spec
 
-**Precedence.** Owner decisions 1–70 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
+**Precedence.** Owner decisions 1–75 in [vision §5](../vision.md) win, then the signed-off [Path canon](../research/01-unified-path-system.md) and the invariants in doc 02 §1.1, then this spec (signed off 2026-12-29), then the [outline](../outline.md) and research docs. Resolutions come from the [audit](../research/44-cross-document-consistency-audit.md) and its [resolution log](../research/44a-audit-resolutions.md).
 
 **Notation.**
-- **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **A11** or **C06** means an audit entry.
+- **D12** means owner decision 12. **R45** is the [universal tag registry](../research/45-universal-tag-registry.md). **R18** means research doc 18. **R46–R49** are the tag research reports and **R50** is the [elemental taxonomy](../research/50-elemental-taxonomy.md). **R51** is the [stealth research](../research/51-stealth-ambush-detection.md). **R52** is the [codex research](../research/52-codex-field-guide.md), whose proposals the owner settled in D71–D75. **A11** or **C06** means an audit entry.
 - Every number is a **tunable default** stored in a data table, unless it is tagged **[fixed]**. Fixed values come from an owner decision, signed-off canon, or an invariant, and builders must not tune them.
 - **(new)** marks a value or rule this spec sets because no source gave one. Signing off this spec adopts those, along with the research values it selects.
 - Time is simulation time at 1× unless marked real time. Distance is in tiles (1 tile = 4 studs).
@@ -79,7 +80,7 @@ The loop is complete when all of these hold on both an Android phone and Xbox:
 9. A player can sneak past, knock out, carry or ambush a hostile person and can spot or withstand a road ambush, using only touch or only a controller (§3.22).
 
 ### 1.5 Scope
-**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); core stealth with sightlines, a notice meter, ambushes both ways and knockouts (D56), a Stealth proficiency and the entry tiers of a stealth Profession Path (D57), carrying knocked-out hostile adults (D60), and sight range scaled by each observer's Perception (D61), which is the 12th core stat, PERCEPTION (D62); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air only (D48–D51), and four element interactions (D52); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics.
+**In:** one human player per world on a solo or private server (D1); Valewood only; the skippable opening (D17); a party of 1–3 people plus 1 creature in the shared slot (D46); on-foot combat, where a connected strike under direct control always hits (D44); core stealth with sightlines, a notice meter, ambushes both ways and knockouts (D56), a Stealth proficiency and the entry tiers of a stealth Profession Path (D57), carrying knocked-out hostile adults (D60), and sight range scaled by each observer's Perception (D61), which is the 12th core stat, PERCEPTION (D62); the shared tag registry (D43); basic magic with the plain-named elements Fire, Water, Earth and Air only (D48–D51), and four element interactions (D52); Basic Paths and Basic Class Paths; gathering, crafting and light construction; light survival and lasting injuries; tallies and barter; three factions and basic theft; NPC lives, births, aging and families; creatures with simple taming; day, night, seasons and light weather; discovery and one short vault; world setup; three save slots; touch and controller input; accessibility basics; the codex as a sixth System menu tab, with its small optional save block (D71–D75, §3.24).
 
 **Immediately next:** F1, the mounted phase, built after the first loop is finished (D16, D45, A33, A34) and described in §6.
 
@@ -287,11 +288,11 @@ Work speed: +2% per proficiency level above 1, up to 18%. Additive bonuses of on
 - The combat lesson starts at the first real fight. That first fight cannot cause a serious wound (it becomes a Sore leg) or a lasting injury. If no fight has happened by Asterisk, the guard Alis Merret offers an optional practice lesson at a training post. The lesson earns no steps.
 - At the captors' camp a skippable stealth lesson shows sneaking, soft cover, the notice meter and a distraction. Knockout and ambush planning are offered as optional prompts.
 - At the start of each of the first 2 fights, offer auto-pause once (new count). The player may accept, decline, or turn the offer off. All other auto-pause defaults to Off.
-- Lessons never move the camera and never pause by themselves. An action done early marks its lesson learned. The Field Guide keeps every lesson.
+- Lessons never move the camera and never pause by themselves. An action done early marks its lesson learned. The Field Guide keeps every lesson; from D72 it is the Lessons section of the Codex tab (§3.24).
 - If the player reaches Asterisk without rescuing Gareth, Gareth waits at the camp and a resident gives his location.
 - The party may briefly hold 3 during the opening (leader, Gareth, Tavi).
 
-**Data:** guidance flag, learned lessons, fight count, Gareth state. **UI:** prompt strip, Field Guide. **Depends on:** quests, party.
+**Data:** guidance flag, learned lessons, fight count, Gareth state. **UI:** prompt strip, Field Guide (opens the Codex tab, D72). **Depends on:** quests, party.
 
 ### 3.8 Party, cameras and commands
 *Sources: D3, D5, D17, D44, D46; R06, R09, R10, R15, R20, R39; C05, A29, A31, A42.*
@@ -574,13 +575,14 @@ The Adventurers' Guild owns Asterisk and is background only; it has no standing 
 - Write inline only; read both inline and split envelopes. Split writes are deferred to the later build that needs them (§5.3). Autosave every 3 real minutes. Event saves (recruit, Path Tier, quest done, combat end, rest, succession) coalesce for 15 s. Also Save and quit, leaving, and shutdown. Active stealth state is saved (§5.3). Refresh the backup every third autosave.
 - Session lock lease 10 minutes, renewed every 3, checked on every write. A failed read never creates a world. Replacing a world builds the new one first and then swaps the slot. Deleting asks for confirmation and is final after it.
 - Load validates everything before writing, resolving retired tag IDs through the alias table. Incompatible saves are refused untouched.
+- Each world may hold a small optional `codex` block for codex facts that are not already saved (D73, §3.24, §5.3). It ships in the slice and is omitted when empty.
 
 **Data:** §5.3. **UI:** Continue, Worlds, Save and quit, save indicator. **Depends on:** core.
 
 ### 3.18 Controls and UI
 *Sources: D43, D63; R01 §10, R06, R39, R45 §4.4; A31, A32.*
 
-The System menu keeps five tabs: Status, Paths, Journal, Map, Messages. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips. Selecting a chip shows its player description. Compact cards show up to three tags and hide `rarity.common`; other rarities are labelled by context, such as **Item rarity**. Filters, sorting, search and counts use only known tags (R45 §4.4–§4.5).
+The System menu has six tabs: Status, Paths, Journal, Map, Messages, Codex (D72) [fixed]. Crafting opens from Inventory or a station; the game menu holds World rules, Settings, Field Guide and Save and quit. The Field Guide entry opens the Codex tab (§3.24). Opening a menu does not pause; a Pause to read control is offered. Inventory, crafting, Paths, Journal, Map and People offer a Filter button with tag chips: up to 8 chips per screen, chosen from the families that screen uses. Chips within a family widen the list and chips across families narrow it. Details show an entry's tags as labelled chips. Selecting a chip shows its player description. Compact cards show up to three tags and hide `rarity.common`; other rarities are labelled by context, such as **Item rarity**. Filters, sorting, search and counts use only known tags (R45 §4.4–§4.5).
 
 Tile aiming for element interactions is described in §3.11, and stealth controls in §3.22. Default bindings (new where R06 and R39 leave them open). Buttons reserved by the platform are never bound. Because Class rewards can add slots beyond 4, LT + D-pad left/right pages to a second set of skills.
 | Action | Touch | Controller, direct | Controller, top-down |
@@ -654,6 +656,8 @@ Every kind of content in §4 carries tags from one master registry (D43) [fixed]
 - **Limits.** Tags add no progression by themselves. No required quest step or first-loop Path depends on an element or a rare trait.
 - Proficiencies, factions, groups, Runes, Rituals, stations and statuses carry the tags listed in R45 §8.
 - Stealth adds no new tag IDs. The Stealth proficiency and the Path of the Quiet Step (D57) are assigned existing tags in R45 §8. Sneaking, notice states, knockouts and carrying are typed state. Basic stealth actions reuse `role.stealth` and other existing tags (§4.8); `civic.outlaw` never decides lawfulness by itself.
+
+- **Codex (D71–D75).** The Codex tab shows learned tags under Learned Knowledge and follows the same gradual discovery: the server sends only known facts, with the one **Unknown** marker (§3.24).
 
 **Data:** registry, alias table, per-definition `tags` and `spawn_biomes`, optional saved `tg`. **UI:** filter chips and labelled chips with descriptions on details. **Depends on:** core.
 
@@ -854,6 +858,24 @@ Healing uses one bandage carried by the healer and restores 25% of maximum Healt
 - Work uses the same gathering, crafting, cooking, rest and NPC schedule systems as the rest of the game. Until those are connected, the setup is saved and the screen says the work is not active yet.
 
 **Data:** preset, rules, work ranks, schedule and whether settlement work is on, per member. **UI:** Companion behavior screen (§3.18). **Depends on:** party, combat; for settlement work also NPC lives, survival and crafting.
+
+### 3.24 Codex
+*Sources: D43, D55, D63, D67, D71–D75; R24 §4, R45 §4.5, R52.*
+
+**Addendum to the signed-off spec (owner, 2026-12-29).** D71 adds the codex to the first vertical slice, which amends the scope signed off on 2026-12-29. The rest of the signed-off spec is unchanged.
+
+- **Timing (D71)** [fixed]. The codex is built inside the first vertical slice now, not after it. It ships in S7 with the Lessons, Bestiary, Glossary, Lore and Learned Knowledge sections.
+- **Placement (D72)** [fixed]. The codex is the sixth System menu tab: Status, Paths, Journal, Map, Messages, Codex. The Field Guide content moves into it. The game menu keeps its Field Guide entry, and that entry opens the Codex tab, on Lessons. Opening it does not pause; Pause to read stays available. People stay in Journal → People, quests in Journal → Quests and Runes in Journal → Runes; the codex may link to known records but does not copy them.
+- **Sections.** Lessons: every existing lesson in the existing groups (Controls, Adventuring, Party, World), with reopening and pinning, under unchanged rules (D67). Bestiary: one entry per creature species the player has unlocked, with the lone hound on the Greyroot hound page, plus a general entry for hostile groups met. Glossary: plain explanations of game terms. Lore: short pages about sites, recovered writing and events. Learned Knowledge: tags and facts the player has discovered, grouped by existing tag family. A fact is written once; the Glossary points to the Learned Knowledge entry instead of repeating it. No new tags are created for the codex (D43).
+- **Bestiary unlock (D74).** A bestiary entry unlocks through an Observation skill check, in the spec's existing Observation formula style (§3.3, D62): **K(PERCEPTION) + Observation − 1 ≥ difficulty**, deterministic, with an unlearned Observation counted as 1. The check runs on the server when the player inspects a creature that is visible to them, or when an existing Observation action targets it. It never runs from an unseen sound, a companion acting off-screen or a hidden enemy. Success unlocks the entry's first stage: the name and public tags. Failure unlocks nothing; because the check is deterministic, it is checked again only after that character's PERCEPTION or Observation rises. No kill is needed. Further paragraphs (food, taming, behaviour) appear only when their own existing fact is learned, such as learning a creature's food or taming it. Difficulty is 0 for every species (new), so a starting character passes and a failed check means low PERCEPTION; tune it in testing.
+- **Lore reveal (D75).** Each lore paragraph has its own condition and is revealed only when that condition is met: a site paragraph when the location is Explored (Rumored or Seen from afar does not count), a reading paragraph when the writing is read, and a story paragraph when the player has heard that history through the existing story. Entering a location never reveals its whole lore page. Fenrahollow's history appears only after the story tells it. All lore is optional.
+- **Glossary and Learned Knowledge.** A few basic control and menu terms show from the start. Other terms appear when the player first meets the lesson, screen or fact that introduces them. Learned Knowledge lists only tags and facts already known, and only for the subjects on which they were learned.
+- **Gradual discovery (D55).** The server builds the codex for that world and sends only unlocked entries and paragraphs. Filters, counts, links, sorting and search use the same view. Each entry's detail view shows at most one **Unknown** marker with the hint "There is more to learn about this." Undiscovered species, sites and quests, internal tags, hidden counts and anything from another world never appear. A request for an unavailable entry returns the same empty result as a nonexistent one.
+- **Saving (D73).** A small optional block per world, `codex`, holds only facts that existing saves do not already keep: creature unlock bits, lore reads that cannot be derived later, and learned-knowledge IDs not already persisted. Lessons, quests, map discovery and known tags are reused, not copied. R52 proposed adding the block after the slice; because D71 puts the codex in the slice, the block ships in the slice too (lead resolution, 2026-12-29). It is omitted when empty, so older saves load, and an older world is filled by deriving what its saved lessons, explored sites, completed quests and inventories show. Changes go through the existing autosaves and event saves. The codex stays within one world (§3.17). Entry text, filters and unread markers are not saved.
+- **Phone and Xbox (R52 §8, proposals).** Phone: a scrollable strip of the five sections, Filter, and a list of up to 8 rows per page; a row opens a full-width detail view. Xbox: list on the left, details on the right, inside the TV-safe area. LB and RB change the innermost tabs, which are the codex sections while it is open; A opens, B goes back. Touch targets ≥ 48dp, text up to 200%, and new content is marked with a word such as **New**, never color alone. Filter chips follow §3.18.
+- **Budget (R52 §7, proposals).** The Valewood example block is 502 bytes, and the block is capped at 8 KB per world. Opening targets at most 150 ms, inside the 0.3 s menu target, and at most 0.5 MB of extra phone memory.
+
+**Data:** optional world `codex` block (§5.3), existing `player.lessons`, discovery, quests and known tags. **UI:** Codex tab, game menu Field Guide entry. **Depends on:** guidance and Field Guide (B074), Observation checks (B137), saves, tags, menus.
 
 ## 4. Content
 
@@ -1231,6 +1253,7 @@ quests, factions, crimes, events, storyteller, economy{ ledger, tx }   // events
 stealth{ watchers[]{obs, tgt, meter, st, last, t}, calls[], plan?, sneak[], ko{ [id]={t, imm} },
          carry{ [carrier]=carried }, met[], spared[], paid[], ambush{cooldown, known} }   // omitted when empty
 businesses={}, colonies={}, migration_recovery={}
+codex?{ b{ [species] = bits }, l{ lore_id... }, k{ knowledge_id... } }   // D73, omitted when empty
 ```
 `look` (D68) holds the chosen appearance IDs for the player's character. A missing value keeps the plain figure. Unspent creation points are saved in `usp`.
 
@@ -1241,6 +1264,8 @@ Player age uses a stored accumulated age plus the day counting resumed. `stats` 
 `tg` is an optional sorted list of at most 2 instance tag IDs, omitted when empty (R45 §5). The schema also allows it on cell deltas, though this loop writes it only on item stacks. `affinity` holds one of the IDs in §3.11. Type, derived and seed-generated tags are never written. The load step applies registry aliases before validation. Stacks with different `tg` stay apart.
 
 `stealth` holds only active records and at most 4 KB. When full, the oldest one-day encounter memories go first and no new idle watchers are added; knockouts, plans and cooldowns stay. `met` keeps at most 8 memories and `paid` the last 32 rewarded stealth events. `carry` holds at most one entry per carrier, a few dozen bytes in all, inside the same 4 KB. The road ambush itself is an entry in `events`. Missing means empty, so older test saves still load. Visibility, cones, noises and Steam are not saved. After loading, restored enemies wait 2 s before a new attack.
+
+`codex` (D73) is an optional world-level block that holds only codex facts not already saved elsewhere (§3.24): `b` maps a creature ID to bits for its bestiary unlock and learned facts, `l` lists lore IDs that cannot be derived later, and `k` lists learned-knowledge IDs the knowledge system does not already persist. It ships in the slice. Missing means empty, so older saves load and are filled by derivation. The Valewood example is 502 bytes, and the block is capped at 8 KB (new). It adds about 0.5 KB to the 176.5 KB estimate, about 177.0 KB, below the 200 KB hard target.
 
 **Budget** (1 KB = 1,000 bytes). Estimate at the 80-NPC cap: 3 × 3 = 9, 20 × 1.5 = 30, 60 × 0.5 = 30, 150 cells × 0.2 = 30, global 15, 240 lineage × 0.15 = 36, 30 groups × 0.3 = 9, 200 tagged records × 0.06 = 12, stealth 4, PERCEPTION about 1.5 (D62: one more stat entry of about 18 bytes on each of up to about 80 character records), total 176.5 KB (lineage assumes short IDs; R41 measured 156 bytes). Hard target 200 KB. Keep detailed NPCs to 20 by demoting the least relevant, and lineage records to 240 by summarizing ancestors nobody living, known or tied to a quest refers to. Above 200 KB, prune optional history, never items or progress, and log an alert. Inline writes stay safe below 400 KB. The real mana-dense entry is 26 bytes, so 200 separate stacks add 5.2 KB (168.2 KB total); the 12 KB allowance is the planning figure from R49 §4.
 
@@ -1278,7 +1303,7 @@ S1–S8 are the R42 spikes. S0 adds setup. Each spike is boxed at 3–5 working 
 | M1 | Progression core | S5 | Earn steps, equip and bench Paths, collect Insight, gain a Class, unlock the Profession slot. A stealth event earns Stealth practice, and the Path of the Quiet Step is offered. |
 | M2 | Survival and crafting | S4, S5 | Gather, craft a bow, cook, sleep, and heal a lasting injury by medicine and by four healer visits. |
 | M3 | World and opening | M1, M2, S6 | Play clearing → Asterisk with guidance and again without; Leadership 1 arrives once. Rescue Gareth by sneaking, knockout or a planned ambush; carry and set down the knocked-out captor; sight range follows each observer's Perception; detection stays within 0.5 ms. Set a companion's preset and two rules and see them used in a fight; set work ranks and a schedule, which survive reload (D65). Create a character with a name, looks and stats and see them kept after reload (D68). |
-| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; slip past the captor and run the optional road-ambush test (§4.10); reload during a knockout or while carrying; a companion follows its work ranks and schedule at a settlement (D65); 15 minutes within budget. **Owner checkpoint (D47).** |
+| S7 | Integrated slice (R42 S7) | M3 | Opening, one recruit, one camp, save and reload; inspect and filter by tag, seeing one **Unknown** marker; slip past the captor and run the optional road-ambush test (§4.10); reload during a knockout or while carrying; a companion follows its work ranks and schedule at a settlement (D65); open the Codex tab from the System menu and from the game menu's Field Guide entry, unlock a bestiary entry with a successful Observation check, see only known facts with one **Unknown** marker, and keep codex progress across save and reload (D71–D75); 15 minutes within budget. **Owner checkpoint (D47).** |
 | M4 | Trade, factions, events | S7 and owner approval | Buy, barter, commit and settle a theft, raise standing, finish one Missing Cart. Unseen theft goes unreported; spot and escape a road ambush on each storyteller setting. |
 | M5 | People and families | S7 and owner approval | Befriend an NPC, help or secretly harm one, found a house, and reach heir succession. Recruit a spared outlaw. |
 | M6 | Creatures, magic, time | S7 and owner approval | Tame a deer, see both cards, cast with each of the four elements, trigger all four element interactions with readable previews, cancel and interrupt a Ritual, create an 8-minute Camp Ward with mana-dense wood, watch weather and a season change. Steam hides both sides and Air restores sight; a hound hears twice as far. |
@@ -1439,8 +1464,10 @@ Each item touches 2–3 files. Paths are relative: `sys/` = shared/system, `sim/
 | B144 | M3 | Code-driven joint animation (D69) | `data/clips`, `core/anim`, `cli/render/telegraph` |
 | B145 | M3 | Asset manifest, Blender generators and upload workflow (D70) | `data/assets`, `tools/assets`, `.github/workflows/upload-assets` |
 | B146 | S7 | Load approved meshes with primitive fallbacks, after owner review (D70) | `srv/assets`, `srv/props`, `cli/render/r15` |
+| B147 | S7 | Codex knowledge: Observation-check bestiary unlocks, lore paragraph conditions, glossary and learned knowledge, server view of known facts, optional `codex` save block (D71, D73–D75) | `sim/codex`, `data/codex`, `shared/schema/save`, `t/codex_spec` |
+| B148 | S7 | Codex tab as the sixth System menu tab, game menu Field Guide entry opens it, Lessons moved in (D72) | `ui/codex`, `ui/guide`, `cli/wiring_ui` |
 
-Total: 146 items, 7 of them for tags, 21 for stealth or Perception, 4 for companion autonomy and 4 for rigs and meshes. B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
+Total: 148 items, 7 of them for tags, 21 for stealth or Perception, 4 for companion autonomy, 4 for rigs and meshes and 2 for the codex (D71–D75). B115 onward keep their IDs and sit with their milestone. F1 is split later in its own spec.
 
 ### 6.3 Integration contracts
 M3 systems built ahead of M1 and M2 connect to them through `shared/api/contracts.luau`. The providers, events and defaults are listed in [integration-contracts.md](integration-contracts.md), together with the stand-ins used by the authored opening.
@@ -1450,7 +1477,7 @@ M3 systems built ahead of M1 and M2 connect to them through `shared/api/contract
 ### 7.1 Risks
 | Risk | Mitigation |
 | --- | --- |
-| Scope: 146 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
+| Scope: 148 items is a large first loop | Gate after S4 and the owner review checkpoint at S7 (D47). If cuts are needed, trim in this order while keeping each decision covered: spare events, the sixth added Path, hound taming, ruins down to one, generated hires. |
 | Phone performance with three views | R42 fallbacks; lower ambient rigs first; owner approves any lower target. |
 | Pausing physics-driven characters | Core owns positions; rigs only follow. Proven in S1. |
 | Lineage and history grow without limit | Caps in §3.1 and §5.3; S6 measures. |
@@ -1540,6 +1567,9 @@ The following defaults were taken and will be checked and tuned in testing. They
 | 65 | §3.8, §3.18, §3.23, §5.3, §6 | 66 | §3.3, §3.22 |
 | 67 | §3.7 | 68 | §2.4, §3.4, §5.3, §6 |
 | 69 | §0, §3.4, §3.20, §5.2, §6.2, §7.1 | 70 | §0, §3.20, §5.4, §6.2, §7.1 |
+| 71 | §1.5, §3.24, §6.1 S7, §6.2 | 72 | §3.7, §3.18, §3.24, §6.2 |
+| 73 | §3.17, §3.24, §5.3, §6.2 | 74 | §3.3, §3.24, §6.2 |
+| 75 | §3.24 | | |
 
 Conflicts found while writing and how they were settled:
 - **Class Insight.** The six canon non-Class Paths yield at most 84 of 100 Insight, so six Basic Paths were added.
@@ -1594,3 +1624,12 @@ Rechecked against D1–D68 after adding decisions 66–68. No remaining conflict
 - **Phone budget.** An R15 rig has more parts than the old block figure. Rigs are pooled, distant rigs animate less often, and per-asset budgets sit inside the §5.4 limits. D68's creation choices and saved look IDs are unchanged.
 
 Rechecked against D1–D70 after adding decisions 69–70. No remaining conflict was found.
+
+- **Codex timing.** R52 and the signed-off scope put the extended Field Guide after S7. D71 moves the codex into the first slice, so §1.5, §3.24, the S7 row and B147–B148 add it. The S7 owner checkpoint (D47) is unchanged and now covers the codex.
+- **Codex placement.** R52 and R16 describe five System tabs and a Field Guide in the game menu. D72 adds the sixth tab, Codex, and keeps the game menu's Field Guide entry as a shortcut that opens it, so lessons stay where onboarding taught them.
+- **Codex save timing.** D73 chose a small optional block per world, which R52 placed after the slice. Because the codex now ships in the slice, the block ships in the slice too (lead resolution). R45 §4.5 says gradual discovery saves nothing extra; the block stores only facts that existing saves do not keep, and builders check the implementation before adding a field that already exists.
+- **Bestiary unlock.** R52 recommended first sight or inspection. D74 requires an Observation check, which uses the §3.3 formula. Its difficulty is a new default of 0.
+- **Lore reveal.** D75 matches R52's recommendation: each paragraph follows its own condition, so visiting a site does not reveal story lore early.
+- **Sixth tab on a controller.** §3.18 lets bumpers change the innermost tabs, so six tabs need no new binding. D63's hold on D-pad up is unchanged.
+
+Rechecked against D1–D75 after adding decisions 71–75. No remaining conflict was found.
