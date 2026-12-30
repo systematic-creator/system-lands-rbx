@@ -1,7 +1,7 @@
 # System Lands: Game Design Outline (v1)
 
 **Scope:** System Lands (RBX) only.
-**Status:** A combined outline of the owner's vision and decisions 1–70 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
+**Status:** A combined outline of the owner's vision and decisions 1–75 in [docs/vision.md](vision.md), the original *System Lands: New Frontier* lore, and the pre-build research in [docs/research/](research/). It adds no new canon. Anything taken from a research report stays a **proposal** until the owner signs it off. Where this outline and [docs/vision.md](vision.md) differ, the vision wins.
 
 This outline puts the whole design in one place. Follow the links for the detail.
 
@@ -67,6 +67,7 @@ The **Lantern Keepers**, a small guild that studies Lost Concord ruins, can appe
 - **Party size.** In the first loop the party holds up to 3 people plus 1 creature in the shared slot (decision 46).
 - **Tags.** Everything in the game, from Paths and items to creatures, quests and individual trees, is categorized with tags from one shared registry. Tags drive rules or filters, and type tags are stored once per definition (decision 43). See [45 — Universal tag registry](research/45-universal-tag-registry.md).
 - **Elements.** Elements use plain names. The invented affinity names from the earlier magic research are rejected (decision 48). The owner approved the 19 elements in [50 — Elemental taxonomy](research/50-elemental-taxonomy.md): 5 base, 8 advanced and 6 rare, with no separate Concord element and with that document's safety limits (decision 49). The first loop uses only Fire, Water, Earth and Air (decision 50) and four element interactions (decision 52). Each character with a Magical Aptitude has one specific innate element; later, a character may gain one specialization after Runecaster and learn one additional element (decision 51).
+- **Codex.** The first slice includes a codex as a sixth System menu tab (Status, Paths, Journal, Map, Messages, Codex), holding lessons, bestiary, glossary, lore and learned knowledge. The game menu's Field Guide entry opens it. It saves a small optional block per world, bestiary entries unlock through an Observation check, lore paragraphs reveal one condition at a time, and gradual discovery still applies (decisions 71–75). See [52 — Codex: extend the Field Guide](research/52-codex-field-guide.md).
 - **Tag discovery and mana-dense wood.** Where tags can still be learned, one "Unknown" marker hints that there is more to learn (decision 55). Rare mana-dense wood is in the first loop: it is worth 1.5× and extends Camp Ward to 8 minutes (decision 54).
 - **Elite tiers.** Standard Elite Paths have 3 tiers; rare Elite Paths have 5 tiers.
 - **Titles** all grant small, situational bonuses (decision 6). See [16 — Great System UI, titles and quests](research/16-great-system-ui-titles-quests.md).
@@ -197,5 +198,10 @@ The applied cross-document corrections, including those from owner decisions 28�
 | 62 | Perception is the 12th core stat (PERCEPTION) | §1, §3, §7 |
 | 69 | R15 rig, low-poly stylized look, code-driven animation first | At a glance |
 | 70 | Our own uploaded meshes, with primitive fallbacks | At a glance, §7 |
+| 71 | Codex built inside the first vertical slice | §3, §6 |
+| 72 | Codex as a sixth System menu tab | §3 |
+| 73 | Small optional codex save block per world, in the slice | §3 |
+| 74 | Bestiary entry unlocks through an Observation check | §3 |
+| 75 | Lore paragraphs reveal one condition at a time | §3 |
 
 Full wording: [vision §5](vision.md#5-decisions--owner-2026-12-28).
