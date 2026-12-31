@@ -428,3 +428,11 @@ Logic only. Run device checks when the screens arrive.
 
 - Android (touch) — Tap to defer a Choice and bank a Seed. Reload, verify at most three options each, then tap to claim each once. Reload and verify neither can pay again.
 - Xbox (controller) — Use the D-pad and A to claim a PERCEPTION reward at +5. Verify +1 USP and unchanged PERCEPTION. Equip a title alongside matching perks and check the +50% and ×1.25 limits.
+
+## Skills and evolution (B056)
+
+Run `lune run tests/shared/skills_spec` for the rules. This change adds no UI.
+
+- On an Android phone, use touch to load a character, move and attack. Check that existing play works and no new screen appears.
+- On Xbox, repeat with the controller and check that play and focus still work with no new screen.
+- Once connected, check on both devices that combat blocks equipment changes and that the tags shown before a merge or evolution match the confirmed skill.
