@@ -33,7 +33,7 @@ function injury.afterFight(
 	local out = table.clone(c)
 	local id
 	if fight.downed or fight.hp <= 0 then
-		id = "wound.serious"
+		id = if fight.first then "wound.sore_leg" else "wound.serious"
 	elseif fight.revived or fight.hp < fight.maxHp * 0.25 then
 		id = if draw() < 0.5 then "wound.sore_leg" else "wound.sore_arm"
 	elseif fight.hp <= fight.maxHp * 0.5 then

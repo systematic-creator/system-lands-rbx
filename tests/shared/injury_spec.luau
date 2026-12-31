@@ -64,9 +64,9 @@ t.test("low health and revival, bandage and day boundaries", function()
 	end
 end)
 
-t.test("first fight, severity, single roll and serious recovery", function()
+t.test("first-fight sore leg, severity, single roll and serious recovery", function()
 	local first = fight(0, 0, false, true)
-	t.eq(first.wound.id, "wound.serious")
+	t.eq(first.wound.id, "wound.sore_leg")
 	t.eq(first.injury, nil)
 	t.eq(m.chance(5.5, "Standard"), 19.5)
 	t.eq(m.chance(25, "Relaxed"), 5)
