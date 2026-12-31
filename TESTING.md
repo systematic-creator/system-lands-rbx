@@ -403,3 +403,10 @@ Automated Lune tests cover age clocks, lineage, births, adoption, passing, inher
 `lune run tests/shared/s6_stress_spec` ran three six-day simulations per population at 5×. The highest p95 life-hook times were 0.000182 ms/step for 100 people and 0.001673 ms/step for 1,000, below the 0.25 ms budget. The slowest individual step took 0.3942 ms. Distant checks peaked at 10 per real-time second using the test clock.
 
 The 80-NPC fixture with 20 detailed NPCs and 240 lineage records encoded to 37,098 payload bytes and 43,601 bytes including the inline envelope (200,000-byte target). Tests also cover pause, offline reload, partially completed checks, and one birth and inheritance across reload. Phone and Xbox checks wait for the owner's playtest.
+
+## Valewood Codex data
+
+These are content reviews of `shared/data/codex.luau`. There is no playable Codex screen yet.
+
+- Android phone (touch) — Scroll through the file and check that short entries read clearly. Check that the lone hound shares the Greyroot page.
+- Xbox (controller) — Scroll through the file in a browser with the controller. Check that the ruins, Gareth's story and the marker inscription each have a separate condition.
