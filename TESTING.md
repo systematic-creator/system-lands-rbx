@@ -410,3 +410,10 @@ These are content reviews of `shared/data/codex.luau`. There is no playable Code
 
 - Android phone (touch) — Scroll through the file and check that short entries read clearly. Check that the lone hound shares the Greyroot page.
 - Xbox (controller) — Scroll through the file in a browser with the controller. Check that the ruins, Gareth's story and the marker inscription each have a separate condition.
+
+## Wounds and lasting injuries
+
+Automated tests cover the logic in `tests/shared/injury_spec.luau`. Device checks wait for a playtest with treatment UI.
+
+- Android phone (touch) — Tap treatment, cancel before 3 seconds and check supplies. Complete treatment, then sleep twice and check recovery.
+- Xbox (controller) — Select a lasting injury, equip a brace and check the halved penalty. Visit the healer twice in one day, then on three more days. Verify four charges totaling 40 tallies and full recovery.
