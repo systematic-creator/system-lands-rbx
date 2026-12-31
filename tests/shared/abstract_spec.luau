@@ -1,0 +1,153 @@
+--!strict
+local t = require("./harness")
+local schedules = require("../../shared/data/schedules")
+local abstract = require("../../shared/sim/abstract")
+local clock = require("../../shared/sim/time")
+local codec = require("../../shared/save/codec")
+
+local DAY = 1200
+
+local function atHour(hour: number): number
+	-- Elapsed seconds at `hour` on day 1; the calendar starts at 07:00 (spec 3.2).
+	return (hour - 7) * 50
+end
+
+t.test("standard routine follows spec 3.9", function()
+	local tpl = schedules.templateFor("job.farmer")
+	t.eq(schedules.activityAt(tpl, 5), "home")
+	t.eq(schedules.activityAt(tpl, 6), "home")
+	t.eq(schedules.activityAt(tpl, 7), "home")
+	t.eq(schedules.activityAt(tpl, 8), "work")
+	t.eq(schedules.activityAt(tpl, 16), "work")
+	t.eq(schedules.activityAt(tpl, 17), "social")
+	t.eq(schedules.activityAt(tpl, 19), "social")
+	t.eq(schedules.activityAt(tpl, 20), "home")
+	t.eq(schedules.activityAt(tpl, 23), "home")
+end)
+
+t.test("guards work two shifts and merchants trade 06-20", function()
+	local day = schedules.templateFor("job.guard", "day")
+	local night = schedules.templateFor("job.guard", "night")
+	t.eq(schedules.activityAt(day, 6), "work")
+	t.eq(schedules.activityAt(day, 17), "work")
+	t.eq(schedules.activityAt(day, 18), "social")
+	t.eq(schedules.activityAt(night, 23), "work")
+	t.eq(schedules.activityAt(night, 2), "work")
+	t.eq(schedules.activityAt(night, 12), "home")
+	t.eq(schedules.shiftFor("npc.a"), schedules.shiftFor("npc.a"))
+	t.ok(schedules.tradeOpen("job.merchant", 6))
+	t.ok(schedules.tradeOpen("job.trader", 19))
+	t.ok(not schedules.tradeOpen("job.merchant", 20))
+	t.ok(not schedules.tradeOpen("job.merchant", 5))
+	t.ok(not schedules.tradeOpen("job.farmer", 12))
+end)
+
+t.test("activity comes from scheduled routine, by world time", function()
+	local w = abstract.new(42)
+	local p = abstract.add(w, { id = "npc.a", jobId = "job.farmer", place = "loc.vw.asterisk" })
+	abstract.advanceTo(w, atHour(10))
+	t.eq(abstract.activityAt(w, p), "work")
+	abstract.advanceTo(w, atHour(18))
+	t.eq(abstract.activityAt(w, p), "social")
+	abstract.advanceTo(w, atHour(23))
+	t.eq(abstract.activityAt(w, p), "home")
+end)
+
+t.test("abstract travel arrives deterministically from the seed", function()
+	local function run(seed: number): (string, number)
+		local w = abstract.new(seed)
+		local p = abstract.add(w, { id = "npc.a", jobId = "job.farmer", place = "loc.one" })
+		t.ok(abstract.startTravel(w, "npc.a", "loc.two", { cells = 4 }))
+		t.eq(abstract.activityAt(w, p), "travel")
+		t.ok(not abstract.startTravel(w, "npc.a", "loc.three", { cells = 1 }))
+		abstract.advanceTo(w, 10 * DAY)
+		return p.place, w.stream.calls
+	end
+	local place1, calls1 = run(7)
+	local place2, calls2 = run(7)
+	t.eq(place1, "loc.two")
+	t.eq(place1, place2)
+	t.eq(calls1, calls2)
+	t.ok(calls1 > 0)
+end)
+
+t.test("off-screen adults earn 2 steps per worked day up to Tier III", function()
+	local w = abstract.new(3)
+	local adult = abstract.add(w, { id = "npc.a", jobId = "job.farmer", place = "loc.one" })
+	local child = abstract.add(w, { id = "npc.kid", jobId = "job.farmer", adult = false, place = "loc.one" })
+	local idle = abstract.add(w, { id = "npc.idle", place = "loc.one" })
+	abstract.advanceTo(w, 3 * DAY)
+	t.eq(adult.steps, 6)
+	t.eq(abstract.tierForSteps(adult.steps), 0)
+	t.eq(child.steps, 0)
+	t.eq(idle.steps, 0)
+	abstract.advanceTo(w, 40 * DAY)
+	t.eq(adult.steps, 60)
+	t.eq(abstract.tierForSteps(adult.steps), 3)
+	abstract.advanceTo(w, 80 * DAY)
+	t.eq(adult.steps, 60)
+end)
+
+t.test("travelling days earn no steps", function()
+	local w = abstract.new(3)
+	local p = abstract.add(w, { id = "npc.a", jobId = "job.farmer", place = "loc.one" })
+	abstract.startTravel(w, "npc.a", "loc.two", { seconds = 3 * DAY })
+	abstract.advanceTo(w, 2 * DAY)
+	t.eq(p.steps, 0)
+	t.eq(p.place, "loc.one")
+end)
+
+t.test("pause freezes everything and speed does not change results", function()
+	local function build(): any
+		local w = abstract.new(11)
+		abstract.add(w, { id = "npc.a", jobId = "job.merchant", place = "loc.one" })
+		abstract.add(w, { id = "npc.b", jobId = "job.guard", place = "loc.one" })
+		abstract.startTravel(w, "npc.b", "loc.two", { cells = 6 })
+		return w
+	end
+	local slow: any = build()
+	for i = 1, 50 do
+		abstract.advanceTo(slow, i * DAY / 5)
+	end
+	local fast: any = build()
+	abstract.advanceTo(fast, 10 * DAY)
+	for _, id in { "npc.a", "npc.b" } do
+		t.eq(fast.people[id].place, slow.people[id].place, id)
+		t.eq(fast.people[id].steps, slow.people[id].steps, id)
+	end
+	t.eq(fast.stream.calls, slow.stream.calls)
+
+	local c = clock.new(0)
+	local w = build()
+	clock.pause(c)
+	for _ = 1, 100 do
+		clock.advance(c, 10)
+		abstract.drive(w, c)
+	end
+	t.eq(w.now, 0)
+	t.eq(w.people["npc.a"].steps, 0)
+	clock.resume(c)
+	clock.advance(c, DAY)
+	abstract.drive(w, c)
+	t.eq(w.now, DAY)
+end)
+
+t.test("save and reload keeps abstract state", function()
+	local w = abstract.new(9)
+	abstract.add(w, { id = "npc.a", jobId = "job.farmer", place = "loc.one" })
+	abstract.add(w, { id = "npc.b", jobId = "job.guard", place = "loc.one" })
+	abstract.startTravel(w, "npc.b", "loc.two", { cells = 8 })
+	abstract.advanceTo(w, 2 * DAY)
+	local saved = codec.decode(codec.encode(abstract.toSave(w)))
+	local back = abstract.fromSave(9, saved)
+	t.eq(back.now, w.now)
+	t.eq(back.people["npc.a"].steps, w.people["npc.a"].steps)
+	t.eq(back.people["npc.b"].dest, "loc.two")
+	abstract.advanceTo(w, 10 * DAY)
+	abstract.advanceTo(back, 10 * DAY)
+	t.eq(back.people["npc.b"].place, "loc.two")
+	t.eq(back.people["npc.a"].steps, w.people["npc.a"].steps)
+	t.eq(back.stream.calls, w.stream.calls)
+end)
+
+t.finish("abstract_spec")

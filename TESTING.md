@@ -389,3 +389,7 @@ The player, companions, villagers and humanoid foes now have jointed bodies. Bea
 ## Xbox (controller)
 
 1. Repeat the walk, fight, dodge and pause checks with the controller.
+
+# S6 off-screen life, part 1 (B045, B049)
+
+Abstract travel, daily schedules, cohorts and pending life changes are covered by the automated tests in `tests/shared/abstract_spec.luau` and `tests/shared/cohorts_spec.luau`, including save and reload of the reserved `cohorts`, `pending_life` and `life_events` keys. This work is pure logic with no wiring into the live world yet, so it needs no device check until S6 is wired and the menus exist.
