@@ -421,3 +421,10 @@ Automated tests cover the logic in `tests/shared/injury_spec.luau`. Device check
 ## M1 progression logic
 
 Automated tests cover proficiency growth, Stealth, Path steps, slots and tag rules. Device checks will come with the Paths and Status screens after S5.
+
+## Rewards and perks
+
+Logic only. Run device checks when the screens arrive.
+
+- Android (touch) — Tap to defer a Choice and bank a Seed. Reload, verify at most three options each, then tap to claim each once. Reload and verify neither can pay again.
+- Xbox (controller) — Use the D-pad and A to claim a PERCEPTION reward at +5. Verify +1 USP and unchanged PERCEPTION. Equip a title alongside matching perks and check the +50% and ×1.25 limits.
