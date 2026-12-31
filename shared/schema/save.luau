@@ -86,6 +86,32 @@ function schema.validate(p: any, index: any): (boolean, string?)
 	end
 	need(p.stealth == nil or type(p.stealth) == "table", "bad stealth")
 
+	-- Reserved S6 keys (spec 5.3): cohorts, pending_life and life_events. Empty is fine.
+	for key, cohort in p.cohorts do
+		if need(type(cohort) == "table", "bad cohort " .. tostring(key)) then
+			need(cohort.m == nil or type(cohort.m) == "table", "bad cohort members")
+			for _, member in cohort.m or {} do
+				need(type(member) == "string", "bad cohort member")
+			end
+		end
+	end
+	for id, list in p.pending_life do
+		if need(type(list) == "table", "bad pending_life " .. tostring(id)) then
+			for _, change in list do
+				need(type(change) == "table" and type(change.k) == "string", "bad pending change")
+			end
+		end
+	end
+	need(p.life_events.recent == nil or type(p.life_events.recent) == "table", "bad life_events")
+	if type(p.life_events.recent) == "table" then
+		for _, record in p.life_events.recent do
+			need(
+				type(record) == "table" and type(record.person) == "string" and type(record.kind) == "string",
+				"bad life event"
+			)
+		end
+	end
+
 	local h = p.header
 	need(int(h.seed, 1) and h.seed <= 999999, "bad seed")
 	need(num(h.sim_seconds) and h.sim_seconds >= 0, "bad sim_seconds")
