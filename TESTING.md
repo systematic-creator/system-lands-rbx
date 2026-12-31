@@ -392,8 +392,14 @@ The player, companions, villagers and humanoid foes now have jointed bodies. Bea
 
 # S6 off-screen life, part 1 (B045, B049)
 
-Abstract travel, daily schedules, cohorts and pending life changes are covered by the automated tests in `tests/shared/abstract_spec.luau` and `tests/shared/cohorts_spec.luau`, including save and reload of the reserved `cohorts`, `pending_life` and `life_events` keys. This work is pure logic with no wiring into the live world yet, so it needs no device check until S6 is wired and the menus exist.
+Abstract travel, daily schedules, cohorts and pending life changes are covered by the automated tests in `tests/shared/abstract_spec.luau` and `tests/shared/cohorts_spec.luau`, including save and reload of the reserved `cohorts`, `pending_life` and `life_events` keys.
 
 ### S6 families and households
 
-Automated Lune tests cover age clocks, lineage, births, adoption, passing, inheritance, and seeded households across save and reload. No device check is needed until S6 is wired and the menus exist.
+Automated Lune tests cover age clocks, lineage, births, adoption, passing, inheritance, and seeded households across save and reload.
+
+### S6 off-screen life (B050)
+
+`lune run tests/shared/s6_stress_spec` ran three six-day simulations per population at 5×. The highest p95 life-hook times were 0.000182 ms/step for 100 people and 0.001673 ms/step for 1,000, below the 0.25 ms budget. The slowest individual step took 0.3942 ms. Distant checks peaked at 10 per real-time second using the test clock.
+
+The 80-NPC fixture with 20 detailed NPCs and 240 lineage records encoded to 37,098 payload bytes and 43,601 bytes including the inline envelope (200,000-byte target). Tests also cover pause, offline reload, partially completed checks, and one birth and inheritance across reload. Phone and Xbox checks wait for the owner's playtest.

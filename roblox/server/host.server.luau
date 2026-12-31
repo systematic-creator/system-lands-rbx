@@ -22,6 +22,7 @@ local authority = require(script.Parent.authority)
 local replicate = require(script.Parent.replicate)
 local rigsync = require(script.Parent.rigsync)
 local wiringSaves = require(script.Parent.wiring_saves)
+local wiringLife = require(script.Parent.wiring_life)
 
 local commandRemote, eventRemote = remotes.create()
 local current = session.new({ registry = registry, tuning = tuning }, {
@@ -63,6 +64,7 @@ local saves = wiringSaves.new(current.tagIndex, scenario, send, function(nextPla
 	if st then
 		guard.reset(g)
 		st.guard = g
+		wiringLife.install(st)
 		cells.open(st)
 		sync.frozen = false
 		cache = replicate.new()
